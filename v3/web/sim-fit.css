@@ -69,3 +69,24 @@ body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .
 body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
   max-width: calc(1200px + 2 * var(--ui-gutter));
 }
+
+/* One screen on a desktop window: header gap, tab → description → scene gaps and the footer are
+   tightened so the whole page, footer included, fits a 1494×948 window (2026-12-09). */
+@media (min-width: 901px) {
+  body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
+    padding-block: 8px 24px;
+  }
+  .page.svc-studio,
+  .service-experience > .tool-content {
+    gap: 16px;
+  }
+  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) .foot {
+    padding-block: 16px;
+  }
+  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) .foot p {
+    margin-top: 8px;
+  }
+  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) .footer-line {
+    margin-bottom: 8px;
+  }
+}
