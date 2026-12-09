@@ -314,16 +314,6 @@
   min-height: 24px;
   margin: 10px 0;
 }
-.memory-continue {
-  font-size: 14px !important;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  line-height: 1.6;
-}
-.memory-continue[hidden] {
-  display: none;
-}
 .inline-decision {
   border-bottom: 1px solid var(--border);
   margin: 0 0 24px;
@@ -331,35 +321,8 @@
 .storage-decisions:empty {
   display: none;
 }
-.configuration-quick-compare {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.configuration-quick-compare .btn {
-  text-align: center;
-  min-height: 50px;
-}
-.mac-choice.is-selected {
-  background: var(--bg);
-}
-.mac-choice.is-selected::after {
-  content: none;
-}
 .mac-choice {
   gap: 12px;
-}
-.mac-config-review .mac-config-save {
-  border-radius: 12px;
-  min-height: 46px;
-}
-.mac-record-save {
-  margin-top: 16px;
-  min-height: 48px !important;
-}
-.mac-config-saved {
-  line-height: 1.7;
-  min-height: 24px;
 }
 @keyframes workspace-arrive {
   from {
@@ -394,9 +357,6 @@
     min-width: 32px;
     min-height: 32px;
   }
-  .configuration-quick-compare .btn {
-    width: 100%;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   :is(
@@ -420,12 +380,6 @@
 }
 .workspace-close[hidden] {
   display: none !important;
-}
-.mac-sim-section .reserve-action {
-  font-size: 13px;
-  padding: 6px 0;
-  min-height: 44px;
-  color: var(--accent);
 }
 /* The decision lives with its outcome; app controls remain a compact, direct playground. */
 .memory-input .memory-apps {
@@ -468,12 +422,6 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.memory-live .memory-decision {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 26px;
-}
 .memory-live .memory-verdict {
   margin: 0;
   font-size: 20px;
@@ -495,27 +443,10 @@
   min-height: 82px;
   border-radius: 12px;
 }
-.memory-live .memory-save {
-  width: fit-content;
-  min-width: 220px;
-  align-self: flex-start;
-  margin: 6px 0 0;
-}
 .memory-live .memory-save-state {
   margin: 0;
   min-height: 0;
   font-size: 13px;
-}
-.memory-live .memory-record-link {
-  font-size: 13px;
-  min-height: 36px;
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-}
-.memory-live .memory-continue {
-  padding: 0;
-  color: var(--accent);
 }
 @media (max-width: 640px) {
   .memory-live .memory-bars {
@@ -529,16 +460,9 @@
   .memory-live .memory-capacity-option .cap-status {
     font-size: 11px;
   }
-  .memory-live .memory-save {
-    width: 100%;
-  }
   .memory-live .memory-verdict {
     font-size: 18px;
   }
-}
-.mac-config .mac-sim-section .reserve-action {
-  color: var(--accent);
-  background: transparent;
 }
 .memory-live .workspace-desktop {
   height: 180px;

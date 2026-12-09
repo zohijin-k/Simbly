@@ -17,50 +17,6 @@
 .page.svc-starter {
   gap: 0;
 }
-.starter-hero {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  align-items: end;
-  gap: 32px;
-  padding: 16px 0 32px;
-}
-.starter-hero h1 {
-  margin: 0;
-  font-size: clamp(2.5rem, 4.2vw, 3.75rem);
-  line-height: 1.18;
-  font-weight: 650;
-  letter-spacing: -0.06em;
-}
-.starter-hero .lede {
-  font-size: 16px;
-  padding-bottom: 4px;
-}
-.starter-tabs {
-  display: flex;
-  gap: 12px 40px;
-  border-bottom: 1px solid var(--border);
-  margin: 0 0 28px;
-}
-.starter-tabs button {
-  background: none;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  padding: 14px 0;
-  min-height: 48px;
-  margin-bottom: -1px;
-  color: var(--muted);
-  font-size: 15px;
-  cursor: pointer;
-}
-.starter-tabs button:hover {
-  color: var(--text);
-}
-.starter-tabs [aria-selected="true"] {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  font-weight: 650;
-}
 .experience-panel {
   border: 0;
   padding: 0;
@@ -133,17 +89,6 @@
   margin: 4px 0 0;
   font-size: 12px;
 }
-.experience-panel .pv-act {
-  gap: 12px 24px;
-}
-.experience-panel .pv-act > .hint {
-  display: none;
-}
-.experience-panel .pv-act > .btn.text {
-  margin-left: auto;
-  padding-inline: 0;
-  font-size: 14px;
-}
 .experience-scope {
   margin-top: 20px;
   display: flex;
@@ -155,9 +100,6 @@
 .experience-term {
   white-space: nowrap;
 }
-.mobile-lane-switch {
-  display: none;
-}
 .svc-mac-entry {
   margin-top: 64px;
   border-top: 1px solid var(--border);
@@ -167,62 +109,11 @@
   justify-content: space-between;
   gap: 24px;
 }
-.mac-entry-copy h2 {
-  font-size: 24px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-.mac-entry-copy .lede {
-  font-size: 15px;
-}
-.mac-entry-copy .small {
-  margin: 10px 0 0;
-  font-size: 12px;
-}
 .svc-mac-entry > .btn {
   flex-shrink: 0;
   padding-inline: 0;
 }
-@media (max-width: 900px) {
-  .starter-hero {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding-top: 16px;
-    padding-bottom: 32px;
-  }
-  .starter-tabs {
-    gap: 24px;
-  }
-}
 @media (max-width: 640px) {
-  .starter-hero {
-    padding: 4px 0 24px;
-    gap: 16px;
-  }
-  .starter-hero h1 {
-    font-size: clamp(1.9rem, 8.8vw, 2.5rem);
-    line-height: 1.25;
-  }
-  .starter-hero .lede {
-    font-size: 14px;
-    line-height: 1.8;
-    padding: 0;
-  }
-  .starter-hero .lede br {
-    display: none;
-  }
-  .starter-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 20px;
-    margin-bottom: 22px;
-  }
-  .starter-tabs button {
-    font-size: 14px;
-    text-align: left;
-    padding: 10px 0;
-    min-height: 44px;
-  }
   .experience-panel {
     display: flex;
     flex-direction: column;
@@ -244,22 +135,8 @@
     font-size: 14px;
     margin: 8px 0 12px;
   }
-  .experience-panel .mobile-lane-switch {
-    display: flex;
-    align-self: flex-start;
-    gap: 16px;
-  }
-  .experience-panel .mobile-lane-switch button {
-    font-size: 14px;
-    min-height: 44px;
-    padding: 8px 2px;
-  }
   .experience-panel .lanes {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .experience-panel .pv-stage[data-mobile-lane="0"] .lane[data-lane="1"],
-  .experience-panel .pv-stage[data-mobile-lane="1"] .lane[data-lane="0"] {
-    display: none;
   }
   .experience-panel .scene {
     height: 210px;
@@ -267,22 +144,6 @@
   .experience-panel .lane-cap {
     padding-top: 8px;
     font-size: 14px;
-  }
-  .experience-panel .pv-act {
-    gap: 8px;
-  }
-  .experience-panel .pv-act .seg {
-    width: 100%;
-    gap: 6px;
-  }
-  .experience-panel .pv-act .seg button {
-    flex: 1;
-    padding: 8px 2px;
-    font-size: 13px;
-  }
-  .experience-panel .pv-act > .btn.text {
-    margin-left: 0;
-    min-height: 44px;
   }
   .experience-scope {
     order: 3;
@@ -299,9 +160,6 @@
     gap: 8px;
     margin-top: 40px;
     padding-top: 24px;
-  }
-  .mac-entry-copy h2 {
-    font-size: 22px;
   }
 }
 body {
@@ -823,55 +681,6 @@ input[type="checkbox"] {
 .svc-summary .notice {
   margin-top: 8px;
 }
-/* Explore uses a reading column and one live example, with no grid of competing cards. */
-.ex-wrap {
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 64px;
-}
-.ex-list {
-  top: 112px;
-}
-.ex-item {
-  padding: 20px 16px;
-  gap: 6px;
-  border-left-width: 2px;
-}
-.ex-k {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-  order: 1;
-}
-.ex-t {
-  font-size: 17px;
-  font-weight: 650;
-}
-.ex-q {
-  display: none;
-}
-.ex-detail {
-  gap: 28px;
-}
-.ex-detail h2 {
-  margin: 0;
-}
-.ex-terms {
-  gap: 24px;
-}
-.ex-terms div {
-  grid-template-columns: 140px minmax(0, 1fr);
-  gap: 24px;
-}
-.ex-preview {
-  border: 0;
-  border-radius: 0;
-  padding: 16px 0;
-  background: transparent;
-  gap: 18px;
-}
-.ex-preview .scene {
-  aspect-ratio: 16/10;
-}
 /* MacBook is a considered configuration flow. Product facts stay separate from illustrative performance. */
 .svc-mac {
   max-width: 1000px;
@@ -880,52 +689,6 @@ input[type="checkbox"] {
 }
 .svc-mac .studio-head {
   padding: 8px 0 12px;
-}
-.mac-step {
-  padding: 40px 0 8px;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-}
-.mac-main {
-  gap: 20px;
-}
-.mac-main h2 {
-  font-size: 28px;
-  margin: 0;
-}
-.mac-main .mac-q {
-  font-size: 17px;
-}
-.mac-opts {
-  gap: 12px;
-  margin: 4px 0;
-}
-.mac-opt {
-  min-height: 68px;
-  padding: 16px 24px;
-  border-color: var(--border);
-  border-radius: 4px;
-}
-.mac-opt.on {
-  border-color: var(--selection-border);
-  box-shadow: var(--selection-inset);
-}
-.mac-facts {
-  line-height: 1.9;
-}
-.mac-not {
-  padding: 16px 0;
-  border-top: 1px solid var(--border);
-  line-height: 1.8;
-}
-.mac-source {
-  line-height: 1.8;
-}
-.mac-source summary {
-  color: var(--muted);
-}
-.mac-source p {
-  margin: 10px 0 0;
 }
 .svc-myspecs {
   gap: 20px;
@@ -936,20 +699,12 @@ input[type="checkbox"] {
 }
 
 @media (max-width: 1100px) {
-  .ex-wrap {
-    gap: 32px;
-    grid-template-columns: 200px minmax(0, 1fr);
-  }
   .svc-sum-list li {
     grid-template-columns: 160px minmax(0, 1fr);
     gap: 16px;
   }
   .svc-sum-text {
     grid-column: 2;
-  }
-  .mac-step {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
   }
 }
 @media (max-width: 900px) {
@@ -973,27 +728,6 @@ input[type="checkbox"] {
   .svc-research {
     width: 100%;
     padding-top: 10px;
-  }
-  .ex-wrap {
-    grid-template-columns: 1fr;
-  }
-  .ex-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    position: static;
-    overflow: visible;
-  }
-  .ex-item {
-    min-width: 0;
-    border-left: 0;
-    border-bottom-width: 2px;
-    padding: 14px 12px;
-  }
-  .ex-t {
-    font-size: 14px;
-  }
-  .ex-item.on {
-    border-bottom-color: var(--accent);
   }
   .svc-stage {
     padding: 8px 0;
@@ -1026,9 +760,6 @@ input[type="checkbox"] {
   .nav a {
     font-size: 13px;
     padding: 4px 0;
-  }
-  .nav-start {
-    display: none;
   } /* the primary experience action remains in the main panel */
   .icon-btn {
     min-width: 36px;
@@ -1052,15 +783,6 @@ input[type="checkbox"] {
   }
   .studio-head {
     padding: 0;
-  }
-  .pv-act .seg {
-    width: 100%;
-    gap: 2px;
-  }
-  .pv-act .seg button {
-    flex: 1;
-    padding: 8px 5px;
-    font-size: 12px;
   }
   .foot {
     margin: 0 20px;
@@ -1143,46 +865,6 @@ input[type="checkbox"] {
   }
   .svc-sum-text {
     grid-column: auto;
-  }
-  .ex-list {
-    grid-template-columns: 1fr 1fr;
-    gap: 0 12px;
-  }
-  .ex-terms div {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .ex-preview {
-    padding: 16px 0;
-  }
-  .ex-preview .rlanes.compact .rlane {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .ex-preview .lanes {
-    grid-template-columns: 1fr;
-  }
-  .ex-preview .tiles {
-    aspect-ratio: 16/7;
-  }
-  .mac-step {
-    grid-template-columns: 1fr;
-    padding-top: 28px;
-    gap: 12px;
-  }
-  .mac-main {
-    gap: 18px;
-  }
-  .mac-opt {
-    flex: 1 1 120px;
-    padding: 14px 18px;
-  }
-  .mac-main h2 {
-    font-size: 26px;
-  }
-  .mac-links .btn {
-    width: 100%;
   }
   .mem-list li {
     gap: 8px;
@@ -1269,12 +951,6 @@ input[type="checkbox"] {
   background: var(--surface);
   border-color: var(--border-strong);
   color: var(--text);
-}
-.mac-fact-details {
-  color: var(--muted);
-}
-.mac-fact-details ul {
-  margin-top: 12px;
 }
 @media (max-width: 640px) {
   .svc-studio h1 {

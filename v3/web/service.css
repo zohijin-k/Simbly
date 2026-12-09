@@ -504,167 +504,6 @@
   padding: 8px 10px;
 }
 
-/* ---------------------------------------------------------------- starter previews */
-.pv-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.pv-act {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  align-items: center;
-}
-.pv-line {
-  margin: 0;
-}
-/* ---------------------------------------------------------------- explore */
-.ex-wrap {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-.ex-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--border);
-  position: sticky;
-  top: 72px;
-}
-.ex-item {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  border-left: 3px solid transparent;
-  padding: 10px 12px;
-  text-align: left;
-  cursor: pointer;
-}
-.ex-item.on {
-  border-left-color: var(--accent);
-  background: var(--soft);
-}
-.ex-k {
-  font-weight: 750;
-}
-.ex-t {
-  font-size: 14px;
-}
-.ex-detail {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-.ex-terms {
-  margin: 0;
-  display: grid;
-  gap: 8px;
-}
-.ex-terms div {
-  display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 12px;
-}
-.ex-terms dt {
-  color: var(--muted);
-  font-size: 14px;
-}
-.ex-terms dd {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.ex-preview {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
-}
-
-/* ---------------------------------------------------------------- MacBook guide */
-.mac-source {
-  margin: 0;
-  color: var(--muted);
-}
-.mac-step {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 12px;
-  border-top: 1px solid var(--border);
-  padding-top: 16px;
-}
-.mac-num {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--text);
-  color: var(--bg);
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-}
-.mac-main {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-.mac-main p {
-  margin: 0;
-  max-width: 76ch;
-}
-.mac-q {
-  font-size: 15px;
-  color: var(--muted);
-}
-.mac-opts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.mac-opt {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  padding: 8px 14px;
-  min-height: 48px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  cursor: pointer;
-  text-align: left;
-}
-.mac-opt.on {
-  border-color: var(--text);
-  box-shadow: inset 0 0 0 1px var(--text);
-}
-.mac-opt-l {
-  font-weight: 650;
-}
-.mac-facts {
-  margin: 0;
-  padding-left: 18px;
-  color: var(--muted);
-}
-.mac-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.mac-not {
-  color: var(--muted);
-}
-
 /* ---------------------------------------------------------------- summary */
 .svc-summary {
   border-top: 2px solid var(--text);
@@ -709,22 +548,6 @@
 
 /* ---------------------------------------------------------------- responsive */
 @media (max-width: 900px) {
-  .ex-wrap {
-    grid-template-columns: 1fr;
-  }
-  .ex-list {
-    position: static;
-    flex-direction: row;
-    overflow-x: auto;
-  }
-  .ex-item {
-    border-left: 0;
-    border-bottom: 3px solid transparent;
-    min-width: 150px;
-  }
-  .ex-item.on {
-    border-bottom-color: var(--accent);
-  }
   .svc-sum-list li {
     grid-template-columns: 1fr;
     gap: 2px;
@@ -739,13 +562,6 @@
     grid-template-areas: "head" "track" "foot";
   }
   .compact .copy-lane {
-    grid-template-columns: 1fr;
-  }
-  .ex-terms div {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-  .mac-step {
     grid-template-columns: 1fr;
   }
   .svc-table {

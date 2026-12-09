@@ -9,8 +9,7 @@ main:has(> .tool-shell),
 main:has(> .service-home),
 main:has(> .svc-explore),
 main:has(> .svc-compare),
-main:has(> .records-page),
-main:has(> .mac-config) {
+main:has(> .records-page) {
   max-width: 1360px;
   padding: 0 40px 80px;
 }
@@ -33,7 +32,6 @@ main:has(> .mac-config) {
   margin-inline: auto;
 }
 .tool-content .studio-head h1,
-.workbench-heading h1,
 .svc-explore h1,
 .svc-compare h1,
 .records-page > h1 {
@@ -42,8 +40,7 @@ main:has(> .mac-config) {
   margin: 0 0 18px;
   font-weight: 650;
 }
-.studio-head,
-.workbench-heading {
+.studio-head {
   padding: 20px 0 28px;
 }
 .svc-explore > .studio-head,
@@ -54,7 +51,6 @@ main:has(> .mac-config) {
   padding-top: 56px;
 }
 .tool-content .studio-head .lede,
-.workbench-heading p,
 .svc-explore .lede,
 .svc-compare .lede,
 .records-page > .lede {
@@ -342,13 +338,11 @@ main:has(> .mac-config) {
 .memory-selected-count {
   font-size: 13px;
 }
-.memory-program-details,
-.memory-task-details {
+.memory-program-details {
   border-bottom: 1px solid var(--border);
   padding: 0 0 12px;
 }
-.memory-program-details summary,
-.memory-task-details summary {
+.memory-program-details summary {
   font-size: 16px;
   min-height: 44px;
   padding: 10px 0;
@@ -432,19 +426,10 @@ main:has(> .mac-config) {
 .memory-capacity-option .cap-detail {
   display: none;
 }
-.memory-input .memory-save {
-  align-self: flex-start;
-  margin: 0;
-}
 .memory-save-state {
   font-size: 14px;
   margin: 0;
   color: var(--muted);
-}
-.memory-decision {
-  border: 0;
-  margin: 0;
-  padding: 0;
 }
 .memory-verdict {
   font-size: 24px;
@@ -549,138 +534,21 @@ main:has(> .mac-config) {
   color: var(--muted);
   margin: 10px 0;
 }
-.home-heading {
-  padding: 64px 0 40px;
-}
-.home-heading h1 {
-  font-size: clamp(44px, 4vw, 60px);
-  letter-spacing: -0.04em;
-  line-height: 1.15;
-  font-weight: 650;
-  margin: 0 0 22px;
-}
-.home-heading p {
-  font-size: 21px;
-  line-height: 1.7;
-  margin: 0;
-  color: var(--muted);
-}
-.home-tabs {
-  display: flex;
-  gap: 32px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 32px;
-}
-.home-tabs button {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 16px;
-  padding: 16px 0;
-  min-height: 52px;
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-}
-.home-tabs button[aria-selected="true"] {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-}
-.home-experience > .studio-head,
-.home-experience > .workbench-heading {
+.home-experience > .studio-head {
   display: none;
 }
 .home-experience > .experience-layout {
   margin-top: 0;
 }
-.home-experience > .memory-bottom-links,
-.home-experience > .memory-mobile-bar {
-  display: none;
-}
 .home-experience > .svc-next,
 .home-experience > .explain {
   margin-top: 24px;
-}
-.home-mac {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 80px;
-  align-items: center;
-  margin-top: 112px;
-  padding-top: 72px;
-  border-top: 1px solid var(--border);
-}
-.home-mac-image {
-  background: #f5f5f7;
-  border-radius: 18px;
-  overflow: hidden;
-}
-.home-mac-image img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.45;
-  object-fit: cover;
-  mix-blend-mode: darken;
-}
-.home-mac h2 {
-  font-size: 36px;
-  line-height: 1.3;
-  margin: 0 0 24px;
-  font-weight: 600;
-}
-.home-mac p {
-  font-size: 18px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin: 0 0 28px;
-}
-.home-mac .image-credit {
-  font-size: 13px;
-  margin: 24px 0 0;
 }
 .service-home .btn {
   min-height: 44px;
   border-radius: 980px;
   padding: 12px 20px;
   font-size: 16px;
-}
-.svc-explore .ex-detail {
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: var(--service-gap);
-  align-items: center;
-  padding-top: 20px;
-}
-.svc-explore .ex-visual {
-  min-height: 380px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 32px;
-}
-.svc-explore .ex-reading h2 {
-  font-size: 30px;
-  line-height: 1.4;
-}
-.svc-explore .ex-definition {
-  font-size: 18px;
-}
-.svc-explore .ex-example {
-  font-size: 15px;
-}
-.svc-explore .ex-more {
-  font-size: 15px;
-}
-.svc-explore .ex-visual .tiles {
-  height: 180px;
-}
-.svc-explore .ex-visual .scene {
-  height: 240px;
-  border: 0;
-}
-.svc-explore .ex-visual .lanes {
-  grid-template-columns: 1fr;
 }
 .compare-layout {
   display: grid;
@@ -809,20 +677,6 @@ main:has(> .mac-config) {
 .records-page .svc-summary .actions {
   margin-top: 28px;
 }
-.mac-selection-strip {
-  position: sticky;
-  top: 72px;
-  z-index: 2;
-  background: var(--bg);
-  padding: 14px 0;
-  margin: 0 0 22px;
-  border-bottom: 1px solid var(--border);
-  font-size: 15px;
-  line-height: 1.6;
-}
-.mac-product-image {
-  animation: product-appear 180ms ease-out;
-}
 @keyframes product-appear {
   from {
     opacity: 0.65;
@@ -851,8 +705,7 @@ main:has(> .mac-config) {
   }
   .experience-layout,
   .memory-workbench,
-  .compare-layout,
-  .svc-explore .ex-detail {
+  .compare-layout {
     grid-template-columns: minmax(0, 1fr) 320px;
   }
   .experience-visual .rl-time {
@@ -873,8 +726,7 @@ main:has(> .mac-config) {
   }
   .experience-layout,
   .memory-workbench,
-  .compare-layout,
-  .svc-explore .ex-detail {
+  .compare-layout {
     grid-template-columns: minmax(0, 1fr);
   }
   .experience-visual,
@@ -926,18 +778,6 @@ main:has(> .mac-config) {
     flex-direction: column;
     align-items: flex-start;
   }
-  .home-mac {
-    gap: 32px;
-  }
-  .home-mac h2 {
-    font-size: 30px;
-  }
-  .svc-explore .ex-detail {
-    gap: 32px;
-  }
-  .svc-explore .ex-reading {
-    max-width: 620px;
-  }
   .compare-selection {
     padding-top: 0;
   }
@@ -963,17 +803,10 @@ main:has(> .mac-config) {
   .top-inner .nav a {
     font-size: 12px;
   }
-  .top-inner .nav-guide {
-    display: block;
-    font-size: 12px;
-  }
   .top-inner {
     gap: 12px;
     flex-wrap: wrap;
     padding-block: 10px;
-  }
-  .top-inner .nav-guide {
-    margin-left: auto;
   }
   .top {
     position: relative;
@@ -982,27 +815,8 @@ main:has(> .mac-config) {
   main:has(> .service-home),
   main:has(> .svc-explore),
   main:has(> .svc-compare),
-  main:has(> .records-page),
-  main:has(> .mac-config) {
+  main:has(> .records-page) {
     padding: 0 20px 48px;
-  }
-  .home-heading {
-    padding: 40px 0 24px;
-  }
-  .home-heading h1 {
-    font-size: 40px;
-    max-width: 8em;
-  }
-  .home-heading p {
-    font-size: 18px;
-  }
-  .home-tabs {
-    gap: 0;
-    justify-content: space-between;
-    margin-bottom: 24px;
-  }
-  .home-tabs button {
-    font-size: 14px;
   }
   .experience-visual .svc-stage,
   .memory-live {
@@ -1029,14 +843,12 @@ main:has(> .mac-config) {
     grid-template-columns: 1fr;
   }
   .tool-content .studio-head .lede,
-  .workbench-heading p,
   .svc-explore .lede,
   .svc-compare .lede,
   .records-page > .lede {
     font-size: 16px;
   }
-  .tool-content .studio-head,
-  .workbench-heading {
+  .tool-content .studio-head {
     padding: 8px 0 12px;
   }
   .task-nav {
@@ -1050,9 +862,6 @@ main:has(> .mac-config) {
   }
   .task-nav .task-icon {
     display: none;
-  }
-  .task-nav-title {
-    font-size: 13px;
   }
   .workspace-desktop {
     height: 220px;
@@ -1085,47 +894,9 @@ main:has(> .mac-config) {
   .memory-capacity-option {
     min-height: 72px;
   }
-  .memory-mobile-bar {
-    display: none;
-  }
-  .memory-input .memory-save {
-    width: 100%;
-  }
-  .memory-bottom-links {
-    flex-wrap: wrap;
-  }
-  .home-mac {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    margin-top: 72px;
-    padding-top: 48px;
-  }
-  .home-mac h2 {
-    font-size: 30px;
-  }
-  .home-mac p {
-    font-size: 16px;
-  }
   .svc-explore > .studio-head,
   .svc-compare > .studio-head {
     padding: 40px 0 12px;
-  }
-  .svc-explore .ex-list {
-    gap: 0;
-    justify-content: space-between;
-  }
-  .svc-explore .ex-item {
-    font-size: 14px;
-  }
-  .svc-explore .ex-visual {
-    padding: 24px 20px;
-    min-height: 340px;
-  }
-  .svc-explore .ex-visual .tiles {
-    height: 140px;
-  }
-  .svc-explore .ex-reading h2 {
-    font-size: 28px;
   }
   .svc-tabs {
     gap: 0;
@@ -1179,21 +950,8 @@ main:has(> .mac-config) {
   .records-page .svc-sum-mac li {
     margin-top: 12px;
   }
-  .mac-selection-strip {
-    position: static;
-    font-size: 14px;
-  }
-  .mac-config-heading p {
-    font-size: 18px;
-  }
-  .mac-config-heading {
-    padding: 40px 0 32px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mac-product-image {
-    animation: none;
-  }
   *,
   *::before,
   *::after {
@@ -1203,12 +961,6 @@ main:has(> .mac-config) {
 }
 .page.service-home {
   display: block;
-}
-.home-heading {
-  padding-bottom: 32px;
-}
-.home-tabs {
-  margin-bottom: 32px;
 }
 .experience-config .seg button {
   border: 1px solid var(--product-line) !important;
@@ -1248,47 +1000,6 @@ main:has(> .mac-config) {
   justify-content: space-between;
   gap: 32px;
 }
-.storage-file-objects {
-  display: flex;
-  align-items: center;
-  padding: 12px 10px;
-  min-height: 140px;
-}
-.storage-file-object {
-  width: 96px;
-  height: 124px;
-  background: var(--bg);
-  border: 1px solid var(--product-line);
-  border-radius: 9px;
-  transform: rotate(-8deg);
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 6px 14px #00000007;
-}
-.storage-file-object:nth-child(n + 2) {
-  margin-left: -30px;
-  transform: rotate(6deg);
-}
-.storage-file-object:nth-child(3) {
-  transform: rotate(-4deg);
-}
-.storage-file-object span {
-  font-size: 14px;
-  color: var(--muted);
-  font-weight: 600;
-}
-.storage-file-object i {
-  height: 46px;
-  background: var(--product-canvas);
-  border-radius: 4px;
-}
-.storage-object-photos i,
-.storage-object-video i {
-  background: #b7cabb;
-  clip-path: polygon(0 100%, 35% 24%, 60% 70%, 78% 46%, 100% 100%);
-}
 .storage-file-scene > p {
   display: flex;
   flex-direction: column;
@@ -1313,20 +1024,6 @@ main:has(> .mac-config) {
   }
   .storage-file-scene strong {
     font-size: 36px;
-  }
-  .storage-file-objects {
-    min-height: 120px;
-  }
-  .storage-file-object {
-    width: 78px;
-    height: 100px;
-    padding: 12px;
-  }
-  .home-heading {
-    padding-top: 40px;
-  }
-  .home-tabs {
-    margin-bottom: 24px;
   }
   .home-experience .experience-visual .rlanes {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1402,14 +1099,6 @@ main:has(> .mac-config) {
     justify-content: space-between;
     gap: 16px;
   }
-  .top-inner .nav-guide {
-    grid-column: 2;
-    grid-row: 2;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-  }
   .top-inner .nav a {
     font-size: 13px;
     min-height: 44px;
@@ -1429,18 +1118,8 @@ main:has(> .mac-config) {
   margin-top: 8px;
 }
 @media (max-width: 640px) {
-  .top-inner .nav a,
-  .top-inner .nav-guide {
+  .top-inner .nav a {
     font-size: 14px;
-  }
-  .memory-mobile-bar {
-    display: flex;
-  }
-  .home-experience > .memory-mobile-bar {
-    display: flex;
-  }
-  main:has(.memory-mobile-bar) {
-    padding-bottom: 100px;
   }
 }
 .experience-jump {
@@ -1477,12 +1156,6 @@ main:has(> .mac-config) {
   }
   .svc-compare .svc-tabbar {
     margin-bottom: 0;
-  }
-  .memory-mobile-bar > span {
-    min-width: 0;
-  }
-  .memory-mobile-bar > span > span:last-child {
-    font-size: 16px;
   }
 }
 .memory-step {

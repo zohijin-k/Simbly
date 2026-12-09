@@ -347,16 +347,6 @@
   padding: 0;
 }
 
-@media (min-width: 901px) {
-  .service-home .home-heading {
-    padding: 12px 0 6px;
-  }
-  .service-home .home-heading h1 {
-    font-size: 32px;
-    margin-bottom: 6px;
-  }
-}
-
 /* One finished frame contains the scene, its label and selected state. */
 .gpu-workbench .lane-media {
   border: 1px solid var(--product-line);

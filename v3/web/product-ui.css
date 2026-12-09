@@ -17,7 +17,6 @@
   }
 }
 .tool-content .studio-head h1,
-.workbench-heading h1,
 .svc-explore h1,
 .svc-compare h1,
 .records-page > h1 {
@@ -27,7 +26,6 @@
   margin: 0 0 14px;
 }
 .tool-content .studio-head .lede,
-.workbench-heading p,
 .svc-explore .lede,
 .svc-compare .lede,
 .records-page > .lede {
@@ -469,184 +467,10 @@
 .svc-explore {
   gap: 32px;
 }
-.svc-explore .ex-list {
-  position: static;
-  display: flex;
-  flex-direction: row;
-  gap: 28px;
-  border-bottom: 1px solid var(--border);
-  padding: 0;
-}
-.svc-explore .ex-item {
-  width: auto;
-  border: 0;
-  border-radius: 0;
-  border-bottom: 2px solid transparent;
-  padding: 14px 0;
-  font-size: 14px;
-  font-weight: 500;
-  background: transparent;
-  min-height: 48px;
-}
-.svc-explore .ex-item.on {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  background: transparent;
-}
-.svc-explore .ex-detail {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px;
-  border: 0;
-  padding: 20px 0 0;
-}
-.ex-reading h2 {
-  font-size: 28px;
-  font-weight: 600;
-  margin: 0 0 24px;
-}
-.ex-definition {
-  font-size: 20px;
-  line-height: 1.8;
-  margin: 0 0 24px;
-}
-.ex-example {
-  font-size: 16px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin: 0 0 20px;
-}
-.ex-more {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin-bottom: 24px;
-}
-.ex-more summary {
-  min-height: 36px;
-  cursor: pointer;
-}
-.ex-visual {
-  background: var(--product-canvas);
-  padding: 28px;
-  border-radius: 18px;
-  min-width: 0;
-}
-.svc-explore .ex-preview {
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.ex-visual > .small {
-  font-size: 12px;
-  margin: 20px 0 0;
-}
-.ex-visual .rl-time,
-.ex-visual .copy-time {
-  font-family: inherit;
-  font-variant-numeric: tabular-nums;
-}
-.mac-product-image.mac-catalog-image {
-  object-fit: cover;
-  object-position: center;
-  mix-blend-mode: darken;
-  max-width: 540px;
-  height: auto;
-  aspect-ratio: 1.6;
-  background: transparent;
-}
-.mac-model-step select {
-  width: 100%;
-  min-height: 72px;
-  border: 1px solid var(--mac-line);
-  border-radius: 12px;
-  padding: 16px;
-  color: var(--text);
-  background: var(--bg);
-  font-size: 17px;
-  font-weight: 500;
-}
-.mac-model-scope {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin: 14px 0 0;
-}
-.mac-auto-chip-note {
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin: 0 0 20px;
-}
-.mac-chip-help {
-  border-top: 1px solid var(--border);
-  padding-top: 18px;
-  font-size: 14px;
-  line-height: 1.8;
-}
-.mac-chip-help > summary {
-  color: var(--mac-blue);
-  min-height: 36px;
-  cursor: pointer;
-}
-.mac-chip-help p {
-  font-size: 14px;
-  line-height: 1.8;
-}
-.mac-chip-help .mac-config-step {
-  padding: 16px 0 0;
-}
-.mac-chip-help .mac-config-step h2 {
-  font-size: 18px;
-}
-.mac-chip-help .mac-config-meaning {
-  display: none;
-}
-.mac-chip-current-label {
-  font-size: 12px !important;
-  color: var(--muted);
-  margin-bottom: 0;
-}
-.mac-chip-current {
-  margin-top: 4px;
-  font-weight: 500;
-}
-.mac-product-caption p {
-  font-size: 12px;
-  margin: 0;
-}
-.mac-model-comparison {
-  margin-top: 64px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
-  scroll-margin-top: 96px;
-}
-.mac-model-comparison[hidden] {
-  display: none;
-}
-.mac-model-comparison h2 {
-  font-size: 28px;
-  font-weight: 600;
-  margin: 0 0 12px;
-}
-.mac-model-comparison .svc-table {
-  min-width: 620px;
-}
-.model-table-sub {
-  display: block;
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--muted);
-  margin-top: 6px;
-}
 @media (max-width: 960px) {
   .storage-layout {
     grid-template-columns: 260px minmax(0, 1fr);
     gap: 24px;
-  }
-  .svc-explore .ex-detail {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
   }
   .tool-content .rlanes {
     gap: 16px;
@@ -657,14 +481,12 @@
 }
 @media (max-width: 640px) {
   .tool-content .studio-head h1,
-  .workbench-heading h1,
   .svc-explore h1,
   .svc-compare h1,
   .records-page > h1 {
     font-size: 30px;
   }
   .tool-content .studio-head .lede,
-  .workbench-heading p,
   .svc-explore .lede,
   .svc-compare .lede,
   .records-page > .lede {
@@ -708,80 +530,15 @@
   .svc-tab-t {
     font-size: 13px;
   }
-  .svc-explore .ex-list {
-    gap: 20px;
-  }
-  .svc-explore .ex-item {
-    font-size: 14px;
-  }
-  .ex-reading h2 {
-    font-size: 24px;
-  }
-  .ex-definition {
-    font-size: 18px;
-  }
-  .ex-visual {
-    padding: 24px 16px;
-  }
   .summary-empty {
     padding: 28px 24px;
   }
   .svc-sum-mac {
     padding: 24px;
   }
-  .mac-model-step select {
-    font-size: 16px;
-    min-height: 64px;
-  }
-  .mac-chip-help > summary {
-    min-height: 44px;
-  }
-  .mac-config-actions {
-    flex-wrap: wrap;
-  }
-  .mac-model-comparison {
-    margin-top: 40px;
-  }
 }
-
-/* Keep teaching previews readable without the research lane annotations. */
-.ex-visual .rlanes.compact {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.ex-visual .rlane {
-  display: block;
-  min-width: 0;
-}
-.ex-visual .tiles {
-  width: 100%;
-  height: 130px;
-}
-.ex-visual .rl-head p,
-.ex-visual .ev,
-.ex-visual .rl-mode,
-.ex-visual .rl-prog,
-.ex-visual .rl-note,
 .tool-content .rl-head p {
   display: none;
-}
-.ex-visual .rl-head {
-  min-height: 44px;
-}
-.ex-visual .rl-head h3 {
-  font-size: 14px;
-}
-.ex-visual .rl-foot {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-  margin-top: 12px;
-}
-.ex-visual .rl-time {
-  font-size: 26px;
-  font-weight: 600;
 }
 .tool-content [data-stage="storage-fill"] .cap-detail,
 .tool-content [data-stage="storage-fill"] .cap-head .ev,

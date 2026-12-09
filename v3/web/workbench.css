@@ -28,13 +28,6 @@
 .nav {
   gap: 24px;
 }
-.nav-guide {
-  color: var(--text);
-  font-size: 14px;
-  text-decoration: none;
-  white-space: nowrap;
-  padding: 10px 0;
-}
 main {
   max-width: 1240px;
   padding: 32px 40px 56px;
@@ -91,26 +84,11 @@ main:has(> .tool-shell) {
 .task-icon {
   flex-shrink: 0;
 }
-.task-nav-copy {
-  display: flex;
-}
-.task-nav-title {
-  font-size: 14px;
-  font-weight: 600;
-}
-.workbench-heading h1,
 .tool-content .studio-head h1 {
   font-size: 30px;
   line-height: 1.4;
   font-weight: 650;
   margin: 0 0 10px;
-}
-.workbench-heading p {
-  font-size: 15px;
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.8;
-  max-width: 70ch;
 }
 .memory-workbench {
   display: grid;
@@ -360,16 +338,6 @@ main:has(> .tool-shell) {
 .memory-breakdown summary {
   min-height: 32px;
 }
-.memory-decision {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-.memory-decision h3 {
-  font-size: 14px;
-  font-weight: 550;
-  margin: 0 0 12px;
-}
 .memory-capacity-option {
   display: flex;
   align-items: flex-start;
@@ -411,19 +379,11 @@ main:has(> .tool-shell) {
 .memory-verdict[data-status="over"] {
   color: var(--red);
 }
-.memory-save {
-  width: 100%;
-  font-size: 14px;
-}
 .memory-save-state {
   font-size: 12px;
   color: var(--muted);
   margin: 10px 0;
   line-height: 1.7;
-}
-.memory-record-link {
-  font-size: 13px;
-  color: var(--text);
 }
 .memory-scope {
   font-size: 12px;
@@ -436,15 +396,6 @@ main:has(> .tool-shell) {
   display: none;
 }
 .memory-live[data-empty="true"] .memory-verdict {
-  color: var(--text);
-}
-.memory-bottom-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  font-size: 14px;
-}
-.memory-bottom-links a {
   color: var(--text);
 }
 .tool-advanced {
@@ -488,9 +439,6 @@ main:has(> .tool-shell) {
   border-radius: 4px;
   text-align: right;
   padding: 6px;
-}
-.memory-mobile-bar {
-  display: none;
 }
 .tool-content .svc-stage {
   padding: 0;
@@ -621,9 +569,6 @@ main:has(> .tool-shell) {
     min-width: 32px;
     width: 32px;
   }
-  .nav-guide {
-    display: none;
-  }
   main {
     padding: 24px 20px 100px;
   }
@@ -646,20 +591,14 @@ main:has(> .tool-shell) {
     gap: 8px;
     min-height: 64px;
   }
-  .task-nav-title {
-    font-size: 13px;
-    line-height: 1.6;
-  }
   .task-nav .task-icon {
     width: 22px;
     height: 22px;
   }
-  .workbench-heading h1,
   .tool-content .studio-head h1 {
     font-size: 26px;
     line-height: 1.45;
   }
-  .workbench-heading p,
   .tool-content .studio-head .lede {
     font-size: 14px;
     line-height: 1.8;
@@ -716,37 +655,6 @@ main:has(> .tool-shell) {
     position: static;
     padding: 24px 20px;
     scroll-margin-top: 80px;
-  }
-  .memory-mobile-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
-    background: var(--bg);
-    border-top: 1px solid var(--border);
-    z-index: 6;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .memory-mobile-bar > span {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 15px;
-    font-variant-numeric: tabular-nums;
-  }
-  .memory-mobile-bar .small {
-    font-size: 12px;
-  }
-  .memory-mobile-bar .btn {
-    font-size: 14px;
-    min-height: 44px;
-  }
-  .memory-bottom-links {
-    flex-direction: column;
   }
   .foot {
     margin-inline: 20px;
@@ -850,10 +758,6 @@ main:has(> .tool-shell) {
 .memory-bars .cap-status {
   white-space: nowrap;
 }
-.memory-decision {
-  margin-top: 16px;
-  padding-top: 16px;
-}
 .memory-step:focus-visible,
 .memory-app:focus-visible,
 .memory-presets button:focus-visible,
@@ -868,9 +772,6 @@ main:has(> .tool-shell) {
   .task-nav a {
     min-height: 52px;
     justify-content: center;
-  }
-  .task-nav-title {
-    font-size: 14px;
   }
   .memory-step {
     width: 40px;

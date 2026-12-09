@@ -113,13 +113,11 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   padding-block: 8px;
   line-height: 24px;
 }
-.svc-compare > .studio-head,
-.decision-page > .review-page-head {
+.svc-compare > .studio-head {
   margin: 0;
   padding: 8px 0 0;
 }
-.page.svc-compare,
-.page.decision-page {
+.page.svc-compare {
   gap: var(--ui-space-6);
 }
 .compare-details {
@@ -159,11 +157,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 .comparison-outcome p {
   margin: 4px 0 0;
   line-height: 20px;
-}
-.decision-page .review-empty {
-  margin: 0;
-  padding: var(--ui-space-6);
-  border-radius: var(--surface-radius);
 }
 .page.svc-studio {
   display: grid;
@@ -278,27 +271,21 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 }
 .service-experience .experience-heading .experience-title,
 .records-page .records-heading h1,
-.svc-compare .studio-head h1,
-.decision-page .review-page-head h1,
-.mac-config.mac-purchase .mac-config-heading h1 {
+.svc-compare .studio-head h1 {
   font: var(--ui-heading) var(--ui-font);
   letter-spacing: 0;
   margin: 0;
 }
 .service-experience .experience-heading .experience-description,
 .records-page .records-heading .lede,
-.svc-compare .studio-head .lede,
-.decision-page .review-page-head p,
-.mac-config.mac-purchase .mac-heading-copy p {
+.svc-compare .studio-head .lede {
   font: var(--ui-body) var(--ui-font);
   color: var(--muted);
   margin: 0;
 }
-.svc-compare .studio-head h1,
-.decision-page .review-page-head h1 {
+.svc-compare .studio-head h1 {
   margin-bottom: 8px;
 }
-.mac-config.mac-purchase .mac-heading-copy p { margin-top: var(--ui-space-1); }
 .service-experience .tool-content > .work-card {
   --workbench-scene-height: clamp(208px, calc(100dvh - 504px), 360px);
   --workbench-visual-gap: var(--ui-space-4);
@@ -616,8 +603,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 }
 .service-experience
   .work-card
-  :is(.memory-capacity-option, .svc-enough-opt):has(input:checked),
-.service-experience .work-card .storage-capacity-option.is-selected {
+  :is(.memory-capacity-option, .svc-enough-opt):has(input:checked) {
   border-color: var(--selection-border);
   box-shadow: var(--selection-inset);
 }
@@ -648,11 +634,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   font-size: 12px !important;
   white-space: normal;
   word-break: keep-all;
-}
-.service-experience .memory-capacity-card > .memory-save {
-  min-height: 44px;
-  border-radius: 999px;
-  white-space: nowrap;
 }
 .service-experience .work-card .memory-card-actions > a {
   display: inline-flex;
@@ -700,9 +681,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   margin-bottom: 16px;
   font-size: 20px;
   line-height: 28px;
-}
-.service-experience .work-card .storage-file-choice {
-  padding-block: 12px;
 }
 .service-experience .work-card .work-card-tabs {
   padding: 0;
@@ -904,23 +882,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   margin: 8px 0 0;
   font-size: 12px;
   line-height: 20px;
-}
-.records-page .personal-performance-goals {
-  display: grid;
-  gap: 8px;
-}
-.records-page .personal-performance-goals p {
-  margin: 0;
-  gap: 8px 16px;
-  font-size: 14px;
-  line-height: 24px;
-}
-.records-page .personal-performance-goals :is(strong, span) {
-  font-size: 14px;
-  line-height: 24px;
-}
-.records-page .personal-performance-goals strong {
-  min-width: 112px;
 }
 .records-page .personal-specification > .small {
   margin: 16px 0 8px;
@@ -1170,8 +1131,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   }
 
   .service-experience .experience-heading .experience-description,
-  .svc-compare .studio-head .lede,
-  .decision-page .review-page-head p {
+  .svc-compare .studio-head .lede {
     font-size: 14px;
     line-height: 24px;
   }
@@ -1277,13 +1237,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 }
 .records-page .personal-specification-footer:has(details[open]) {
   display: block;
-}
-.records-page .personal-performance-goals > .btn {
-  justify-self: start;
-  padding: 8px 0;
-  min-height: 44px;
-  font-size: 14px;
-  line-height: 24px;
 }
 .records-page .summary-empty {
   display: grid;
@@ -2021,8 +1974,7 @@ html:has(.experience-dialog[open]) {
   .page.svc-compare {
     gap: 16px;
   }
-  .page.records-page,
-  .page.decision-page {
+  .page.records-page {
     gap: var(--ui-space-8);
   }
   .records-page .purchase-profile-record,
@@ -2035,10 +1987,6 @@ html:has(.experience-dialog[open]) {
     flex-wrap: wrap;
     padding-top: 8px;
   }
-  .decision-page .decision-tools {
-    margin-bottom: 0;
-    padding-block: 12px;
-  }
   .svc-compare .compare-selection .svc-enough-opt {
     min-height: 48px;
     padding: 8px 12px;
@@ -2046,16 +1994,6 @@ html:has(.experience-dialog[open]) {
 }
 
 @media (max-width: 640px) {
-  .mac-config.mac-purchase .mac-config-heading {
-    gap: 8px;
-    padding-block: 12px 8px;
-  }
-  .mac-config.mac-purchase .mac-model-switch {
-    margin-top: 0;
-  }
-  .mac-config.mac-purchase .mac-config-options > .mac-config-step {
-    padding-block: 8px;
-  }
   body main:has(> :is(.svc-studio, .service-home, .svc-compare, .records-page, .mac-purchase, .decision-page)) {
     padding-block: var(--ui-space-3) var(--ui-space-8);
   }
@@ -2191,7 +2129,6 @@ html:has(.experience-dialog[open]) {
   overflow-wrap: normal;
 }
 .service-experience .work-card .memory-card-meter .workspace-caption,
-.mac-purchase :is(.chip-scene-caption, .purchase-preview-scope),
 .records-page .personal-capacity-goals p {
   color: var(--muted);
   font: var(--ui-caption) var(--ui-font);
@@ -2261,8 +2198,7 @@ html:has(.experience-dialog[open]) {
 .service-experience .work-card :is(.svc-enough-opt, .svc-check):has(input:focus-visible),
 .svc-compare .svc-enough-opt:has(input:focus-visible),
 .records-page .configuration-diff-select:has(input:focus-visible),
-.work-profile-dialog .work-profile-app:has(input:focus-visible),
-.mac-config.mac-purchase .mac-config-options .mac-choice:has(input:focus-visible) {
+.work-profile-dialog .work-profile-app:has(input:focus-visible) {
   border-color: transparent;
   box-shadow: none;
   outline: 2px dashed var(--focus);
@@ -2271,8 +2207,7 @@ html:has(.experience-dialog[open]) {
 .service-experience .work-card :is(.svc-enough-opt, .svc-check):has(input:checked:focus-visible),
 .svc-compare .svc-enough-opt:has(input:checked:focus-visible),
 .records-page .configuration-diff-select:has(input:checked:focus-visible),
-.work-profile-dialog .work-profile-app:has(input:checked:focus-visible),
-.mac-config.mac-purchase .mac-config-options .mac-choice:has(input:checked:focus-visible) {
+.work-profile-dialog .work-profile-app:has(input:checked:focus-visible) {
   outline: 3px solid var(--focus);
   outline-offset: -3px;
 }
@@ -2319,360 +2254,6 @@ html:has(.experience-dialog[open]) {
   }
   .records-page .records-overview {
     gap: var(--ui-space-2);
-  }
-}
-
-.mac-config.mac-purchase .mac-config-heading {
-  padding: 0 0 var(--ui-space-6);
-}
-body:has(> main > .mac-purchase) {
-  overflow: visible;
-}
-body main:has(> .mac-purchase),
-.mac-config.mac-purchase .mac-config-layout,
-.mac-config.mac-purchase .mac-product {
-  height: auto;
-}
-body:has(> main > .mac-purchase) > .foot,
-.page.svc-mac.mac-config.mac-purchase {
-  display: block;
-}
-.mac-config.mac-purchase .mac-options-jump {
-  display: none;
-}
-.mac-config.mac-purchase .mac-config-layout {
-  grid-template-columns: minmax(0, 1fr) minmax(352px, 34%);
-  gap: var(--ui-space-8);
-  align-items: start;
-}
-.mac-config.mac-purchase .mac-product {
-  display: block;
-  min-height: 0;
-  align-self: start;
-}
-.mac-config.mac-purchase .purchase-preview {
-  height: auto;
-  margin: 0;
-  padding: var(--ui-space-6);
-  border-radius: var(--surface-radius);
-  background: var(--soft);
-  box-shadow: none;
-}
-.mac-config.mac-purchase .mac-preview-toolbar {
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: var(--ui-space-2) var(--ui-space-4);
-  margin: 0 0 var(--ui-space-3);
-}
-.mac-config.mac-purchase .mac-sim-heading {
-  margin-right: auto;
-  font: var(--ui-section) var(--ui-font);
-}
-.mac-config.mac-purchase :is(.purchase-more > summary, .work-profile-button) {
-  min-height: 44px;
-  padding: var(--ui-space-2) 0;
-  line-height: 24px;
-  color: var(--accent);
-  white-space: nowrap;
-}
-.mac-config.mac-purchase .work-profile-button {
-  border-color: transparent;
-  background: transparent;
-}
-.mac-purchase .chip-work-context {
-  margin-bottom: var(--ui-space-2);
-  gap: var(--ui-space-2);
-}
-.mac-purchase .chip-work {
-  flex: none;
-  min-height: 0;
-  height: clamp(240px, calc(100svh - 556px), 392px);
-}
-.mac-purchase .chip-work-stage:has(.work-app) {
-  border-radius: var(--surface-control-radius);
-}
-.mac-purchase .work-phone-screen {
-  width: auto;
-  max-width: 100%;
-  aspect-ratio: 5 / 6;
-  margin-block: var(--ui-space-2);
-}
-.mac-purchase .work-short-code {
-  align-content: start;
-  min-height: 0;
-  padding: var(--ui-space-6) var(--ui-space-4);
-  overflow: auto;
-  font-size: 15px;
-  line-height: 24px;
-}
-.mac-purchase .work-short-code .code-keyword {
-  color: var(--work-keyword);
-}
-.mac-purchase .work-photo-details:not([open]) {
-  inset: auto var(--ui-space-2) 0 auto;
-}
-.mac-purchase .work-photo-details:not([open]) > summary {
-  padding-inline: var(--ui-space-2);
-  color: #f5f5f7;
-  background: #1d1d1fe6;
-  border-radius: var(--surface-control-radius);
-}
-.mac-purchase [data-impact="chip"] > .impact-key {
-  position: static;
-  margin: var(--ui-space-2) 0 var(--ui-space-4);
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.mac-purchase .chip-source-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ui-space-1) var(--ui-space-3);
-}
-.mac-config.mac-purchase [data-impact="chip"] .chip-example-action {
-  width: auto;
-  min-width: 160px;
-  padding-inline: var(--ui-space-4);
-  white-space: nowrap;
-}
-.mac-purchase .chip-scene-caption {
-  flex: 1 1 220px;
-}
-.mac-purchase .impact-panel {
-  display: block;
-}
-.mac-purchase .impact-capacities {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--ui-space-4);
-  background: var(--surface);
-  padding: var(--ui-space-3) var(--ui-space-4);
-  border-radius: var(--surface-control-radius);
-}
-.mac-purchase .impact-capacities .impact-panel + .impact-panel {
-  padding-left: var(--ui-space-4);
-  border-left: 1px solid var(--border);
-}
-.mac-purchase .impact-capacities h3 {
-  display: block;
-  margin: 0;
-  color: var(--text);
-  font: var(--ui-label) var(--ui-font);
-}
-.mac-purchase .impact-capacities .impact-value {
-  font: var(--ui-number) var(--ui-font);
-  font-variant-numeric: tabular-nums;
-}
-.mac-purchase .impact-capacities .impact-value-row {
-  min-height: 0;
-  gap: 0 var(--ui-space-2);
-}
-.mac-purchase .impact-capacities :is(.impact-context, .impact-result) {
-  height: auto;
-  min-height: 0;
-  margin: 0;
-  white-space: normal;
-  font: var(--ui-caption) var(--ui-font);
-}
-.mac-purchase .impact-capacities .impact-result {
-  margin-top: var(--ui-space-1);
-}
-.mac-purchase .impact-capacity-basis > summary,
-.mac-purchase .mac-product-details > summary {
-  min-height: 40px;
-  padding-block: var(--ui-space-2);
-  color: var(--accent);
-  font: var(--ui-caption) var(--ui-font);
-  cursor: pointer;
-}
-.mac-purchase .impact-capacities .impact-graph {
-  height: auto;
-  margin: 0;
-  gap: var(--ui-space-2);
-}
-.mac-config.mac-purchase .purchase-preview-scope {
-  display: block;
-  margin-top: var(--ui-space-2);
-}
-.mac-config.mac-purchase .mac-product-details {
-  margin: var(--ui-space-2) 0 0;
-}
-.mac-config.mac-purchase .mac-product-details figure {
-  margin: 0;
-  border-radius: var(--surface-radius);
-  overflow: hidden;
-  background: var(--soft);
-}
-.mac-config.mac-purchase .mac-product-details .mac-product-gallery {
-  display: block;
-  aspect-ratio: 3 / 1;
-  border-radius: 0;
-  background: var(--soft);
-}
-.mac-config.mac-purchase .mac-product-details .mac-catalog-image {
-  height: 170%;
-}
-.mac-config.mac-purchase .mac-product-details .mac-product-caption {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  padding: var(--ui-space-2) var(--ui-space-4);
-}
-.mac-config.mac-purchase .mac-model-switch {
-  display: grid;
-  gap: var(--ui-space-2);
-  margin: 0;
-}
-.mac-config.mac-purchase .mac-model-switch > span {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip-path: none;
-  color: var(--text);
-  font: var(--ui-label) var(--ui-font);
-}
-.mac-config.mac-purchase .mac-model-switch select {
-  border-color: var(--mac-line);
-  background-color: var(--surface);
-  border-radius: var(--surface-control-radius);
-}
-.mac-config.mac-purchase .mac-config-options {
-  margin: 0;
-  gap: var(--ui-space-4);
-}
-.mac-config.mac-purchase .mac-config-options > .mac-config-step {
-  padding: 0;
-}
-.mac-config.mac-purchase .mac-config-options .mac-option-title {
-  font: var(--ui-label) var(--ui-font);
-}
-.mac-config.mac-purchase .mac-config-options .novice-option-help {
-  margin: 0;
-  font: var(--ui-caption) var(--ui-font);
-}
-.mac-config.mac-purchase .mac-config-options .mac-choice-list {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 88px), 1fr));
-  gap: var(--ui-space-2);
-  margin: var(--ui-space-2) 0 0;
-}
-.mac-config.mac-purchase .mac-config-options [data-group="chip"] .mac-choice-list {
-  grid-template-columns: 1fr;
-}
-.mac-config.mac-purchase .mac-config-options :is(.mac-choice, [data-group="chip"] .mac-choice) {
-  position: relative;
-  min-height: 48px;
-  height: auto;
-  padding: var(--ui-space-2) var(--ui-space-4);
-  border: 1px solid var(--mac-line);
-}
-.mac-config.mac-purchase .mac-config-options .mac-choice.is-selected {
-  border-color: var(--selection-border);
-  box-shadow: var(--selection-inset);
-}
-.mac-config.mac-purchase .mac-config-options .mac-choice-copy strong {
-  font: var(--ui-label) var(--ui-font);
-}
-.mac-config.mac-purchase .mac-config-compatibility {
-  min-height: 0;
-  margin: 0;
-  font: var(--ui-caption) var(--ui-font);
-}
-.mac-config.mac-purchase .mac-config-compatibility:empty {
-  display: none;
-}
-@media (min-width: 901px) {
-  .mac-config.mac-purchase .mac-product {
-    position: sticky;
-    top: 72px;
-  }
-  .mac-config.mac-purchase .mac-product:has(details[open]) {
-    position: relative;
-    top: auto;
-  }
-}
-@media (min-width: 901px) and (max-height: 760px) {
-  .mac-config.mac-purchase .mac-config-heading {
-    padding-bottom: var(--ui-space-3);
-  }
-  .mac-config.mac-purchase .purchase-preview {
-    padding: var(--ui-space-4);
-  }
-  .mac-purchase .chip-work {
-    height: 224px;
-  }
-}
-@media (max-width: 900px) {
-  .mac-config.mac-purchase .mac-config-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--ui-space-6);
-  }
-  .mac-config.mac-purchase .mac-options-jump {
-    display: inline-flex;
-    min-height: 44px;
-    padding: var(--ui-space-2) 0;
-    border: 0;
-    white-space: nowrap;
-  }
-  .mac-config.mac-purchase .mac-config-heading {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: var(--ui-space-2) var(--ui-space-4);
-    padding: 0 0 var(--ui-space-3);
-  }
-  .mac-config.mac-purchase .purchase-preview {
-    padding: var(--ui-space-3);
-  }
-  .mac-purchase .chip-work {
-    height: clamp(216px, 58vw, 320px);
-  }
-  .mac-purchase .work-app-phone,
-  .mac-purchase .work-app-code {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  }
-  .mac-purchase .chip-work-stage .work-editor,
-  .mac-purchase .chip-work-stage .work-run-preview {
-    min-height: 0;
-  }
-  .mac-purchase :is(.work-app-phone, .work-app-code) .work-run-preview {
-    border-left: 1px solid var(--border);
-    border-top: 0;
-  }
-  .mac-purchase .work-phone-screen {
-    flex: none;
-    width: min(100% - 16px, 116px);
-    margin: auto;
-  }
-  .mac-purchase .work-app .work-pane-head {
-    padding-inline: var(--ui-space-2);
-  }
-  .mac-purchase .work-pane-head > strong {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .mac-purchase .work-app-photo .work-photo-preview {
-    min-height: 0;
-  }
-  .mac-purchase .chip-work:has(.work-photo-details[open]) {
-    height: auto;
-  }
-  .mac-purchase .work-app-photo:has(.work-photo-details[open]) .work-photo-preview {
-    min-height: 200px;
-  }
-  .mac-purchase .work-short-code {
-    font-size: 12px;
-    line-height: 20px;
-    padding: var(--ui-space-3) var(--ui-space-2);
-  }
-  .mac-purchase .impact-capacities {
-    gap: var(--ui-space-2);
-    padding-inline: var(--ui-space-3);
-  }
-  .mac-purchase .impact-capacities .impact-panel + .impact-panel {
-    padding-left: var(--ui-space-2);
   }
 }
 @media (390px <= width <= 640px) {

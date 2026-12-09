@@ -196,11 +196,6 @@
     height: 68px;
     min-height: 68px;
   }
-  .service-experience .memory-workbench .memory-save {
-    height: 44px;
-    min-height: 44px;
-    padding-block: 0;
-  }
 }
 
 /* Mobile scene (also the MacBook page simulation): app windows need about 180–200px, so the scene is 240px instead of the 176px squeezed from the viewport.
