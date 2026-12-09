@@ -1341,7 +1341,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   align-items: center;
   gap: 16px 24px;
 }
-.service-experience .experience-heading-with-tabs > .work-card-tabs {
+.service-experience .work-card-tabs.storage-mode-switch {
   display: flex;
   gap: 4px;
   margin: 0;
@@ -1350,7 +1350,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   border-radius: 999px;
   background: var(--soft);
 }
-.service-experience .experience-heading-with-tabs > .work-card-tabs button {
+.service-experience .work-card-tabs.storage-mode-switch button {
   min-height: 40px;
   padding: 8px 16px;
   border: 0;
@@ -1475,7 +1475,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
     align-self: flex-start;
     margin-top: 8px;
   }
-  .service-experience .experience-heading-with-tabs > .work-card-tabs button {
+  .service-experience .work-card-tabs.storage-mode-switch button {
     min-height: 44px;
   }
 }
@@ -2248,13 +2248,13 @@ html:has(.experience-dialog[open]) {
   box-shadow: inset 0 0 0 2px var(--selection-border);
 }
 .service-experience .work-card .seg button:focus-visible,
-.service-experience .experience-heading-with-tabs > .work-card-tabs button:focus-visible {
+.service-experience .work-card-tabs.storage-mode-switch button:focus-visible {
   box-shadow: none;
   outline: 2px dashed var(--focus);
   outline-offset: -2px;
 }
 .service-experience .work-card .seg button.on:focus-visible,
-.service-experience .experience-heading-with-tabs > .work-card-tabs button[aria-selected="true"]:focus-visible {
+.service-experience .work-card-tabs.storage-mode-switch button[aria-selected="true"]:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: -3px;
 }
@@ -2282,10 +2282,6 @@ html:has(.experience-dialog[open]) {
 .service-experience .experience-heading-with-tabs > .experience-description {
   grid-column: 1;
   grid-row: 2;
-}
-.service-experience .experience-heading-with-tabs > .work-card-tabs {
-  grid-column: 3;
-  grid-row: 1 / span 2;
 }
 
 @media (min-width: 901px) and (max-height: 760px) {
@@ -2699,7 +2695,7 @@ body:has(> main > .mac-purchase) > .foot,
 }
 
 /* Storage mode tabs use the same switch as the experience menu: one track, filled selection, white text. */
-.service-experience .experience-heading-with-tabs > .work-card-tabs {
+.service-experience .work-card-tabs.storage-mode-switch {
   position: relative;
   isolation: isolate;
   gap: 4px;
@@ -2707,7 +2703,7 @@ body:has(> main > .mac-purchase) > .foot,
   border-radius: 999px;
   background: transparent;
 }
-.service-experience .experience-heading-with-tabs > .work-card-tabs::before {
+.service-experience .work-card-tabs.storage-mode-switch::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -2715,7 +2711,7 @@ body:has(> main > .mac-purchase) > .foot,
   border-radius: 999px;
   background: var(--soft);
 }
-.service-experience .experience-heading-with-tabs > .work-card-tabs button {
+.service-experience .work-card-tabs.storage-mode-switch button {
   position: relative;
   isolation: isolate;
   min-height: 44px;
@@ -2726,7 +2722,7 @@ body:has(> main > .mac-purchase) > .foot,
   font-weight: 550;
   line-height: 20px;
 }
-.service-experience .experience-heading-with-tabs > .work-card-tabs button::after {
+.service-experience .work-card-tabs.storage-mode-switch button::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -2734,17 +2730,17 @@ body:has(> main > .mac-purchase) > .foot,
   border-radius: inherit;
   pointer-events: none;
 }
-.service-experience .experience-heading-with-tabs > .work-card-tabs button[aria-selected="true"] {
+.service-experience .work-card-tabs.storage-mode-switch button[aria-selected="true"] {
   color: #fff;
   font-weight: 550;
   box-shadow: none;
 }
-.service-experience .experience-heading-with-tabs > .work-card-tabs button[aria-selected="true"]::after {
+.service-experience .work-card-tabs.storage-mode-switch button[aria-selected="true"]::after {
   background: var(--accent-on-light);
   box-shadow: inset 0 0 0 2px var(--selection-border);
 }
 @media (hover: hover) {
-  .service-experience .experience-heading-with-tabs > .work-card-tabs button:hover:not([aria-selected="true"]) {
+  .service-experience .work-card-tabs.storage-mode-switch button:hover:not([aria-selected="true"]) {
     color: var(--text);
   }
 }

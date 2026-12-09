@@ -37,13 +37,13 @@
   }
 }
 
-/* Tall desktop screens: the GPU card keeps the shared 524px height at every window height (the scene stays at its full size). */
+/* Tall desktop screens: the GPU card keeps the shared 544px height at every window height (the scene stays at its full size). */
 @media (min-width: 901px) and (min-height: 761px) {
   .service-experience .tool-content > .work-card.gpu-workbench {
     --workbench-scene-height: 360px;
   }
   .service-experience .tool-content > .work-card.gpu-workbench > :is(.experience-visual, .experience-config) {
-    min-height: 524px;
+    min-height: 544px;
   }
 }
 

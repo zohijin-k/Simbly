@@ -133,7 +133,7 @@
   }
 }
 
-/* Card height: the memory card matches the CPU, GPU and storage cards (524px on tall desktops).
+/* Card height: the memory card matches the CPU, GPU and storage cards (544px on tall desktops).
    The follow-up links move below the card, and the app tiles share the remaining height. */
 @media (min-width: 901px) {
   .service-experience .tool-content > .memory-workbench {
@@ -162,7 +162,7 @@
 }
 @media (min-width: 901px) and (min-height: 761px) {
   .service-experience .memory-workbench > :is(.memory-live, .memory-input) {
-    height: 524px;
+    height: 544px;
   }
 }
 @media (min-width: 901px) {

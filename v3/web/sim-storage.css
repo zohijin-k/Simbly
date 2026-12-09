@@ -119,10 +119,10 @@
   }
 }
 
-/* Tall desktop screens: the storage card matches the CPU and GPU cards (524px); the scene and the file list take the extra room. */
+/* Tall desktop screens: the storage card matches the CPU and GPU cards (544px); the scene and the file list take the extra room. */
 @media (min-width: 901px) and (min-height: 761px) {
   .service-experience .experience-storage > :is(.experience-visual, .experience-config) {
-    min-height: 524px;
+    min-height: 544px;
   }
   .service-experience .experience-storage > .experience-config {
     grid-template-rows: minmax(0, 1fr) auto;
@@ -174,4 +174,29 @@
 .service-experience .experience-storage .storage-capacity-choice [data-enough="storage-speed"] .storage-capacity-label strong {
   font-size: 13px;
   white-space: nowrap;
+}
+
+/* The fill/move switch opens the right column like the CPU and GPU switches (2026-12-09), so every
+   experience card starts on the same line; the panes keep sharing one cell below it. */
+@media (min-width: 901px) {
+  .service-experience .experience-storage > .experience-config {
+    grid-template-rows: auto auto 1fr;
+  }
+  .service-experience .experience-storage > .experience-config > .storage-mode-switch {
+    grid-area: 1 / 1;
+  }
+  .service-experience .experience-storage > .experience-config > .storage-config-pane {
+    grid-area: 2 / 1;
+  }
+  .service-experience .experience-storage > .experience-config > .work-card-footer {
+    grid-area: 3 / 1;
+  }
+}
+@media (min-width: 901px) and (min-height: 761px) {
+  .service-experience .experience-storage > .experience-config {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+}
+.service-experience .work-card-tabs.storage-mode-switch button {
+  flex: 1 1 0;
 }

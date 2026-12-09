@@ -111,7 +111,7 @@ export function arrangeExperience(page, id) {
       page.querySelector(".svc-next"),
     );
     const tabs = h("div", {
-      class: "work-card-tabs",
+      class: "work-card-tabs storage-mode-switch",
       role: "tablist",
       "aria-label": "저장 공간 체험",
     });
@@ -153,11 +153,10 @@ export function arrangeExperience(page, id) {
       buttons.push(b);
       tabs.append(b);
     }
-    heading.classList.add("experience-heading-with-tabs");
-    heading.append(tabs);
+    // Like the CPU and GPU switches, the mode switch opens the right column, so every card starts on one line.
     visual.append(fillPane, copyPane);
     footer.append(fillFooter, copyFooter);
-    config.append(fillConfig, copyConfig, footer);
+    config.append(tabs, fillConfig, copyConfig, footer);
     // Like CPU and GPU, detail links sit below the card so both card columns end on one line.
     card.append(
       h("div", { class: "experience-detail-actions" }, evidence.button, evidence.dialog),

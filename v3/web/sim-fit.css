@@ -90,3 +90,55 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
     margin-bottom: 8px;
   }
 }
+/* Same lines on every experience: the link row under each card is 44px like the memory card's, and the
+   shared card height (544px, sim-memory/cpu/gpu/storage.css) holds the tallest scene, GPU (2026-12-09). */
+@media (min-width: 901px) {
+  .service-experience :is(.experience-cpu, .gpu-workbench) > .how-toggle {
+    min-height: 44px;
+    height: 44px;
+  }
+}
+/* Home shows the memory experience under the same tabs: the same 16px gap below them as the experience pages.
+   Short pages (records, comparison tables) keep the footer at the window bottom, so its rule sits on one line
+   on every page that fits the window (2026-12-09). */
+@media (min-width: 901px) {
+  .service-home > .home-experience-toolbar {
+    margin-bottom: 16px;
+  }
+  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) > :is(main, .foot) {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) > main {
+    flex: 1 0 auto;
+  }
+}
+/* Short desktop windows (1280×720): the same shared card line at 504px, home spaced like the experience pages,
+   and the storage column's switch, files and capacity 8px apart so its links stay on the first screen. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .service-home > .home-experience-toolbar {
+    margin-bottom: 8px;
+  }
+  .service-home.service-experience > .tool-content {
+    gap: 8px;
+  }
+  .service-experience .experience-storage > .experience-config {
+    row-gap: 8px;
+  }
+  .service-experience .tool-content > .work-card:is(.experience-cpu, .gpu-workbench, .experience-storage) > :is(.experience-visual, .experience-config),
+  .service-experience .memory-workbench > :is(.memory-live, .memory-input) {
+    min-height: 504px;
+  }
+}
+/* Pages without the experience tabs start with their title: 16px under the header puts the title text about
+   as far from the header rule as the tab labels are on the experience pages. */
+@media (min-width: 901px) {
+  body main:has(> :is(.svc-compare, .records-page)) {
+    padding-top: 16px;
+  }
+}
