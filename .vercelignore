@@ -7,7 +7,6 @@
 !/v3/web
 !/v3/engine
 !/v3/data
-/v3/web/*-review
 !/lab
 /lab/*
 !/lab/v2
