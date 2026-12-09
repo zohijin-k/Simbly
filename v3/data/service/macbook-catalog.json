@@ -39,11 +39,6 @@
         "publisher": "Apple",
         "checkedAt": "2026-12-02"
       },
-      "image": {
-        "src": "assets/macbook-catalog/air13-m5.png",
-        "alt": "MacBook Air 13 · M5 (2026)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-air-13-inch-m5.png"
-      },
       "storageRequirements": {
         "1000": "m5-10c-10g",
         "2000": "m5-10c-10g",
@@ -81,11 +76,6 @@
         "url": "https://support.apple.com/en-us/126321",
         "publisher": "Apple",
         "checkedAt": "2026-11-30"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/air15-m5.png",
-        "alt": "MacBook Air 15 · M5 (2026)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-air-15-inch-m5.png"
       }
     },
     {
@@ -122,11 +112,6 @@
         "url": "https://support.apple.com/en-us/122209",
         "publisher": "Apple",
         "checkedAt": "2026-12-02"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/air13-m4.png",
-        "alt": "MacBook Air 13 · M4 (2025)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/122209-122210-macbook-air-en-portimage-1.png"
       }
     },
     {
@@ -155,11 +140,6 @@
         "url": "https://support.apple.com/en-us/122210",
         "publisher": "Apple",
         "checkedAt": "2026-11-30"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/air15-m4.png",
-        "alt": "MacBook Air 15 · M4 (2025)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/122209-122210-macbook-air-en-portimage-1.png"
       }
     },
     {
@@ -196,11 +176,6 @@
         "url": "https://support.apple.com/en-us/118551",
         "publisher": "Apple",
         "checkedAt": "2026-12-02"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/air13-m3.png",
-        "alt": "MacBook Air 13 · M3 (2024)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mba_13_m3_2024_hero.png"
       }
     },
     {
@@ -229,11 +204,6 @@
         "url": "https://support.apple.com/en-us/118552",
         "publisher": "Apple",
         "checkedAt": "2026-11-30"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/air15-m3.png",
-        "alt": "MacBook Air 15 · M3 (2024)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mba_15_m3_2024_hero.png"
       }
     },
     {
@@ -273,11 +243,6 @@
         "url": "https://support.apple.com/en-us/126318",
         "publisher": "Apple",
         "checkedAt": "2026-12-02"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/pro14-m5pro.png",
-        "alt": "MacBook Pro 14 · M5 Max (2026)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m5-pro-m5-max.png"
       }
     },
     {
@@ -314,11 +279,6 @@
         "url": "https://support.apple.com/en-us/126318",
         "publisher": "Apple",
         "checkedAt": "2026-11-30"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/pro14-m5pro.png",
-        "alt": "MacBook Pro 14 · M5 Pro (2026)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m5-pro-m5-max.png"
       }
     },
     {
@@ -347,11 +307,6 @@
         "url": "https://support.apple.com/en-euro/148300",
         "publisher": "Apple",
         "checkedAt": "2026-11-30"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/pro14-m6.png",
-        "alt": "MacBook Pro 14 · M6 (2026)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m6.png"
       }
     },
     {
@@ -391,11 +346,6 @@
         "url": "https://support.apple.com/en-us/126319",
         "publisher": "Apple",
         "checkedAt": "2026-12-02"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/pro16-m5pro.png",
-        "alt": "MacBook Pro 16 · M5 Max (2026)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-16-inch-m5-pro-m5-max.png"
       }
     },
     {
@@ -426,11 +376,6 @@
         "url": "https://support.apple.com/en-us/126319",
         "publisher": "Apple",
         "checkedAt": "2026-11-30"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/pro16-m5pro.png",
-        "alt": "MacBook Pro 16 · M5 Pro (2026)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-16-inch-m5-pro-m5-max.png"
       }
     },
     {
@@ -459,11 +404,6 @@
         "url": "https://support.apple.com/en-us/125405",
         "publisher": "Apple",
         "checkedAt": "2026-11-30"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/pro14-m5.png",
-        "alt": "MacBook Pro 14 · M5 (2025)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m5.png"
       }
     },
     {
@@ -492,11 +432,6 @@
         "url": "https://support.apple.com/en-mide/121552",
         "publisher": "Apple",
         "checkedAt": "2026-11-30"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/pro14-m4.png",
-        "alt": "MacBook Pro 14 · M4 (2024)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp14-m4-2024.png"
       }
     },
     {
@@ -536,11 +471,6 @@
         "url": "https://support.apple.com/en-us/121553",
         "publisher": "Apple",
         "checkedAt": "2026-12-02"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/pro14-m4pro.png",
-        "alt": "MacBook Pro 14 · M4 Max (2024)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp14-m4-2024.png"
       }
     },
     {
@@ -575,11 +505,6 @@
         "url": "https://support.apple.com/en-us/121553",
         "publisher": "Apple",
         "checkedAt": "2026-12-02"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/pro14-m4pro.png",
-        "alt": "MacBook Pro 14 · M4 Pro (2024)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp14-m4-2024.png"
       }
     },
     {
@@ -619,11 +544,6 @@
         "url": "https://support.apple.com/en-us/121554",
         "publisher": "Apple",
         "checkedAt": "2026-12-02"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/pro16-m4pro.png",
-        "alt": "MacBook Pro 16 · M4 Max (2024)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp16-2024.png"
       }
     },
     {
@@ -652,11 +572,6 @@
         "url": "https://support.apple.com/en-us/121554",
         "publisher": "Apple",
         "checkedAt": "2026-11-30"
-      },
-      "image": {
-        "src": "assets/macbook-catalog/pro16-m4pro.png",
-        "alt": "MacBook Pro 16 · M4 Pro (2024)",
-        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp16-2024.png"
       }
     }
   ]

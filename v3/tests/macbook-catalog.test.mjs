@@ -41,7 +41,7 @@ test("catalog: all 17 official configurations load with only supported capacitie
       mac.groups[2].options.map((o) => o.gb),
       entry.storageGb,
     );
-    assert.match(entry.image.source, /^https:\/\/cdsassets.apple.com\//);
+    assert.equal(entry.image, undefined, "product photos are not bundled");
     assert.match(entry.source.checkedAt, /^2026-(11-30|12-02)$/);
   }
 });

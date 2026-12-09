@@ -61,7 +61,6 @@ export function makeMacModel(template, entry) {
   doc.source = { ...entry.source, title: doc.model.label };
   doc.storeSource = { ...doc.source };
   doc.catalogEntry = entry;
-  doc.colors = [{ id: "product", label: "제품 사진", images: [entry.image] }];
   doc.groups = [
     {
       id: "chip",

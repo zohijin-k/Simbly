@@ -684,29 +684,13 @@ export function renderMacGuide(root, ctx, [modelId]) {
     h(
       "details",
       { class: "mac-product-details" },
-      h("summary", {}, "제품 이미지와 공식 사양"),
+      // Product photos are not bundled (no license to redistribute Apple images); the official page shows them.
+      h("summary", {}, "공식 사양"),
       h(
-        "figure",
-        {},
-        h(
-          "div",
-          { class: "mac-product-gallery" },
-          h("img", {
-            class: "mac-product-image mac-catalog-image",
-            src: entry.image.src,
-            alt: entry.image.alt,
-            width: 1000,
-            height: 1000,
-            decoding: "async",
-            loading: "lazy",
-          }),
-        ),
-        h(
-          "figcaption",
-          { class: "mac-product-caption" },
-          h("p", {}, `${entry.year} · ${entry.displayInches}형 · 약 ${entry.weightKg}kg`),
-          h("p", {}, link(entry.image.source, "제품 이미지 · Apple"), " · ", link(mac.source.url, "공식 사양")),
-        ),
+        "div",
+        { class: "mac-product-caption" },
+        h("p", {}, `${entry.year} · ${entry.displayInches}형 · 약 ${entry.weightKg}kg`),
+        h("p", {}, link(mac.source.url, "공식 사양 · Apple")),
       ),
     ),
   );
