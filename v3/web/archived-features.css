@@ -736,37 +736,6 @@
   color: var(--muted);
   margin: 0;
 }
-.svc-explore .ex-list {
-  position: static;
-  display: flex;
-  flex-direction: row;
-  gap: 28px;
-  border-bottom: 1px solid var(--border);
-  padding: 0;
-}
-.svc-explore .ex-item {
-  width: auto;
-  border: 0;
-  border-radius: 0;
-  border-bottom: 2px solid transparent;
-  padding: 14px 0;
-  font-size: 14px;
-  font-weight: 500;
-  background: transparent;
-  min-height: 48px;
-}
-.svc-explore .ex-item.on {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  background: transparent;
-}
-.svc-explore .ex-detail {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px;
-  border: 0;
-  padding: 20px 0 0;
-}
 .ex-reading h2 {
   font-size: 28px;
   font-weight: 600;
@@ -798,11 +767,6 @@
   padding: 28px;
   border-radius: 18px;
   min-width: 0;
-}
-.svc-explore .ex-preview {
-  padding: 0;
-  border: 0;
-  background: transparent;
 }
 .ex-visual > .small {
   font-size: 12px;
@@ -906,12 +870,6 @@
   color: var(--muted);
   margin-top: 6px;
 }
-@media (max-width: 960px) {
-.svc-explore .ex-detail {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-}
 @media (max-width: 640px) {
 .workbench-heading h1 {
     font-size: 30px;
@@ -919,16 +877,6 @@
 }
 @media (max-width: 640px) {
 .workbench-heading p {
-    font-size: 14px;
-  }
-}
-@media (max-width: 640px) {
-.svc-explore .ex-list {
-    gap: 20px;
-  }
-}
-@media (max-width: 640px) {
-.svc-explore .ex-item {
     font-size: 14px;
   }
 }
@@ -1127,42 +1075,6 @@ main:has(> .mac-config) {
   font-size: 13px;
   margin: 24px 0 0;
 }
-.svc-explore .ex-detail {
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: var(--service-gap);
-  align-items: center;
-  padding-top: 20px;
-}
-.svc-explore .ex-visual {
-  min-height: 380px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 32px;
-}
-.svc-explore .ex-reading h2 {
-  font-size: 30px;
-  line-height: 1.4;
-}
-.svc-explore .ex-definition {
-  font-size: 18px;
-}
-.svc-explore .ex-example {
-  font-size: 15px;
-}
-.svc-explore .ex-more {
-  font-size: 15px;
-}
-.svc-explore .ex-visual .tiles {
-  height: 180px;
-}
-.svc-explore .ex-visual .scene {
-  height: 240px;
-  border: 0;
-}
-.svc-explore .ex-visual .lanes {
-  grid-template-columns: 1fr;
-}
 .mac-selection-strip {
   position: sticky;
   top: 72px;
@@ -1177,16 +1089,6 @@ main:has(> .mac-config) {
 .mac-product-image {
   animation: product-appear 180ms ease-out;
 }
-@media (max-width: 1100px) {
-.svc-explore .ex-detail {
-    grid-template-columns: minmax(0, 1fr) 320px;
-  }
-}
-@media (max-width: 900px) {
-.svc-explore .ex-detail {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media (max-width: 900px) {
 .home-mac {
     gap: 32px;
@@ -1195,16 +1097,6 @@ main:has(> .mac-config) {
 @media (max-width: 900px) {
 .home-mac h2 {
     font-size: 30px;
-  }
-}
-@media (max-width: 900px) {
-.svc-explore .ex-detail {
-    gap: 32px;
-  }
-}
-@media (max-width: 900px) {
-.svc-explore .ex-reading {
-    max-width: 620px;
   }
 }
 @media (max-width: 640px) {
@@ -1297,33 +1189,6 @@ main:has(> .mac-config) {
 @media (max-width: 640px) {
 .home-mac p {
     font-size: 16px;
-  }
-}
-@media (max-width: 640px) {
-.svc-explore .ex-list {
-    gap: 0;
-    justify-content: space-between;
-  }
-}
-@media (max-width: 640px) {
-.svc-explore .ex-item {
-    font-size: 14px;
-  }
-}
-@media (max-width: 640px) {
-.svc-explore .ex-visual {
-    padding: 24px 20px;
-    min-height: 340px;
-  }
-}
-@media (max-width: 640px) {
-.svc-explore .ex-visual .tiles {
-    height: 140px;
-  }
-}
-@media (max-width: 640px) {
-.svc-explore .ex-reading h2 {
-    font-size: 28px;
   }
 }
 @media (max-width: 640px) {

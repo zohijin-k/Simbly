@@ -7,7 +7,6 @@
 }
 main:has(> .tool-shell),
 main:has(> .service-home),
-main:has(> .svc-explore),
 main:has(> .svc-compare),
 main:has(> .records-page) {
   max-width: 1360px;
@@ -25,14 +24,12 @@ main:has(> .records-page) {
   font-size: 13px;
 }
 .page.service-home,
-.page.svc-explore,
 .page.svc-compare,
 .page.records-page {
   max-width: var(--service-width);
   margin-inline: auto;
 }
 .tool-content .studio-head h1,
-.svc-explore h1,
 .svc-compare h1,
 .records-page > h1 {
   font-size: var(--service-title);
@@ -43,7 +40,6 @@ main:has(> .records-page) {
 .studio-head {
   padding: 20px 0 28px;
 }
-.svc-explore > .studio-head,
 .svc-compare > .studio-head {
   padding: 56px 0 24px;
 }
@@ -51,7 +47,6 @@ main:has(> .records-page) {
   padding-top: 56px;
 }
 .tool-content .studio-head .lede,
-.svc-explore .lede,
 .svc-compare .lede,
 .records-page > .lede {
   font-size: 18px;
@@ -813,7 +808,6 @@ main:has(> .records-page) {
   }
   main:has(> .tool-shell),
   main:has(> .service-home),
-  main:has(> .svc-explore),
   main:has(> .svc-compare),
   main:has(> .records-page) {
     padding: 0 20px 48px;
@@ -843,7 +837,6 @@ main:has(> .records-page) {
     grid-template-columns: 1fr;
   }
   .tool-content .studio-head .lede,
-  .svc-explore .lede,
   .svc-compare .lede,
   .records-page > .lede {
     font-size: 16px;
@@ -894,7 +887,6 @@ main:has(> .records-page) {
   .memory-capacity-option {
     min-height: 72px;
   }
-  .svc-explore > .studio-head,
   .svc-compare > .studio-head {
     padding: 40px 0 12px;
   }
@@ -984,7 +976,6 @@ main:has(> .records-page) {
 }
 .tool-content .btn.primary,
 .service-home .btn.primary,
-.svc-explore .btn.primary,
 .svc-compare .btn.primary,
 .records-page .btn.primary {
   background: var(--primary-action);

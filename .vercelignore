@@ -26,3 +26,16 @@
 /v3/web/sim-mac.css
 # 측정 원본과 Blender 출력: 측정 도구와 테스트만 읽고 화면은 쓰지 않는다.
 /v3/data/measurements
+# 화면에서 뺀 기능의 JS(MacBook 구성·모델과 예산 비교): 되살릴 수 있게 저장소에는 두고 배포하지 않는다.
+/v3/web/views/service/mac-guide.js
+/v3/web/views/service/mac-baseline.js
+/v3/web/views/service/mac-record.js
+/v3/web/views/service/decision.js
+/v3/web/components/service/option-impact.js
+/v3/web/components/service/chip-work.js
+/v3/web/components/service/chip-workspace.js
+/v3/web/components/service/work-preview-renderer.js
+/v3/web/components/service/purchase-preview.js
+/v3/web/components/service/mac-live-preview.js
+# 데이터 폴더의 설명 문서: 화면은 읽지 않는다.
+/v3/data/**/*.md
