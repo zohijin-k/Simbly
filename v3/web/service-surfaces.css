@@ -364,20 +364,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   inline-size: 100%;
   padding-inline: var(--ui-space-2);
 }
-.transport-pause-icon {
-  display: inline-grid;
-  grid-template-columns: repeat(2, 4px);
-  align-items: center;
-  gap: var(--ui-space-1);
-  block-size: 1lh;
-}
-.transport-pause-icon::before,
-.transport-pause-icon::after {
-  content: "";
-  block-size: 16px;
-  border-radius: 2px;
-  background: currentColor;
-}
 .service-experience .experience-cpu .work-card-footer > .experience-criterion {
   margin-block-start: calc(var(--ui-space-1) + 2px);
 }

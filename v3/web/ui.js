@@ -155,7 +155,7 @@ export function transport({
       disabled: true,
       hidden: singleAction,
     },
-    "일시정지",
+    "멈추기",
   );
   const runBtn = h(
     "button",
@@ -183,17 +183,11 @@ export function transport({
     currentState = st;
     bar.dataset.state = st;
     pauseBtn.disabled = st === "idle" || st === "done";
-    pauseBtn.textContent = st === "paused" ? "계속" : "일시정지";
-    if (singleAction && st === "running") {
-      runBtn.replaceChildren(
-        h("span", { class: "sr" }, "일시정지"),
-        h("span", { class: "transport-pause-icon", "aria-hidden": "true" }),
-      );
-      return;
-    }
+    pauseBtn.textContent = st === "paused" ? "계속" : "멈추기";
     runBtn.textContent = singleAction
       ? ({
           idle: runLabel,
+          running: "멈추기",
           paused: "이어서 보기",
           done: "다시 비교하기",
         }[st] ?? runLabel)
