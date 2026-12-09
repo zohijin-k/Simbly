@@ -438,21 +438,6 @@
   border-color: var(--border);
   padding: 24px 0;
 }
-.svc-sum-mac {
-  background: var(--product-canvas);
-  border: 0;
-  border-radius: 18px;
-  padding: 24px 28px;
-}
-.svc-sum-mac h3 {
-  font-size: 20px;
-  font-weight: 600;
-  margin-top: 0;
-}
-.svc-sum-mac li {
-  font-size: 14px;
-  line-height: 1.8;
-}
 .summary-empty {
   background: var(--product-canvas);
   border: 0;
@@ -522,9 +507,6 @@
   }
   .summary-empty {
     padding: 28px 24px;
-  }
-  .svc-sum-mac {
-    padding: 24px;
   }
 }
 .tool-content .rl-head p {

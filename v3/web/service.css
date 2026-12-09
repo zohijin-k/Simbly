@@ -171,10 +171,6 @@
   color: var(--muted);
   min-height: 1.5em;
 }
-.svc-total {
-  margin: 0;
-  font-size: 15px;
-}
 
 /* ---------------------------------------------------------------- capacity rows */
 .cap-rows {
@@ -439,61 +435,6 @@
   align-self: center;
   justify-self: start;
 }
-
-/* ---------------------------------------------------------------- memory shelf */
-.mem-shelf {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  border-top: 1px solid var(--border);
-  padding-top: 12px;
-}
-.mem-col h2 {
-  margin-bottom: 4px;
-}
-.mem-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.mem-list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border);
-}
-.mem-list li.on .mem-name {
-  font-weight: 650;
-}
-.mem-list .btn {
-  min-height: 32px;
-  padding: 4px 10px;
-  min-width: 52px;
-}
-.mem-list .btn.on {
-  background: var(--text);
-  color: var(--bg);
-  border-color: var(--text);
-}
-.mem-name {
-  flex: 1;
-  min-width: 0;
-}
-.mem-gb {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.mem-gb input {
-  width: 70px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  padding: 4px 6px;
-  min-height: 32px;
-  text-align: right;
-}
 .stor-file {
   display: inline-flex;
   gap: 2px;
@@ -532,14 +473,6 @@
   font-size: 14px;
   color: var(--muted);
 }
-.svc-sum-mac h3 {
-  margin-bottom: 4px;
-}
-.svc-sum-mac ul {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 14px;
-}
 .svc-myspecs {
   display: flex;
   flex-direction: column;
@@ -554,9 +487,6 @@
   }
 }
 @media (max-width: 640px) {
-  .mem-shelf {
-    grid-template-columns: 1fr;
-  }
   .copy-lane {
     grid-template-columns: 1fr;
     grid-template-areas: "head" "track" "foot";

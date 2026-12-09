@@ -196,9 +196,6 @@
 .work-card-footer .decision-outcome a {
   min-height: 28px;
 }
-.work-card .experience-jump {
-  display: none;
-}
 .work-card .svc-stage {
   background: transparent;
   border-radius: 0;
@@ -843,11 +840,6 @@
     height: 160px;
     min-height: 0;
     flex: none;
-  }
-  .workspace-app-tabs button {
-    min-height: 30px;
-    padding: 4px 7px;
-    font-size: 11px;
   }
   .work-card .workspace-window-bar {
     min-height: 32px;

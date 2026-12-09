@@ -189,10 +189,6 @@ main:has(> .records-page) {
   font-size: 16px;
   padding: 16px;
 }
-.experience-config .svc-enough-options {
-  display: flex;
-  flex-direction: column;
-}
 .experience-config .svc-enough > p {
   font-size: 13px;
 }
@@ -605,10 +601,6 @@ main:has(> .records-page) {
   min-height: 60px;
   padding: 16px;
 }
-.compare-selection .svc-enough-options {
-  display: flex;
-  flex-direction: column;
-}
 .comparison-details,
 .comparison-saved {
   border-top: 1px solid var(--border);
@@ -653,21 +645,6 @@ main:has(> .records-page) {
 }
 .records-page .svc-summary > h2 {
   font-size: 22px;
-}
-.records-page .svc-sum-mac {
-  margin: 32px 0;
-  padding: 32px;
-  max-width: 800px;
-}
-.records-page .svc-sum-mac ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 32px;
-  padding: 0;
-  list-style: none;
-}
-.records-page .svc-sum-mac h3 {
-  font-size: 26px;
 }
 .records-page .svc-summary .actions {
   margin-top: 28px;
@@ -933,15 +910,6 @@ main:has(> .records-page) {
   .records-page .svc-sum-text {
     grid-column: auto;
   }
-  .records-page .svc-sum-mac {
-    padding: 28px 24px;
-  }
-  .records-page .svc-sum-mac ul {
-    display: block;
-  }
-  .records-page .svc-sum-mac li {
-    margin-top: 12px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1113,9 +1081,6 @@ main:has(> .records-page) {
     font-size: 14px;
   }
 }
-.experience-jump {
-  display: none;
-}
 .experience-visual > .transport {
   margin: 0;
   padding: 0;
@@ -1139,12 +1104,6 @@ main:has(> .records-page) {
   margin: 8px 0 20px;
 }
 @media (max-width: 640px) {
-  .experience-jump {
-    display: inline-flex;
-    align-self: flex-start;
-    align-items: center;
-    justify-content: center;
-  }
   .svc-compare .svc-tabbar {
     margin-bottom: 0;
   }

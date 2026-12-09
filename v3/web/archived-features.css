@@ -2856,3 +2856,13 @@ body:has(> main > .mac-purchase) > .foot,
     padding-top: 0;
   }
 }
+
+/* ===== from design-system.css (2026-12-09 정리) */
+.svc-mac {
+  max-width: 1000px;
+  margin: 0 auto;
+  gap: 28px;
+}
+.svc-mac .studio-head {
+  padding: 8px 0 12px;
+}

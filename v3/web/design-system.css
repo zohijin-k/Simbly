@@ -13,59 +13,6 @@
 .cap-row.hl .cap-label::after {
   letter-spacing: var(--hangul-tracking);
 }
-/* Home follows the interaction, without a surrounding card or decorative labels. */
-.page.svc-starter {
-  gap: 0;
-}
-.experience-panel {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  scroll-margin-top: 96px;
-}
-.experience-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-}
-.experience-head h2 {
-  font-size: 24px;
-  font-weight: 600;
-  margin: 0;
-}
-.experience-head .btn {
-  padding: 8px 0;
-  min-height: 44px;
-  font-size: 14px;
-  white-space: nowrap;
-}
-.experience-hint {
-  font-size: 14px;
-  color: var(--muted);
-  margin: 4px 0 20px;
-}
-.experience-panel .scene {
-  height: clamp(240px, 24vw, 340px);
-  aspect-ratio: auto;
-}
-.experience-panel .lane-media {
-  border: 0;
-  border-radius: 0;
-}
-.experience-panel .lanes {
-  gap: 2px;
-}
-.experience-panel .lane-cap {
-  position: static;
-  max-width: none;
-  border: 0;
-  background: var(--bg);
-  padding: 12px 0 0;
-}
-.experience-panel .lane-cap .ev {
-  display: none;
-}
 .svc-studio .lane-cap {
   position: static;
   max-width: none;
@@ -84,83 +31,6 @@
 .lane-stats {
   font-size: 13px;
   line-height: 1.7;
-}
-.experience-panel .lane-status {
-  margin: 4px 0 0;
-  font-size: 12px;
-}
-.experience-scope {
-  margin-top: 20px;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 12px;
-}
-.experience-term {
-  white-space: nowrap;
-}
-.svc-mac-entry {
-  margin-top: 64px;
-  border-top: 1px solid var(--border);
-  padding: 32px 0 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.svc-mac-entry > .btn {
-  flex-shrink: 0;
-  padding-inline: 0;
-}
-@media (max-width: 640px) {
-  .experience-panel {
-    display: flex;
-    flex-direction: column;
-    scroll-margin-top: 84px;
-  }
-  .experience-head {
-    display: contents;
-  }
-  .experience-head h2 {
-    font-size: 21px;
-  }
-  .experience-head .btn {
-    order: 2;
-    align-self: flex-start;
-    margin-top: 8px;
-    white-space: normal;
-  }
-  .experience-hint {
-    font-size: 14px;
-    margin: 8px 0 12px;
-  }
-  .experience-panel .lanes {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .experience-panel .scene {
-    height: 210px;
-  }
-  .experience-panel .lane-cap {
-    padding-top: 8px;
-    font-size: 14px;
-  }
-  .experience-scope {
-    order: 3;
-    margin-top: 8px;
-    font-size: 12px;
-    line-height: 1.7;
-  }
-  .experience-term {
-    display: none;
-  }
-  .svc-mac-entry {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-top: 40px;
-    padding-top: 24px;
-  }
 }
 body {
   font-size: var(--font-body);
@@ -460,16 +330,13 @@ summary {
 .svc-studio .frame-stage .lane-status {
   display: none;
 } /* the adjacent live limits line contains the same assessment */
-.svc-stage .rlanes,
-.experience-panel .rlanes {
+.svc-stage .rlanes {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 24px;
 }
 .svc-stage .rlane,
-.experience-panel .rlane,
-.svc-stage .rlanes.compact .rlane,
-.experience-panel .rlanes.compact .rlane {
+.svc-stage .rlanes.compact .rlane {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -478,30 +345,24 @@ summary {
   padding: 0;
 }
 .svc-stage .tiles,
-.experience-panel .tiles,
-.svc-stage .rlanes.compact .tiles,
-.experience-panel .rlanes.compact .tiles {
+.svc-stage .rlanes.compact .tiles {
   aspect-ratio: 16/9;
 }
 .rl-head h2 {
   font-size: 18px;
   margin: 0;
 }
-.svc-stage .rl-foot,
-.experience-panel .rl-foot {
+.svc-stage .rl-foot {
   gap: 4px;
 }
-.svc-stage .rl-time,
-.experience-panel .rl-time {
+.svc-stage .rl-time {
   font-size: 28px;
   letter-spacing: -0.04em;
 }
-.svc-stage .rl-result,
-.experience-panel .rl-result {
+.svc-stage .rl-result {
   color: var(--text);
 }
 .svc-stage .rl-mode,
-.experience-panel .rl-mode,
 .rl-prog {
   font-size: 12px;
   color: var(--muted);
@@ -576,28 +437,6 @@ input[type="checkbox"] {
 .cap-detail {
   font-size: 13px;
   line-height: 1.7;
-}
-.svc-total {
-  font-size: 18px;
-  margin-top: 8px;
-}
-.mem-shelf {
-  gap: 40px;
-  padding-top: 28px;
-}
-.mem-list li {
-  gap: 12px;
-  padding: 12px 0;
-}
-.mem-list .btn {
-  min-height: 44px;
-  min-width: 44px;
-}
-.mem-gb input {
-  min-height: 44px;
-}
-.mem-gb {
-  flex-shrink: 0;
 }
 .copy-lanes {
   gap: 28px;
@@ -681,15 +520,6 @@ input[type="checkbox"] {
 .svc-summary .notice {
   margin-top: 8px;
 }
-/* MacBook is a considered configuration flow. Product facts stay separate from illustrative performance. */
-.svc-mac {
-  max-width: 1000px;
-  margin: 0 auto;
-  gap: 28px;
-}
-.svc-mac .studio-head {
-  padding: 8px 0 12px;
-}
 .svc-myspecs {
   gap: 20px;
 }
@@ -731,9 +561,6 @@ input[type="checkbox"] {
   }
   .svc-stage {
     padding: 8px 0;
-  }
-  .mem-shelf {
-    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 640px) {
@@ -819,8 +646,7 @@ input[type="checkbox"] {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  .svc-stage .rlanes,
-  .experience-panel .rlanes {
+  .svc-stage .rlanes {
     grid-template-columns: 1fr;
   }
   .svc-stage .rlane + .rlane {
@@ -865,19 +691,6 @@ input[type="checkbox"] {
   }
   .svc-sum-text {
     grid-column: auto;
-  }
-  .mem-list li {
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .mem-gb {
-    margin-left: auto;
-  }
-  .mem-name {
-    flex-basis: 100px;
-  }
-  .mem-gb input {
-    width: 64px;
   }
   .cap-head {
     gap: 8px;
