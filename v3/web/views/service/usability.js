@@ -5,8 +5,10 @@ import { EMPTY_DECISION } from "../../../engine/decision/review.mjs";
 import { h, toast } from "../../ui.js";
 import {
   PILOT_VERSION,
-  CONCEPTS,
-  QUESTION_FORMS,
+  PILOT_PROTOCOLS,
+  REQUIRED_EXPOSURE,
+  conceptsFor,
+  formsFor,
   taskForm,
   newPilot,
   submitPilotAnswers,
@@ -92,7 +94,7 @@ export function renderUsability(root, ctx, [sub]) {
     render(
       title(
         "사용성 점검",
-        "사양을 이해하고 구성을 고르는 과정에서 무엇이 어렵고 무엇을 배웠는지 확인합니다.",
+        "사양 차이를 체험하고 내 기준을 고르는 과정에서 무엇이 어렵고 무엇을 배웠는지 확인합니다.",
       ),
       h(
         "div",
@@ -105,7 +107,7 @@ export function renderUsability(root, ctx, [sub]) {
             "ol",
             {},
             h("li", {}, "처음의 이해도 질문 6개"),
-            h("li", {}, "Simbly의 사양 체험과 구성 비교"),
+            h("li", {}, "메모리·CPU·GPU·저장 공간 체험과 작업과 기준 확인"),
             h("li", {}, "다른 문항으로 이해도 다시 확인"),
             h("li", {}, "선택 이유와 막힌 지점 기록"),
           ),
@@ -164,7 +166,11 @@ export function renderUsability(root, ctx, [sub]) {
   }
   function questions(s, phase) {
     const formName = s.formOrder[phase === "before" ? 0 : 1];
-    const tasks = taskForm(formName, s.seed + (phase === "after" ? 1 : 0));
+    const tasks = taskForm(
+      formName,
+      s.seed + (phase === "after" ? 1 : 0),
+      s.protocol,
+    );
     const form = h("form", { class: "pilot-questions" });
     const answers = {};
     for (const t of tasks) {
@@ -208,7 +214,7 @@ export function renderUsability(root, ctx, [sub]) {
       e.preventDefault();
       if (!form.reportValidity()) return;
       const fd = new FormData(form);
-      for (const id of CONCEPTS) answers[id] = fd.get(id);
+      for (const id of conceptsFor(s.protocol)) answers[id] = fd.get(id);
       try {
         window.dispatchEvent(new Event("simbly:pilot-flush"));
         const next = submitPilotAnswers(
@@ -264,6 +270,14 @@ export function renderUsability(root, ctx, [sub]) {
     );
   }
   function explore(s) {
+    const visited = new Set(s.exploration.events.map((e) => e.event));
+    const names = {
+      memory: "메모리",
+      cpu: "CPU",
+      gpu: "GPU",
+      storage: "저장 공간",
+      records: "작업과 기준",
+    };
     render(
       title(
         "직접 써 보세요",
@@ -279,6 +293,14 @@ export function renderUsability(root, ctx, [sub]) {
           h("li", {}, "메모리에서 프로그램 창을 열고 닫기"),
           h("li", {}, "CPU, GPU, 저장 공간의 차이 체험"),
           h("li", {}, "내 작업을 선택하고 작업과 기준에서 확인"),
+        ),
+        h(
+          "p",
+          { class: "pilot-progress" },
+          `열어 본 화면 ${REQUIRED_EXPOSURE.filter((x) => visited.has(x)).length}/${REQUIRED_EXPOSURE.length} · `,
+          REQUIRED_EXPOSURE.map(
+            (x) => `${names[x]} ${visited.has(x) ? "확인" : "아직"}`,
+          ).join(" · "),
         ),
         h(
           "div",
@@ -317,7 +339,7 @@ export function renderUsability(root, ctx, [sub]) {
         ? h(
             "p",
             { class: "review-scope" },
-            "메모리 체험과 MacBook의 후보·근거 화면을 열면 사후 질문으로 진행할 수 있습니다.",
+            "네 체험과 작업과 기준을 모두 열면 사후 질문으로 진행할 수 있습니다.",
           )
         : null,
       stopButton(),
@@ -367,7 +389,7 @@ export function renderUsability(root, ctx, [sub]) {
         },
       },
       choose(
-        "최소 16GB, 권장 32GB인 개발 도구를 쓴다면 현재 어느 후보를 먼저 검토하나요?",
+        "최소 16GB, 권장 32GB인 개발 도구를 쓴다면 어느 메모리 용량을 먼저 검토하나요?",
         "choice",
         [
           ["minimum", "16GB"],
@@ -375,14 +397,14 @@ export function renderUsability(root, ctx, [sub]) {
           ["unsure", "더 확인한 뒤 결정"],
         ],
       ),
-      choose("그 후보를 고른 가장 큰 이유는?", "reason", [
-        ["requirements", "공식 요구 사양의 적용 범위를 확인해서"],
-        ["core-count", "코어 수가 많아 보여서"],
-        ["looks", "이름이나 외형이 좋아 보여서"],
+      choose("그 용량을 고른 가장 큰 이유는?", "reason", [
+        ["requirements", "공식 요구 사양의 최소·권장을 확인해서"],
+        ["experience", "체험에서 차이를 직접 봐서"],
+        ["bigger", "숫자가 클수록 좋아 보여서"],
         ["unsure", "아직 잘 모르겠어서"],
       ]),
       choose(
-        "구성을 고르는 과정은 얼마나 쉬웠나요? (1 매우 어려움, 5 매우 쉬움)",
+        "기준을 고르는 과정은 얼마나 쉬웠나요? (1 매우 어려움, 5 매우 쉬움)",
         "ease",
         [1, 2, 3, 4, 5].map((x) => [String(x), String(x)]),
       ),
@@ -395,7 +417,7 @@ export function renderUsability(root, ctx, [sub]) {
         ["none", "특별히 없음"],
         ["navigation", "어디를 눌러야 하는지"],
         ["wording", "설명과 용어"],
-        ["comparison", "후보 간 차이"],
+        ["comparison", "조건 간 차이"],
         ["other", "그 외"],
       ]),
       error,
@@ -414,10 +436,10 @@ export function renderUsability(root, ctx, [sub]) {
     const a = analysis([s]);
     const before = s.before.score.correct,
       after = s.after.score.correct;
-    const rows = CONCEPTS.map((id) => {
+    const rows = conceptsFor(s.protocol).map((id) => {
       const old = s.before.score.items.find((x) => x.id === id),
         post = s.after.score.items.find((x) => x.id === id);
-      const q = QUESTION_FORMS[s.after.form].find((q) => q[0] === id);
+      const q = formsFor(s.protocol)[s.after.form].find((q) => q[0] === id);
       return h(
         "tr",
         {},
@@ -476,16 +498,6 @@ export function renderUsability(root, ctx, [sub]) {
           },
           "Android Studio 공식 요구 사양",
         ),
-        " / ",
-        h(
-          "a",
-          {
-            href: "https://support.riotgames.com/en-us/valorant/support-tools/minimum-recommended-pc-specs",
-            target: "_blank",
-            rel: "noopener noreferrer",
-          },
-          "VALORANT 공식 지원 환경",
-        ),
       ),
       h(
         "div",
@@ -539,7 +551,7 @@ export function renderUsability(root, ctx, [sub]) {
           if (f.size > 5000000)
             throw Error("5MB 이하의 점검 JSON을 선택하세요.");
           const imported = JSON.parse(await f.text());
-          if (imported.schema !== PILOT_VERSION)
+          if (!PILOT_PROTOCOLS.includes(imported.schema))
             throw Error("Simbly 사용성 점검 파일이 아닙니다.");
           const merged = mergePilotRecords(
             store.value.sessions,
@@ -609,7 +621,10 @@ export function renderUsability(root, ctx, [sub]) {
       h(
         "p",
         { class: "muted" },
-        `리허설 제외 ${result.rehearsalExcluded} / 미완료 제외 ${result.incompleteExcluded} / 잘못된 기록 제외 ${result.invalidExcluded}`,
+        `리허설 제외 ${result.rehearsalExcluded} / 미완료 제외 ${result.incompleteExcluded} / 잘못된 기록 제외 ${result.invalidExcluded}` +
+          (result.previousProtocolExcluded
+            ? ` / 이전 문항(MacBook 구성 포함) 기록 제외 ${result.previousProtocolExcluded}`
+            : ""),
       ),
       result.rows.length
         ? h(
@@ -667,7 +682,7 @@ export function renderUsability(root, ctx, [sub]) {
       h(
         "section",
         { class: "pilot-limitations" },
-        h("h2", {}, "발표에서 함께 밝혀야 할 한계"),
+        h("h2", {}, "결과를 공유할 때 함께 밝힐 한계"),
         h("ul", {}, ...LIMITATIONS.map((x) => h("li", {}, x))),
       ),
       h(

@@ -1,20 +1,52 @@
 // A moderated formative pre/post pilot, not a randomized causal efficacy study.
-export const PILOT_VERSION = "simbly-usability-pilot-1";
+// Version 2 (2026-12-09) follows the current service: the four experiences and "작업과 기준".
+// Version 1 required the MacBook configuration screens, which were removed from the service;
+// its records stay valid and readable but are reported separately, never pooled with version 2.
+export const PILOT_V1 = "simbly-usability-pilot-1";
+export const PILOT_VERSION = "simbly-usability-pilot-2";
+export const PILOT_PROTOCOLS = [PILOT_V1, PILOT_VERSION];
 export const CONCEPTS = [
   "memory-storage",
   "minimum-recommended",
-  "compatibility",
+  "frame-pacing",
   "performance",
   "disk-space",
   "unknown",
 ];
+const CONCEPTS_V1 = CONCEPTS.map((id) =>
+  id === "frame-pacing" ? "compatibility" : id,
+);
+export const conceptsFor = (protocol = PILOT_VERSION) =>
+  protocol === PILOT_V1 ? CONCEPTS_V1 : CONCEPTS;
+/** Bounded exploration categories. "records" is version 2; mac/decision/capacity-choice/evidence-open are version 1 only. */
+export const PILOT_EVENTS = [
+  "memory",
+  "cpu",
+  "gpu",
+  "storage",
+  "records",
+  "mac",
+  "decision",
+  "app-choice",
+  "capacity-choice",
+  "evidence-open",
+];
+const EXPOSURE = {
+  [PILOT_V1]: ["memory", "mac", "evidence-open"],
+  [PILOT_VERSION]: ["memory", "cpu", "gpu", "storage", "records"],
+};
+export const REQUIRED_EXPOSURE = EXPOSURE[PILOT_VERSION];
+export const DECISION_REASONS = {
+  [PILOT_V1]: ["requirements", "core-count", "looks", "unsure"],
+  [PILOT_VERSION]: ["requirements", "experience", "bigger", "unsure"],
+};
 export const LIMITATIONS = [
   "소규모 사전·사후 사용성 점검이며 대조군이 없습니다.",
   "문항 형식에 익숙해지는 효과와 진행자 영향을 배제하지 못합니다.",
   "체험 전후의 변화로 구매 정확도 향상이나 인과 효과를 입증할 수 없습니다.",
   "참가자 모드 표시는 진행자가 구분한 기록이며 신원 인증이 아닙니다.",
 ];
-export const QUESTION_FORMS = {
+const V1_FORMS = {
   A: [
     [
       "memory-storage",
@@ -155,6 +187,59 @@ export const QUESTION_FORMS = {
     ],
   ],
 };
+const V2_REPLACEMENTS = {
+  A: {
+    "frame-pacing": [
+      "frame-pacing",
+      "두 화면 모두 1초에 평균 60장을 보여 주지만, B는 장면 사이 간격이 고르지 않습니다. 어떻게 보일까요?",
+      [
+        ["uneven", "B가 더 끊겨 보일 수 있다"],
+        ["same", "평균이 같으니 똑같이 보인다"],
+        ["faster", "B가 더 빨라 보인다"],
+        ["unknown", "잘 모르겠다"],
+      ],
+      "uneven",
+    ],
+    performance: [
+      "performance",
+      "체험에서 두 조건이 6초와 3초로 끝났습니다. 이 결과만으로 실제 노트북에 대해 말할 수 있는 것은?",
+      [
+        [
+          "scope",
+          "가상 조건의 차이를 보여주며 실제 모델별 속도는 추가 근거가 필요하다",
+        ],
+        ["double", "코어 수가 두 배면 항상 두 배 빠르다"],
+        ["fps", "실제 게임 FPS도 두 배다"],
+        ["unknown", "잘 모르겠다"],
+      ],
+      "scope",
+    ],
+  },
+  B: {
+    "frame-pacing": [
+      "frame-pacing",
+      "게임 화면이 가끔 멈칫합니다. 평균 프레임 수만 보고 판단할 수 있나요?",
+      [
+        ["uneven", "평균이 높아도 장면 간격이 고르지 않으면 멈칫할 수 있다"],
+        ["same", "평균 프레임 수가 높으면 멈칫하지 않는다"],
+        ["ram", "메모리를 늘리면 해결된다"],
+        ["unknown", "잘 모르겠다"],
+      ],
+      "uneven",
+    ],
+  },
+};
+export const QUESTION_FORMS = Object.fromEntries(
+  ["A", "B"].map((form) => [
+    form,
+    V1_FORMS[form].map((q) => {
+      const id = q[0] === "compatibility" ? "frame-pacing" : q[0];
+      return V2_REPLACEMENTS[form][id] ?? q;
+    }),
+  ]),
+);
+export const formsFor = (protocol = PILOT_VERSION) =>
+  protocol === PILOT_V1 ? V1_FORMS : QUESTION_FORMS;
 const shuffle = (a, r) => {
   const out = [...a];
   for (let i = out.length - 1; i > 0; i--) {
@@ -170,11 +255,11 @@ function rng(seed) {
     return n / 4294967296;
   };
 }
-export function taskForm(form, seed) {
+export function taskForm(form, seed, protocol = PILOT_VERSION) {
   if (!["A", "B"].includes(form)) throw Error("Unknown form");
   const r = rng(seed);
   return shuffle(
-    QUESTION_FORMS[form].map(([id, q, options]) => ({
+    formsFor(protocol)[form].map(([id, q, options]) => ({
       id,
       q,
       options: shuffle(
@@ -185,8 +270,8 @@ export function taskForm(form, seed) {
     r,
   );
 }
-export function scoreAnswers(form, answers) {
-  const keys = QUESTION_FORMS[form];
+export function scoreAnswers(form, answers, protocol = PILOT_VERSION) {
+  const keys = formsFor(protocol)[form];
   if (!keys) throw Error("Unknown form");
   let answered = 0,
     correct = 0;
@@ -255,7 +340,7 @@ export function submitPilotAnswers(s, phase, answers, elapsedMs) {
   )
     throw Error("응답 단계 또는 시간을 확인하세요.");
   const form = s.formOrder[phase === "before" ? 0 : 1],
-    score = scoreAnswers(form, answers);
+    score = scoreAnswers(form, answers, s.protocol);
   if (!score.complete)
     throw Error(
       "모든 질문에 답해주세요. 잘 모르겠다는 답도 선택할 수 있습니다.",
@@ -269,17 +354,7 @@ export function submitPilotAnswers(s, phase, answers, elapsedMs) {
 }
 export function logPilotEvent(s, event, elapsedMs) {
   if (s.phase !== "explore") return structuredClone(s);
-  const allowed = [
-    "memory",
-    "cpu",
-    "gpu",
-    "storage",
-    "mac",
-    "decision",
-    "app-choice",
-    "capacity-choice",
-    "evidence-open",
-  ];
+  const allowed = PILOT_EVENTS;
   if (
     !allowed.includes(event) ||
     !Number.isFinite(elapsedMs) ||
@@ -298,7 +373,7 @@ export function logPilotEvent(s, event, elapsedMs) {
 }
 export function exposureComplete(s) {
   const kinds = new Set(s.exploration.events.map((e) => e.event));
-  return ["memory", "mac", "evidence-open"].every((x) => kinds.has(x));
+  return (EXPOSURE[s.protocol] ?? REQUIRED_EXPOSURE).every((x) => kinds.has(x));
 }
 export function finishPilot(s, { decision, feedback, completedAt }) {
   if (
@@ -307,9 +382,7 @@ export function finishPilot(s, { decision, feedback, completedAt }) {
     !s.before?.score.complete ||
     !s.after?.score.complete ||
     !["minimum", "recommended", "unsure"].includes(decision?.choice) ||
-    !["requirements", "core-count", "looks", "unsure"].includes(
-      decision?.reason,
-    ) ||
+    !(DECISION_REASONS[s.protocol] ?? []).includes(decision?.reason) ||
     !["none", "navigation", "wording", "comparison", "other"].includes(
       feedback?.friction,
     ) ||
@@ -335,14 +408,14 @@ export function validPilot(s) {
   try {
     if (
       !s ||
-      s.protocol !== PILOT_VERSION ||
+      !PILOT_PROTOCOLS.includes(s.protocol) ||
       !s.drafts ||
       !["before", "after"].every(
         (k) =>
           s.drafts[k] &&
           typeof s.drafts[k] === "object" &&
           Object.entries(s.drafts[k]).every(([id, answer]) =>
-            QUESTION_FORMS[s.formOrder?.[k === "before" ? 0 : 1]]?.some(
+            formsFor(s.protocol)[s.formOrder?.[k === "before" ? 0 : 1]]?.some(
               ([q, , opts]) =>
                 q === id && opts.some(([value]) => value === answer),
             ),
@@ -373,17 +446,7 @@ export function validPilot(s) {
       s.exploration.events.some(
         (e) =>
           !e ||
-          ![
-            "memory",
-            "cpu",
-            "gpu",
-            "storage",
-            "mac",
-            "decision",
-            "app-choice",
-            "capacity-choice",
-            "evidence-open",
-          ].includes(e.event) ||
+          !PILOT_EVENTS.includes(e.event) ||
           !Number.isFinite(e.activeMs) ||
           e.activeMs < 0 ||
           e.activeMs > s.exploration.activeMs,
@@ -400,7 +463,7 @@ export function validPilot(s) {
           !Number.isFinite(s[key].elapsedMs) ||
           s[key].elapsedMs < 0 ||
           s[key].elapsedMs > 7200000 ||
-          !scoreAnswers(s[key].form, s[key].answers).complete
+          !scoreAnswers(s[key].form, s[key].answers, s.protocol).complete
         )
           return false;
       }
@@ -433,7 +496,10 @@ export function analysis(sessions) {
     }
     unique.set(s.id, s);
   }
-  const all = [...unique.values()];
+  const previous = [...unique.values()].filter(
+    (s) => s.protocol !== PILOT_VERSION,
+  ).length;
+  const all = [...unique.values()].filter((s) => s.protocol === PILOT_VERSION);
   const eligible = all.filter(
     (s) => s.mode === "participant" && s.phase === "complete",
   );
@@ -469,6 +535,7 @@ export function analysis(sessions) {
     rehearsalExcluded: rehearsal,
     incompleteExcluded: incomplete,
     invalidExcluded: invalid.length,
+    previousProtocolExcluded: previous,
     duplicatesExcluded: duplicates.length,
     meanBefore: mean(rows.map((r) => r.beforeCorrect)),
     meanAfter: mean(rows.map((r) => r.afterCorrect)),

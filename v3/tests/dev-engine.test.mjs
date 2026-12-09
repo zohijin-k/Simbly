@@ -9,6 +9,8 @@ import { evaluateDev, synchronizedDevRun, devLifecycleAt, validateDevCondition, 
 const { registry, packs, byId } = loadAll();
 const devRecords = registry.list((r) => r.kind === "measurement" && r.workload === "dev-tsc");
 const evalPath = "v3/results/dev1-evaluation.json";
+// The real tsc run needs the TypeScript compiler from the research workspace (not a service dependency).
+const noTsc = !existsSync(join(ROOT, "node_modules/typescript/bin/tsc")) && "TypeScript compiler not installed (research DEV-1 harness only)";
 
 test("D3 replay fidelity: lifecycle reconstructs every recorded phase boundary and the completion time (100%)", { skip: !devRecords.length && "no DEV-1 recording" }, () => {
   let checked = 0;
@@ -103,7 +105,7 @@ test("DEV-1 judged result is consistent with the catalog and validation status",
   assert.equal(byId.has("efficiency-4"), ev.D4.pass, "D4 failure action: efficiency pack hidden");
 });
 
-test("real execution: the harness runs tsc on the frozen fixture and reproduces the recorded output hash", { timeout: 60000 }, async () => {
+test("real execution: the harness runs tsc on the frozen fixture and reproduces the recorded output hash", { skip: noTsc, timeout: 60000 }, async () => {
   const { runDevJob, verifyFixture } = await import("../measure/dev-harness.mjs");
   verifyFixture();
   const events = [];

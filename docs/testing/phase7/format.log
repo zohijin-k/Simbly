@@ -1,8 +1,0 @@
-
-> simbly@0.1.0 format:check
-> prettier --check apps/web packages datasets tests scripts/*.mjs package.json "*.json" "*.ts" .github/workflows/ci.yml && prettier --plugin=prettier-plugin-java --check "apps/api/src/**/*.java"
-
-Checking formatting...
-All matched files use Prettier code style!
-Checking formatting...
-All matched files use Prettier code style!

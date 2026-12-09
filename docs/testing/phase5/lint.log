@@ -1,4 +1,0 @@
-
-> simbly@0.1.0 lint
-> eslint packages apps/web tests scripts/*.mjs
-

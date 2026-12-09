@@ -261,6 +261,21 @@ export function cpuStudio(page, ctx) {
       ],
       { inline: true },
     ),
+    // Photo used by the export scene; source and license are recorded in assets/work-scenes/credits.json.
+    h(
+      "p",
+      { class: "small muted" },
+      "예시 사진 · ",
+      h(
+        "a",
+        {
+          href: "https://www.pexels.com/photo/scenic-view-of-mountains-1095817/",
+          target: "_blank",
+          rel: "noopener noreferrer",
+        },
+        "Mark Burnett / Pexels",
+      ),
+    ),
     specGuide("cpu", { inline: true }),
     nextLinks("cpu"),
   );

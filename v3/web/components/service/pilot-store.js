@@ -4,6 +4,8 @@ import {
   logPilotEvent,
   analysis,
   scoreAnswers,
+  conceptsFor,
+  PILOT_EVENTS,
 } from "../../../engine/usability/pilot.mjs";
 const stores = new WeakMap();
 export function pilotStore(ctx) {
@@ -24,24 +26,18 @@ export function pilotStore(ctx) {
   return stores.get(ctx);
 }
 export function cleanPilot(s) {
+  const concepts = conceptsFor(s.protocol);
   const phaseData = (x) =>
     x
       ? {
           form: x.form,
           answers: Object.fromEntries(
             Object.entries(x.answers).filter(([key]) =>
-              [
-                "memory-storage",
-                "minimum-recommended",
-                "compatibility",
-                "performance",
-                "disk-space",
-                "unknown",
-              ].includes(key),
+              concepts.includes(key),
             ),
           ),
           elapsedMs: x.elapsedMs,
-          score: scoreAnswers(x.form, x.answers),
+          score: scoreAnswers(x.form, x.answers, s.protocol),
         }
       : null;
   return {
@@ -64,17 +60,7 @@ export function cleanPilot(s) {
       events: s.exploration.events
         .filter(
           (e) =>
-            [
-              "memory",
-              "cpu",
-              "gpu",
-              "storage",
-              "mac",
-              "decision",
-              "app-choice",
-              "capacity-choice",
-              "evidence-open",
-            ].includes(e.event) &&
+            PILOT_EVENTS.includes(e.event) &&
             Number.isFinite(e.activeMs) &&
             e.activeMs >= 0,
         )
@@ -180,10 +166,8 @@ export function installPilotBar(ctx) {
   function route() {
     tick(
       location.hash.match(/studio\/(memory|cpu|gpu|storage)/)?.[1] ??
-        { "#/mac": "mac", "#/decision": "decision", "#/": "memory" }[
-          location.hash
-        ] ??
-        (location.hash.startsWith("#/mac/") ? "mac" : null),
+        { "#/": "memory", "#/my-specs": "records" }[location.hash] ??
+        (location.hash.startsWith("#/my-specs/") ? "records" : null),
     );
     draw();
   }
@@ -196,7 +180,7 @@ export function installPilotBar(ctx) {
         ? "capacity-choice"
         : target.matches(".purchase-review-button")
           ? "evidence-open"
-          : target.matches(".home-tabs button")
+          : target.matches('[role="tab"][id^="home-tab-"]')
             ? {
                 "home-tab-memory": "memory",
                 "home-tab-cpu": "cpu",
@@ -205,6 +189,16 @@ export function installPilotBar(ctx) {
               }[target.id]
             : null;
     if (event) tick(event);
+  }
+  // Home experience tabs can also be switched with arrow keys, which fires no click.
+  function key(e) {
+    const tab = document.activeElement;
+    if (
+      e.key.startsWith("Arrow") ||
+      e.key === "Home" ||
+      e.key === "End"
+    )
+      if (tab?.matches?.('[role="tab"][id^="home-tab-"]')) click({ target: tab });
   }
   const timer = setInterval(() => {
     tick();
@@ -218,6 +212,7 @@ export function installPilotBar(ctx) {
   window.addEventListener("hashchange", route);
   window.addEventListener("simbly:pilot", route);
   document.addEventListener("click", click);
+  document.addEventListener("keyup", key);
   document.addEventListener("visibilitychange", visibility);
   window.addEventListener("pagehide", tick);
   window.addEventListener("simbly:pilot-flush", tick);
@@ -227,6 +222,7 @@ export function installPilotBar(ctx) {
     window.removeEventListener("hashchange", route);
     window.removeEventListener("simbly:pilot", route);
     document.removeEventListener("click", click);
+    document.removeEventListener("keyup", key);
     document.removeEventListener("visibilitychange", visibility);
     window.removeEventListener("pagehide", tick);
     window.removeEventListener("simbly:pilot-flush", tick);

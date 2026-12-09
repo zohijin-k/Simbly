@@ -12,6 +12,10 @@ import {
   pilotCsv,
   QUESTION_FORMS,
   exposureComplete,
+  formsFor,
+  PILOT_V1,
+  PILOT_VERSION,
+  REQUIRED_EXPOSURE,
 } from "../engine/usability/pilot.mjs";
 import {
   cleanPilot,
@@ -27,9 +31,9 @@ const start = (mode = "rehearsal", seed = 1, id = "p-test-00000001") =>
     requirementsVersion: "2026-12-02.1",
     catalogCheckedAt: "2026-12-02",
   });
-const answers = (form, correct = true) =>
+const answers = (form, correct = true, protocol = PILOT_VERSION) =>
   Object.fromEntries(
-    QUESTION_FORMS[form].map(([id, , , key]) => [
+    formsFor(protocol)[form].map(([id, , , key]) => [
       id,
       correct ? key : "unknown",
     ]),
@@ -37,7 +41,7 @@ const answers = (form, correct = true) =>
 function done(mode = "rehearsal", id = "p-test-00000001", correctAfter = true) {
   let s = start(mode, 1, id);
   s = submitPilotAnswers(s, "before", answers(s.formOrder[0], false), 2000);
-  for (const [i, event] of ["memory", "mac", "evidence-open"].entries())
+  for (const [i, event] of REQUIRED_EXPOSURE.entries())
     s = logPilotEvent(s, event, (i + 1) * 1000);
   s.phase = "after";
   s = submitPilotAnswers(
@@ -238,4 +242,45 @@ test("partial response drafts survive a valid storage round trip without reveali
   assert.deepEqual(cleanPilot(JSON.parse(JSON.stringify(s))).drafts, s.drafts);
   s.drafts.before["memory-storage"] = "private-text";
   assert.equal(validPilot(s), false);
+});
+
+// A completed session recorded under version 1 (MacBook screens), as an earlier browser may still hold it.
+function doneV1(id = "p-test-version1") {
+  let s = { ...start("participant", 1, id), protocol: PILOT_V1 };
+  s = submitPilotAnswers(s, "before", answers(s.formOrder[0], false, PILOT_V1), 2000);
+  for (const [i, event] of ["memory", "mac", "evidence-open"].entries())
+    s = logPilotEvent(s, event, (i + 1) * 1000);
+  s.phase = "after";
+  s = submitPilotAnswers(s, "after", answers(s.formOrder[1], true, PILOT_V1), 3000);
+  return finishPilot(s, {
+    decision: { choice: "unsure", reason: "core-count" },
+    feedback: { ease: 4, confidence: 3, friction: "wording" },
+    completedAt: "2026-12-07T09:05:00Z",
+  });
+}
+test("version 2 needs the four experiences and the records screen; the removed MacBook screens no longer count", () => {
+  assert.equal(start().protocol, PILOT_VERSION);
+  assert.deepEqual(REQUIRED_EXPOSURE, ["memory", "cpu", "gpu", "storage", "records"]);
+  let s = submitPilotAnswers(start(), "before", answers("A"), 100);
+  for (const event of ["memory", "mac", "evidence-open", "cpu", "gpu", "storage"])
+    s = logPilotEvent(s, event, 100);
+  assert.equal(exposureComplete(s), false);
+  s = logPilotEvent(s, "records", 200);
+  assert.equal(exposureComplete(s), true);
+});
+test("version 2 questions follow the current service and keep the same concepts in both forms", () => {
+  assert.equal(JSON.stringify(QUESTION_FORMS).includes("MacBook"), false);
+  for (const form of ["A", "B"])
+    assert.deepEqual(QUESTION_FORMS[form].map((q) => q[0]), ["memory-storage", "minimum-recommended", "frame-pacing", "performance", "disk-space", "unknown"]);
+  assert.ok(formsFor(PILOT_V1).A.some((q) => q[0] === "compatibility"), "version 1 questions are kept for its records");
+});
+test("version 1 records stay valid and importable but are never pooled with version 2", () => {
+  const old = doneV1();
+  assert.equal(validPilot(old), true);
+  assert.equal(cleanPilot(old).before.score.complete, true);
+  assert.equal(mergePilotRecords([], [old]).sessions.length, 1);
+  const r = analysis([old, done("participant")]);
+  assert.equal(r.n, 1);
+  assert.equal(r.previousProtocolExcluded, 1);
+  assert.equal(r.invalidExcluded, 0);
 });

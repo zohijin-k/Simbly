@@ -1,9 +1,0 @@
-
-> simbly@0.1.0 data:verify
-> npm run build:core && node scripts/verify-data.mjs
-
-
-> simbly@0.1.0 build:core
-> tsc -p packages/engine-reference/tsconfig.json
-
-{"catalogVersion":"real-pc-2.1.1-n2-f07f8282ff17","parts":97,"benchmarkVersion":"blender-2026-11-25-cpu-v3","profiles":23,"measurements":2627,"unmatchedProfiles":0,"valid":true,"geometryVersion":"geometry-1-2041d4be22f00269"}

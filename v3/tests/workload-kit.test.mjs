@@ -13,6 +13,8 @@ import { ROOT, readJson } from "./helpers.mjs";
 
 const WK = join(ROOT, "v3/workload-kit");
 const measuring = () => existsSync(join(ROOT, "v3/results/.measuring")) && "registered measurement running (v3/results/.measuring)";
+// The kit bundles the TypeScript compiler from the research workspace; without it the build cannot run.
+const noTypescript = () => !existsSync(join(ROOT, "node_modules/typescript")) && "TypeScript not installed (research kit build only)";
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const tmp = () => mkdtempSync(join(process.env.TMPDIR ?? tmpdir(), "simbly-wk-test-"));
 
@@ -65,7 +67,7 @@ test("kit TypeScript harness defines the same job as v3/measure/dev-harness.mjs"
   assert.equal(kit.COMMAND, "node node_modules/typescript/bin/tsc -p tsconfig.json --extendedDiagnostics --pretty false");
 });
 
-test("kit build (temp dir): byte-identical copies, consistent manifest, refuses overwrite; smoke run skips absent Blender", { skip: measuring(), timeout: 120000 }, async () => {
+test("kit build (temp dir): byte-identical copies, consistent manifest, refuses overwrite; smoke run skips absent Blender", { skip: measuring() || noTypescript(), timeout: 120000 }, async () => {
   const { buildKit, KIT_VERSION } = await import(pathToFileURL(join(WK, "build-kit.mjs")).href);
   const d = tmp();
   try {

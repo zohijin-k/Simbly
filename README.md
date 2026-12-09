@@ -105,17 +105,23 @@ GPU 체험은 매 화면 갱신마다 엔진에 현재 시각을 넘기고, 엔�
 | [`v3/data/service/`](v3/data/service) | 체험 입력값, app 공식 요구 조건, 보관된 제품 옵션 |
 | [`v3/tests/`](v3/tests) | 회귀 테스트 |
 | [`v3/README.md`](v3/README.md) | 연구 시뮬레이션·측정 도구 안내 |
-| `apps/`, `packages/`, `lab/` | 이전 구현과 연구 자료 (보존) |
+| [`lab/v2/`](lab/v2) | 연구 시뮬레이션 엔진과 측정 기록 (CPU 체험 엔진과 검증 테스트가 사용) |
 
-**보관된 기능** · MacBook 구성 비교(`#/mac`)와 모델·예산 비교(`#/decision`)는 체험 결과를 실제 칩 성능으로 옮길 근거가 없어 2026-12-09에 화면에서 뺐습니다. 두 주소는 메모리 체험으로 이동하며, 코드와 제품 옵션 데이터, 브라우저에 저장된 예전 구성 기록은 그대로 보관합니다.
+**보관된 기능** · MacBook 구성 비교(`#/mac`)와 모델·예산 비교(`#/decision`)는 체험 결과를 실제 칩 성능으로 옮길 근거가 없어 2026-12-09에 화면에서 뺐습니다. 두 주소는 메모리 체험으로 이동하며, 코드와 제품 옵션 데이터, 브라우저에 저장된 예전 구성 기록은 그대로 보관합니다. 제품 이미지는 라이선스 근거가 없어 저장소에서 뺐습니다.
+
+**이전 구현** · 처음 만든 PC 구성 플랫폼(Next.js·Spring·PostgreSQL)과 단계별 보고서·테스트 기록은 [`archive/pc-platform`](https://github.com/zohijin-k/Simbly/tree/archive/pc-platform) 브랜치와 `archive-2026-12-09` 태그에 보관했습니다.
 
 ## 개발
 
 AI 코딩 도구를 활용해 기획·구현한 개인 프로젝트입니다. 유지할 디자인·흐름·근거·검증 기준은 [`AGENTS.md`](AGENTS.md)에 정리했습니다.
 
-외부 패키지 설치 없이 Node.js로 실행하고, 회귀 테스트 147개로 엔진 계산과 기록 호환성을 확인합니다.
+외부 패키지 설치 없이 Node.js 26.13.1(`.node-version`)로 실행합니다. `npm run test:v3`는 `v3/tests`의 테스트 28개 파일, 292개로 엔진 계산과 기록 호환성을 확인하고, GitHub Actions에서도 같은 명령을 실행합니다. 이 중 4개는 연구용 TypeScript 도구나 저장소에 넣지 않은 측정 압축본이 있을 때만 실행되고, 없으면 이유를 남기고 건너뜁니다.
 
 ```sh
 npm run dev       # http://127.0.0.1:4317/v3/web/
 npm run test:v3
 ```
+
+## 사진 출처
+
+CPU 체험의 풍경 사진은 Mark Burnett의 [Scenic View Of Mountains](https://www.pexels.com/photo/scenic-view-of-mountains-1095817/)(Pexels, [Pexels 라이선스](https://www.pexels.com/license/))입니다. 체험 화면의 `완료 시간과 근거`에도 같은 출처를 표시합니다. 기록은 [`credits.json`](v3/web/assets/work-scenes/credits.json)에 있습니다.

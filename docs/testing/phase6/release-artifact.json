@@ -1,8 +1,0 @@
-{
-  "version": "0.2.0-rc.1",
-  "sourceCommit": null,
-  "directory": ".runtime/releases/simbly-0.2.0-rc.1",
-  "fileCount": 2691,
-  "status": "Internal release candidate; public deployment blocked",
-  "checksumFile": ".runtime/releases/simbly-0.2.0-rc.1/SHA256SUMS"
-}
