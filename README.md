@@ -102,7 +102,7 @@ GPU 체험은 매 화면 갱신마다 엔진에 현재 시각을 넘기고, 엔�
 
 | 경로 | 내용 |
 | :--- | :--- |
-| [`v3/web/`](v3/web) | 현재 서비스 화면 (`views/service/` 체험, `components/` 장면·타임라인, `sim-*.css` 체험별 스타일) |
+| [`v3/web/`](v3/web) | 현재 서비스 화면 (`views/service/` 체험, `components/` 장면·타임라인, `css/` 역할별 스타일: 토큰·기본·레이아웃·공통 요소·화면별, 연구 화면 전용 `research.css`는 연구 화면을 열 때만 불러옴) |
 | [`v3/engine/`](v3/engine) | 체험·비교 계산 엔진 |
 | [`v3/data/service/`](v3/data/service) | 체험 입력값, app 공식 요구 조건, 보관된 제품 옵션 |
 | [`v3/tests/`](v3/tests) | 회귀 테스트 |

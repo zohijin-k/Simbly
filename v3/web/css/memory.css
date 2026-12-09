@@ -1,0 +1,2413 @@
+/* 메모리 체험 (#/studio/memory): app windows, capacity cards and the usage settings dialog.
+   Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
+   can style the same element with the same property and specificity in its original order. */
+
+.rl-head p {
+  margin: 0;
+  font-size: 13px;
+}
+.explain {
+  color: var(--muted);
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.satisfy h2,
+.satisfy p {
+  margin: 0;
+}
+.sim-row h2 {
+  grid-area: t;
+  margin: 0;
+}
+.sim-row p {
+  margin: 0;
+  font-size: 14px;
+}
+.spec p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.live-out p {
+  margin: 4px 0;
+}
+.change-panel h2 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+.spec-doc h2 {
+  margin-top: 0;
+}
+.spec-sec h3 {
+  font-size: 15px;
+  margin: 4px 0 6px;
+}
+.intel h2 {
+  font-size: 18px;
+  margin: 0 0 4px;
+}
+.intel h3 {
+  font-size: 15px;
+  margin: 16px 0 4px;
+}
+.sum-target h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.cap-over {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--red) 0 3px,
+    transparent 3px 8px
+    );
+  opacity: 0.55;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.cap-sw.c3 {
+  background: var(--job-4);
+}
+.cap-sw.c4 {
+  background: var(--blue);
+}
+.rl-head h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.svc-result h2 {
+  margin: 0;
+}
+.svc-summary > p {
+  margin: 0;
+}
+.memory-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+}
+.memory-section-head h2,
+.memory-file-section h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+}
+.memory-presets {
+  flex-wrap: wrap;
+  border-radius: 8px;
+  margin: 16px 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+.memory-presets button {
+  color: var(--muted);
+  cursor: pointer;
+}
+.memory-presets button:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+.memory-apps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+  gap: 6px;
+}
+.memory-app {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  background: transparent;
+  border-radius: 10px;
+  min-height: 64px;
+}
+.memory-app:hover {
+  border-color: var(--muted);
+}
+.memory-app-icon {
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+.memory-app-name {
+  grid-column: 2;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+.memory-app-detail {
+  grid-column: 2;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.memory-files {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  gap: 10px;
+}
+.memory-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  padding: 6px 0;
+}
+.memory-file-actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+}
+.memory-step {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  border-radius: 6px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+}
+.memory-step:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+.memory-step:disabled {
+  color: var(--border-strong);
+  cursor: default;
+}
+.memory-file-count {
+  min-width: 20px;
+  text-align: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.memory-file-section > p {
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+.memory-live {
+  scroll-margin-top: 88px;
+  border: 0;
+}
+.memory-live-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+}
+.memory-live-head h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+.memory-open-count {
+  color: var(--muted);
+}
+.memory-system-note {
+  color: var(--muted);
+  margin: 6px 0 20px;
+}
+.memory-bars .cap-row {
+  gap: 8px;
+}
+.memory-bars .cap-head {
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.memory-bars .cap-label {
+  font-size: 18px;
+  min-width: 0;
+  font-weight: 600;
+}
+.memory-bars .cap-status {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.memory-bars .cap-label::after {
+  content: none !important;
+}
+.memory-bars .cap-seg {
+  top: 0;
+  bottom: 0;
+}
+.memory-bars .ev {
+  display: none;
+}
+.memory-bars .cap-detail {
+  display: none;
+  font-size: 12px;
+  margin: 0;
+}
+.memory-legend {
+  margin-top: 12px;
+}
+.memory-legend .cap-legend {
+  font-size: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.memory-breakdown {
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.memory-capacity-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 10px;
+  cursor: pointer;
+  padding: 16px;
+  min-height: 82px;
+  background: var(--bg);
+  border: 1px solid var(--product-line);
+  border-radius: 10px;
+}
+.memory-capacity-option:hover {
+  border-color: var(--accent);
+}
+.memory-capacity-visual {
+  min-width: 0;
+  flex: 1;
+}
+.memory-capacity-option .cap-track {
+  margin-right: 0;
+}
+.memory-capacity-option .cap-head {
+  align-items: baseline;
+  margin: 0;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.memory-verdict {
+  line-height: 1.7;
+  font-weight: 500;
+  font-size: 24px;
+  margin: 16px 0;
+}
+.memory-save-state {
+  line-height: 1.7;
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 24px;
+  margin: 10px 0;
+}
+.memory-scope {
+  color: var(--muted);
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+.memory-live[data-empty="true"] .memory-bars,
+.memory-live[data-empty="true"] .memory-breakdown {
+  display: none;
+}
+.memory-live[data-empty="true"] .memory-verdict {
+  color: var(--text);
+}
+.memory-advanced {
+  margin-top: 28px;
+}
+.memory-demands {
+  display: grid;
+  gap: 0;
+}
+.memory-demands label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+  font-size: 14px;
+}
+.memory-demands label > span:last-child {
+  flex-shrink: 0;
+}
+.summary-empty h2 {
+  font-size: 22px;
+}
+.summary-empty p {
+  max-width: 52ch;
+  font-size: 16px;
+  color: var(--muted);
+}
+.saved-entry-name p {
+  margin: 8px 0 0;
+}
+
+@media (max-width: 1100px) {
+  .memory-apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .memory-apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .memory-app-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+  .memory-app-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .memory-presets button {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .memory-input,
+  .memory-live {
+    width: 100%;
+  }
+  .memory-apps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .memory-app {
+    flex-direction: column;
+  }
+  .memory-app-name {
+    font-size: 14px;
+  }
+  .memory-app-detail {
+    font-size: 12px;
+  }
+  .memory-app-icon {
+    margin-bottom: 8px;
+  }
+  .memory-presets {
+    flex-wrap: nowrap;
+  }
+  .memory-presets button {
+    flex: 1;
+  }
+  .memory-section-head h2,
+  .memory-file-section h2 {
+    font-size: 16px;
+  }
+  .memory-file {
+    font-size: 14px;
+  }
+  .memory-live {
+    scroll-margin-top: 80px;
+  }
+}
+
+@media (max-width: 360px) {
+  .memory-apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.memory-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.memory-selected-count,
+.memory-example {
+  color: var(--muted);
+}
+.memory-bars .cap-capacity {
+  border-radius: 3px;
+}
+.memory-step:focus-visible,
+.memory-app:focus-visible,
+.memory-presets button:focus-visible,
+.memory-capacity-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.memory-app-icon,
+.memory-app[aria-pressed="true"] .memory-app-icon {
+  background: var(--product-canvas);
+  color: var(--muted);
+}
+.memory-capacity-option .cap-label {
+  font-weight: 600;
+  font-size: 22px;
+}
+.tool-content .memory-bars .cap-track {
+  height: 8px;
+}
+.memory-bars .cap-line {
+  display: none;
+}
+.svc-summary h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+.experience-config h2,
+.experience-visual > h2,
+.memory-input h2 {
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.memory-input {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.memory-live h2 {
+  font-size: 19px;
+}
+.memory-open-count,
+.memory-system-note,
+.memory-example {
+  font-size: 14px;
+}
+.memory-presets button {
+  border: 1px solid var(--product-line);
+  border-radius: 10px;
+  min-height: 64px;
+  font-size: 16px;
+  background: var(--bg);
+  padding: 14px;
+}
+.memory-presets button[aria-pressed="true"] {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.memory-selected-count {
+  font-size: 13px;
+}
+.memory-program-details {
+  border-bottom: 1px solid var(--border);
+  padding: 0 0 12px;
+}
+.memory-app .memory-app-icon {
+  grid-area: auto;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+}
+.memory-app .memory-app-name {
+  grid-area: auto;
+  font-size: 15px;
+  margin: 0;
+}
+.memory-app .memory-app-detail {
+  grid-area: auto;
+  font-size: 13px;
+}
+.memory-file-section {
+  margin-top: 16px;
+}
+.memory-input .memory-capacity-title {
+  margin: 8px 0 0;
+}
+.memory-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.memory-capacity-option.on {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.memory-capacity-option .cap-status {
+  font-size: 14px;
+}
+.memory-capacity-option .cap-track,
+.memory-capacity-option .ev,
+.memory-capacity-option .cap-detail {
+  display: none;
+}
+.workspace-window:first-child {
+  margin-left: 0;
+  transform: translateY(-16px);
+}
+.workspace-window:nth-child(n + 5) {
+  display: none;
+}
+.workspace-meter {
+  height: 8px;
+  border-radius: 6px;
+  background: var(--product-line);
+  overflow: hidden;
+  margin-top: 24px;
+}
+.workspace-meter > span {
+  display: block;
+  height: 100%;
+  background: var(--product-fill);
+}
+.comparison-outcome h2 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.comparison-outcome p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.compare-selection .svc-enough-opt {
+  font-size: 16px;
+  min-height: 60px;
+  padding: 16px;
+}
+
+@media (max-width: 900px) {
+  .memory-live,
+  .memory-input {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .memory-apps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .memory-presets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .memory-bars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .memory-capacity-option .cap-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .work-card .memory-verdict {
+    text-align: right;
+  }
+  .work-card .memory-input .memory-apps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .work-card .memory-input .memory-app {
+    min-height: 53px;
+    padding: 6px 8px;
+    gap: 4px;
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .memory-apps {
+    display: flex;
+  }
+  .memory-presets {
+    grid-template-columns: 1fr 1fr;
+  }
+  .memory-bars {
+    display: flex;
+  }
+  .memory-capacity-option .cap-head {
+    flex-direction: row;
+  }
+  .memory-capacity-option {
+    min-height: 72px;
+  }
+  .comparison-outcome h2 {
+    margin-bottom: 14px;
+  }
+  .comparison-outcome p {
+    margin-top: 10px;
+  }
+}
+
+.storage-file-scene > p {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+.configuration-fields h3 {
+  font-size: 21px;
+  margin: 18px 0 0;
+}
+.configuration-fields p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0;
+}
+.configuration-history > h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+.configuration-history > p {
+  font-size: 16px;
+  color: var(--muted);
+  margin: 0 0 32px;
+  line-height: 1.8;
+}
+.configuration-confirm {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 32px;
+  max-width: min(520px, calc(100% - 40px));
+  background: var(--bg);
+  color: var(--text);
+}
+.configuration-confirm::backdrop {
+  background: #0006;
+}
+.configuration-confirm h2 {
+  font-size: 25px;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+.configuration-confirm p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0 0 28px;
+}
+.configuration-confirm .btn {
+  padding: 10px 18px;
+  font-size: 15px;
+  border-radius: 12px;
+  min-height: 46px;
+}
+.preview-notice p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+.storage-notice p {
+  margin: 0 0 12px;
+}
+
+@media (max-width: 640px) {
+  .configuration-history > h2 {
+    font-size: 25px;
+  }
+  .configuration-confirm {
+    padding: 28px 24px;
+  }
+}
+
+.personal-capacity-goals h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+.personal-capacity-goals strong {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.experience-visual .svc-enough-opt,
+.inline-decision .svc-enough-opt {
+  flex: 1 1 160px;
+  min-height: 54px;
+  padding: 14px 16px;
+  border: 1px solid var(--product-line);
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .experience-visual .svc-enough-opt,
+  .inline-decision .svc-enough-opt {
+    flex-basis: 100%;
+    min-height: 52px;
+  }
+}
+
+/* The decision lives with its outcome; app controls remain a compact, direct playground. */
+.memory-input .memory-apps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.memory-input .memory-app {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 10px 4px;
+  border: 1px solid var(--product-line);
+  padding: 12px 10px;
+  min-height: 90px;
+  align-items: center;
+  align-content: start;
+  background: var(--bg);
+}
+.memory-input .memory-app[aria-pressed="true"] {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.memory-input .memory-app .memory-app-icon {
+  grid-area: 1/1;
+  width: 22px;
+  height: 22px;
+}
+.memory-input .memory-app .memory-app-detail {
+  grid-area: 1/2;
+  text-align: right;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.memory-input .memory-app .memory-app-name {
+  grid-area: 2/1/3/3;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.memory-live .memory-verdict {
+  margin: 0;
+  font-size: 20px;
+}
+.memory-live .memory-capacity-title {
+  font-size: 16px;
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+.memory-live .memory-bars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.memory-live .memory-capacity-option {
+  padding: 16px 12px;
+  min-width: 0;
+  min-height: 82px;
+  border-radius: 12px;
+}
+.memory-live .memory-save-state {
+  margin: 0;
+  min-height: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .memory-live .memory-bars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .memory-live .memory-capacity-option {
+    padding: 12px 8px;
+    min-height: 80px;
+  }
+  .memory-live .memory-verdict {
+    font-size: 18px;
+  }
+  .memory-live .cap-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+.memory-live .workspace-window {
+  height: 140px;
+}
+.memory-live .memory-live-head {
+  margin-top: 12px;
+}
+.memory-live .memory-breakdown {
+  margin-top: 16px;
+}
+.memory-live .memory-system-note {
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .memory-live .workspace-window {
+    height: 120px;
+  }
+}
+
+.work-card p {
+  margin-block: 0;
+  line-height: 1.5;
+}
+.work-card h2,
+.work-card h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.work-card-footer .svc-enough-opt {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 42px;
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.work-card .workspace-window,
+.work-card .workspace-window:first-child,
+.work-card .workspace-window:nth-child(n + 5) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  transform: none;
+  border: 1px solid var(--product-line);
+  border-radius: 12px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.work-card .memory-verdict {
+  line-height: 1.5;
+  margin: 0;
+  white-space: nowrap;
+}
+.memory-card-meter {
+  flex-shrink: 0;
+}
+.work-card .workspace-meter {
+  height: 7px;
+  border-radius: 6px;
+  margin: 0;
+}
+.work-card .memory-section-head {
+  margin: 0;
+  padding: 0;
+  gap: 6px;
+}
+.work-card .memory-section-title {
+  gap: 6px;
+  align-items: center;
+}
+.work-card .memory-section-title h2 {
+  font-size: 15px;
+  margin: 0;
+  white-space: nowrap;
+}
+.work-card .memory-selected-count {
+  font-size: 11px;
+}
+.work-card .memory-program-details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.work-card .memory-apps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+}
+.work-card .memory-app {
+  min-height: 68px;
+  gap: 6px 3px;
+  padding: 9px 8px;
+  border-radius: 9px;
+}
+.work-card .memory-app .memory-app-icon {
+  width: 18px;
+  height: 18px;
+}
+.work-card .memory-app .memory-app-name {
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.work-card .memory-app .memory-app-detail {
+  font-size: 10px;
+}
+.work-card .memory-capacity-title {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 6px;
+  font-weight: 550;
+}
+.work-card .memory-bars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.work-card .memory-capacity-option {
+  min-width: 0;
+}
+.work-card .memory-capacity-option input {
+  right: 8px;
+  top: 10px;
+  left: auto;
+}
+.work-card .cap-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 0;
+}
+.work-card .memory-capacity-option .cap-label {
+  white-space: nowrap;
+}
+.memory-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.work-card .memory-save-state {
+  font-size: 11px;
+  min-height: 0;
+  line-height: 1.5;
+  margin: 0;
+}
+.work-card .memory-breakdown,
+.work-card .memory-scope {
+  margin: 8px 0;
+}
+
+@media (max-width: 900px) {
+  .work-card .memory-app .memory-app-name {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .work-card .memory-app .memory-app-detail {
+    font-size: 10px;
+  }
+  .work-card .memory-app .memory-app-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .work-card .memory-section-title h2 {
+    font-size: 13px;
+  }
+  .work-card .memory-save-state {
+    display: none;
+  }
+  .work-card-footer .svc-enough-opt {
+    min-height: 40px;
+    padding: 9px;
+    font-size: 12px;
+  }
+}
+
+.app-surface-code {
+  background: #20232d !important;
+  color: #dbe4f2 !important;
+}
+.code-sidebar {
+  width: 24%;
+  padding: 14px 12px;
+  background: #191c24;
+  border-right: 1px solid #343948;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 11px;
+  color: #b6becd;
+}
+.code-sidebar .code-folder {
+  color: #8c98ae;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.code-editor {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 8px;
+  font:
+    clamp(9px, 1vw, 12px)/1.8 ui-monospace,
+    SFMono-Regular,
+    monospace;
+}
+.code-tab {
+  padding: 9px 14px;
+  border-bottom: 1px solid #343948;
+  margin-bottom: 10px;
+  color: #c3cad7;
+  font-size: 11px;
+}
+.code-tab .code-dot {
+  color: #e8cb78;
+  margin-right: 9px;
+  font-size: 10px;
+}
+.code-line {
+  display: flex;
+  padding: 0 14px;
+  white-space: pre;
+  min-height: 18px;
+}
+.code-line .code-number {
+  color: #78869d;
+  min-width: 23px;
+  margin-right: 8px;
+}
+.code-line .code-keyword {
+  color: #c5a7ed;
+}
+.code-line .code-value {
+  color: #aedcd8;
+  overflow: hidden;
+  text-overflow: clip;
+}
+.code-terminal {
+  margin-top: auto;
+  padding: 9px 15px 0;
+  border-top: 1px solid #343948;
+  color: #a7bb9c;
+  font-size: 10px;
+}
+.app-surface-photo {
+  display: grid !important;
+  grid-template-columns: 34px 1fr 22%;
+  background: #dfe2e6 !important;
+}
+.photo-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #f4f4f6;
+  color: #626c78;
+}
+.photo-tools span {
+  font-size: 16px;
+}
+.photo-canvas {
+  padding: 12px;
+  position: relative;
+  min-width: 0;
+}
+.photo-crop {
+  position: absolute;
+  inset: 17% 21%;
+  border: 1px solid #ffffffb0;
+  background-image:
+    linear-gradient(
+    90deg,
+    transparent 32.7%,
+    #ffffff60 33%,
+    transparent 33.3%,
+    transparent 65.7%,
+    #ffffff60 66%,
+    transparent 66.3%
+    ),
+    linear-gradient(
+    transparent 32.7%,
+    #ffffff60 33%,
+    transparent 33.3%,
+    transparent 65.7%,
+    #ffffff60 66%,
+    transparent 66.3%
+    );
+}
+.photo-adjustments {
+  background: #f4f4f6;
+  padding: 14px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #4e5966;
+  font-size: 9px;
+}
+.photo-slider {
+  height: 3px;
+  background: #c3c9d0;
+  border-radius: 3px;
+  position: relative;
+}
+.photo-slider:after {
+  content: "";
+  position: absolute;
+  left: 55%;
+  top: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6f7f94;
+}
+.app-surface-browser {
+  flex-direction: column;
+  background: var(--bg);
+}
+.browser-toolbar {
+  display: flex;
+  gap: 14px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+.browser-toolbar .browser-address {
+  padding: 3px 14px;
+  border-radius: 5px;
+  background: var(--interaction-track);
+  flex: 1;
+  text-align: center;
+  font-size: 10px;
+}
+.browser-page {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.browser-hero {
+  height: 75%;
+  min-height: 55px;
+  display: grid;
+  grid-template-columns: 55% 1fr;
+  background: var(--product-canvas);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.browser-article {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  padding: 10px 14px;
+}
+.browser-article strong {
+  font-size: clamp(10px, 1.5vw, 18px);
+  line-height: 1.4;
+  font-weight: 600;
+}
+.browser-article .browser-kicker {
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.browser-tiles {
+  display: flex;
+  gap: 9px;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+}
+.browser-tiles span {
+  border-top: 2px solid var(--border);
+  flex: 1;
+  padding-top: 5px;
+}
+.app-surface-messenger {
+  background: var(--product-canvas);
+}
+.message-sidebar {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  align-items: center;
+  padding: 15px 0;
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+}
+.message-avatar {
+  width: 23px;
+  height: 23px;
+  border-radius: 8px;
+  background: #a7b8c9;
+}
+.message-avatar:nth-child(2) {
+  background: #cab5a7;
+}
+.message-avatar:nth-child(3) {
+  background: #b7c8b5;
+}
+.message-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px;
+}
+.message-bubble {
+  padding: 7px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px 9px 9px 1px;
+  align-self: flex-start;
+  font-size: 10px;
+}
+.message-bubble.mine {
+  align-self: flex-end;
+  border-radius: 9px 9px 1px 9px;
+  background: var(--interaction-tint);
+}
+.message-input {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 7px;
+  margin-top: auto;
+  padding: 5px 9px;
+  font-size: 9px;
+  color: var(--muted);
+}
+.app-surface-docs {
+  flex-direction: column;
+  align-items: center;
+  background: var(--product-canvas);
+}
+.document-toolbar {
+  font-size: 9px;
+  width: 100%;
+  padding: 6px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+.document-paper {
+  width: 67%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg);
+  margin: 12px 0 0;
+  padding: 14px 20px;
+  box-shadow: 0 2px 10px #00000006;
+}
+.document-paper > strong {
+  font-size: 15px;
+  display: block;
+  margin-bottom: 4px;
+}
+.document-paper .document-subtitle {
+  font-size: 8px;
+  color: var(--muted);
+}
+.document-rule {
+  height: 2px;
+  width: 30%;
+  background: var(--accent);
+  margin: 8px 0;
+}
+.document-paragraph {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 6px 0;
+}
+.document-paragraph.short {
+  width: 75%;
+}
+.document-chart {
+  display: flex;
+  gap: 7px;
+  align-items: end;
+  height: 35px;
+  margin-top: 9px;
+}
+.chart-bar {
+  width: 28%;
+  height: 60%;
+  background: #8ea7b1;
+}
+.chart-bar:nth-child(2) {
+  height: 95%;
+  background: #abc2ba;
+}
+.chart-bar:nth-child(3) {
+  height: 75%;
+  background: #c1cbb4;
+}
+.app-surface-music {
+  align-items: center;
+  justify-content: center;
+  gap: 8%;
+  padding: 20px !important;
+  background: linear-gradient(120deg, #d4ccdf, #eee7dc) !important;
+  color: #3f354b !important;
+}
+.music-cover {
+  height: 85%;
+  aspect-ratio: 1;
+  background: #686281;
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  box-shadow: 0 8px 18px #47364d20;
+  flex-shrink: 0;
+}
+.music-orbit {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  border: 1px solid #d6bfd6;
+  border-radius: 50%;
+  inset: 15% -35%;
+}
+.music-orbit.second {
+  inset: -45% 10%;
+  border-width: 25px;
+  border-color: #bca7c06b;
+}
+.music-cover .music-cover-title {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  letter-spacing: 0.15em;
+  color: white;
+  font-size: 11px;
+}
+.music-player {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 40%;
+}
+.music-player .music-track {
+  font-size: 16px;
+  font-weight: 600;
+}
+.music-player .music-artist {
+  font-size: 9px;
+  color: #665c70;
+}
+.music-progress {
+  height: 3px;
+  background: #9d90a8;
+  position: relative;
+  margin-top: 7px;
+}
+.music-progress:after {
+  content: "";
+  position: absolute;
+  width: 35%;
+  inset: 0 auto 0 0;
+  background: #574b68;
+}
+.music-player .music-controls {
+  font-size: 19px;
+  word-spacing: 10px;
+  text-align: center;
+}
+.app-surface-vm {
+  flex-direction: column;
+  background: linear-gradient(135deg, #2d607d, #58678f) !important;
+  color: #d6e4f4 !important;
+}
+.vm-desktop {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.vm-grid {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 18px);
+  gap: 10px;
+}
+.vm-tile {
+  width: 18px;
+  height: 18px;
+  background: #b7d4e4a0;
+  border-radius: 4px;
+}
+.vm-console {
+  width: 68%;
+  height: 85%;
+  min-height: 65px;
+  border: 1px solid #d8e3f755;
+  box-shadow: 0 5px 14px #122e4d40;
+  background: #182636f5;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font:
+    10px/1.5 ui-monospace,
+    monospace;
+  padding: 0 10px 9px;
+}
+.vm-title {
+  font: 9px/1.5 system-ui;
+  padding: 5px 0;
+  border-bottom: 1px solid #7895ad55;
+}
+.vm-console .vm-prompt {
+  font-size: 9px;
+  color: #b8d4b1;
+}
+.vm-dock {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  padding: 6px;
+  background: #233b5c55;
+}
+.vm-dock-icon {
+  width: 15px;
+  height: 15px;
+  background: #d8e6ee99;
+  border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+  .code-sidebar {
+    padding: 8px;
+    font-size: 9px;
+    gap: 6px;
+  }
+  .code-tab {
+    padding: 5px 8px;
+    margin-bottom: 4px;
+  }
+  .code-line {
+    padding: 0 8px;
+    min-height: 13px;
+    line-height: 1.5;
+    font-size: 9px;
+  }
+  .code-terminal {
+    padding-top: 5px;
+    font-size: 8px;
+  }
+  .code-line .code-number {
+    min-width: 12px;
+    margin-right: 5px;
+  }
+  .app-surface-music {
+    padding: 10px !important;
+  }
+  .music-cover .music-cover-title {
+    font-size: 8px;
+    left: 8px;
+    bottom: 8px;
+  }
+  .music-player .music-track {
+    font-size: 12px;
+  }
+  .music-player .music-controls {
+    font-size: 15px;
+  }
+  .photo-adjustments {
+    padding: 9px 6px;
+    gap: 8px;
+  }
+  .browser-article {
+    padding: 8px;
+    gap: 4px;
+  }
+  .browser-page {
+    padding: 8px 10px;
+  }
+  .message-thread {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .message-bubble {
+    font-size: 9px;
+    padding: 4px 7px;
+  }
+  .document-paper {
+    padding: 9px 12px;
+    margin-top: 7px;
+  }
+  .document-paper > strong {
+    font-size: 12px;
+  }
+  .document-chart {
+    height: 22px;
+    margin-top: 5px;
+  }
+  .vm-console {
+    gap: 5px;
+  }
+}
+
+.work-card .app-surface-browser,
+.work-card .app-surface-docs,
+.work-card .app-surface-vm {
+  flex-direction: column;
+}
+.work-card .code-line .code-number {
+  color: #8e9bb1;
+}
+.work-card .code-line .code-keyword {
+  color: #d1adf1;
+}
+.work-card .code-line .code-value {
+  color: #b1dfd6;
+}
+.work-card .code-tab .code-dot {
+  color: #e8cb78;
+  margin-right: 9px;
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .work-card .memory-app .memory-app-name {
+    font-size: 11px;
+  }
+}
+
+.work-card .storage-window-desktop.workspace-desktop {
+  flex: 1;
+  min-height: 130px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.storage-capacity-label strong {
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .work-card .storage-window-desktop.workspace-desktop {
+    flex: none;
+    min-height: 0;
+    height: 190px;
+  }
+  .storage-capacity-label strong {
+    font-size: 14px;
+  }
+}
+
+.experience-cpu [data-ready="false"] .svc-enough-opt {
+  background: var(--product-canvas);
+  color: var(--muted);
+  cursor: default;
+}
+.work-card .memory-verdict,
+.work-card .storage-verdict {
+  font-size: 16px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+/* A direct entry point plus full-size, explicitly labelled GB fields. */
+.work-card .memory-demand-shortcut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--product-line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.work-card .memory-advanced {
+  margin-top: 16px;
+}
+.work-card .memory-demands .memory-demand-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+.work-card .memory-demands .memory-demand-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .work-card .memory-verdict,
+  .work-card .storage-verdict {
+    font-size: 14px;
+    white-space: normal;
+  }
+  .memory-workbench .memory-live .workspace-desktop {
+    height: 170px;
+    min-height: 0;
+  }
+}
+
+.memory-demand-shortcut[aria-expanded="true"] {
+  border-color: var(--accent);
+}
+/* Quiet option cards: identity on the left, outcome on the right when space allows. */
+.work-card .memory-capacity-option,
+.work-card-footer .storage-capacity-choice .svc-enough-opt {
+  position: relative;
+  container: capacity-choice / inline-size;
+  display: flex;
+  align-items: center;
+  min-height: 80px;
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: none;
+}
+
+@media (max-width: 900px) {
+  .work-card .memory-capacity-option,
+  .work-card-footer .storage-capacity-choice .svc-enough-opt {
+    min-height: 80px;
+    padding: 12px 10px;
+  }
+}
+
+.gpu-workbench .gpu-choice-row .svc-enough-opt {
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  padding: 10px 16px;
+}
+
+@media (max-width: 900px) {
+  .gpu-workbench .gpu-choice-row .svc-enough-opt {
+    min-height: 40px;
+    font-size: 12px;
+  }
+}
+
+.purchase-dialog-head h2 {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0;
+  font-weight: 600;
+}
+.purchase-dialog-head p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.purchase-dialog-body h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+.purchase-dialog-body p {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 8px 0;
+}
+.purchase-dialog-actions p {
+  margin-right: auto;
+}
+
+@media (max-width: 600px) {
+  .purchase-dialog-head h2 {
+    font-size: 21px;
+  }
+  .purchase-dialog-head p {
+    font-size: 13px;
+  }
+}
+
+.pilot-metrics strong {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.service-experience .work-card .workspace-desktop {
+  height: var(--workbench-scene-height);
+  min-height: 208px;
+  flex: none;
+}
+.service-experience .work-card .workspace-window {
+  box-shadow: 0 8px 24px #0000000c;
+  border-color: var(--border);
+  border-radius: 14px;
+}
+.service-experience .tool-content > .memory-workbench {
+  grid-template-rows: auto;
+}
+.service-experience .work-card .memory-card-meter .workspace-meter {
+  height: var(--workbench-meter-height);
+}
+.service-experience .work-card .memory-verdict {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 450;
+}
+.memory-balance {
+  color: var(--text);
+  font-weight: 650;
+}
+.memory-balance:empty {
+  display: none;
+}
+.service-experience .work-card .memory-card-meter .workspace-caption {
+  margin-top: 8px;
+  font-size: 12px;
+}
+.service-experience .work-card .memory-apps {
+  gap: 8px;
+}
+.service-experience .work-card .memory-app {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  min-height: 72px;
+  gap: var(--ui-space-1);
+}
+.service-experience .work-card .memory-app[aria-pressed="true"] {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.service-experience .work-card .memory-app .memory-app-name {
+  font-size: 14px;
+  line-height: 20px;
+}
+.service-experience .work-card .memory-app .memory-app-detail {
+  font-size: 12px;
+  line-height: 16px;
+}
+.service-experience .work-card .memory-section-title h2 {
+  font-size: 20px;
+  line-height: 28px;
+}
+.service-experience .work-card .memory-demand-shortcut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 8px 12px;
+  border-color: var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  min-height: var(--workbench-settings-height);
+}
+.memory-settings-shortcut-copy {
+  display: grid;
+  gap: 4px;
+}
+.memory-settings-shortcut-copy strong {
+  font-size: 14px;
+  line-height: 20px;
+}
+.memory-settings-shortcut-arrow {
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+@media (hover: hover) {
+  .service-experience .work-card .memory-demand-shortcut:hover {
+    border-color: var(--selection-border);
+  }
+}
+
+.service-experience .work-card .memory-demand-shortcut[aria-expanded="true"] {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.service-experience .work-card :is(.memory-capacity-option, .svc-enough-opt) {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+}
+.service-experience .work-card .memory-capacity-title {
+  font-size: 20px;
+  line-height: 28px;
+}
+.memory-capacity-card .memory-bars:has(> :nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.service-experience .memory-capacity-card .memory-capacity-option {
+  min-height: var(--workbench-choice-min-height);
+  padding: var(--ui-space-2);
+  margin: 0;
+}
+.service-experience .memory-capacity-card .memory-capacity-option .cap-label {
+  font-size: 16px !important;
+}
+.service-experience .memory-capacity-card .memory-capacity-option .cap-status {
+  font-size: 12px !important;
+  white-space: normal;
+  word-break: keep-all;
+}
+.service-experience .work-card .memory-card-actions > a {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 20px;
+  text-underline-offset: 3px;
+  min-height: 40px;
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .service-experience .work-card > .memory-input {
+    gap: var(--ui-space-3);
+  }
+  .service-experience .work-card > .memory-input .memory-app {
+    min-height: 56px;
+    padding: var(--ui-space-1) var(--ui-space-2);
+  }
+  .service-experience .work-card .memory-card-actions > a {
+    min-height: 32px;
+  }
+  .service-experience .work-card .workspace-desktop {
+    min-height: var(--workbench-scene-height);
+  }
+  .service-experience .memory-workbench > :is(.memory-live, .memory-input) {
+    height: 492px;
+  }
+}
+
+@media (max-width: 900px) {
+  .service-experience .work-card .workspace-desktop {
+    min-height: var(--workbench-scene-height);
+  }
+  .service-experience .work-card .memory-verdict {
+    flex-direction: column;
+    gap: 0;
+  }
+  .service-experience .work-card > .memory-live {
+    width: 100%;
+  }
+  .service-experience .work-card .memory-app {
+    min-height: 56px;
+    padding: var(--ui-space-2);
+  }
+  :is(.service-experience .memory-live) .browser-hero {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 40px;
+  }
+  :is(.service-experience .memory-live) .browser-tiles {
+    flex: none;
+  }
+  :is(.service-experience .memory-live) .document-paper {
+    display: flex;
+    flex-direction: column;
+  }
+  :is(.service-experience .memory-live) .document-paper > * {
+    flex: none;
+  }
+  :is(.service-experience .memory-live) .document-paper .document-rule {
+    margin: 8px 0;
+  }
+  :is(.service-experience .memory-live) .document-paper .document-paragraph {
+    margin: 0 0 6px;
+  }
+  :is(.service-experience .memory-live) :is(.code-tab, .code-terminal, .video-project, .video-file) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  :is(.service-experience .memory-live) .document-paper .document-chart {
+    flex: 0 1 22px;
+    min-height: 0;
+    margin-top: 0;
+  }
+}
+
+.memory-preset-group {
+  margin-bottom: 16px;
+}
+.memory-preset-group > h3,
+.memory-settings-dialog .memory-file-section > h3,
+.memory-settings-usage-heading > h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.memory-preset-group > .memory-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 100%;
+  margin: 0;
+  background: transparent;
+}
+.memory-preset-group .memory-presets button {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: normal;
+}
+.memory-preset-preview {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.memory-preset-group .memory-presets button[aria-pressed="true"] {
+  border-color: var(--selection-border);
+  color: var(--accent);
+  box-shadow: var(--selection-inset);
+}
+/* Settings open in a dialog, so the scene card only matches the fixed choice column; the scene takes the extra height. */
+:is(.svc-studio, .home-experience)[data-exp="memory"] .memory-workbench > .memory-live {
+  align-self: stretch;
+}
+:is(.svc-studio, .home-experience)[data-exp="memory"] .memory-workbench > .memory-live > .workspace-desktop {
+  flex: 1 0 auto;
+}
+.memory-settings-footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+}
+.memory-settings-dialog .btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 24px;
+}
+.memory-settings-dialog .memory-advanced {
+  margin: 0 0 16px;
+}
+.memory-settings-dialog .memory-file-section {
+  margin: 0 0 16px;
+}
+.memory-settings-dialog .memory-files {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 0;
+  border-top: 0;
+}
+.memory-settings-dialog .memory-file {
+  min-height: 48px;
+  padding-block: 4px;
+  line-height: 20px;
+}
+.memory-settings-dialog .memory-step {
+  width: 44px;
+  min-height: 44px;
+}
+.memory-settings-dialog .memory-file-section > p {
+  margin-top: 8px;
+  line-height: 20px;
+}
+.memory-settings-usage-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.memory-settings-usage-heading > h3 {
+  margin: 0;
+}
+.memory-settings-usage-heading > strong {
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.memory-settings-dialog [hidden] {
+  display: none !important;
+}
+.memory-settings-dialog .memory-advanced > p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+.memory-settings-dialog .memory-demands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+}
+.memory-settings-dialog .memory-demand-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  margin: 0;
+  padding: 4px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.memory-demand-subtotal {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.memory-settings-dialog .memory-demand-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.memory-settings-dialog .memory-demand-value input {
+  width: 72px;
+  height: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.memory-settings-dialog .memory-demand-value input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.memory-settings-dialog [data-action="reset-demands"] {
+  padding-left: 0;
+}
+.memory-settings-body > details {
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.memory-settings-body > details > summary,
+.memory-other-demands > summary {
+  min-height: 44px;
+  padding: 12px 0;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .memory-preset-group > .memory-presets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .memory-settings-dialog .memory-files {
+    gap: 0 12px;
+  }
+  .memory-settings-dialog .memory-file {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .memory-settings-dialog .memory-demands {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+.service-experience .work-card :is(.memory-app, .memory-capacity-option):is(:focus-visible, :has(input:focus-visible)),
+.memory-settings-dialog .memory-presets button:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+  outline: 2px dashed var(--focus);
+  outline-offset: -2px;
+}
+.service-experience .work-card :is(.memory-app[aria-pressed="true"]:focus-visible, .memory-capacity-option:has(input:checked:focus-visible)),
+.memory-settings-dialog .memory-presets button[aria-pressed="true"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.service-experience .work-card :is(.memory-app-name, .ctl-label) {
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+.service-experience .work-card .memory-card-meter .workspace-caption,
+.records-page .personal-capacity-goals p {
+  color: var(--muted);
+  font: var(--ui-caption) var(--ui-font);
+}
+.service-experience .work-card .memory-card-meter .workspace-caption {
+  line-height: var(--workbench-meter-caption-height);
+}
+.service-experience .work-card .memory-card-actions {
+  gap: var(--ui-space-2) var(--ui-space-4);
+}
+.service-experience .work-card :is(.svc-enough-opt, .svc-check),
+.svc-compare .svc-enough-opt {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--surface-control-radius);
+  background: var(--surface);
+  color: var(--text);
+}
+/* Simulation layer for the memory experience: what the user should feel, on top of service-surfaces.css. */
+/* Pressure: the meter and the three-step strip share one colour per level (virtual thresholds). */
+.service-experience .work-card .memory-live[data-pressure="fine"] .workspace-meter > span {
+  background: var(--accent);
+}
+.service-experience .work-card .memory-live[data-pressure="tight"] .workspace-meter > span {
+  background: var(--amber);
+}
+.service-experience .work-card .memory-live[data-pressure="short"] .workspace-meter > span {
+  background: var(--red);
+}
+.service-experience .work-card .memory-verdict[data-pressure="tight"] .memory-balance {
+  color: var(--amber);
+}
+.service-experience .work-card .memory-pressure-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-2) var(--ui-space-4);
+  margin-top: var(--ui-space-2);
+}
+.service-experience .work-card .memory-pressure-row > .workspace-caption {
+  flex: 1 1 240px;
+  min-width: 0;
+  margin: 0;
+}
+.service-experience .work-card .memory-pressure {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  flex: 0 0 auto;
+}
+.service-experience .work-card .memory-pressure-title {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.service-experience .work-card .memory-pressure-steps {
+  display: flex;
+  gap: var(--ui-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service-experience .work-card .memory-pressure-steps li {
+  min-width: 48px;
+  padding: 2px var(--ui-space-2);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 12%, transparent);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+}
+.service-experience .work-card .memory-pressure-steps li[aria-current="true"] {
+  color: #fff;
+  font-weight: 650;
+}
+.service-experience .work-card .memory-pressure-steps li[data-level="fine"][aria-current="true"] {
+  background: var(--accent);
+}
+.service-experience .work-card .memory-pressure-steps li[data-level="tight"][aria-current="true"] {
+  background: var(--amber);
+}
+.service-experience .work-card .memory-pressure-steps li[data-level="short"][aria-current="true"] {
+  background: var(--red);
+}
+:root[data-theme="dark"] .service-experience .work-card .memory-pressure-steps li[aria-current="true"] {
+  color: #1d1d1f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .service-experience .work-card .memory-pressure-steps li[aria-current="true"] {
+    color: #1d1d1f;
+  }
+}
+
+/* Capacity cards: a tight fit reads amber, a shortfall red (red comes from the existing over state). */
+.service-experience .work-card .memory-capacity-option[data-pressure="tight"] .cap-status {
+  color: var(--amber);
+}
+/* The virtual pause: the window body goes blank and reloads while the bar stays usable. */
+.service-experience .work-card .memory-reload {
+  position: absolute;
+  inset: var(--memory-reload-top, 40px) 0 0;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-space-2);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  pointer-events: none;
+}
+.service-experience .work-card .memory-reload small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 16px;
+}
+.service-experience .work-card .workspace-window[data-loading] > .memory-reload {
+  display: flex;
+}
+.service-experience .work-card .memory-reload-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid color-mix(in srgb, var(--muted) 25%, transparent);
+  border-top-color: var(--muted);
+  border-radius: 50%;
+  animation: memory-reload-spin 0.8s linear infinite;
+}
+.service-experience .work-card .workspace-window[data-pressure="short"] .memory-reload-spinner {
+  border-top-color: var(--red);
+}
+.service-experience .work-card .workspace-window[data-pressure="tight"] .memory-reload-spinner {
+  border-top-color: var(--amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-experience .work-card .memory-reload-spinner {
+    animation: none;
+  }
+}
+
+@media (min-width: 901px) {
+  /* Card height: the memory card matches the CPU, GPU and storage cards (544px on tall desktops).
+     The follow-up links move below the card, and the app tiles share the remaining height. */
+  .service-experience .tool-content > .memory-workbench {
+    grid-template-rows: auto auto;
+    row-gap: var(--ui-space-3);
+  }
+  .service-experience .memory-workbench > .memory-card-actions {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+  .service-experience .memory-workbench > .memory-input > .memory-program-details {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .service-experience .memory-workbench > .memory-input .memory-apps {
+    flex: 1 1 auto;
+    grid-auto-rows: minmax(56px, 1fr);
+  }
+  .service-experience .work-card.memory-workbench .memory-app {
+    min-height: 56px;
+    padding: var(--ui-space-2) var(--ui-space-3);
+  }
+  .service-experience .memory-workbench > .memory-card-actions > a {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 901px) and (min-height: 761px) {
+  .service-experience .memory-workbench > :is(.memory-live, .memory-input) {
+    height: 544px;
+  }
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  /* 492px column: head 32 + settings 56 + apps 184 + capacity 184, with 12px gaps.
+     Three 56px tile rows fill the app area exactly, so the grid never spills into the capacity card. */
+  .service-experience .memory-workbench > .memory-input .memory-apps {
+    grid-auto-rows: 56px;
+  }
+  .service-experience .work-card.memory-workbench .memory-app {
+    min-height: 56px;
+    padding-block: 6px;
+  }
+  .service-experience .memory-workbench > .memory-input > .memory-demand-shortcut {
+    flex: 0 0 auto;
+    height: 56px;
+    min-height: 56px;
+    padding-block: 0;
+  }
+  .service-experience .memory-workbench .memory-capacity-title {
+    margin-bottom: var(--ui-space-1);
+  }
+  .service-experience .memory-workbench .memory-capacity-option {
+    height: 68px;
+    min-height: 68px;
+  }
+}
+
+/* Code window: below about 312px the 24% file list is too narrow for "workspace.js" and the names break mid-word.
+   There the list steps aside and the editor takes the full width; the editor tab still names the open file. */
+:is(.service-experience .memory-live) .app-surface-code {
+  container-type: inline-size;
+}
+
+@container (max-width: 311px) {
+  :is(.service-experience .memory-live) .app-surface-code > .code-sidebar {
+    display: none;
+  }
+}
+
+/* Video window: below about 380px the 18% project list cannot hold "여행 영상", so it steps aside and the
+   preview and timeline take the full width; the window title still names the app. */
+:is(.service-experience .memory-live) .app-surface-video {
+  container-type: inline-size;
+}
+
+@container (max-width: 379px) {
+  :is(.service-experience .memory-live) .app-surface-video > .video-tools {
+    display: none;
+  }
+  :is(.service-experience .memory-live) .app-surface-video > :is(.video-viewer, .video-timeline) {
+    grid-column: 1 / -1;
+  }
+}
+
+@keyframes memory-reload-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

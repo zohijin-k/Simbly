@@ -2901,3 +2901,516 @@ body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-p
     opacity: 1;
   }
 }
+
+/* ===== 2026-12-10 CSS 정리: 화면에서 뺀 MacBook 구성·구성 기록에만 쓰이던 선택자 (원래 선택자 그대로) */
+.configuration-record {
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+}
+.configuration-record h3 {
+  font-size: 23px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+.configuration-record-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+}
+.configuration-record-heading p {
+  font-size: 21px;
+  font-weight: 500;
+  margin: 0;
+}
+.configuration-diff-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.configuration-diff-select input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.configuration-record p {
+  line-height: 1.8;
+}
+.configuration-record-purpose {
+  font-size: 17px;
+}
+.configuration-record .small {
+  font-size: 13px;
+}
+.configuration-record .btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 980px;
+  font-size: 15px;
+}
+.configuration-empty .btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 980px;
+  font-size: 15px;
+}
+.configuration-archive .btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 980px;
+  font-size: 15px;
+}
+.configuration-empty {
+  padding: 32px;
+  background: var(--product-canvas);
+  border-radius: 18px;
+}
+.configuration-empty p {
+  margin: 0 0 22px;
+  font-size: 18px;
+}
+.configuration-archive {
+  border-top: 1px solid var(--border);
+  padding: 22px 0;
+  margin-top: 28px;
+}
+.configuration-archive > summary {
+  min-height: 44px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.configuration-archived-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.configuration-record-diff {
+  margin: 24px 0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.configuration-record-diff:empty {
+  display: none;
+}
+.configuration-record-diff h3 {
+  font-size: 24px;
+}
+.configuration-record-diff dl > div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.configuration-record-diff dd {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .configuration-record-heading {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .configuration-record h3 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 640px) {
+  .configuration-record .actions {
+    gap: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .configuration-record-diff dl > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is( button, .btn, select, summary, .mac-choice, .memory-capacity-option, .svc-enough-opt ) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is(button, .btn, .mac-choice, .memory-capacity-option, .svc-enough-opt) {
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    color 140ms ease;
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is(button, .btn):not(:disabled) {
+  cursor: pointer;
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) button:disabled {
+  cursor: default;
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) .btn {
+  border-radius: 12px;
+  font-weight: 550;
+  min-height: 46px;
+  padding: 11px 18px;
+  line-height: 1.5;
+  box-shadow: none;
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) .btn.primary {
+  background: var(--primary-action);
+  border-color: var(--primary-action);
+  color: var(--on-primary-action);
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) .btn.text {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: none;
+  color: var(--muted);
+}
+@media (hover: hover) {
+  :where( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is(.btn, button):not(:disabled):hover {
+    border-color: var(--muted);
+  }
+}
+@media (hover: hover) {
+  :is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) .btn.primary:not(:disabled):hover {
+    border-color: var(--primary-action-hover);
+    box-shadow: inset 0 0 0 1px var(--primary-action-hover);
+  }
+}
+@media (hover: hover) {
+  :is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is(.mac-choice, .memory-capacity-option, .svc-enough-opt):hover {
+    border-color: var(--muted);
+  }
+}
+.mac-choice {
+  gap: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is(button, .btn, .mac-choice, .memory-capacity-option, .svc-enough-opt) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-6: 24px;
+  --ui-space-8: 32px;
+  --ui-space-12: 48px;
+  --hangul-tracking: 0.03em;
+  --ui-gutter: var(--ui-space-12);
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+  --ui-heading: 650 44px / 52px;
+  --ui-section: 600 24px / 32px;
+  --ui-label: 600 16px / 24px;
+  --ui-body: 400 16px / 24px;
+  --ui-caption: 400 13px / 20px;
+  --ui-number: 600 32px / 40px;
+  --surface-radius: var(--ui-space-6);
+  --surface-control-radius: var(--ui-space-3);
+  --bg: #fff;
+  --surface: #fff;
+  --soft: #f5f5f7;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --border: #e5e5e7;
+  --work-ink: #343438;
+}
+:root[data-theme="dark"] body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  --bg: #171719;
+  --surface: #1d1d1f;
+  --soft: #232326;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --border: #38383c;
+  --work-ink: #e2e2e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+    --bg: #171719;
+    --surface: #1d1d1f;
+    --soft: #232326;
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --border: #38383c;
+    --work-ink: #e2e2e7;
+  }
+}
+:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page) {
+  --product-canvas: var(--soft);
+  --product-line: var(--border);
+  letter-spacing: normal;
+}
+body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) :is(.top-inner, .foot) {
+  margin-inline: auto;
+  padding-inline: var(--ui-gutter);
+}
+body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) .top-inner {
+  min-height: 56px;
+  padding-block: var(--ui-space-2);
+}
+body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  padding: var(--ui-space-6) var(--ui-gutter) var(--ui-space-12);
+  overflow: visible;
+}
+.page:is(.service-home, .svc-studio, .svc-compare, .mac-config.mac-purchase, .records-page, .decision-page) {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+:is(.service-home, .svc-compare, .decision-page, .records-page) .btn.primary {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.records-page .configuration-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+}
+.records-page .configuration-record {
+  margin: 0;
+  padding: var(--ui-space-6);
+  background: var(--soft);
+  border: 0;
+  border-radius: var(--surface-radius);
+}
+.records-page .configuration-empty {
+  margin: 0;
+  padding: var(--ui-space-6);
+  background: var(--soft);
+  border: 0;
+  border-radius: var(--surface-radius);
+}
+.records-page .configuration-record h3 {
+  font-size: 20px;
+  line-height: 28px;
+}
+.records-page .configuration-record .actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.records-page .configuration-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.records-page .configuration-empty p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+.records-page .configuration-archive {
+  padding: 16px 0 0;
+}
+.records-page .configuration-archive > summary {
+  min-height: 40px;
+  font-size: 14px;
+  line-height: 24px;
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  body:has(> main > :is(.svc-studio, .service-home, .svc-compare, .records-page, .mac-purchase, .decision-page)) {
+    --ui-heading: 650 36px / 44px;
+    --ui-gutter: var(--ui-space-8);
+  }
+}
+@media (max-width: 900px) {
+  body:has(> main > :is(.svc-studio, .service-home, .svc-compare, .records-page, .mac-purchase, .decision-page)) {
+    --ui-heading: 650 32px / 40px;
+    --ui-section: 600 20px / 28px;
+    --ui-body: 400 14px / 20px;
+    --ui-gutter: var(--ui-space-4);
+  }
+}
+@media (max-width: 900px) {
+  .records-page .configuration-records {
+    grid-template-columns: 1fr;
+    gap: var(--ui-space-6);
+  }
+}
+@media (max-width: 900px) {
+  .records-page .configuration-empty {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 600px) {
+  .records-page .configuration-record-heading {
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .records-page .configuration-empty {
+    padding: 16px;
+  }
+}
+@media (max-width: 640px) {
+  body main:has(> :is(.svc-studio, .service-home, .svc-compare, .records-page, .mac-purchase, .decision-page)) {
+    padding-block: var(--ui-space-3) var(--ui-space-8);
+  }
+}
+:is(.service-experience, .mac-purchase, .records-page) :is(.btn, summary) {
+  word-break: keep-all;
+}
+:is(.service-experience, .mac-purchase, .records-page) :is(.btn.text:not(.danger), a:not(.btn, .studio-experiences a)) {
+  color: var(--accent);
+}
+:is(.service-experience, .mac-purchase, .records-page) .btn:not(.text) {
+  border-radius: var(--surface-control-radius);
+}
+:is(.service-experience, .mac-purchase, .records-page) .btn.primary {
+  border-radius: 999px;
+}
+.records-page .configuration-diff-select {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--surface-control-radius);
+  background: var(--surface);
+  color: var(--text);
+}
+.records-page .configuration-diff-select {
+  padding-inline: var(--ui-space-3);
+  cursor: pointer;
+}
+.records-page .configuration-diff-select > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+}
+.records-page .configuration-diff-select:has(input:checked) {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+  color: var(--text);
+}
+.records-page .configuration-diff-select:has(input:focus-visible) {
+  border-color: transparent;
+  box-shadow: none;
+  outline: 2px dashed var(--focus);
+  outline-offset: -2px;
+}
+.records-page .configuration-diff-select:has(input:checked:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  body main:has(> :is(.svc-studio, .service-home, .svc-compare, .mac-purchase)) {
+    padding-top: var(--ui-space-3);
+  }
+}
+@media (390px <= width <= 640px) {
+  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) .top-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--ui-space-3);
+  }
+}
+@media (hover: hover) {
+  :is( .memory-app:not([aria-pressed="true"]), .memory-capacity-option:not(.on), .memory-demand-shortcut:not([aria-expanded="true"]), .memory-settings-dialog .memory-presets button:not([aria-pressed="true"]), .experience-storage .storage-config-pane .seg button:not(.on), .svc-enough-opt:not(:has(input:checked, input:disabled)), .svc-check:not(:has(input:checked, input:disabled)), .records-page .configuration-diff-select:not(:has(input:checked)), .work-profile-dialog .work-profile-app:not(:has(input:checked)), .mac-config .mac-choice:not(.is-selected), .mac-config select ):hover:not(:disabled, :focus-visible, :has(:focus-visible)) {
+    border-color: var(--hover-ring) !important;
+    box-shadow: inset 0 0 0 1px var(--hover-ring) !important;
+  }
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) {
+  margin: 0;
+  padding: 0;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary::-webkit-details-marker {
+  display: none;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 3px 0;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals)[open] > summary::after {
+  margin-bottom: -3px;
+  transform: rotate(-135deg);
+}
+.records-page :is(.configuration-archive, .research-goals) > summary::after {
+  margin-left: auto;
+}
+@media (hover: hover) {
+  .records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary:hover {
+    color: var(--accent);
+  }
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary::after {
+    transition: none;
+  }
+}
+.records-page .configuration-archive {
+  padding-top: var(--ui-space-2);
+  border-top: 1px solid var(--border);
+}
+.records-page .configuration-archive {
+  margin-top: var(--ui-space-6);
+}
+.records-page :is(.configuration-archive, .research-goals)[open] > summary {
+  margin-bottom: var(--ui-space-2);
+}
+.records-page .configuration-archived-row {
+  gap: var(--ui-space-4);
+  min-height: 56px;
+  padding: var(--ui-space-1) 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.records-page .configuration-archived-row:last-child {
+  border-bottom: 0;
+}
+.records-page .configuration-archived-row > .btn.text {
+  min-height: 44px;
+  padding: 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) :is(.top-inner, .foot) {
+  max-width: calc(1200px + 2 * var(--ui-gutter));
+}
+body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  max-width: calc(1200px + 2 * var(--ui-gutter));
+}

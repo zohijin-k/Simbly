@@ -1,5 +1,6 @@
 // The first page loads only the four experiences, 작업과 기준 and their data. Research screens, the evidence
-// registry and the usability pilot load when they are opened (see RESEARCH_VIEWS and loadResearch below).
+// registry, the research styles (css/research.css) and the usability pilot load when they are opened (see
+// RESEARCH_VIEWS, loadResearch and loadResearchStyles below).
 import {
   EXPERIENCE_ENGINE_VERSION,
   SIM_ENGINE_VERSION,
@@ -90,6 +91,24 @@ function researchLoader(ctx) {
       pending = null;
       throw e;
     }));
+}
+
+/** Styles only the research screens use: linked when one of them first opens, after the service stylesheets. */
+let researchStyles = null;
+function loadResearchStyles() {
+  return (researchStyles ??= new Promise((resolve, reject) => {
+    const link = Object.assign(document.createElement("link"), {
+      rel: "stylesheet",
+      href: "css/research.css?v=20261210",
+    });
+    link.onload = () => resolve();
+    link.onerror = () => {
+      link.remove();
+      researchStyles = null;
+      reject(new Error("연구 화면 스타일을 불러오지 못했습니다"));
+    };
+    document.head.append(link);
+  }));
 }
 
 /** The usability pilot bar follows an active session across pages; it loads only when one can be running. */
@@ -183,6 +202,7 @@ async function route(ctx) {
       const [mod] = await Promise.all([
         import(research[0]),
         ctx.loadResearch(),
+        loadResearchStyles(),
         path === "usability" ? ctx.loadPilot() : null,
       ]);
       researchView = mod[research[1]];

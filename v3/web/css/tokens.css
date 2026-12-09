@@ -1,0 +1,233 @@
+/* Design tokens: colours, type, radii and spacing variables for light and dark themes.
+   Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
+   can style the same element with the same property and specificity in its original order. */
+
+/* Demo 1 service layouts. Keep the experience visible; use framing only for controls. */
+/* The service shell and working tools. Keep marketing layouts out of the task. */
+/* Shared service surfaces: quiet type, neutral previews and direct controls. */
+/* Product experience system. Research routes retain their existing presentation. */
+/* Service interaction grammar: actions act, choices stay selected, results stay nearby. */
+/* Hover: a 2px tinted forest-green ring on unselected choices, lighter than the selected ring. Size never changes. */
+:root {
+  --bg: #fff;
+  --radius: 4px;
+  --hangul-tracking: 0.05em;
+  --work-panel: #f7f8fa;
+  --work-hover: #f4f6fa;
+  --product-canvas: #f5f5f7;
+  --product-line: #d2d2d7;
+  --product-fill: #737379;
+  --service-width: 1280px;
+  --service-gap: 64px;
+  --service-radius: 18px;
+  --service-title: 44px;
+  --interaction-tint: color-mix(in srgb, var(--accent) 6%, transparent);
+  --interaction-track: #f0f0f3;
+  --hover-ring: color-mix(in srgb, var(--selection-border) 55%, var(--bg));
+}
+:root[data-theme="dark"] {
+  --work-panel: #1b2029;
+  --work-hover: #202631;
+  --product-canvas: #1c1c1e;
+  --product-line: #454549;
+  --product-fill: #b1b1b8;
+  --interaction-tint: color-mix(in srgb, var(--accent) 10%, transparent);
+  --interaction-track: #24252b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --work-panel: #1b2029;
+    --work-hover: #202631;
+    --product-canvas: #1c1c1e;
+    --product-line: #454549;
+    --product-fill: #b1b1b8;
+    --hover-ring: color-mix(in srgb, var(--selection-border) 75%, var(--bg));
+  }
+}
+
+.memory-app[data-program="browser"] {
+  --app-color: #4167c8;
+}
+.memory-app[data-program="messenger"] {
+  --app-color: #38846d;
+}
+.memory-app[data-program="docs"] {
+  --app-color: #b47724;
+}
+.memory-app[data-program="music"] {
+  --app-color: #b55c7c;
+}
+.memory-app[data-program="photo"] {
+  --app-color: #8061b8;
+}
+.memory-app[data-program="code"] {
+  --app-color: #5c748c;
+}
+.memory-app[data-program="video"] {
+  --app-color: #aa5a4d;
+}
+.memory-app[data-program="game"] {
+  --app-color: #716bb4;
+}
+.memory-app[data-program="vm"] {
+  --app-color: #3e858d;
+}
+
+@media (max-width: 1100px) {
+  :root {
+    --service-gap: 36px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --service-gap: 28px;
+    --service-title: 38px;
+  }
+  body:has(> main > :is(.svc-studio, .service-home, .svc-compare, .records-page)) {
+    --ui-heading: 650 32px / 40px;
+    --ui-section: 600 20px / 28px;
+    --ui-body: 400 14px / 20px;
+    --ui-gutter: var(--ui-space-4);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --service-title: 32px;
+    --service-gap: 32px;
+  }
+}
+
+/* Shared surfaces, spacing and typography for the consumer service. */
+body:has(:is(.service-home, .svc-studio, .svc-compare, .records-page)) {
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-6: 24px;
+  --ui-space-8: 32px;
+  --ui-space-12: 48px;
+  --hangul-tracking: 0.03em;
+  --ui-gutter: var(--ui-space-12);
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+  --ui-heading: 650 44px / 52px;
+  --ui-section: 600 24px / 32px;
+  --ui-label: 600 16px / 24px;
+  --ui-body: 400 16px / 24px;
+  --ui-caption: 400 13px / 20px;
+  --ui-number: 600 32px / 40px;
+  --surface-radius: var(--ui-space-6);
+  --surface-control-radius: var(--ui-space-3);
+  --bg: #fff;
+  --surface: #fff;
+  --soft: #f5f5f7;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --border: #e5e5e7;
+  --work-ink: #343438;
+}
+:root[data-theme="dark"] body:has(:is(.service-home, .svc-studio, .svc-compare, .records-page)) {
+  --bg: #171719;
+  --surface: #1d1d1f;
+  --soft: #232326;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --border: #38383c;
+  --work-ink: #e2e2e7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body:has(:is(.service-home, .svc-studio, .svc-compare, .records-page)) {
+    --bg: #171719;
+    --surface: #1d1d1f;
+    --soft: #232326;
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --border: #38383c;
+    --work-ink: #e2e2e7;
+  }
+}
+
+.service-experience .tool-content > .work-card {
+  --workbench-scene-height: clamp(208px, calc(100dvh - 504px), 360px);
+  --workbench-visual-gap: var(--ui-space-4);
+  --workbench-summary-height: 40px;
+  --workbench-meter-height: 7px;
+  --workbench-meter-caption-height: 20px;
+  --workbench-visual-content-height: calc(
+    var(--workbench-scene-height) + var(--workbench-summary-height) +
+    var(--workbench-meter-height) + var(--ui-space-2) +
+    var(--workbench-meter-caption-height) + 2 * var(--workbench-visual-gap)
+    );
+  --workbench-settings-height: 56px;
+  --workbench-choice-min-height: 64px;
+  flex: none;
+  height: auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-rows: auto auto auto;
+  gap: var(--ui-space-4) var(--ui-space-8);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  isolation: auto;
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  body:has(> main > :is(.svc-studio, .service-home, .svc-compare, .records-page)) {
+    --ui-heading: 650 36px / 44px;
+    --ui-gutter: var(--ui-space-8);
+  }
+  .service-experience .tool-content > .work-card {
+    --workbench-scene-height: 192px;
+  }
+  /* Short desktop screens (e.g. 1280×720): the CPU card matches the memory and storage cards (492px); the photo grid takes the extra height. */
+  .service-experience .tool-content > .work-card.experience-cpu {
+    --workbench-scene-height: 352px;
+  }
+  /* Short desktop screens (e.g. 1280×720): the GPU card matches the memory and storage cards (492px); the game scenes take the extra height. */
+  .service-experience .tool-content > .work-card.gpu-workbench {
+    --workbench-scene-height: 352px;
+  }
+}
+
+@media (max-width: 900px) {
+  .service-experience .tool-content > .work-card {
+    --workbench-scene-height: 240px;
+    --workbench-summary-height: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 640px) {
+  .service-experience .tool-content > .work-card {
+    --workbench-scene-height: clamp(148px, calc(100svh - 668px), 208px);
+    --workbench-visual-gap: var(--ui-space-3);
+  }
+  /* Mobile scene (also the MacBook page simulation): app windows need about 180–200px, so the scene is 240px instead of the 176px squeezed from the viewport.
+     With many windows stacked, the front window drops to 72% of the scene; the browser hero and document chart
+     then shrink to fit instead of being cut off at the window edge. */
+  .service-experience .tool-content > .work-card.memory-workbench {
+    --workbench-scene-height: 240px;
+  }
+}
+
+:root[data-theme="dark"] {
+  --hover-ring: color-mix(in srgb, var(--selection-border) 75%, var(--bg));
+}
+
+@media (min-width: 901px) and (min-height: 761px) {
+  /* Tall desktop screens: the CPU card keeps the shared 544px height at every window height (the scene stays at its full size). */
+  .service-experience .tool-content > .work-card.experience-cpu {
+    --workbench-scene-height: 360px;
+  }
+  .service-experience .tool-content > .work-card.gpu-workbench {
+    --workbench-scene-height: 380px;
+  }
+}
