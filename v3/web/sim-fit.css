@@ -142,3 +142,47 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
     padding-top: 16px;
   }
 }
+/* Mobile follows the same lines (2026-12-09): the experience tabs 8px under the header on home and every
+   experience, with "내 작업 선택" on the tab row as on home; title-only pages 16px under the header. */
+@media (max-width: 900px) {
+  body main:has(> :is(.service-home, .svc-studio)) {
+    padding-top: 8px;
+  }
+  body main:has(> :is(.svc-compare, .records-page)) {
+    padding-top: 16px;
+  }
+  .page.svc-studio {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .page.svc-studio > * {
+    grid-column: 1 / -1;
+  }
+  .page.svc-studio > .studio-experiences {
+    grid-row: 1;
+  }
+  .page.svc-studio > .journey-studio-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+/* Comparison tables start their title on the same line as the records page. */
+.svc-compare > .studio-head {
+  padding-top: 0;
+}
+/* Too narrow for both on one row (under 370px): the tabs keep the full row and "내 작업 선택" starts the
+   next line, under the divider, on home and every experience alike. */
+@media (max-width: 369px) {
+  .page.svc-studio > .journey-studio-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+  .service-home > .home-experience-toolbar {
+    border-bottom: 0;
+    row-gap: 12px;
+  }
+  .service-home > .home-experience-toolbar > .studio-experiences {
+    flex: 1 0 100%;
+    border-bottom: 1px solid var(--border);
+  }
+}
