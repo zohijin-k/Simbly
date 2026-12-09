@@ -1,0 +1,132 @@
+{
+  "air13-m3": {
+    "id": "air13-m3",
+    "url": "https://support.apple.com/en-us/118551",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mba_13_m3_2024_hero.png",
+      "alt": "mba_13_m3_2024_hero",
+      "local": "assets/macbook-catalog/air13-m3.png"
+    },
+    "ok": true
+  },
+  "air15-m3": {
+    "id": "air15-m3",
+    "url": "https://support.apple.com/en-us/118552",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mba_15_m3_2024_hero.png",
+      "alt": "mba_15_m3_2024_hero",
+      "local": "assets/macbook-catalog/air15-m3.png"
+    },
+    "ok": true
+  },
+  "air13-m4": {
+    "id": "air13-m4",
+    "url": "https://support.apple.com/en-us/122209",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/122209-122210-macbook-air-en-portimage-1.png",
+      "alt": "122209-122210-macbook-air-en-portimage-1",
+      "local": "assets/macbook-catalog/air13-m4.png"
+    },
+    "ok": true
+  },
+  "air15-m4": {
+    "id": "air15-m4",
+    "url": "https://support.apple.com/en-us/122210",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/122209-122210-macbook-air-en-portimage-1.png",
+      "alt": "122209-122210-macbook-air-en-portimage-1",
+      "local": "assets/macbook-catalog/air15-m4.png"
+    },
+    "ok": true
+  },
+  "air13-m5": {
+    "id": "air13-m5",
+    "url": "https://support.apple.com/en-us/126320",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-air-13-inch-m5.png",
+      "alt": "macbook-air-13-inch-m5",
+      "local": "assets/macbook-catalog/air13-m5.png"
+    },
+    "ok": true
+  },
+  "air15-m5": {
+    "id": "air15-m5",
+    "url": "https://support.apple.com/en-us/126321",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-air-15-inch-m5.png",
+      "alt": "macbook-air-15-inch-m5",
+      "local": "assets/macbook-catalog/air15-m5.png"
+    },
+    "ok": true
+  },
+  "pro14-m4": {
+    "id": "pro14-m4",
+    "url": "https://support.apple.com/en-mide/121552",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp14-m4-2024.png",
+      "alt": "mbp14-m4-2024",
+      "local": "assets/macbook-catalog/pro14-m4.png"
+    },
+    "ok": true
+  },
+  "pro14-m4pro": {
+    "id": "pro14-m4pro",
+    "url": "https://support.apple.com/en-us/121553",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp14-m4-2024.png",
+      "alt": "mbp14-m4-2024",
+      "local": "assets/macbook-catalog/pro14-m4pro.png"
+    },
+    "ok": true
+  },
+  "pro16-m4pro": {
+    "id": "pro16-m4pro",
+    "url": "https://support.apple.com/en-us/121554",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp16-2024.png",
+      "alt": "mbp16-2024",
+      "local": "assets/macbook-catalog/pro16-m4pro.png"
+    },
+    "ok": true
+  },
+  "pro14-m5": {
+    "id": "pro14-m5",
+    "url": "https://support.apple.com/en-us/125405",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m5.png",
+      "alt": "macbook-pro-14-inch-m5",
+      "local": "assets/macbook-catalog/pro14-m5.png"
+    },
+    "ok": true
+  },
+  "pro14-m6": {
+    "id": "pro14-m6",
+    "url": "https://support.apple.com/en-euro/148300",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m6.png",
+      "alt": "MacBook Pro (14-inch, M6)",
+      "local": "assets/macbook-catalog/pro14-m6.png"
+    },
+    "ok": true
+  },
+  "pro14-m5pro": {
+    "id": "pro14-m5pro",
+    "url": "https://support.apple.com/en-us/126318",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m5-pro-m5-max.png",
+      "alt": "macbook-pro-14-inch-m5-pro-m5-max",
+      "local": "assets/macbook-catalog/pro14-m5pro.png"
+    },
+    "ok": true
+  },
+  "pro16-m5pro": {
+    "id": "pro16-m5pro",
+    "url": "https://support.apple.com/en-us/126319",
+    "image": {
+      "src": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-16-inch-m5-pro-m5-max.png",
+      "alt": "macbook-pro-16-inch-m5-pro-m5-max",
+      "local": "assets/macbook-catalog/pro16-m5pro.png"
+    },
+    "ok": true
+  }
+}

@@ -1,0 +1,16 @@
+2026-11-30T03:02:41.887Z queue start pid=23706 steps=xplat-tests
+2026-11-30T03:38:00.790Z INCIDENT interrupted xplat-tests: user interrupt (SIGINT)
+2026-11-30T03:38:05.090Z queue start pid=54523 steps=xplat-tests,bld1-measure,bld1-finish
+2026-11-30T03:40:05.325Z xplat-tests: start /opt/homebrew/Cellar/node/26.13.1/bin/node --test --test-reporter=tap lab/v2/xplat/tests/
+2026-11-30T03:40:28.968Z xplat-tests: exit code=0 signal=null after 23.6 s
+2026-11-30T03:40:28.969Z xplat-tests: recorded result (pass 21 fail 0) — not re-run regardless of verdict
+2026-11-30T04:01:31.329Z bld1-measure: start /opt/homebrew/Cellar/node/26.13.1/bin/node /Users/zohijin/Desktop/Simbly/v3/measure/blender/record-blender.mjs --attempt 1
+2026-11-30T04:15:43.261Z bld1-measure: exit code=0 signal=null after 851.9 s
+2026-11-30T04:15:43.268Z bld1-measure: recorded a NON-CONFORMING attempt (environment) — registered rule allows the next attempt (1/5)
+2026-11-30T04:16:28.393Z bld1-measure: start /opt/homebrew/Cellar/node/26.13.1/bin/node /Users/zohijin/Desktop/Simbly/v3/measure/blender/record-blender.mjs --attempt 2
+2026-11-30T04:19:48.881Z bld1-measure: exit code=0 signal=null after 200.5 s
+2026-11-30T04:19:48.888Z bld1-measure: recorded a NON-CONFORMING attempt (environment) — registered rule allows the next attempt (2/5)
+2026-11-30T04:49:36.322Z bld1-measure: start /opt/homebrew/Cellar/node/26.13.1/bin/node /Users/zohijin/Desktop/Simbly/v3/measure/blender/record-blender.mjs --attempt 3
+2026-11-30T04:51:31.820Z bld1-measure: exit code=0 signal=null after 115.5 s
+2026-11-30T04:51:31.829Z bld1-measure: recorded a NON-CONFORMING attempt (environment) — registered rule allows the next attempt (3/5)
+2026-11-30T04:52:01.864Z INCIDENT interrupted bld1-measure: user interrupt (SIGINT)

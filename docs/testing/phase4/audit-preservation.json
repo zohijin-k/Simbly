@@ -1,0 +1,18 @@
+{
+  "benchmarks/phase3/summary.json": "e39068ba9c6754687591525bcb875035199b13851e1b5a93da88f2877dc60648",
+  "benchmarks/phase3/SUMMARY.md": "bd4a82dc19805bfb33fe3294a53852fb244224402aebf6e324314f5b3f18cf6c",
+  "benchmarks/phase3/raw.json": "20840f4e0cf2cd097469b8b0c12d06f5b2d56bab8cedf5836097f9c8530ab0fc",
+  "benchmarks/phase3/latency.svg": "45e8acb1edb190ad57b8b0f86d1b575a8fdad3491cc86fef93ff0465652a6418",
+  "benchmarks/phase3/raw.csv": "2883852e90000dd1c7e3e0def393287f3c5f7a485b7c8dda5e687cee2abc55eb",
+  "datasets/fixtures/hardware.json": "2a8ff58fab861c646fdd24a3b80fdc160757e3e3fdc554a5cdb1d42968c53661",
+  "datasets/benchmarks/blender-2026-11-25-cpu-v2.profiles.json": "c922cfb40a827653d5ec77fe3ee5baeb128fcfcfb1954a69f38a7f0929487330",
+  "datasets/benchmarks/blender-2026-11-25-cpu-v2.measurements.json": "a8a844f1f86e8c1aefc37984cc26e245770b2b99bc8e04122dd6c13e9eb4cdd5",
+  "datasets/benchmarks/blender-2026-11-25-cpu-v1.profiles.json": "009eef63a0a7b463f3f0e5907a8d2583f31d7ad86dd0ea15fc0ff55f54880b1a",
+  "datasets/benchmarks/blender-2026-11-25-cpu-v1.measurements.json": "35ded82951090fb10d76d19c489bc960d82b619d7d45d5b73c99453bd94cfeb9",
+  "datasets/raw/pc-builder/LICENSE": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+  "datasets/raw/pc-builder/commit.json": "9f26ad116ca3c18f1b9941f4f3209eac717befc6f4ff96f11f1816ee1c14c9dc",
+  "datasets/raw/pc-builder/parts.json": "23ba61edf15d7163411a6f92abc4a1b21836a3a7c014f44fc1eaa4250303b8ce",
+  "datasets/raw/blender/selected.jsonl": "c0c5c0e8247e4014b7f59631618981fce756976e6ac3d6e543b480256c6f9644",
+  "datasets/raw/blender/selection-manifest.json": "2b74df339b48b0763f0454b54c1f281c1ca803cb8e76d0c3a379b0f64d438742",
+  "datasets/raw/blender/opendata-2026-11-25.zip": "290ed28df94a32ec972154aad226d2489f3c71486e750540236e92af83e759cc"
+}

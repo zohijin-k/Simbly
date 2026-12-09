@@ -1,0 +1,7 @@
+FX-1 runner invocation 1 — 2026-11-29T17:36:51Z
+Outcome: crashed before writing any result (TimeoutError waiting for '.seq-tabs [data-seq="1"]' in F4).
+Cause (runner bug, not the app criterion): open() navigated by hash after editing localStorage; the app's route() saved its
+in-memory state on that navigation and overwrote the edited conditions, so the page reloaded with the previous state
+(F1/F2 therefore ran with unintended conditions; F4 never entered sequential mode).
+No judged file was written. Fix: set localStorage on the studio page and reload directly; wrap each criterion so a runner
+error is recorded as "error" and the result file is always written. The next invocation is the judged run 1.

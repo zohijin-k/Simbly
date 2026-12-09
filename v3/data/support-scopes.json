@@ -1,0 +1,30 @@
+{
+  "schema": "simbly-support-scopes-1",
+  "note": "Support scopes authorise limited, scoped hardware recommendations. A scope counts only when status is \"approved\" AND it cites a passed transfer validation (registry kind transfer-validation), >= 3 measured devices, explicit conditions, an approver and a date (engine/spec-intelligence.mjs validateScopes). None is approved: the 2.0 transfer validation (G5) failed and only two reference devices exist.",
+  "approvalRequirements": [
+    "사전 등록된 전이 검증(기준 기기 측정 → 다른 하드웨어)이 PASS",
+    "같은 작업·조건으로 측정한 서로 다른 실제 기기 3대 이상",
+    "지원하는 작업과 조건 목록을 명시",
+    "소유자 승인 기록 (승인자·날짜)"
+  ],
+  "scopes": [
+    {
+      "id": "scope.render-tile-32.cpu",
+      "status": "not-approved",
+      "workload": "render-tile-32",
+      "conditions": [],
+      "devices": ["R1", "R2"],
+      "evidence": [],
+      "blockedBy": ["G5 FAIL (lab/v2/results/feasibility-gate.json)", "measured devices 2 < 3", "EVP-1 V1 FAIL → R1 model Unknown"]
+    },
+    {
+      "id": "scope.dev-tsc",
+      "status": "not-approved",
+      "workload": "dev-tsc",
+      "conditions": [],
+      "devices": ["R1"],
+      "evidence": [],
+      "blockedBy": ["DEV-1 not judged", "only one measured device", "no transfer validation registered"]
+    }
+  ]
+}

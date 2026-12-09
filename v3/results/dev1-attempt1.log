@@ -1,0 +1,42 @@
+02:07:11 external=710% quiet_checks=0
+02:07:26 external=574% quiet_checks=0
+02:07:42 external=236% quiet_checks=0
+02:07:57 external=322% quiet_checks=0
+02:08:12 external=213% quiet_checks=0
+02:08:27 external=755% quiet_checks=0
+02:08:42 external=398% quiet_checks=0
+02:08:58 external=601% quiet_checks=0
+02:09:13 external=731% quiet_checks=0
+02:09:28 external=743% quiet_checks=0
+02:09:44 external=706% quiet_checks=0
+02:09:59 external=142% quiet_checks=0
+02:10:14 external=127% quiet_checks=0
+02:10:30 external=674% quiet_checks=0
+02:10:45 external=549% quiet_checks=0
+02:11:00 external=536% quiet_checks=0
+02:11:16 external=680% quiet_checks=0
+02:11:31 external=302% quiet_checks=0
+02:11:46 external=225% quiet_checks=0
+02:12:01 external=556% quiet_checks=0
+02:12:16 external=232% quiet_checks=0
+02:12:32 external=626% quiet_checks=0
+02:12:47 external=755% quiet_checks=0
+02:13:02 external=676% quiet_checks=0
+02:13:18 external=589% quiet_checks=0
+02:13:33 external=634% quiet_checks=0
+02:13:48 external=599% quiet_checks=0
+02:14:04 external=619% quiet_checks=0
+02:14:19 external=663% quiet_checks=0
+02:14:34 external=178% quiet_checks=0
+02:14:49 external=687% quiet_checks=0
+02:15:05 external=753% quiet_checks=0
+02:15:20 external=361% quiet_checks=0
+02:15:35 external=135% quiet_checks=0
+02:15:50 external=132% quiet_checks=0
+02:16:06 external=144% quiet_checks=0
+02:16:21 external=99% quiet_checks=1
+02:16:36 external=91% quiet_checks=2
+02:16:51 external=98% quiet_checks=3
+37/40 incremental ecore-clamp b0 2.293 s   
+wrote v3/data/measurements/r1-dev1-a1.json · conforming=false · stop: external CPU 194% > 100% before full/default/b0 rep 0; incomplete: 37/40 runs
+exit=0

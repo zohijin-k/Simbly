@@ -1,0 +1,37 @@
+{
+  "id": "simbly-v3-fx-2",
+  "title": "Frame Experience Validation Protocol 2 (eligible judgment of the multi-screen self-load criterion left unjudged by FX-1)",
+  "registeredAt": "2026-11-30T03:35:00+09:00",
+  "registeredBeforeMeasurement": true,
+  "separateFrom": "FX-1 stays as judged: F1/F3/F4/F5 PASS, F2 not judged (runner error in judged run 1). FX-2 does not re-judge any FX-1 criterion and does not replace FX-1 run 1.",
+  "whyRetestIsAllowed": "FX-1 F2 produced no verdict: the judged run 1 hit a runner setup error (sequential single-screen setup came up in side-by-side mode) before the criterion was computed. A criterion that never produced a verdict may be judged once by a newly registered protocol. This is not a repeat after a failure.",
+  "priorKnowledgeDisclosure": "This judgment is NOT blind. One minute after FX-1 run 1, a non-judged FX-1 regression run (v3/results/fx1-browser-regression-2026-11-29T17-37-50-569Z.json) completed the F2 procedure: 3-lane draw-cost p95 0.2 ms (1.2% of a 16.6 ms display interval), lane presented-interval errors 0.7%, 0.004%, 0.9%. The pass rule below is copied unchanged from FX-1 F2 and was fixed before that regression run. Draw-cost values sit at the 0.1 ms resolution of performance.now() in this browser, so the criterion can only show that self-load is small, not measure it precisely.",
+  "technicalFix": {
+    "error": "FX-1 run 1 F2: setup mismatch 'steady-60,low-30 != steady-60' (frame view stayed side-by-side after the state write + reload).",
+    "fix": "v3/validation/run-fx2.mjs open(): write the UI state, reload, verify the lane set; if it does not match, rewrite and reload again (max 3 setup attempts per screen). Verification happens before any scripted input or statistic is read, so a setup retry cannot select a measurement outcome. Every setup attempt is recorded in the output.",
+    "measurementCodeChanged": false,
+    "note": "The F2 procedure (conditions, durations, scripted input, statistics, pass rule) is copied from v3/validation/run-fx1.mjs unchanged."
+  },
+  "environment": {
+    "browser": "Playwright Chromium (the version installed in this repository), headless",
+    "viewport": "1280x900, devicePixelRatio 1",
+    "precondition": "Started only after external CPU <= 100% on 3 consecutive checks 15 s apart (same rule as EVP-2 / DEV-1, applied by v3/measure/phase4-queue.sh). External CPU and load average are recorded before and after. FX-1 had no such precondition; adding it only makes the environment quieter.",
+    "limit": "Headless Chromium validates the browser timing pipeline only. It does not show what a physical display emits."
+  },
+  "engine": "simbly-frame-0.2.0",
+  "criterion": {
+    "F2": {
+      "name": "multi-screen self-load",
+      "setup": "same 3 conditions (steady-60, low-30, paced-30) measured in single-screen (sequential) mode one at a time and in 3-lane side-by-side mode; per-refresh draw cost recorded with performance.now() around drawing",
+      "record": "draw cost p50/p95 per refresh, slow-refresh fraction, presented-interval error per lane, for 1 lane and 3 lanes",
+      "pass": "3-lane mode: every representable lane within ±10% of expected mean presented interval AND draw-cost p95 < 50% of the display interval",
+      "failureAction": "side-by-side comparison shows a self-load warning and recommends sequential mode on this environment"
+    }
+  },
+  "judgment": {
+    "judgedInvocation": "The first invocation of run-fx2.mjs whose setup verification succeeds for every screen is judged, whatever its result. Its output v3/results/fx2-browser-judged.json is never overwritten.",
+    "invalidInvocations": "An invocation whose setup cannot be verified after 3 setup attempts on some screen computes no criterion value, is recorded as v3/results/fx2-invocation-<n>.json with verdict SETUP-INVALID, and may be followed by another invocation. At most 3 invocations in total; after 3 invalid invocations F2 stays not judged.",
+    "runnerError": "A runner error after verified setup is written to the judged file with verdict RUNNER-ERROR; F2 then stays not judged and FX-2 ends (no further invocations).",
+    "afterJudgment": "Later invocations are refused. A FAIL is final for FX-2."
+  }
+}

@@ -1,0 +1,4076 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Simbly Phase 6 \u2014 Release Candidate API",
+    "version": "1.3.0",
+    "description": "Local legacy regression or enforced session/OIDC ownership in secure profiles; public production blocked."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080/api/v1"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "get__health",
+        "responses": {
+          "200": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "dataClass": {
+                      "const": "fixture"
+                    },
+                    "access": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "dataClass",
+                    "access"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/categories": {
+      "get": {
+        "operationId": "get__catalog_categories",
+        "responses": {
+          "200": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ComponentCategory"
+                      }
+                    },
+                    "dataClass": {
+                      "const": "fixture"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "dataClass"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog": {
+      "get": {
+        "operationId": "get__catalog",
+        "responses": {
+          "200": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CatalogItem"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "datasetVersion": {
+                      "type": "string"
+                    },
+                    "dataClass": {
+                      "const": "fixture"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "nextCursor",
+                    "datasetVersion",
+                    "dataClass"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ComponentCategory"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ]
+      }
+    },
+    "/catalog/{componentId}": {
+      "get": {
+        "operationId": "get__catalog_componentId",
+        "responses": {
+          "200": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Component"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "componentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/evaluations": {
+      "post": {
+        "operationId": "post__evaluations",
+        "responses": {
+          "200": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Evaluation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvaluationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/builds": {
+      "get": {
+        "operationId": "get__builds",
+        "responses": {
+          "200": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Build"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "nextCursor"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "post__builds",
+        "responses": {
+          "201": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildData"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBuildRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        ]
+      }
+    },
+    "/builds/{buildId}": {
+      "get": {
+        "operationId": "get__builds_buildId",
+        "responses": {
+          "200": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildData"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "rename_/builds/{buildId}",
+        "responses": {
+          "200": {
+            "description": "Success (local fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildData"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "archive_/builds/{buildId}",
+        "responses": {
+          "200": {
+            "description": "Success (local fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "archived": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "archived"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/builds/{buildId}/revisions": {
+      "post": {
+        "operationId": "post__builds_buildId_revisions",
+        "responses": {
+          "201": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildRevision"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRevisionRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/builds/{buildId}/revisions/{revisionId}": {
+      "get": {
+        "operationId": "get__builds_buildId_revisions_revisionId",
+        "responses": {
+          "200": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildRevision"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "revisionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/builds/{buildId}/branches": {
+      "post": {
+        "operationId": "post__builds_buildId_branches",
+        "responses": {
+          "201": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildBranch"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBranchRequest"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/builds/{buildId}/diff": {
+      "get": {
+        "operationId": "get__builds_buildId_diff",
+        "responses": {
+          "200": {
+            "description": "Success (fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildDiff"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "base",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "alternative",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/builds/{buildId}/branches/{branchId}": {
+      "patch": {
+        "operationId": "rename_/builds/{buildId}/branches/{branchId}",
+        "responses": {
+          "200": {
+            "description": "Success (local fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildData"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "archive_/builds/{buildId}/branches/{branchId}",
+        "responses": {
+          "200": {
+            "description": "Success (local fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "archived": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "archived"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/catalog/sources": {
+      "get": {
+        "operationId": "catalog_sources",
+        "responses": {
+          "200": {
+            "description": "Success (local fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataSource"
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/search": {
+      "get": {
+        "operationId": "search_catalog",
+        "responses": {
+          "200": {
+            "description": "Success (local fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CatalogItem"
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "page": {
+                      "type": "integer"
+                    },
+                    "pageSize": {
+                      "type": "integer"
+                    },
+                    "dataClass": {
+                      "const": "fixture"
+                    }
+                  },
+                  "required": [
+                    "items",
+                    "total",
+                    "page",
+                    "pageSize",
+                    "dataClass"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "manufacturer",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "specField",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "specValue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minPrice",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxPrice",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "name",
+                "price-asc",
+                "price-desc"
+              ],
+              "default": "name"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 5
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fixture default or exact real catalog dataset version. Never mixes datasets."
+          }
+        ]
+      }
+    },
+    "/studio/builds": {
+      "get": {
+        "operationId": "build_summaries",
+        "responses": {
+          "200": {
+            "description": "Success (local fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/BuildSummary"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/comparisons": {
+      "get": {
+        "operationId": "compare_saved_build_revisions",
+        "responses": {
+          "200": {
+            "description": "Success (local fixture development only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildDiff"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "baseBuild",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "base",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "alternativeBuild",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "alternative",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/optimizations/{searchId}": {
+      "post": {
+        "operationId": "optimize_configuration",
+        "responses": {
+          "200": {
+            "description": "Success, fixture development only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EngineSearchResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "requirements": {
+                    "$ref": "#/components/schemas/EngineRequirements"
+                  },
+                  "options": {
+                    "$ref": "#/components/schemas/EngineSearchOptions"
+                  }
+                },
+                "required": [
+                  "requirements",
+                  "options"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "searchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "cancel_configuration_search",
+        "responses": {
+          "200": {
+            "description": "Success, fixture development only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cancelRequested": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "cancelRequested"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "searchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/constraint-evaluations": {
+      "post": {
+        "operationId": "evaluate_constraints",
+        "responses": {
+          "200": {
+            "description": "Success, fixture development only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EngineConstraintReport"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "components": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Selection"
+                    }
+                  },
+                  "budget": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "components"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/optimizer/compare": {
+      "post": {
+        "operationId": "compare_optimizer_candidate",
+        "responses": {
+          "200": {
+            "description": "Success, fixture development only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildDiff"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "before": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Selection"
+                    }
+                  },
+                  "after": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Selection"
+                    }
+                  }
+                },
+                "required": [
+                  "before",
+                  "after"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/builds/{buildId}/optimizer-branches": {
+      "post": {
+        "operationId": "save_optimizer_branch",
+        "responses": {
+          "200": {
+            "description": "Success, fixture development only",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildRevision"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Structured error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "baseRevisionId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "components": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Selection"
+                    }
+                  },
+                  "workspace": {
+                    "$ref": "#/components/schemas/WorkspacePreferences"
+                  }
+                },
+                "required": [
+                  "baseRevisionId",
+                  "name",
+                  "components"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/data/metadata": {
+      "get": {
+        "summary": "Source registry, current immutable catalog quality, benchmark/model metadata and supported hardware/workloads",
+        "responses": {
+          "200": {
+            "description": "Local development result"
+          }
+        }
+      }
+    },
+    "/data/performance": {
+      "post": {
+        "summary": "Exact supported empirical CPU profiles or Unsupported; accepts components and workload",
+        "responses": {
+          "200": {
+            "description": "Local development result"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/user-coolers": {
+      "post": {
+        "summary": "Local user assertion only; accepts name, socket, heightMm and returns versioned component",
+        "responses": {
+          "200": {
+            "description": "Local development result"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/session": {
+      "get": {
+        "summary": "Read current server session and CSRF token",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Origin, CSRF or authorization denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible resource"
+          },
+          "429": {
+            "description": "Quota exceeded"
+          }
+        }
+      }
+    },
+    "/auth/migrate": {
+      "post": {
+        "summary": "Claim only the current session guest builds; account required",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Origin, CSRF or authorization denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible resource"
+          },
+          "429": {
+            "description": "Quota exceeded"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Invalidate session; CSRF required",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Origin, CSRF or authorization denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible resource"
+          },
+          "429": {
+            "description": "Quota exceeded"
+          }
+        }
+      }
+    },
+    "/auth/account": {
+      "delete": {
+        "summary": "Unlink account access and revoke shares; retained snapshot policy applies",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Origin, CSRF or authorization denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible resource"
+          },
+          "429": {
+            "description": "Quota exceeded"
+          }
+        }
+      }
+    },
+    "/builds/{buildId}/shares": {
+      "post": {
+        "summary": "Create a capability for exactly one owned revision; redact user prices",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Origin, CSRF or authorization denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible resource"
+          },
+          "429": {
+            "description": "Quota exceeded"
+          }
+        },
+        "parameters": [
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/builds/{buildId}/shares/{shareId}": {
+      "delete": {
+        "summary": "Revoke an owned capability",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Origin, CSRF or authorization denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible resource"
+          },
+          "429": {
+            "description": "Quota exceeded"
+          }
+        },
+        "parameters": [
+          {
+            "name": "buildId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "shareId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/shared/{token}": {
+      "get": {
+        "summary": "Read one shared revision without prices, workspace or other branches",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Origin, CSRF or authorization denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible resource"
+          },
+          "429": {
+            "description": "Quota exceeded"
+          }
+        },
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/shared/{token}/duplicate": {
+      "post": {
+        "summary": "Copy into current owner scope; Idempotency-Key required",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Origin, CSRF or authorization denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible resource"
+          },
+          "429": {
+            "description": "Quota exceeded"
+          }
+        },
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/health/live": {
+      "get": {
+        "summary": "Application liveness",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Origin, CSRF or authorization denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible resource"
+          },
+          "429": {
+            "description": "Quota exceeded"
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "Readiness including actual engine execution",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Origin, CSRF or authorization denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible resource"
+          },
+          "429": {
+            "description": "Quota exceeded"
+          }
+        }
+      }
+    },
+    "/ops/metrics": {
+      "get": {
+        "summary": "Operator token only; blocked at public edge",
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Origin, CSRF or authorization denied"
+          },
+          "404": {
+            "description": "Missing or inaccessible resource"
+          },
+          "429": {
+            "description": "Quota exceeded"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ComponentCategory": {
+        "type": "string",
+        "enum": [
+          "CPU",
+          "GPU",
+          "Motherboard",
+          "Memory",
+          "Storage",
+          "PSU",
+          "Case",
+          "Cooler"
+        ]
+      },
+      "SpecValue": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "Known"
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    }
+                  }
+                ]
+              },
+              "evidenceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "state",
+              "value",
+              "evidenceRefs"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "Unknown"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "state",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "Unsupported"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "state",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "state": {
+                "const": "NotApplicable"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "state",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ComponentSpecification": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/SpecValue"
+        }
+      },
+      "ComponentSKU": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "category": {
+            "$ref": "#/components/schemas/ComponentCategory"
+          },
+          "manufacturer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "mpn": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "chipFamilyId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "id",
+          "category",
+          "manufacturer",
+          "mpn",
+          "displayName",
+          "chipFamilyId"
+        ],
+        "additionalProperties": false
+      },
+      "Component": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "sku": {
+            "$ref": "#/components/schemas/ComponentSKU"
+          },
+          "dataVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "sourceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "isFixture": {
+            "const": true
+          },
+          "specs": {
+            "$ref": "#/components/schemas/ComponentSpecification"
+          }
+        },
+        "required": [
+          "id",
+          "sku",
+          "dataVersion",
+          "sourceRef",
+          "isFixture",
+          "specs"
+        ],
+        "additionalProperties": false
+      },
+      "DataSource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "dataClass": {
+            "const": "fixture"
+          },
+          "attribution": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rights": {
+            "type": "object",
+            "properties": {
+              "store": {
+                "const": true
+              },
+              "derive": {
+                "const": true
+              },
+              "redistribute": {
+                "const": true
+              }
+            },
+            "required": [
+              "store",
+              "derive",
+              "redistribute"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "dataClass",
+          "attribution",
+          "createdAt",
+          "rights"
+        ],
+        "additionalProperties": false
+      },
+      "PriceObservation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "componentVersionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "amountMinor": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,29})$"
+          },
+          "currency": {
+            "const": "KRW"
+          },
+          "sourceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "datasetVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "isFixture": {
+            "const": true
+          },
+          "taxScope": {
+            "const": "fixture-inclusive"
+          },
+          "shippingScope": {
+            "const": "excluded"
+          }
+        },
+        "required": [
+          "id",
+          "componentVersionId",
+          "amountMinor",
+          "currency",
+          "sourceRef",
+          "observedAt",
+          "datasetVersion",
+          "isFixture",
+          "taxScope",
+          "shippingScope"
+        ],
+        "additionalProperties": false
+      },
+      "BuildComponent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "slotKey": {
+            "$ref": "#/components/schemas/ComponentCategory"
+          },
+          "componentVersionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "componentSnapshot": {
+            "$ref": "#/components/schemas/Component"
+          },
+          "priceSnapshot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriceObservation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "id",
+          "slotKey",
+          "componentVersionId",
+          "componentSnapshot",
+          "priceSnapshot",
+          "quantity"
+        ],
+        "additionalProperties": false
+      },
+      "Snapshot": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "dataClass": {
+            "const": "fixture"
+          },
+          "catalogVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "priceDatasetVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "installations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BuildComponent"
+            },
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "dataClass",
+          "catalogVersion",
+          "priceDatasetVersion",
+          "installations"
+        ],
+        "additionalProperties": false
+      },
+      "Selection": {
+        "type": "object",
+        "properties": {
+          "slotKey": {
+            "$ref": "#/components/schemas/ComponentCategory"
+          },
+          "componentVersionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "slotKey",
+          "componentVersionId",
+          "quantity"
+        ],
+        "additionalProperties": false
+      },
+      "EvaluationContext": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "engineVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "rulesetVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "catalogVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "priceDatasetVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "inputHash": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "evaluatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "engineVersion",
+          "rulesetVersion",
+          "catalogVersion",
+          "priceDatasetVersion",
+          "inputHash",
+          "evaluatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "CompatibilityRule": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "requiredFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "explanationCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "requiredFields",
+          "severity",
+          "explanationCode"
+        ],
+        "additionalProperties": false
+      },
+      "CompatibilityResult": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Compatible",
+              "Incompatible",
+              "Warning",
+              "Unknown",
+              "NotApplicable"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "relatedInstallationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "explanationCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "explanationArgs": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "missingFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "suggestedResolution": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "ruleId",
+          "status",
+          "severity",
+          "relatedInstallationIds",
+          "evidenceRefs",
+          "explanationCode",
+          "explanationArgs",
+          "missingFields",
+          "suggestedResolution",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "CompatibilityReport": {
+        "type": "object",
+        "properties": {
+          "complete": {
+            "type": "boolean"
+          },
+          "aggregateStatus": {
+            "type": "string",
+            "enum": [
+              "Compatible",
+              "Incompatible",
+              "Warning",
+              "Unknown",
+              "NotApplicable"
+            ]
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompatibilityResult"
+            }
+          },
+          "coverage": {
+            "type": "object",
+            "properties": {
+              "applicable": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "known": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unknown": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "notApplicable": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "applicable",
+              "known",
+              "unknown",
+              "notApplicable"
+            ],
+            "additionalProperties": false
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        },
+        "required": [
+          "complete",
+          "aggregateStatus",
+          "results",
+          "coverage",
+          "limitations"
+        ],
+        "additionalProperties": false
+      },
+      "PriceReport": {
+        "type": "object",
+        "properties": {
+          "knownSubtotal": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,29})$"
+          },
+          "currency": {
+            "const": "KRW"
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "isComplete": {
+            "type": "boolean"
+          },
+          "isFixture": {
+            "const": true
+          }
+        },
+        "required": [
+          "knownSubtotal",
+          "currency",
+          "missing",
+          "isComplete",
+          "isFixture"
+        ],
+        "additionalProperties": false
+      },
+      "Evaluation": {
+        "type": "object",
+        "properties": {
+          "context": {
+            "$ref": "#/components/schemas/EvaluationContext"
+          },
+          "compatibility": {
+            "$ref": "#/components/schemas/CompatibilityReport"
+          },
+          "price": {
+            "$ref": "#/components/schemas/PriceReport"
+          }
+        },
+        "required": [
+          "context",
+          "compatibility",
+          "price"
+        ],
+        "additionalProperties": false
+      },
+      "Build": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "BuildBranch": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "buildId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "baseRevisionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "headRevisionId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "buildId",
+          "name",
+          "baseRevisionId",
+          "headRevisionId",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "BuildRevision": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "buildId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "branchId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "parentRevisionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "contentHash": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/Snapshot"
+          },
+          "evaluation": {
+            "$ref": "#/components/schemas/Evaluation"
+          }
+        },
+        "required": [
+          "id",
+          "buildId",
+          "branchId",
+          "parentRevisionId",
+          "createdAt",
+          "message",
+          "contentHash",
+          "snapshot",
+          "evaluation"
+        ],
+        "additionalProperties": false
+      },
+      "DiffEntry": {
+        "type": "object",
+        "properties": {
+          "slotKey": {
+            "$ref": "#/components/schemas/ComponentCategory"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BuildComponent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/BuildComponent"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "slotKey",
+          "before",
+          "after"
+        ],
+        "additionalProperties": false
+      },
+      "BuildDiff": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "const": "Historical"
+          },
+          "dataClass": {
+            "const": "fixture"
+          },
+          "added": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiffEntry"
+            }
+          },
+          "removed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiffEntry"
+            }
+          },
+          "replaced": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiffEntry"
+            }
+          },
+          "unchanged": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiffEntry"
+            }
+          },
+          "costDelta": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]*)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "costDeltaReason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "compatibilityDelta": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ruleId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "before": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "after": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "ruleId",
+                "before",
+                "after"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "contextChanged": {
+            "type": "boolean"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        },
+        "required": [
+          "mode",
+          "dataClass",
+          "added",
+          "removed",
+          "replaced",
+          "unchanged",
+          "costDelta",
+          "costDeltaReason",
+          "compatibilityDelta",
+          "contextChanged",
+          "limitations"
+        ],
+        "additionalProperties": false
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "fieldErrors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "code": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "path",
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "fieldErrors",
+          "requestId",
+          "retryable"
+        ],
+        "additionalProperties": false
+      },
+      "Dataset": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "datasetVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "dataClass": {
+            "const": "fixture"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DataSource"
+            }
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Component"
+            }
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceObservation"
+            }
+          },
+          "scenarios": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Selection"
+              }
+            }
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "datasetVersion",
+          "dataClass",
+          "sources",
+          "components",
+          "prices",
+          "scenarios"
+        ],
+        "additionalProperties": false
+      },
+      "CatalogItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "sku": {
+            "$ref": "#/components/schemas/ComponentSKU"
+          },
+          "dataVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "sourceRef": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "isFixture": {
+            "const": true
+          },
+          "specs": {
+            "$ref": "#/components/schemas/ComponentSpecification"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriceObservation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sku",
+          "dataVersion",
+          "sourceRef",
+          "isFixture",
+          "specs",
+          "price"
+        ],
+        "additionalProperties": false
+      },
+      "BuildData": {
+        "type": "object",
+        "properties": {
+          "build": {
+            "$ref": "#/components/schemas/Build"
+          },
+          "branches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BuildBranch"
+            }
+          },
+          "revisions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "branchId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "branchId",
+                "message",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "workspaces": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/WorkspacePreferences"
+            }
+          }
+        },
+        "required": [
+          "build",
+          "branches",
+          "revisions"
+        ],
+        "additionalProperties": false
+      },
+      "EvaluationRequest": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            },
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "components"
+        ],
+        "additionalProperties": false
+      },
+      "CreateBuildRequest": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            },
+            "maxItems": 8
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "workspace": {
+            "$ref": "#/components/schemas/WorkspacePreferences"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "components",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "SaveRevisionRequest": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            },
+            "maxItems": 8
+          },
+          "branchId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedHead": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "workspace": {
+            "$ref": "#/components/schemas/WorkspacePreferences"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "components",
+          "branchId",
+          "expectedHead",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "CreateBranchRequest": {
+        "type": "object",
+        "properties": {
+          "baseRevisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "baseRevisionId",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "WorkspacePreferences": {
+        "type": "object",
+        "properties": {
+          "budget": {
+            "type": "string",
+            "pattern": "^$|^[1-9][0-9]{0,29}$"
+          },
+          "useCase": {
+            "enum": [
+              "General",
+              "Gaming",
+              "Creative",
+              "Development"
+            ]
+          },
+          "locked": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComponentCategory"
+            },
+            "uniqueItems": true,
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "budget",
+          "useCase",
+          "locked"
+        ],
+        "additionalProperties": false
+      },
+      "BuildSummary": {
+        "type": "object",
+        "properties": {
+          "build": {
+            "$ref": "#/components/schemas/Build"
+          },
+          "latest": {
+            "$ref": "#/components/schemas/BuildRevision"
+          },
+          "revisionCount": {
+            "type": "integer"
+          },
+          "branchCount": {
+            "type": "integer"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "build",
+          "latest",
+          "revisionCount",
+          "branchCount",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "RenameRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "EngineObjective": {
+        "type": "string",
+        "enum": [
+          "cost",
+          "fixtureCapability",
+          "power",
+          "reuse",
+          "preference"
+        ]
+      },
+      "EngineStrategy": {
+        "type": "string",
+        "enum": [
+          "exhaustive",
+          "greedy",
+          "backtracking",
+          "forward-checking",
+          "branch-bound",
+          "optimized"
+        ]
+      },
+      "EngineRequirements": {
+        "type": "object",
+        "properties": {
+          "budget": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,29})$"
+          },
+          "minimumMemoryBytes": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,29})$"
+          },
+          "minimumStorageBytes": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,29})$"
+          },
+          "requiredCategories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComponentCategory"
+            },
+            "uniqueItems": true
+          },
+          "locks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            }
+          },
+          "excludedIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "existing": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            }
+          },
+          "preferredManufacturers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "quantities": {
+            "type": "object",
+            "properties": {
+              "CPU": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true
+              },
+              "GPU": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true
+              },
+              "Motherboard": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true
+              },
+              "Memory": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true
+              },
+              "Storage": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true
+              },
+              "PSU": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true
+              },
+              "Case": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true
+              },
+              "Cooler": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1000
+                },
+                "minItems": 1,
+                "maxItems": 16,
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false
+          },
+          "graphics": {
+            "type": "string",
+            "enum": [
+              "discrete",
+              "integrated"
+            ]
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "EngineSearchOptions": {
+        "type": "object",
+        "properties": {
+          "strategy": {
+            "$ref": "#/components/schemas/EngineStrategy"
+          },
+          "variableOrdering": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "mrv",
+              "degree"
+            ]
+          },
+          "unknownPolicy": {
+            "type": "string",
+            "enum": [
+              "strict",
+              "exploratory"
+            ]
+          },
+          "objectives": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EngineObjective"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "maxTimeMs": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 30000
+          },
+          "maxNodes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000
+          },
+          "maxResults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "EngineCatalog": {
+        "type": "object",
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "dataClass": {
+            "const": "fixture"
+          },
+          "datasetVersion": {
+            "type": "string"
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Component"
+            },
+            "maxItems": 10000
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceObservation"
+            }
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "dataClass",
+          "datasetVersion",
+          "components",
+          "prices"
+        ],
+        "additionalProperties": false
+      },
+      "EngineSearchProblem": {
+        "type": "object",
+        "properties": {
+          "catalog": {
+            "$ref": "#/components/schemas/EngineCatalog"
+          },
+          "requirements": {
+            "$ref": "#/components/schemas/EngineRequirements"
+          },
+          "options": {
+            "$ref": "#/components/schemas/EngineSearchOptions"
+          }
+        },
+        "required": [
+          "catalog"
+        ],
+        "additionalProperties": false
+      },
+      "EngineConstraintResult": {
+        "type": "object",
+        "properties": {
+          "ruleId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Compatible",
+              "Incompatible",
+              "Warning",
+              "Unknown",
+              "NotApplicable",
+              "Incomplete"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "relatedInstallationIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "explanationCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "explanationArgs": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "missingFields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "suggestedResolution": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "ruleVersion": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ruleId",
+          "status",
+          "severity",
+          "relatedInstallationIds",
+          "evidenceRefs",
+          "explanationCode",
+          "explanationArgs",
+          "missingFields",
+          "suggestedResolution",
+          "scope",
+          "ruleVersion"
+        ],
+        "additionalProperties": false
+      },
+      "EngineConstraintReport": {
+        "type": "object",
+        "properties": {
+          "complete": {
+            "type": "boolean"
+          },
+          "aggregateStatus": {
+            "type": "string",
+            "enum": [
+              "Compatible",
+              "Incompatible",
+              "Warning",
+              "Unknown",
+              "NotApplicable",
+              "Incomplete"
+            ]
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EngineConstraintResult"
+            }
+          },
+          "unknownFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "complete",
+          "aggregateStatus",
+          "verified",
+          "results",
+          "unknownFields",
+          "limitations"
+        ],
+        "additionalProperties": false
+      },
+      "EnginePowerReport": {
+        "type": "object",
+        "properties": {
+          "methodVersion": {
+            "const": "component-dc-range-v1"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "Complete",
+              "InsufficientData"
+            ]
+          },
+          "inputMethod": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "knownSubtotal": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "lowerMw": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,29})$"
+                  },
+                  "upperMw": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,29})$"
+                  }
+                },
+                "required": [
+                  "lowerMw",
+                  "upperMw"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "methodSubtotals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string"
+                },
+                "lowerMw": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,29})$"
+                },
+                "upperMw": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,29})$"
+                }
+              },
+              "required": [
+                "method",
+                "lowerMw",
+                "upperMw"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "estimatedSystemLoad": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "lowerMw": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,29})$"
+                  },
+                  "upperMw": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,29})$"
+                  }
+                },
+                "required": [
+                  "lowerMw",
+                  "upperMw"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estimatedPeakLoad": {
+            "type": "null"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "$ref": "#/components/schemas/ComponentCategory"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lowerMw": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "upperMw": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "evidenceRefs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "cpuPowerSpecification": {},
+                "gpuPowerSpecification": {}
+              },
+              "required": [
+                "category",
+                "quantity",
+                "method",
+                "lowerMw",
+                "upperMw",
+                "evidenceRefs",
+                "cpuPowerSpecification",
+                "gpuPowerSpecification"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "psuRatedCapacityMw": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "manufacturerPsuRecommendationMw": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "methodVersion",
+          "status",
+          "inputMethod",
+          "knownSubtotal",
+          "methodSubtotals",
+          "estimatedSystemLoad",
+          "estimatedPeakLoad",
+          "inputs",
+          "missing",
+          "psuRatedCapacityMw",
+          "manufacturerPsuRecommendationMw",
+          "limitations"
+        ],
+        "additionalProperties": false
+      },
+      "EngineCandidate": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "selections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Selection"
+            }
+          },
+          "snapshot": {
+            "$ref": "#/components/schemas/Snapshot"
+          },
+          "totalPrice": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,29})$"
+          },
+          "objectiveValues": {
+            "type": "object",
+            "properties": {
+              "cost": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,29})$"
+              },
+              "fixtureCapability": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,29})$"
+              },
+              "power": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,29})$"
+              },
+              "reuse": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,29})$"
+              },
+              "preference": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,29})$"
+              }
+            },
+            "additionalProperties": false
+          },
+          "compatibility": {
+            "$ref": "#/components/schemas/EngineConstraintReport"
+          },
+          "power": {
+            "$ref": "#/components/schemas/EnginePowerReport"
+          },
+          "provisional": {
+            "type": "boolean"
+          },
+          "explanation": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "locked": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Selection"
+                }
+              },
+              "changedCategories": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ComponentCategory"
+                }
+              },
+              "satisfiedRequirements": {
+                "$ref": "#/components/schemas/EngineRequirements"
+              },
+              "unknownFields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "objectiveDefinitions": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "direction": {
+                      "type": "string",
+                      "enum": [
+                        "min",
+                        "max"
+                      ]
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "definition": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "direction",
+                    "unit",
+                    "definition"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "code",
+              "locked",
+              "changedCategories",
+              "satisfiedRequirements",
+              "unknownFields",
+              "objectiveDefinitions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "selections",
+          "snapshot",
+          "totalPrice",
+          "objectiveValues",
+          "compatibility",
+          "power",
+          "provisional",
+          "explanation"
+        ],
+        "additionalProperties": false
+      },
+      "EngineStatistics": {
+        "type": "object",
+        "properties": {
+          "exploredNodes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "evaluatedCompleteAssignments": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rejectedCandidates": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "propagationReductions": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "constraintPruningCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "budgetPruningCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "boundPruningCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "feasibleSolutionCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unknownAssignments": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "elapsedMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "terminationReason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "exploredNodes",
+          "evaluatedCompleteAssignments",
+          "rejectedCandidates",
+          "propagationReductions",
+          "constraintPruningCount",
+          "budgetPruningCount",
+          "boundPruningCount",
+          "feasibleSolutionCount",
+          "unknownAssignments",
+          "elapsedMs",
+          "terminationReason"
+        ],
+        "additionalProperties": false
+      },
+      "EngineSearchResult": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "Optimal",
+              "Feasible",
+              "Unresolved",
+              "Infeasible",
+              "Timeout",
+              "Cancelled",
+              "InvalidInput",
+              "InsufficientData",
+              "Error"
+            ]
+          },
+          "engineVersion": {
+            "type": "string"
+          },
+          "rulesetVersion": {
+            "type": "string"
+          },
+          "datasetVersion": {
+            "type": "string"
+          },
+          "strategy": {
+            "$ref": "#/components/schemas/EngineStrategy"
+          },
+          "objectives": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EngineObjective"
+            }
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EngineCandidate"
+            }
+          },
+          "optimality": {
+            "type": "object",
+            "properties": {
+              "guaranteed": {
+                "type": "boolean"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "guaranteed",
+              "scope",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          "searchComplete": {
+            "type": "boolean"
+          },
+          "frontierComplete": {
+            "type": "boolean"
+          },
+          "resultsTruncated": {
+            "type": "boolean"
+          },
+          "coverageIncomplete": {
+            "type": "boolean"
+          },
+          "statistics": {
+            "$ref": "#/components/schemas/EngineStatistics"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "category": {
+                  "$ref": "#/components/schemas/ComponentCategory"
+                },
+                "componentId": {
+                  "type": "string"
+                },
+                "ruleId": {
+                  "type": "string"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "code",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "engineVersion",
+          "rulesetVersion",
+          "datasetVersion",
+          "strategy",
+          "objectives",
+          "candidates",
+          "optimality",
+          "searchComplete",
+          "frontierComplete",
+          "resultsTruncated",
+          "coverageIncomplete",
+          "statistics",
+          "conflicts",
+          "limitations"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

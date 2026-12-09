@@ -1,0 +1,55 @@
+{
+ "schema": "simbly-v2-feasibility-gate-reassessment-1",
+ "reassessedAt": "2026-11-30",
+ "basis": {
+  "protocol": { "id": "simbly-v2-xplat-protocol-1", "sha256": "a453c2b273d25e63890baab39225e569f63bd2039304aacce4d5c1e2c3e7a724" },
+  "originalGate": { "file": "lab/v2/results/feasibility-gate.json", "sha256Prefix": "c0a180e1", "modified": false, "note": "Definitions and thresholds unchanged. The original file is not edited (protocol gateMapping.unchangedGates)." },
+  "deviceResult": { "folder": "lab/v2/xplat/results/devices/win-20261129-144502Z", "zip": "simbly-xplat-result-win-20261129-144502Z.zip", "zipSha256": "2ae2b2f628e99d9badb3326a5e51d02fe5601fc91c183b013cfa8e356f1b3a37" },
+  "evaluation": "lab/v2/xplat/results/evaluations/win-20261129-144502Z/evaluation.json",
+  "diagnostics": "lab/v2/xplat/results/evaluations/win-20261129-144502Z/diagnostics.json (exploratory, not judged)"
+ },
+ "overall": "NOT PASSED",
+ "productDevelopment": "BLOCKED",
+ "gates": {
+  "G1-engine-correctness-determinism": { "result": "PASS", "change": "none", "evidence": "lab/v2/tests/engine.test.mjs 14/14 re-run 2026-11-30; engine.mjs SHA unchanged (19049e62)" },
+  "G2-single-machine-model-validity": {
+   "result": "PASS (conditional) - Apple M2 only",
+   "change": "scope narrowed by new evidence",
+   "evidence": "Mac protocol-2 run 2 unchanged (Model B 2.8% / 8.4%). On i7-1355U the same structure, calibrated on that device, misses the max criterion (22.8%), so G2 validity is shown for one device only, not as a property of the model structure."
+  },
+  "G3-measurement-repeatability": {
+   "result": "CONDITIONAL",
+   "change": "Windows evidence FAIL added",
+   "evidence": "Mac run 2 96.4% pass, run 1 71% fail. i7-1355U session 1 78.6%, session 2 85.7% (both < 90%). E4 condition (two consecutive sessions >= 90%) not met on either device."
+  },
+  "G4-contention-model-value": {
+   "result": "PASS",
+   "change": "replicated on a second device",
+   "evidence": "i7-1355U session 1 Model A 46.5% vs Model B 6.4% held-out median (7.3x >= 2x). Session 2: 47.1% vs 7.0%."
+  },
+  "G5-cross-hardware-transfer": {
+   "result": "FAIL",
+   "change": "FAIL (not evaluable) -> FAIL (evaluated)",
+   "registeredOutcome": "Model B fails (measurement valid)",
+   "registeredStatement": "G5 FAIL on this device for Model B. Preserved as is. Model C only via protocol xplat-2 with new measurements.",
+   "evidence": "Session 1 (confirmatory) Model B held-out median 6.4% (<=10% pass), max 22.8% at B-s4 (<=20% fail). Replicated in session 2 (7.0% / 24.9%). No leave-one-repetition-out subset passes (max 21.3-26.2%). Errors concentrate in memory-stream (B) and mixed compute+stream (D) families, signed -16% to -25%.",
+   "secondaryNotJudged": "B-ratio-transfer (Mac ratios + device single-thread only) 21.5% median / 37.0% max: Mac hardware ratios did not transfer (E/P 0.645 vs 0.438, bandwidth/single-stream 3.07 vs 2.67)."
+  },
+  "G6-real-program-mapping": { "result": "FAIL (not run)", "change": "none", "evidence": "No real program measured in this protocol." },
+  "G7-purchase-grade-data": { "result": "FAIL", "change": "none", "evidence": "DATA-01/02/03 remain Blocked. Two laptops calibrated for self-authored kernels only; no purchasable-CPU parameters." }
+ },
+ "telemetryDeviation": {
+  "session": 2,
+  "type": "telemetry-missing",
+  "afterOrder": 4,
+  "eligibility": "Session 1 (confirmatory, used for acceptance) has no deviation: 28/28 samples AC. Session 2 remains a conforming replication under the registered validator rule; the 5 runs (orders 0-4) are flagged power-unverified. Bracketing samples are AC (14:50:04Z battery 51%, 14:55:44Z battery 54%). Temperature was Unknown in both sessions from the start, so the gap adds no thermal blindness beyond the registered ifUnavailable clause.",
+  "impact": "None on any verdict. Excluding orders 0-4: Model B 7.0% / 24.2%; excluding 0-9: 6.9% / 22.6%; repeatability 85.7% -> 89.3% (still < 90%)."
+ },
+ "remeasurement": {
+  "sameProtocolSameDevice": "Not required and not useful for the G5 verdict: measurement validity passed, the failure is systematic, replicated and robust. A further protocol-1 attempt cannot replace the registered first conforming session 1.",
+  "forG3": "A new protocol (E4) with pre-registered outlier/environment controls and new measurements is required.",
+  "forModelC": "Only via a newly registered protocol (xplat-2) with new, independent held-out conditions and new measurements on this device, plus re-validation on the Mac data and ideally a third device."
+ },
+ "neverConcluded": ["generalisation to the desktop PC market", "AMD Ryzen desktop", "Intel desktop", "discrete GPUs", "real games", "unsupported real programs", "purchase-grade accuracy"],
+ "releaseBlockersUnchanged": "0.2.0-rc.3 public release remains Blocked (DATA-01/02/03, CI-01, STAGE-01, SEC-01/02, LEGAL-01, OPS-01/02, QA-01, REL-03)."
+}

@@ -1,0 +1,205 @@
+{
+ "schema": "simbly-v3-e2e-1",
+ "ranAt": "2026-11-29T16:16:28.932Z",
+ "summary": {
+  "pass": 11,
+  "fail": 8
+ },
+ "results": [
+  {
+   "name": "Starter: live preview renders two synchronized scenes without sign-up or part names",
+   "status": "PASS"
+  },
+  {
+   "name": "Starter: preview responds to keyboard and drag input; mode switch works",
+   "status": "PASS"
+  },
+  {
+   "name": "Starter: unsupported categories are shown as planned and cannot start",
+   "status": "PASS"
+  },
+  {
+   "name": "Simulation selection → spec packs: at least 3 virtual packs, labeled virtual",
+   "status": "FAIL",
+   "error": "≥3 packs"
+  },
+  {
+   "name": "Studio: synchronized run of the same job on 3 packs; displayed results equal the engine",
+   "status": "FAIL",
+   "error": "3 lanes"
+  },
+  {
+   "name": "Studio: same input (background load) applied to all lanes; reset and re-run",
+   "status": "FAIL",
+   "error": "page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.controls .seg button[data-value=\"4\"]')\n"
+  },
+  {
+   "name": "Actual run on this device: real workers compute the reference kernel; checksum verified",
+   "status": "FAIL",
+   "error": "page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('text=이 기기에서 실제로 실행해 보기')\n"
+  },
+  {
+   "name": "Compare: metrics from the model, evidence classes, provenance with SHA256, other sessions",
+   "status": "FAIL",
+   "error": "page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('text=수치와 근거 비교 →')\n"
+  },
+  {
+   "name": "Compare → My Specs: satisfaction criterion is solved and saved",
+   "status": "FAIL",
+   "error": "page.$eval: Failed to find element matching selector \".satisfy input[type=range]\""
+  },
+  {
+   "name": "Expert view: spec table separates layers; R1 session selector switches to measured tile replay",
+   "status": "PASS"
+  },
+  {
+   "name": "Frame flow: Starter → conditions → Studio with 3 synchronized lanes",
+   "status": "PASS"
+  },
+  {
+   "name": "V5/V6/V7: presented timing, input→display latency and synchronized input (headless Chromium)",
+   "status": "FAIL",
+   "error": "V6 [{\"id\":\"steady-60\",\"ok\":true,\"window\":[0,54.033333333333154]},{\"id\":\"low-30\",\"ok\":false,\"window\":[0,70.69999999999983]},{\"id\":\"laggy-60\",\"ok\":true,\"window\":[120,174.03333333333313]}][46.800000010430836,80.20000000149003,164.0000000029804]"
+  },
+  {
+   "name": "V5: a condition above the display refresh is flagged as not representable",
+   "status": "PASS"
+  },
+  {
+   "name": "Replay: recorded input is replayed into all lanes",
+   "status": "PASS"
+  },
+  {
+   "name": "V9: CPU throttling → degradation is detected and disclosed",
+   "status": "PASS"
+  },
+  {
+   "name": "Frame Compare → My Specs: frame preference saved with pack verdicts Unknown",
+   "status": "FAIL",
+   "error": "3 rows"
+  },
+  {
+   "name": "Theme toggle and dark mode render",
+   "status": "PASS"
+  },
+  {
+   "name": "Responsive: no horizontal page scroll at 390 px on every screen",
+   "status": "PASS"
+  },
+  {
+   "name": "No page or console errors during the whole run",
+   "status": "PASS"
+  }
+ ],
+ "metrics": {
+  "environment": {
+   "loadAverage": [
+    8.8994140625,
+    9.65966796875,
+    7.09814453125
+   ],
+   "platform": "darwin 25.6.0",
+   "headless": true,
+   "chromium": "159.0.8154.6"
+  },
+  "frame": {
+   "displayHz": 60.24096385542202,
+   "displayIntervalMs": 16.59999999999991,
+   "browser": {
+    "degraded": false,
+    "slowFraction": 0,
+    "message": null
+   },
+   "inputEvents": 84,
+   "lanes": [
+    {
+     "id": "steady-60",
+     "latencyMs": 0,
+     "representable": true,
+     "expectedMs": 16.666666666666668,
+     "meanMs": 16.814988814317672,
+     "medianMs": 16.699999999999818,
+     "p95Ms": 16.799999999999592,
+     "latencyMedianMs": 46.800000010430836,
+     "latencyN": 84,
+     "fp": "9ccc0d588e101059"
+    },
+    {
+     "id": "low-30",
+     "latencyMs": 0,
+     "representable": true,
+     "expectedMs": 33.333333333333336,
+     "meanMs": 33.33155555555555,
+     "medianMs": 33.30000000000018,
+     "p95Ms": 33.400000000000546,
+     "latencyMedianMs": 80.20000000149003,
+     "latencyN": 84,
+     "fp": "9ccc0d588e101059"
+    },
+    {
+     "id": "laggy-60",
+     "latencyMs": 120,
+     "representable": true,
+     "expectedMs": 16.666666666666668,
+     "meanMs": 16.74008908685969,
+     "medianMs": 16.699999999999818,
+     "p95Ms": 16.759999999999852,
+     "latencyMedianMs": 164.0000000029804,
+     "latencyN": 84,
+     "fp": "9ccc0d588e101059"
+    }
+   ]
+  },
+  "V5": {
+   "pass": true,
+   "perLane": [
+    true,
+    true,
+    true
+   ],
+   "over": {
+    "displayHz": 60.24096385542037,
+    "representable": false
+   }
+  },
+  "V6": {
+   "pass": false,
+   "perLane": [
+    {
+     "id": "steady-60",
+     "ok": true,
+     "window": [
+      0,
+      54.033333333333154
+     ]
+    },
+    {
+     "id": "low-30",
+     "ok": false,
+     "window": [
+      0,
+      70.69999999999983
+     ]
+    },
+    {
+     "id": "laggy-60",
+     "ok": true,
+     "window": [
+      120,
+      174.03333333333313
+     ]
+    }
+   ]
+  },
+  "V7": {
+   "pass": true
+  },
+  "V9": {
+   "slowFraction": 0,
+   "degraded": false,
+   "statusShown": false,
+   "pass": true
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,2029 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://simbly.local/schemas/1.0.0/contracts.json",
+  "title": "SimblyContracts",
+  "$defs": {
+    "ComponentCategory": {
+      "type": "string",
+      "enum": [
+        "CPU",
+        "GPU",
+        "Motherboard",
+        "Memory",
+        "Storage",
+        "PSU",
+        "Case",
+        "Cooler"
+      ]
+    },
+    "SpecValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "Known"
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              ]
+            },
+            "evidenceRefs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "minItems": 1
+            }
+          },
+          "required": ["state", "value", "evidenceRefs"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "Unknown"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": ["state", "reason"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "Unsupported"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": ["state", "reason"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "NotApplicable"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": ["state", "reason"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ComponentSpecification": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/SpecValue"
+      }
+    },
+    "ComponentSKU": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "$ref": "#/$defs/ComponentCategory"
+        },
+        "manufacturer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "mpn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "chipFamilyId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "manufacturer",
+        "mpn",
+        "displayName",
+        "chipFamilyId"
+      ],
+      "additionalProperties": false
+    },
+    "Component": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sku": {
+          "$ref": "#/$defs/ComponentSKU"
+        },
+        "dataVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "isFixture": {
+          "type": "boolean"
+        },
+        "specs": {
+          "$ref": "#/$defs/ComponentSpecification"
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "provenance": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "id",
+        "sku",
+        "dataVersion",
+        "sourceRef",
+        "isFixture",
+        "specs"
+      ],
+      "additionalProperties": false
+    },
+    "DataSource": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "dataClass": {
+          "enum": ["fixture", "real"]
+        },
+        "attribution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rights": {
+          "type": "object",
+          "properties": {
+            "store": {
+              "const": true
+            },
+            "derive": {
+              "const": true
+            },
+            "redistribute": {
+              "const": true
+            }
+          },
+          "required": ["store", "derive", "redistribute"],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "dataClass",
+        "attribution",
+        "createdAt",
+        "rights"
+      ],
+      "additionalProperties": false
+    },
+    "PriceObservation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "componentVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "amountMinor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,29})$"
+        },
+        "currency": {
+          "const": "KRW"
+        },
+        "sourceRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "datasetVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "isFixture": {
+          "type": "boolean"
+        },
+        "taxScope": {
+          "enum": ["fixture-inclusive", "user-unspecified"]
+        },
+        "shippingScope": {
+          "const": "excluded"
+        },
+        "priceType": {
+          "enum": [
+            "UserEntered",
+            "Reference",
+            "RetailerQuote",
+            "MSRP",
+            "Live",
+            "Historical"
+          ]
+        },
+        "availability": {
+          "enum": ["Unknown", "Available", "Unavailable"]
+        },
+        "validUntil": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "shippingMinor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,29})$"
+        }
+      },
+      "required": [
+        "id",
+        "componentVersionId",
+        "amountMinor",
+        "currency",
+        "sourceRef",
+        "observedAt",
+        "datasetVersion",
+        "isFixture",
+        "taxScope",
+        "shippingScope"
+      ],
+      "additionalProperties": false
+    },
+    "BuildComponent": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "slotKey": {
+          "$ref": "#/$defs/ComponentCategory"
+        },
+        "componentVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "componentSnapshot": {
+          "$ref": "#/$defs/Component"
+        },
+        "priceSnapshot": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PriceObservation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "owned": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "slotKey",
+        "componentVersionId",
+        "componentSnapshot",
+        "priceSnapshot",
+        "quantity"
+      ],
+      "additionalProperties": false
+    },
+    "Snapshot": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "dataClass": {
+          "enum": ["fixture", "real"]
+        },
+        "catalogVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "priceDatasetVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "installations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BuildComponent"
+          },
+          "maxItems": 8
+        },
+        "benchmarkDatasetVersion": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "dataClass",
+        "catalogVersion",
+        "priceDatasetVersion",
+        "installations"
+      ],
+      "additionalProperties": false
+    },
+    "Selection": {
+      "type": "object",
+      "properties": {
+        "slotKey": {
+          "$ref": "#/$defs/ComponentCategory"
+        },
+        "componentVersionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "owned": {
+          "type": "boolean"
+        },
+        "userPrice": {
+          "$ref": "#/$defs/UserPrice"
+        }
+      },
+      "required": ["slotKey", "componentVersionId", "quantity"],
+      "additionalProperties": false
+    },
+    "EvaluationContext": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "engineVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "rulesetVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "catalogVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "priceDatasetVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "inputHash": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "evaluatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "engineVersion",
+        "rulesetVersion",
+        "catalogVersion",
+        "priceDatasetVersion",
+        "inputHash",
+        "evaluatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "CompatibilityRule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "requiredFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "warning", "error"]
+        },
+        "explanationCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "requiredFields",
+        "severity",
+        "explanationCode"
+      ],
+      "additionalProperties": false
+    },
+    "CompatibilityResult": {
+      "type": "object",
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Compatible",
+            "Incompatible",
+            "Warning",
+            "Unknown",
+            "NotApplicable"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "warning", "error"]
+        },
+        "relatedInstallationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "explanationCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "explanationArgs": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "missingFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "suggestedResolution": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "ruleId",
+        "status",
+        "severity",
+        "relatedInstallationIds",
+        "evidenceRefs",
+        "explanationCode",
+        "explanationArgs",
+        "missingFields",
+        "suggestedResolution",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "CompatibilityReport": {
+      "type": "object",
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "aggregateStatus": {
+          "type": "string",
+          "enum": [
+            "Compatible",
+            "Incompatible",
+            "Warning",
+            "Unknown",
+            "NotApplicable"
+          ]
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CompatibilityResult"
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "applicable": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "known": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "unknown": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "notApplicable": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": ["applicable", "known", "unknown", "notApplicable"],
+          "additionalProperties": false
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "required": [
+        "complete",
+        "aggregateStatus",
+        "results",
+        "coverage",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "PriceReport": {
+      "type": "object",
+      "properties": {
+        "knownSubtotal": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,29})$"
+        },
+        "currency": {
+          "const": "KRW"
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "isComplete": {
+          "type": "boolean"
+        },
+        "isFixture": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "knownSubtotal",
+        "currency",
+        "missing",
+        "isComplete",
+        "isFixture"
+      ],
+      "additionalProperties": false
+    },
+    "Evaluation": {
+      "type": "object",
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/EvaluationContext"
+        },
+        "compatibility": {
+          "$ref": "#/$defs/CompatibilityReport"
+        },
+        "price": {
+          "$ref": "#/$defs/PriceReport"
+        },
+        "performance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "additionalPurchase": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "required": ["context", "compatibility", "price"],
+      "additionalProperties": false
+    },
+    "Build": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "createdAt"],
+      "additionalProperties": false
+    },
+    "BuildBranch": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "buildId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "baseRevisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "headRevisionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "buildId",
+        "name",
+        "baseRevisionId",
+        "headRevisionId",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "BuildRevision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "buildId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "branchId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "parentRevisionId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "contentHash": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "snapshot": {
+          "$ref": "#/$defs/Snapshot"
+        },
+        "evaluation": {
+          "$ref": "#/$defs/Evaluation"
+        }
+      },
+      "required": [
+        "id",
+        "buildId",
+        "branchId",
+        "parentRevisionId",
+        "createdAt",
+        "message",
+        "contentHash",
+        "snapshot",
+        "evaluation"
+      ],
+      "additionalProperties": false
+    },
+    "DiffEntry": {
+      "type": "object",
+      "properties": {
+        "slotKey": {
+          "$ref": "#/$defs/ComponentCategory"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BuildComponent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BuildComponent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": ["slotKey", "before", "after"],
+      "additionalProperties": false
+    },
+    "BuildDiff": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "const": "Historical"
+        },
+        "dataClass": {
+          "enum": ["fixture", "real"]
+        },
+        "added": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiffEntry"
+          }
+        },
+        "removed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiffEntry"
+          }
+        },
+        "replaced": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiffEntry"
+          }
+        },
+        "unchanged": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DiffEntry"
+          }
+        },
+        "costDelta": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]*)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "costDeltaReason": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "compatibilityDelta": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ruleId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "before": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "after": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": ["ruleId", "before", "after"],
+            "additionalProperties": false
+          }
+        },
+        "contextChanged": {
+          "type": "boolean"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "required": [
+        "mode",
+        "dataClass",
+        "added",
+        "removed",
+        "replaced",
+        "unchanged",
+        "costDelta",
+        "costDeltaReason",
+        "compatibilityDelta",
+        "contextChanged",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "ErrorResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "fieldErrors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "code": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": ["path", "code"],
+            "additionalProperties": false
+          }
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "required": ["code", "message", "fieldErrors", "requestId", "retryable"],
+      "additionalProperties": false
+    },
+    "Dataset": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "datasetVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "dataClass": {
+          "enum": ["fixture", "real"]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DataSource"
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Component"
+          }
+        },
+        "prices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PriceObservation"
+          }
+        },
+        "scenarios": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Selection"
+            }
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "datasetVersion",
+        "dataClass",
+        "sources",
+        "components",
+        "prices",
+        "scenarios"
+      ],
+      "additionalProperties": false
+    },
+    "EngineObjective": {
+      "type": "string",
+      "enum": [
+        "cost",
+        "fixtureCapability",
+        "power",
+        "reuse",
+        "preference",
+        "additionalCost",
+        "workloadPerformance"
+      ]
+    },
+    "EngineStrategy": {
+      "type": "string",
+      "enum": [
+        "exhaustive",
+        "greedy",
+        "backtracking",
+        "forward-checking",
+        "branch-bound",
+        "optimized"
+      ]
+    },
+    "EngineRequirements": {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,29})$"
+        },
+        "minimumMemoryBytes": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,29})$"
+        },
+        "minimumStorageBytes": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,29})$"
+        },
+        "requiredCategories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ComponentCategory"
+          },
+          "uniqueItems": true
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Selection"
+          }
+        },
+        "excludedIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "existing": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Selection"
+          }
+        },
+        "preferredManufacturers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "quantities": {
+          "type": "object",
+          "properties": {
+            "CPU": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "GPU": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "Motherboard": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "Memory": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "Storage": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "PSU": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "Case": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 16,
+              "uniqueItems": true
+            },
+            "Cooler": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000
+              },
+              "minItems": 1,
+              "maxItems": 16,
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false
+        },
+        "graphics": {
+          "type": "string",
+          "enum": ["discrete", "integrated"]
+        },
+        "ownedIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "EngineSearchOptions": {
+      "type": "object",
+      "properties": {
+        "strategy": {
+          "$ref": "#/$defs/EngineStrategy"
+        },
+        "variableOrdering": {
+          "type": "string",
+          "enum": ["fixed", "mrv", "degree"]
+        },
+        "unknownPolicy": {
+          "type": "string",
+          "enum": ["strict", "exploratory"]
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EngineObjective"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "maxTimeMs": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30000
+        },
+        "maxNodes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "EngineCatalog": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "dataClass": {
+          "enum": ["fixture", "real"]
+        },
+        "datasetVersion": {
+          "type": "string"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Component"
+          },
+          "maxItems": 10000
+        },
+        "prices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PriceObservation"
+          }
+        },
+        "performanceValues": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,29})$"
+          }
+        },
+        "performanceContext": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "dataClass",
+        "datasetVersion",
+        "components",
+        "prices"
+      ],
+      "additionalProperties": false
+    },
+    "EngineSearchProblem": {
+      "type": "object",
+      "properties": {
+        "catalog": {
+          "$ref": "#/$defs/EngineCatalog"
+        },
+        "requirements": {
+          "$ref": "#/$defs/EngineRequirements"
+        },
+        "options": {
+          "$ref": "#/$defs/EngineSearchOptions"
+        }
+      },
+      "required": ["catalog"],
+      "additionalProperties": false
+    },
+    "EngineConstraintResult": {
+      "type": "object",
+      "properties": {
+        "ruleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Compatible",
+            "Incompatible",
+            "Warning",
+            "Unknown",
+            "NotApplicable",
+            "Incomplete"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "warning", "error"]
+        },
+        "relatedInstallationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "explanationCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "explanationArgs": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "missingFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "suggestedResolution": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "ruleVersion": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ruleId",
+        "status",
+        "severity",
+        "relatedInstallationIds",
+        "evidenceRefs",
+        "explanationCode",
+        "explanationArgs",
+        "missingFields",
+        "suggestedResolution",
+        "scope",
+        "ruleVersion"
+      ],
+      "additionalProperties": false
+    },
+    "EngineConstraintReport": {
+      "type": "object",
+      "properties": {
+        "complete": {
+          "type": "boolean"
+        },
+        "aggregateStatus": {
+          "type": "string",
+          "enum": [
+            "Compatible",
+            "Incompatible",
+            "Warning",
+            "Unknown",
+            "NotApplicable",
+            "Incomplete"
+          ]
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EngineConstraintResult"
+          }
+        },
+        "unknownFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "complete",
+        "aggregateStatus",
+        "verified",
+        "results",
+        "unknownFields",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "EnginePowerReport": {
+      "type": "object",
+      "properties": {
+        "methodVersion": {
+          "const": "component-dc-range-v1"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Complete", "InsufficientData"]
+        },
+        "inputMethod": {
+          "type": ["string", "null"]
+        },
+        "knownSubtotal": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "lowerMw": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,29})$"
+                },
+                "upperMw": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,29})$"
+                }
+              },
+              "required": ["lowerMw", "upperMw"],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "methodSubtotals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "method": {
+                "type": "string"
+              },
+              "lowerMw": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,29})$"
+              },
+              "upperMw": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,29})$"
+              }
+            },
+            "required": ["method", "lowerMw", "upperMw"],
+            "additionalProperties": false
+          }
+        },
+        "estimatedSystemLoad": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "lowerMw": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,29})$"
+                },
+                "upperMw": {
+                  "type": "string",
+                  "pattern": "^(0|[1-9][0-9]{0,29})$"
+                }
+              },
+              "required": ["lowerMw", "upperMw"],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "estimatedPeakLoad": {
+          "type": "null"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "category": {
+                "$ref": "#/$defs/ComponentCategory"
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "method": {
+                "type": ["string", "null"]
+              },
+              "lowerMw": {
+                "type": ["string", "null"]
+              },
+              "upperMw": {
+                "type": ["string", "null"]
+              },
+              "evidenceRefs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "cpuPowerSpecification": {},
+              "gpuPowerSpecification": {}
+            },
+            "required": [
+              "category",
+              "quantity",
+              "method",
+              "lowerMw",
+              "upperMw",
+              "evidenceRefs",
+              "cpuPowerSpecification",
+              "gpuPowerSpecification"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "psuRatedCapacityMw": {
+          "type": ["string", "null"]
+        },
+        "manufacturerPsuRecommendationMw": {
+          "type": ["string", "null"]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "methodVersion",
+        "status",
+        "inputMethod",
+        "knownSubtotal",
+        "methodSubtotals",
+        "estimatedSystemLoad",
+        "estimatedPeakLoad",
+        "inputs",
+        "missing",
+        "psuRatedCapacityMw",
+        "manufacturerPsuRecommendationMw",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "EngineCandidate": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "selections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Selection"
+          }
+        },
+        "snapshot": {
+          "$ref": "#/$defs/Snapshot"
+        },
+        "totalPrice": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,29})$"
+        },
+        "objectiveValues": {
+          "type": "object",
+          "properties": {
+            "cost": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,29})$"
+            },
+            "fixtureCapability": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,29})$"
+            },
+            "power": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,29})$"
+            },
+            "reuse": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,29})$"
+            },
+            "preference": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,29})$"
+            },
+            "additionalCost": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,29})$"
+            },
+            "workloadPerformance": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,29})$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "compatibility": {
+          "$ref": "#/$defs/EngineConstraintReport"
+        },
+        "power": {
+          "$ref": "#/$defs/EnginePowerReport"
+        },
+        "provisional": {
+          "type": "boolean"
+        },
+        "explanation": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "locked": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Selection"
+              }
+            },
+            "changedCategories": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/ComponentCategory"
+              }
+            },
+            "satisfiedRequirements": {
+              "$ref": "#/$defs/EngineRequirements"
+            },
+            "unknownFields": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "objectiveDefinitions": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "direction": {
+                    "type": "string",
+                    "enum": ["min", "max"]
+                  },
+                  "unit": {
+                    "type": "string"
+                  },
+                  "definition": {
+                    "type": "string"
+                  }
+                },
+                "required": ["direction", "unit", "definition"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "code",
+            "locked",
+            "changedCategories",
+            "satisfiedRequirements",
+            "unknownFields",
+            "objectiveDefinitions"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "selections",
+        "snapshot",
+        "totalPrice",
+        "objectiveValues",
+        "compatibility",
+        "power",
+        "provisional",
+        "explanation"
+      ],
+      "additionalProperties": false
+    },
+    "EngineStatistics": {
+      "type": "object",
+      "properties": {
+        "exploredNodes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evaluatedCompleteAssignments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rejectedCandidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "propagationReductions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "constraintPruningCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "budgetPruningCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "boundPruningCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "feasibleSolutionCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unknownAssignments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "elapsedMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "terminationReason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "exploredNodes",
+        "evaluatedCompleteAssignments",
+        "rejectedCandidates",
+        "propagationReductions",
+        "constraintPruningCount",
+        "budgetPruningCount",
+        "boundPruningCount",
+        "feasibleSolutionCount",
+        "unknownAssignments",
+        "elapsedMs",
+        "terminationReason"
+      ],
+      "additionalProperties": false
+    },
+    "EngineSearchResult": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "Optimal",
+            "Feasible",
+            "Unresolved",
+            "Infeasible",
+            "Timeout",
+            "Cancelled",
+            "InvalidInput",
+            "InsufficientData",
+            "Error"
+          ]
+        },
+        "engineVersion": {
+          "type": "string"
+        },
+        "rulesetVersion": {
+          "type": "string"
+        },
+        "datasetVersion": {
+          "type": "string"
+        },
+        "strategy": {
+          "$ref": "#/$defs/EngineStrategy"
+        },
+        "objectives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EngineObjective"
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EngineCandidate"
+          }
+        },
+        "optimality": {
+          "type": "object",
+          "properties": {
+            "guaranteed": {
+              "type": "boolean"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": ["guaranteed", "scope", "reason"],
+          "additionalProperties": false
+        },
+        "searchComplete": {
+          "type": "boolean"
+        },
+        "frontierComplete": {
+          "type": "boolean"
+        },
+        "resultsTruncated": {
+          "type": "boolean"
+        },
+        "coverageIncomplete": {
+          "type": "boolean"
+        },
+        "statistics": {
+          "$ref": "#/$defs/EngineStatistics"
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "category": {
+                "$ref": "#/$defs/ComponentCategory"
+              },
+              "componentId": {
+                "type": "string"
+              },
+              "ruleId": {
+                "type": "string"
+              },
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": ["code", "count"],
+            "additionalProperties": false
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "status",
+        "engineVersion",
+        "rulesetVersion",
+        "datasetVersion",
+        "strategy",
+        "objectives",
+        "candidates",
+        "optimality",
+        "searchComplete",
+        "frontierComplete",
+        "resultsTruncated",
+        "coverageIncomplete",
+        "statistics",
+        "conflicts",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    "UserPrice": {
+      "type": "object",
+      "properties": {
+        "amountMinor": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,29})$"
+        },
+        "observedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["amountMinor", "observedAt"],
+      "additionalProperties": false
+    }
+  },
+  "$ref": "#/$defs/Dataset"
+}

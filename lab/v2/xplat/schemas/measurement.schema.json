@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simbly-xplat-measurement-1",
+  "title": "Simbly cross-platform measurement session",
+  "description": "One session written by kit/node/xrun.mjs. Each run keeps the field names of the Mac format simbly-v2-measurement-1 (scenario, rep, order, loadBefore, tasks, backgroundRounds, pool, makespan) and adds between-run diagnostics.",
+  "type": "object",
+  "required": ["schema", "kitVersion", "kitIntegrity", "protocol", "protocolSha256", "session", "platform", "startedAt", "status", "powerEvidence", "deviations", "environment", "warmup", "runs", "telemetry"],
+  "properties": {
+    "schema": { "const": "simbly-xplat-measurement-1" },
+    "protocolSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "session": {
+      "type": "object",
+      "required": ["index", "orderSeed", "role"],
+      "properties": { "index": { "type": "integer" }, "orderSeed": { "type": "integer" }, "role": { "type": "string" } }
+    },
+    "status": { "enum": ["running", "complete", "aborted", "failed"] },
+    "abortReason": { "type": ["string", "null"] },
+    "powerEvidence": { "enum": ["Measured", "UserReported", null] },
+    "deviations": { "type": "array", "items": { "type": "object", "required": ["type"] } },
+    "runs": { "type": "array", "items": { "$ref": "#/$defs/run" } },
+    "warmup": { "type": "array" },
+    "telemetry": { "type": "array", "items": { "type": "object" } }
+  },
+  "$defs": {
+    "run": {
+      "type": "object",
+      "required": ["scenario", "rep", "order", "tasks", "backgroundRounds", "makespan"],
+      "properties": {
+        "scenario": { "type": "string" },
+        "rep": { "type": "integer", "minimum": 0 },
+        "order": { "type": "integer", "minimum": 0 },
+        "loadBefore": { "type": "number" },
+        "cpuBusyBefore": { "type": ["number", "null"] },
+        "restMsBefore": { "type": "number" },
+        "freeMemBefore": { "type": "number" },
+        "makespan": { "type": "number", "exclusiveMinimum": 0 },
+        "startSkew": { "type": ["number", "null"] },
+        "backgroundRounds": { "type": "array", "items": { "type": "integer" } },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "start", "end", "duration", "checksum"],
+            "properties": {
+              "kind": { "enum": ["compute", "tile", "stream"] },
+              "duration": { "type": "number", "exclusiveMinimum": 0 },
+              "checksum": { "type": "number" }
+            }
+          }
+        },
+        "pool": {
+          "type": "object",
+          "required": ["tiles", "jobSeconds", "meanTileSeconds"],
+          "properties": { "tiles": { "type": "integer" }, "jobSeconds": { "type": "number", "exclusiveMinimum": 0 } }
+        }
+      }
+    }
+  }
+}

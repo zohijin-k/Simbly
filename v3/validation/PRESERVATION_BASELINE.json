@@ -1,0 +1,29 @@
+{
+  "schema": "simbly-v3-preservation-baseline-1",
+  "recordedAt": "2026-11-30T00:43:23+09:00",
+  "note": "Recorded before any Simbly 3.0 file was created. v3/ and docs/v3/ are outside the rc source fingerprint scope (scripts/release-source.mjs).",
+  "rcSourceFingerprint": "727ae8e4ace7e2e0f07afbf836a4a8f29cb62566d037903310f9426a422e20b8",
+  "archives": {
+    ".runtime/releases/simbly-0.2.0-rc.1.tar.gz": "550c0b09a20f9aefb9c315882ff2e353ecda71b69cdd5e07096904b2559734a8",
+    ".runtime/releases/simbly-0.2.0-rc.2.tar.gz": "e61222be88051f01edcb595d7570efc68358e089a82be8df38892f8a222d23a4",
+    ".runtime/releases/simbly-0.2.0-rc.3.tar.gz": "636b9829a08583142ecd2bbfeae256fc3cf406dff72367df8aa72a1fc402fb2a"
+  },
+  "preservedFiles": {
+    "simbly-xplat-result-smoke-20261129-144435Z.zip": "b9f9d230f34b4e109035a8c19e147a98630e4481977bef78a842279853a5c291",
+    "simbly-xplat-result-win-20261129-144502Z.zip": "2ae2b2f628e99d9badb3326a5e51d02fe5601fc91c183b013cfa8e356f1b3a37",
+    "lab/v2/sim/engine.mjs": "19049e623e8387e72e89aabfc855c5367a3139fa476e6861b160e5b1635b7cff",
+    "lab/v2/results/feasibility-gate.json": "c0a180e18314eedf90356c0bdcd923b7447600e1260e09f300d63c3cd21edf80",
+    "lab/v2/results/measurements-m2-run1.json": "6acb293fee2883088150d453976742b0d7a2e45880cad51ccb3fdafd03f8f752",
+    "lab/v2/results/measurements-m2-run2.json": "cfe2ae5f3fe665f6b4179c9dd2b3e3f2e185ca130033452b7188ad36db6eb269",
+    "lab/v2/results/validation-run1.json": "c5ab2b77af3fa2d9163c8281b72cd4dcbe18db51dd927ae21d5f6d3fadfcac7d",
+    "lab/v2/results/validation-run2.json": "4c40f59ce7dff06ce088238f1d33f556fef9bf2f80398ffd2dfe20fe11108b8d",
+    "lab/v2/results/cross-hardware-blender.json": "9e94afe8e308bae12adfd73b556f925717df5fc2a70d22b055e2ba9ff24212af",
+    "lab/v2/xplat/results/feasibility-gate-reassessment-xplat-1.json": "e2a6a4f610b72be0494ff6a15783a00da9fd2fa33aecc4a7047c87a133d33cc7",
+    "lab/v2/xplat/results/devices/win-20261129-144502Z/session-1.measurement.json": "0b8e18097ba681db7d06ae9d06dd07b2ee445b3fb89f207ac5d0538bfc57f4e2",
+    "lab/v2/xplat/results/devices/win-20261129-144502Z/session-2.measurement.json": "9f47d3bdf3b1f7831466815ca369a8938002f09d4dd7e27b634f42fa4a09a496"
+  },
+  "gateStatusAtStart": {
+    "v2FeasibilityGate": "NOT PASSED (G5 FAIL evaluated, G6 FAIL not run, G7 FAIL)",
+    "rc3PublicRelease": "Blocked (DATA-01/02/03, CI-01, STAGE-01, SEC-01/02, LEGAL-01, OPS-01/02, QA-01, REL-03)"
+  }
+}

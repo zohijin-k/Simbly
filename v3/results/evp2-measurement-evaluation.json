@@ -1,0 +1,161 @@
+{
+ "schema": "simbly-v3-evp1-measurement-evaluation-1",
+ "protocol": {
+  "id": "simbly-v3-evp-2",
+  "sha256": "e90f92ab32b08bc96a0e9fbd99700b2ab324569ee358ecb55e9922e011d8b8c8"
+ },
+ "measurement": {
+  "file": "v3/data/measurements/r1-evp2-a4.json",
+  "sha256": "3550e7ca9f2618d6e8aa61cfc256b1ee89157a88e27aeacb88c88f9965dddac5",
+  "conforming": true,
+  "reasons": [],
+  "loadAverageBefore": [
+   2.8720703125,
+   5.82568359375,
+   9.9375
+  ]
+ },
+ "driftIndicator": {
+  "A-c1": {
+   "median": 0.614588134765625,
+   "v2run2": 0.6142977808492667
+  }
+ },
+ "rows": [
+  {
+   "id": "C-p8-b0",
+   "measuredMedian": 0.81781787109375,
+   "cv": 0.03420247424774652,
+   "frozenModel": 0.8424291898490888,
+   "ape": 0.030093887190828367,
+   "signed": 0.030093887190828367,
+   "v2run2Median": 0.823792724609375,
+   "sessionDelta": -0.00725286026100575
+  },
+  {
+   "id": "C-p8-b2",
+   "measuredMedian": 1.033419921875,
+   "cv": 0.16320781595707134,
+   "frozenModel": 1.0530364873113611,
+   "ape": 0.018982182384068572,
+   "signed": 0.018982182384068572,
+   "v2run2Median": 0.989412841796875,
+   "sessionDelta": 0.04447797544067
+  },
+  {
+   "id": "C-p8-b4",
+   "measuredMedian": 1.249521728515625,
+   "cv": 0.12205933122348317,
+   "frozenModel": 1.2636437847736333,
+   "ape": 0.01130196933412641,
+   "signed": 0.01130196933412641,
+   "v2run2Median": 1.16795947265625,
+   "sessionDelta": 0.06983312158415968
+  },
+  {
+   "id": "C-p8-b8",
+   "measuredMedian": 1.60770166015625,
+   "cv": 0.044233796505769925,
+   "frozenModel": 1.6848583796981775,
+   "ape": 0.04799193871232854,
+   "signed": 0.04799193871232854,
+   "v2run2Median": 1.586778564453125,
+   "sessionDelta": 0.013185895103351136
+  },
+  {
+   "id": "C-p4-b0",
+   "measuredMedian": 1.312309814453125,
+   "cv": 0.02836603950424067,
+   "frozenModel": 1.431538724590464,
+   "ape": 0.09085423946709191,
+   "signed": 0.09085423946709191,
+   "v2run2Median": 1.32015234375,
+   "sessionDelta": -0.00594062445444575
+  },
+  {
+   "id": "C-p4-b4",
+   "measuredMedian": 1.633741943359375,
+   "cv": 0.022991909255307842,
+   "frozenModel": 1.6848583796981773,
+   "ape": 0.03128795006247707,
+   "signed": 0.03128795006247707,
+   "v2run2Median": 1.56817919921875,
+   "sessionDelta": 0.04180819652070865
+  }
+ ],
+ "V1": {
+  "medianApe": 0.030690918626652717,
+  "maxApe": 0.09085423946709191,
+  "worst": "C-p4-b0",
+  "pass": true
+ },
+ "V2": {
+  "perScenario": [
+   {
+    "id": "P-t1",
+    "cv": 0.012663358665083228
+   },
+   {
+    "id": "C-p8-b0",
+    "cv": 0.03420247424774652
+   },
+   {
+    "id": "C-p8-b2",
+    "cv": 0.16320781595707134
+   },
+   {
+    "id": "C-p8-b4",
+    "cv": 0.12205933122348317
+   },
+   {
+    "id": "C-p8-b8",
+    "cv": 0.044233796505769925
+   },
+   {
+    "id": "C-p4-b0",
+    "cv": 0.02836603950424067
+   },
+   {
+    "id": "C-p4-b4",
+    "cv": 0.022991909255307842
+   }
+  ],
+  "fraction": 0.7142857142857143,
+  "pass": false
+ },
+ "V3": {
+  "maxAbsDelta": 0.06983312158415968,
+  "pass": true
+ },
+ "attemptsConsidered": [
+  {
+   "file": "r1-evp2-a1.json",
+   "conforming": false,
+   "reasons": [
+    "stop: external CPU 361% > 100% before C-p4-b0 rep 4",
+    "incomplete: 0/40 runs"
+   ]
+  },
+  {
+   "file": "r1-evp2-a2.json",
+   "conforming": false,
+   "reasons": [
+    "stop: external CPU 137% > 100% before C-p4-b4 rep 0",
+    "incomplete: 33/40 runs"
+   ]
+  },
+  {
+   "file": "r1-evp2-a3.json",
+   "conforming": false,
+   "reasons": [
+    "stop: external CPU 360% > 100% before C-p8-b0 rep 3",
+    "incomplete: 11/40 runs"
+   ]
+  },
+  {
+   "file": "r1-evp2-a4.json",
+   "conforming": true,
+   "reasons": []
+  }
+ ]
+}

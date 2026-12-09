@@ -1,0 +1,15 @@
+✔ all 14 screens and 9 review states render with explicit wireframe scope (34.172875ms)
+✔ selection, removal and restore preserve locked components (1.157042ms)
+✔ branches isolate source, fork base, alternative and saved revisions (0.976834ms)
+✔ selector search, maker and illustrative socket filters can show empty results (0.712625ms)
+✔ budget rejects invalid input; user names are escaped (0.608084ms)
+✔ comparison only accepts one category, permits deselect, and limits at three (0.838125ms)
+✔ export is marked fixture and does not claim product schema or performance results (0.669083ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 211.899542

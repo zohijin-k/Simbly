@@ -1,0 +1,55 @@
+{
+ "schema": "simbly-xplat-import-record-1",
+ "importedAt": "2026-11-29T15:10:27.308Z",
+ "source": "simbly-xplat-result-win-20261129-144502Z.zip",
+ "zipSha256": "2ae2b2f628e99d9badb3326a5e51d02fe5601fc91c183b013cfa8e356f1b3a37",
+ "zipSidecar": null,
+ "label": "win-20261129-144502Z",
+ "manifestSha256": "127023fe42256b942604f9b62c63a388096c7985487960899c19dfd24e787d8d",
+ "registeredProtocolSha256": "a453c2b273d25e63890baab39225e569f63bd2039304aacce4d5c1e2c3e7a724",
+ "validator": {
+  "ok": true,
+  "warnings": [
+   "session 2 deviation: telemetry-missing"
+  ],
+  "summary": {
+   "label": "simbly-xplat-import-a5nR0c",
+   "sessions": [
+    {
+     "file": "session-1.measurement.json",
+     "index": 1,
+     "role": "confirmatory",
+     "status": "complete",
+     "runs": 140,
+     "planned": 140,
+     "conforming": true,
+     "powerEvidence": "Measured"
+    },
+    {
+     "file": "session-2.measurement.json",
+     "index": 2,
+     "role": "replication",
+     "status": "complete",
+     "runs": 140,
+     "planned": 140,
+     "conforming": true,
+     "powerEvidence": "Measured"
+    }
+   ],
+   "confirmatoryReady": true,
+   "protocol": {
+    "id": "simbly-v2-xplat-protocol-1",
+    "sha256": "a453c2b273d25e63890baab39225e569f63bd2039304aacce4d5c1e2c3e7a724",
+    "evidence": true
+   },
+   "platform": "win32",
+   "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+   "topology": {
+    "P": 2,
+    "E": 8,
+    "logical": 12
+   },
+   "os": "Microsoft Windows 11 Home 10.0.26200 25H2 26200.9711"
+  }
+ }
+}

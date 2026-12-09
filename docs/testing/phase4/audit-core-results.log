@@ -1,0 +1,84 @@
+
+> simbly@0.1.0 test
+> npm run build:core && node --test tests/core.test.mjs tests/contracts.test.mjs tests/engine-v1.test.mjs tests/phase4.test.mjs
+
+
+> simbly@0.1.0 build:core
+> tsc -p packages/engine-reference/tsconfig.json
+
+✔ all fixtures, snapshot, evaluation and diff conform to shared schema (36.038291ms)
+✔ invalid schema, negative money, invalid time and fixture mixing fail (2.07525ms)
+✔ duplicate ids, dangling source, wrong units, inconsistent memory kit fail (2.27825ms)
+✔ CLI independently executes schema-checked stdin and rejects bad input (314.465041ms)
+✔ A: full valid fixture build and exact KRW total (9.608208ms)
+✔ socketMismatch: COMP-01 returns Incompatible (0.264625ms)
+✔ ramGeneration: COMP-04 returns Incompatible (0.158458ms)
+✔ memoryCapacity: COMP-05 returns Incompatible (0.136083ms)
+✔ gpuLength: COMP-08 returns Incompatible (0.238584ms)
+✔ coolerHeight: COMP-09 returns Incompatible (0.522792ms)
+✔ coolerHeight: COMP-10 returns Incompatible (0.506166ms)
+✔ formFactor: COMP-07 returns Incompatible (0.379333ms)
+✔ psuWarning: COMP-PSU returns Warning (0.379583ms)
+✔ unknown: COMP-08 returns Unknown (0.474916ms)
+✔ incomplete: COMP-REQUIRED returns Unknown (0.434167ms)
+✔ all independent compound violations remain visible (0.370625ms)
+✔ all non-known required spec states yield Unknown; never Compatible (0.6615ms)
+✔ required component missing does not imply NotApplicable (0.238666ms)
+✔ memory kit quantities consume slots and capacity (0.616375ms)
+✔ clearance equality passes, one micrometre over fails (0.234666ms)
+✔ normalization preserves integer precision and rejects invalid/lossy units (0.239667ms)
+✔ invalid references, duplicates, malformed unit and overflow are rejected (0.445541ms)
+✔ determinism and canonical hash survive input installation reordering (1.258333ms)
+✔ registry supports individual execution and refuses duplicate ids (0.120916ms)
+✔ D: historical branching diff preserves base and separates same chip distinct SKUs (1.142ms)
+✔ added/removed/quantity differences and incomplete price delta (1.311167ms)
+✔ compound AND retains known violations even if another required field is unknown (0.366458ms)
+✔ differential: small, five exact algorithms and independent oracle (286.301458ms)
+✔ differential: dense, five exact algorithms and independent oracle (232.959ms)
+✔ differential: sparse, five exact algorithms and independent oracle (107.738375ms)
+✔ differential: tight-budget, five exact algorithms and independent oracle (26.354917ms)
+✔ differential: locked, five exact algorithms and independent oracle (92.835958ms)
+✔ differential: infeasible, five exact algorithms and independent oracle (26.922917ms)
+✔ randomized differential properties over seeds, restrictions and safe bound (375.966666ms)
+✔ Pareto frontier matches independent dominance and reference, equal vectors retained, deterministic cap (341.052583ms)
+✔ strict, exploratory, original fixture and missing objectives preserve Unknown semantics (261.611667ms)
+✔ partial assignments separate missing categories from missing selected specifications; known violations persist (1.481959ms)
+✔ global counts, locks, budgets, BIOS membership and radiator profiles use explicit data (1.0845ms)
+✔ integrated graphics is explicit and never inferred from omitted GPU (5.856708ms)
+✔ quantity domains preserve locked identical storage and memory; exclusions conflict is proven (8.220459ms)
+✔ time, node limits, asynchronous cancellation and runtime errors never claim optimal or infeasible (15.057375ms)
+✔ malformed catalog, duplicate IDs, unknown objective/options and conflicting locks return InvalidInput (93.171916ms)
+✔ power ranges exclude power limits and recommendations, distinguish missing and incompatible methods (0.473042ms)
+✔ deterministic input order, registry metadata and greedy failure is not infeasible (29.573417ms)
+✔ new CLI JSON schema operations run without browser/database, reject malformed input and cancel via signal (1222.527708ms)
+✔ adversarial price and geometry permutations preserve exhaustive optimum (632.946459ms)
+✔ compound connector and BIOS violations cannot be hidden by Unknown in exploratory search (38.291ms)
+✔ real catalog normalization has 97 traceable records, explicit unknowns, no prices or editorial scores (21.02075ms)
+✔ source gates, malformed schemas, negative and ambiguous units reject before import (2.284417ms)
+✔ duplicate source model is detected and GPU board SKUs never merge by chipset (3.342541ms)
+✔ dry run, idempotence, immutable raw hash, versioning and rollback use atomic pointer (28.317042ms)
+✔ Blender deduplication, conflicting duplicate rejection and unit validation (0.355542ms)
+✔ benchmark version/scene/backend/script separation and accurate empirical small samples (8.094458ms)
+✔ actual hardware matching, unsupported workloads, fixture boundary and pinned versions (10.516791ms)
+✔ missing valuation and owned additional zero are distinct; real snapshots use existing compatibility (5.774375ms)
+✔ safe real-data objectives agree with exhaustive and never infer free missing prices or performance (34.908167ms)
+✔ Phase 3 original raw measurements, summaries and figures remain byte-for-byte unchanged (2.083583ms)
+✔ conflicting exact model observations quarantine both instead of choosing a source (3.185417ms)
+✔ grouped baseline audit never shares a device between train and test and reproduces deterministically (0.478666ms)
+✔ every source permission is enforced independently for hardware, benchmarks and rollback (1.27375ms)
+✔ hardware raw dates/version paths and dry-run side effects are validated (3.892375ms)
+✔ reimport activates an existing version after rollback and preserves immutable import history (21.982334ms)
+✔ corrupted preserved raw blocks both repeated import and rollback without changing current (16.712625ms)
+✔ benchmark actual import has dry-run, idempotence, immutable manifest and transactional preflight (522.605916ms)
+✔ benchmark validation rejects unmatched hardware, tampered aggregates and mismatched pointers (19.187ms)
+✔ known driver, memory, device type and source conditions never pool into one profile (0.25175ms)
+✔ comparison ignores object field order but preserves same-device threads and pinned dataset (0.142792ms)
+✔ baseline metrics reproduce byte-for-byte from the current verified dataset (139.668959ms)
+ℹ tests 68
+ℹ suites 0
+ℹ pass 68
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3929.069166

@@ -1,0 +1,84 @@
+{
+ "schema": "simbly-v3-fx1-run-1",
+ "protocol": {
+  "id": "simbly-v3-fx-1",
+  "sha256": "a0c9f9075e458a21da42e5ba30da285fa9c82809dc2dbe52e9b25478009bb946"
+ },
+ "judged": true,
+ "priorInvocations": "invocation 1 crashed without output (runner bug, see v3/results/fx1-runner-crash-1.log)",
+ "ranAt": "2026-11-29T17:36:56.192Z",
+ "environment": {
+  "chromium": "159.0.8154.6",
+  "headless": true,
+  "loadAverageBefore": [
+   5.22314453125,
+   4.98291015625,
+   4.8837890625
+  ],
+  "platform": "darwin 25.6.0",
+  "loadAverageAfter": [
+   5.0712890625,
+   4.96728515625,
+   4.8818359375
+  ]
+ },
+ "criteria": {
+  "F1": {
+   "displayHz": 60.24096385542202,
+   "lanes": [
+    {
+     "id": "low-30",
+     "representable": true,
+     "expectedMs": 33.333333333333336,
+     "meanMs": 33.33227272727273,
+     "sdMs": 0.05880876698874697,
+     "err": 0.00003181818181815288
+    },
+    {
+     "id": "paced-30",
+     "representable": true,
+     "expectedMs": 33.333333333333336,
+     "meanMs": 33.25616438356164,
+     "sdMs": 16.5897144756604,
+     "err": 0.002315068493150889
+    }
+   ],
+   "meanDiff": 0.002283322962517907,
+   "sdRatio": 282.0959412196966,
+   "pass": true
+  },
+  "F2": {
+   "pass": false,
+   "error": "setup mismatch: steady-60,low-30 != steady-60",
+   "verdict": "RUNNER-ERROR"
+  },
+  "F3": {
+   "a": {
+    "slowFraction": 0.48333333333333334,
+    "degraded": true,
+    "warningShown": true
+   },
+   "b": {
+    "slowFraction": 0,
+    "degraded": false,
+    "warningShown": false
+   },
+   "valid": true,
+   "pass": true
+  },
+  "F4": {
+   "view": "sequential",
+   "cur": 1,
+   "recordedFingerprint": "980a00196c8b2cce",
+   "appliedFingerprint": "980a00196c8b2cce",
+   "pass": true
+  },
+  "F5": {
+   "studioBrowserLabel": true,
+   "studioPhotonUnknown": true,
+   "compareColumns": true,
+   "comparePhotonUnknownCells": 2,
+   "pass": true
+  }
+ }
+}

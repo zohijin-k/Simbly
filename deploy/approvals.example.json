@@ -1,0 +1,59 @@
+{
+  "remoteCi": {
+    "status": "not-run",
+    "url": null,
+    "commit": null,
+    "sourceSha256": null
+  },
+  "staging": {
+    "accepted": false,
+    "url": null,
+    "artifactSha256": null,
+    "sourceSha256": null
+  },
+  "security": {
+    "accepted": false,
+    "artifactSha256": null,
+    "sourceSha256": null
+  },
+  "recovery": {
+    "accepted": false,
+    "artifactSha256": null,
+    "sourceSha256": null
+  },
+  "datasetAcceptance": {
+    "accepted": false,
+    "datasetSha256": null,
+    "artifactSha256": null,
+    "sourceSha256": null
+  },
+  "monitoring": {
+    "accepted": false,
+    "artifactSha256": null,
+    "sourceSha256": null
+  },
+  "operator": {
+    "approved": false,
+    "artifactSha256": null,
+    "sourceSha256": null
+  },
+  "authenticationProviderReviewed": false,
+  "secretManagementReviewed": false,
+  "privacyAndRetentionReviewed": false,
+  "termsAndNoticesReviewed": false,
+  "runtime": {
+    "accepted": false,
+    "artifactSha256": null,
+    "sourceSha256": null
+  },
+  "product": {
+    "accepted": false,
+    "artifactSha256": null,
+    "sourceSha256": null
+  },
+  "dependencySupport": {
+    "accepted": false,
+    "artifactSha256": null,
+    "sourceSha256": null
+  }
+}

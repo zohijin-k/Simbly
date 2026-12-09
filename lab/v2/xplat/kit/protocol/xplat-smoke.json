@@ -1,0 +1,144 @@
+{
+  "id": "simbly-v2-xplat-smoke-1",
+  "purpose": "Kit self-test only (about 1 minute). NOT evidence. Verifies runtime, metadata, telemetry, runner, checksums and validator on the device before the real protocol.",
+  "evidence": false,
+  "runtime": {
+    "node": "v26.13.1",
+    "windowsZip": "node-v26.13.1-win-x64.zip",
+    "windowsZipSha256": "e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f1f7",
+    "windowsZipSource": "https://nodejs.org/dist/v26.13.1/",
+    "rule": "Same Node/V8 version as the Mac runs. A different version is a recorded deviation (JIT differences) and requires an explicit override flag."
+  },
+  "repetitions": 2,
+  "cooldownMs": 300,
+  "units": {
+    "compute": {
+      "iterations": 20000000
+    },
+    "tile": {
+      "iterations": 5000000
+    },
+    "stream": {
+      "bytes": 8388608,
+      "passes": 8
+    }
+  },
+  "expectedChecksums": {
+    "compute": 2422094202,
+    "tile": 554302543,
+    "stream": 2145386496
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "orderSeed": 1,
+      "role": "smoke"
+    }
+  ],
+  "restBetweenSessionsSeconds": 0,
+  "warmup": {
+    "scenarios": [
+      "A-c1"
+    ],
+    "scored": false
+  },
+  "timeouts": {
+    "perRunSeconds": 30,
+    "perSessionSeconds": 300
+  },
+  "safety": {
+    "minFreeMemoryBytes": 2147483648,
+    "peakWorkloadMemoryNote": "Largest scenario allocates 8 x 64 MiB stream buffers (512 MiB) plus worker isolates.",
+    "preSessionIdle": {
+      "sampleSeconds": 3,
+      "warnBusyFraction": 0.1,
+      "abortBusyFraction": 0.5,
+      "maxWaitSeconds": 10
+    },
+    "telemetryEveryRuns": 2,
+    "thermal": {
+      "sensor": "Windows ACPI thermal zones (Win32_PerfRawData_Counters_ThermalZoneInformation). Not the CPU package/junction temperature.",
+      "pauseAtC": 95,
+      "resumeBelowC": 85,
+      "maxPauseSeconds": 120,
+      "ifUnavailable": "Temperature recorded as Unknown. Run count, per-run timeout, per-session cap and the mandatory rest between sessions bound the total load; no unbounded long high-load run is executed."
+    },
+    "power": {
+      "requireAc": true,
+      "abortBelowBatteryPercent": 30,
+      "abortOnSwitchToBattery": true
+    },
+    "stop": "Ctrl+C, or create a file named STOP in the kit folder. Partial results are written with status 'aborted'."
+  },
+  "scenarios": [
+    {
+      "id": "A-c1",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "A-c4",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "B-s2",
+      "family": "B memory-stream scaling",
+      "tasks": [
+        {
+          "kind": "stream",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "P-t1",
+      "family": "P tile calibration",
+      "tasks": [
+        {
+          "kind": "tile",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C-p4-b2",
+      "family": "C render-like job + background compute",
+      "pool": {
+        "kind": "tile",
+        "workers": 4,
+        "tiles": 16
+      },
+      "background": [
+        {
+          "kind": "compute",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "D-c2-s2",
+      "family": "D mixed compute + stream",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 2
+        },
+        {
+          "kind": "stream",
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "fixture": "isolated-only",
+  "backups": [
+    {
+      "key": "simbly.v3.qa.isolated.recovery.1796045730123",
+      "raw": "{broken"
+    }
+  ],
+  "currentBytes": "{\"simulation\":null,\"packSel\":{\"render-job\":[\"balanced-8\",\"wide-10\",\"performance-16\"],\"dev-build\":[\"balanced-8\",\"efficiency-4\"]},\"conditions\":{\"render-job\":{\"workers\":8,\"background\":0},\"dev-build\":{\"scenario\":\"full\",\"background\":0}},\"frameConditions\":[\"steady-60\",\"low-30\",\"paced-30\"],\"frameView\":\"side\",\"sessions\":{},\"expert\":false,\"specs\":[],\"experienced\":[],\"goals\":{},\"service\":{\"cpu\":{\"complexity\":\"normal\",\"multipliers\":[1,1.5,2],\"runs\":0},\"gpu\":{\"lanes\":[{\"fps\":60,\"latencyMs\":0,\"pacing\":\"steady\"},{\"fps\":30,\"latencyMs\":0,\"pacing\":\"steady\"}],\"pair\":\"fps\",\"view\":\"side\"},\"memory\":{\"workspace\":{\"open\":[\"browser\",\"messenger\"],\"data\":[],\"overrides\":{}},\"focusCap\":16},\"storage\":{\"lib\":[\"apps\",\"photos\"],\"copy\":\"video\",\"capacityGb\":512,\"extraCap\":512},\"choices\":{},\"mac\":{\"picks\":{\"chip\":\"m5-10c-8g\",\"memory\":\"mem-16\",\"storage\":\"ssd-512\"},\"modelPicks\":{},\"compared\":[],\"modelId\":\"air13-m5\"},\"visited\":[],\"configuration\":{\"preferences\":{\"purpose\":\"\",\"reason\":\"\",\"memoryHeadroomGb\":0,\"storageHeadroomGb\":0,\"storage\":{\"reserveGb\":null,\"includeLibrary\":true,\"customGb\":{\"documents\":0,\"photos\":0,\"video\":0,\"games\":0,\"development\":0,\"other\":0}},\"scenarios\":[]},\"records\":[],\"archive\":[],\"parentId\":null}}}"
+}

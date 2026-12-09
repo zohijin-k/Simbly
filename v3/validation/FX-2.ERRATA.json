@@ -1,0 +1,12 @@
+{
+  "protocol": "validation/FX-2.protocol.json",
+  "errata": [
+    {
+      "recordedAt": "2026-11-29T18:17:00Z",
+      "field": "registeredAt",
+      "registeredValue": "2026-11-30T03:35:00+09:00",
+      "fact": "The protocol was hashed and registered at 2026-11-29T18:15:39Z (03:15:39 KST), as recorded in FX-2.REGISTRATION.json. The 03:35 value in the protocol body is a typo written by the author before hashing. It is left unchanged so that the registered SHA256 stays valid; the REGISTRATION file's timestamp is authoritative.",
+      "effectOnCriteria": "none"
+    }
+  ]
+}

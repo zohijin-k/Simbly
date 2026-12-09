@@ -1,0 +1,40 @@
+✔ frame plan is a pure function of (condition, seed) (1.365833ms)
+✔ mean frame interval matches the condition (jitter zero-mean, spikes included) (7.071042ms)
+✔ presented timing on a simulated 60 Hz display (V5 logic) (6.275667ms)
+✔ conditions above the display refresh are flagged, never claimed (0.353292ms)
+✔ display estimate and browser degradation detection (0.142792ms)
+✔ input latency: added delay shows up between input and first frame that reflects it (V6 logic) (1.093542ms)
+✔ inputAppliedBy matches the integrator's fixed-step rule (0.264917ms)
+✔ synchronized input: lanes share one log; equal latency => identical camera at equal sample time (0.9725ms)
+✔ deterministic replay: same log + condition + seed => same frame states (3 repetitions, V8 logic) (15.456ms)
+✔ autopilot is a function of time, replaced by the first manual input (0.296417ms)
+✔ camera stays inside the scene bounds (2.75375ms)
+✔ frame conditions outside limits are rejected (0.108417ms)
+✔ the comparison example moves the same camera left and right, then returns to rest (2.935959ms)
+✔ config: every Demo 1 record is Illustrative and every section cites existing records (1.110667ms)
+✔ config: default conditions match the Demo 1 scope (0.336417ms)
+✔ MacBook options: official source with check date, no performance values, every group states what is NOT linked (0.376791ms)
+✔ CPU: runs on the frozen v2 DES; the same job on every lane; time scales inversely with the multiplier (8.601958ms)
+✔ CPU: complexity changes the work, not the comparison; results are deterministic (6.814667ms)
+✔ CPU: lane lifecycle (waiting → running → completed) comes from the DES trace (1.080958ms)
+✔ CPU: a multiplier is a virtual processor, never a CPU model, and out-of-range values are refused (0.113667ms)
+✔ GPU: fps, latency and pacing are independent axes of the frame-engine condition (0.188167ms)
+✔ GPU: engine numbers follow the settings (interval ≈ 1000/fps; latency adds to input→frame; irregular spreads intervals) (2.511208ms)
+✔ GPU: display limits are detected (45/60 fps on a 30 Hz display are not representable) (0.904417ms)
+✔ GPU: lanes share one input log; latency lane applies the same input later; replay is deterministic (1.371083ms)
+✔ Memory: total demand = system + open programs + work data; the same demand is judged per capacity (0.3745ms)
+✔ Memory: no prediction beyond capacity — over-capacity behavior is Unknown (0.067541ms)
+✔ Memory: demands are user-editable inputs (validated), closing a program drops its data (0.253417ms)
+✔ Storage: units — box label is decimal; binary display and OS reserve are separate (0.075958ms)
+✔ Storage: capacity never changes transfer time (0.247792ms)
+✔ Storage: usage, refusal when full, and copy refused when free space is short (0.183417ms)
+✔ Storage: copy progress is linear in virtual time (0.042666ms)
+✔ Summary: re-derived from the engine (not stored numbers) and never a purchase recommendation (34.256583ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.435667

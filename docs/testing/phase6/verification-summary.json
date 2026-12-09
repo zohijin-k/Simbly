@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-11-26T04:28:22.111Z",
+  "environment": "Local macOS arm64 / loopback PostgreSQL / real Chromium; not remote CI or HTTPS staging",
+  "baseline": {
+    "product": 143,
+    "core": 90,
+    "api": 30,
+    "browser": 23,
+    "prototype": 7
+  },
+  "final": {
+    "product": 160,
+    "core": 92,
+    "api": 42,
+    "browser": 23,
+    "secureBrowser": 3,
+    "prototype": 7
+  },
+  "checks": {
+    "core": true,
+    "api": true,
+    "legacyBrowser": true,
+    "secureBrowser": true,
+    "prototype": true,
+    "format": true,
+    "lint": true,
+    "typecheck": true,
+    "contracts": true,
+    "build": true,
+    "data": true,
+    "accessibility": true,
+    "backup": true,
+    "artifact": true
+  },
+  "securityPassed": true,
+  "allLocalChecksPassed": true,
+  "remoteCi": {
+    "status": "Blocked",
+    "reason": "No Git repository or remote in supplied workspace"
+  },
+  "staging": {
+    "status": "Blocked",
+    "reason": "No external HTTPS host/provider credentials or operator approval"
+  },
+  "production": {
+    "status": "Blocked",
+    "deployed": false
+  }
+}

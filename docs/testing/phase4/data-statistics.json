@@ -1,0 +1,27 @@
+{
+  "catalogVersion": "real-pc-2.1.1-n2-f07f8282ff17",
+  "parts": 97,
+  "counts": {
+    "CPU": 24,
+    "GPU": 19,
+    "Motherboard": 11,
+    "Memory": 11,
+    "Storage": 12,
+    "PSU": 9,
+    "Case": 11
+  },
+  "basicUnknownSpecFields": 67,
+  "dataClasses": {
+    "RealVerified": 0,
+    "RealUnverified": 97,
+    "DevelopmentFixture": 19
+  },
+  "fieldProvenanceCount": 341,
+  "profileCount": 23,
+  "matchedCpuModels": 18,
+  "acceptedMeasurements": 2627,
+  "benchmarkDatasetVersion": "blender-2026-11-25-cpu-v3",
+  "gaming": "Unsupported",
+  "gpuRendering": "Unsupported",
+  "methodVersion": "empirical-scene-1.1.0"
+}

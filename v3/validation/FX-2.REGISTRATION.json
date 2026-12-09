@@ -1,0 +1,7 @@
+{
+  "protocol": "validation/FX-2.protocol.json",
+  "sha256": "4bab8f97ecbdb71d6a1d9275d0b3b7e1679223bbdebd76e8c4ac974e43e9eeeb",
+  "registeredAt": "2026-11-29T18:15:39Z",
+  "measurementsBeforeRegistration": 0,
+  "note": "Registered before any FX-2 invocation. Not blind: FX-1 regression run values for F2 were seen before registration (disclosed in priorKnowledgeDisclosure). Repository-internal record only."
+}

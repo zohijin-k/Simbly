@@ -1,0 +1,455 @@
+{
+  "environment": "Local loopback signed OIDC + production Next standalone + Spring + real PostgreSQL; test HTTP quota1000/min; not deployed capacity test",
+  "requests": [
+    {
+      "scenario": "build-create-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 546.8999999761581,
+      "engineStatus": null
+    },
+    {
+      "scenario": "build-create-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 567.6999999880791,
+      "engineStatus": null
+    },
+    {
+      "scenario": "build-create-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 737.2999999523163,
+      "engineStatus": null
+    },
+    {
+      "scenario": "build-create-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 737.6000000238419,
+      "engineStatus": null
+    },
+    {
+      "scenario": "build-create-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 319.7000000476837,
+      "engineStatus": null
+    },
+    {
+      "scenario": "build-create-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 340.80000001192093,
+      "engineStatus": null
+    },
+    {
+      "scenario": "build-create-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 352.30000001192093,
+      "engineStatus": null
+    },
+    {
+      "scenario": "build-create-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 352.89999997615814,
+      "engineStatus": null
+    },
+    {
+      "scenario": "revision-save-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 269.69999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "revision-save-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 274.80000001192093,
+      "engineStatus": null
+    },
+    {
+      "scenario": "revision-save-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 462.80000001192093,
+      "engineStatus": null
+    },
+    {
+      "scenario": "revision-save-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 463.5,
+      "engineStatus": null
+    },
+    {
+      "scenario": "revision-save-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 419.69999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "revision-save-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 425.89999997615814,
+      "engineStatus": null
+    },
+    {
+      "scenario": "revision-save-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 415.19999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "revision-save-eight-parts",
+      "concurrency": 4,
+      "status": 201,
+      "durationMs": 415.19999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 226.80000001192093,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 227.60000002384186,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 491.30000001192093,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 492.69999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 771.6999999880791,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 808.6000000238419,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 1028.199999988079,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 1040.5,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 835.3000000119209,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 881.8000000119209,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 815.2999999523163,
+      "engineStatus": null
+    },
+    {
+      "scenario": "compatibility",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 848.7000000476837,
+      "engineStatus": null
+    },
+    {
+      "scenario": "cpu-performance",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 283.5999999642372,
+      "engineStatus": null
+    },
+    {
+      "scenario": "cpu-performance",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 305.89999997615814,
+      "engineStatus": null
+    },
+    {
+      "scenario": "cpu-performance",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 521.8999999761581,
+      "engineStatus": null
+    },
+    {
+      "scenario": "cpu-performance",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 538.8000000119209,
+      "engineStatus": null
+    },
+    {
+      "scenario": "cpu-performance",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 479.19999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "cpu-performance",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 462.69999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "cpu-performance",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 470.10000002384186,
+      "engineStatus": null
+    },
+    {
+      "scenario": "cpu-performance",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 460,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 9,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 15.399999976158142,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 23.19999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 31.30000001192093,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 34.90000003576279,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 38.10000002384186,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 45.19999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 48.5,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 46.5,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 51.39999997615814,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 48.69999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 50.69999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 58.299999952316284,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 60.09999996423721,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 57.40000003576279,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 65.60000002384186,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 64.5,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 57.200000047683716,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 56.69999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 62.69999998807907,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 60.5,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 64.20000004768372,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 66.5,
+      "engineStatus": null
+    },
+    {
+      "scenario": "shared-revision-read",
+      "concurrency": 8,
+      "status": 200,
+      "durationMs": 59.89999997615814,
+      "engineStatus": null
+    },
+    {
+      "scenario": "optimization",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 387.5999999642372,
+      "engineStatus": "Optimal"
+    },
+    {
+      "scenario": "optimization",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 387.80000001192093,
+      "engineStatus": "Optimal"
+    },
+    {
+      "scenario": "optimization",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 643.3000000119209,
+      "engineStatus": "Optimal"
+    },
+    {
+      "scenario": "optimization",
+      "concurrency": 4,
+      "status": 200,
+      "durationMs": 643.8000000119209,
+      "engineStatus": "Optimal"
+    }
+  ],
+  "chunkedBodyStatus": 413,
+  "maximumScheduledConcurrency": 8
+}

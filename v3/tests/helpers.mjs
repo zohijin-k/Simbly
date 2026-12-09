@@ -1,0 +1,26 @@
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import { createRegistry, loadPacks } from "../engine/index.mjs";
+
+export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+export const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
+export const sha256 = (p) => createHash("sha256").update(readFileSync(join(ROOT, p))).digest("hex");
+
+export function loadAll() {
+  const regDoc = readJson("v3/data/evidence/registry.json");
+  const registry = createRegistry(regDoc);
+  const packDoc = readJson("v3/data/spec-packs.json");
+  const packs = loadPacks(packDoc, registry);
+  return { regDoc, registry, packDoc, packs, byId: new Map(packs.map((p) => [p.id, p])) };
+}
+
+export const clone = (x) => structuredClone(x);
+
+/** Simulated display: refresh every `intervalMs` from 0 to `untilMs`. */
+export function vsyncs(intervalMs, untilMs) {
+  const out = [];
+  for (let t = intervalMs; t <= untilMs; t += intervalMs) out.push(t);
+  return out;
+}

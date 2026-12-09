@@ -1,0 +1,456 @@
+{
+ "schema": "simbly-spec-pack-set-1",
+ "version": "packs-0.2.0",
+ "notice": "모든 사양팩은 가상 프로파일입니다. 실제 구매용 권장 사양으로 검증되지 않았습니다.",
+ "packs": [
+  {
+   "id": "essential-4",
+   "tier": "Essential",
+   "headline": "4코어 · 성능 코어 4",
+   "plain": "작업을 한 번에 하나씩 하는 구성. 효율 코어가 없습니다.",
+   "virtual": true,
+   "purchaseValidated": false,
+   "anchor": null,
+   "physical": {
+    "cpu.performanceCores": {
+     "value": 4,
+     "class": "Illustrative",
+     "evidence": [
+      "ill.pack.physical"
+     ]
+    },
+    "cpu.efficiencyCores": {
+     "value": 0,
+     "class": "Illustrative",
+     "evidence": [
+      "ill.pack.physical"
+     ]
+    },
+    "cpu.logicalThreads": {
+     "value": 4,
+     "class": "Illustrative",
+     "evidence": [
+      "ill.pack.physical"
+     ]
+    },
+    "memory.capacityGB": {
+     "value": 16,
+     "class": "Illustrative",
+     "evidence": [
+      "ill.pack.physical"
+     ]
+    },
+    "gpu.type": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "gpu.vramGB": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.capacityGB": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    }
+   },
+   "parameters": {
+    "cpu.throughputModel": {
+     "ref": "ill.pack.essential-4"
+    },
+    "gpu.throughput": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.throughputMBps": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.latencyMs": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    }
+   },
+   "measured": {},
+   "models": {
+    "render-tile-32": "ill.pack.essential-4"
+   }
+  },
+  {
+   "id": "efficiency-4",
+   "tier": "Efficiency",
+   "headline": "효율 코어 4개 (R1 제한 실행)",
+   "plain": "기준 기기 R1에서 실행 우선순위를 낮춰 효율 코어만 쓰게 한 조건. 실제 저가형 PC와 같다는 뜻이 아닙니다.",
+   "virtual": true,
+   "purchaseValidated": false,
+   "requiresEvidence": "fact.r1.ecore-clamp",
+   "anchor": {
+    "device": "R1",
+    "relation": "기준 기기 R1을 macOS QoS background clamp로 실행한 프로파일 (DEV-1 D4로 간접 확인)"
+   },
+   "physical": {
+    "cpu.performanceCores": {
+     "value": 0,
+     "class": "Measured",
+     "evidence": [
+      "fact.r1.ecore-clamp"
+     ]
+    },
+    "cpu.efficiencyCores": {
+     "value": 4,
+     "class": "Measured",
+     "evidence": [
+      "fact.r1.topology"
+     ]
+    },
+    "cpu.logicalThreads": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": [],
+     "note": "제한 실행에서 사용 가능한 스레드 수는 직접 관측하지 않음"
+    },
+    "memory.capacityGB": {
+     "value": 16,
+     "class": "Measured",
+     "evidence": [
+      "fact.r1.topology"
+     ]
+    },
+    "gpu.type": {
+     "value": "내장 GPU",
+     "class": "Measured",
+     "evidence": [
+      "fact.r1.topology"
+     ]
+    },
+    "gpu.vramGB": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.capacityGB": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    }
+   },
+   "parameters": {
+    "cpu.throughputModel": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": [],
+     "note": "이 프로파일의 처리 성능 모델 없음"
+    },
+    "gpu.throughput": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.throughputMBps": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.latencyMs": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    }
+   },
+   "measured": {},
+   "models": {},
+   "profiles": {
+    "dev-tsc": "ecore-clamp"
+   },
+   "strengthNote": "R1에서 효율 코어로 제한한 실행"
+  },
+  {
+   "id": "balanced-8",
+   "tier": "Balanced",
+   "headline": "8코어 · 성능 4 + 효율 4",
+   "plain": "빠른 코어 4개와 전력 효율 코어 4개를 섞은 균형형 구성.",
+   "virtual": true,
+   "purchaseValidated": false,
+   "anchor": {
+    "device": "R1",
+    "relation": "기준 기기 R1의 실측으로 보정한 프로파일"
+   },
+   "physical": {
+    "cpu.performanceCores": {
+     "value": 4,
+     "class": "Measured",
+     "evidence": [
+      "fact.r1.topology"
+     ]
+    },
+    "cpu.efficiencyCores": {
+     "value": 4,
+     "class": "Measured",
+     "evidence": [
+      "fact.r1.topology"
+     ]
+    },
+    "cpu.logicalThreads": {
+     "value": 8,
+     "class": "Measured",
+     "evidence": [
+      "fact.r1.topology"
+     ]
+    },
+    "memory.capacityGB": {
+     "value": 16,
+     "class": "Measured",
+     "evidence": [
+      "fact.r1.topology"
+     ]
+    },
+    "gpu.type": {
+     "value": "내장 GPU",
+     "class": "Measured",
+     "evidence": [
+      "fact.r1.topology"
+     ]
+    },
+    "gpu.vramGB": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": [],
+     "note": "통합 메모리 공유. 전용 VRAM 개념 없음"
+    },
+    "storage.capacityGB": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    }
+   },
+   "parameters": {
+    "cpu.throughputModel": {
+     "ref": "model.r1.B"
+    },
+    "gpu.throughput": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.throughputMBps": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.latencyMs": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    }
+   },
+   "measured": {
+    "cpu.singleThreadCUps": {
+     "ref": "fact.r1.single-thread"
+    },
+    "cpu.allCoreCUps": {
+     "ref": "fact.r1.all-core"
+    },
+    "memory.streamGBps": {
+     "ref": "fact.r1.stream-bandwidth"
+    }
+   },
+   "models": {
+    "render-tile-32": "model.r1.B"
+   },
+   "profiles": {
+    "dev-tsc": "default",
+    "render-tile-32": "default",
+    "blender-scene": "default"
+   },
+   "strengthNote": "R1 기본 실행: 성능 코어와 효율 코어를 모두 사용"
+  },
+  {
+   "id": "wide-10",
+   "tier": "Wide",
+   "headline": "10코어 · 성능 2 + 효율 8",
+   "plain": "빠른 코어는 2개뿐이지만 효율 코어가 많아 동시 작업을 넓게 나눠 받는 구성.",
+   "virtual": true,
+   "purchaseValidated": false,
+   "anchor": {
+    "device": "R2",
+    "relation": "기준 기기 R2의 실측으로 보정한 프로파일"
+   },
+   "physical": {
+    "cpu.performanceCores": {
+     "value": 2,
+     "class": "Measured",
+     "evidence": [
+      "fact.r2.topology"
+     ]
+    },
+    "cpu.efficiencyCores": {
+     "value": 8,
+     "class": "Measured",
+     "evidence": [
+      "fact.r2.topology"
+     ]
+    },
+    "cpu.logicalThreads": {
+     "value": 12,
+     "class": "Measured",
+     "evidence": [
+      "fact.r2.topology"
+     ]
+    },
+    "memory.capacityGB": {
+     "value": 16,
+     "class": "Measured",
+     "evidence": [
+      "fact.r2.topology"
+     ]
+    },
+    "gpu.type": {
+     "value": "내장 GPU",
+     "class": "Measured",
+     "evidence": [
+      "fact.r2.topology"
+     ]
+    },
+    "gpu.vramGB": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.capacityGB": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    }
+   },
+   "parameters": {
+    "cpu.throughputModel": {
+     "ref": "model.r2.B"
+    },
+    "gpu.throughput": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.throughputMBps": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.latencyMs": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    }
+   },
+   "measured": {
+    "cpu.singleThreadCUps": {
+     "ref": "fact.r2.single-thread"
+    },
+    "cpu.allCoreCUps": {
+     "ref": "fact.r2.all-core"
+    },
+    "memory.streamGBps": {
+     "ref": "fact.r2.stream-bandwidth"
+    }
+   },
+   "models": {
+    "render-tile-32": "model.r2.B"
+   },
+   "profiles": {
+    "render-tile-32": "default"
+   }
+  },
+  {
+   "id": "performance-16",
+   "tier": "Performance",
+   "headline": "16코어 · 성능 8 + 효율 8",
+   "plain": "빠른 코어와 효율 코어가 모두 많은 고성능 구성.",
+   "virtual": true,
+   "purchaseValidated": false,
+   "anchor": null,
+   "physical": {
+    "cpu.performanceCores": {
+     "value": 8,
+     "class": "Illustrative",
+     "evidence": [
+      "ill.pack.physical"
+     ]
+    },
+    "cpu.efficiencyCores": {
+     "value": 8,
+     "class": "Illustrative",
+     "evidence": [
+      "ill.pack.physical"
+     ]
+    },
+    "cpu.logicalThreads": {
+     "value": 16,
+     "class": "Illustrative",
+     "evidence": [
+      "ill.pack.physical"
+     ]
+    },
+    "memory.capacityGB": {
+     "value": 32,
+     "class": "Illustrative",
+     "evidence": [
+      "ill.pack.physical"
+     ]
+    },
+    "gpu.type": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "gpu.vramGB": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.capacityGB": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    }
+   },
+   "parameters": {
+    "cpu.throughputModel": {
+     "ref": "ill.pack.performance-16"
+    },
+    "gpu.throughput": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.throughputMBps": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    },
+    "storage.latencyMs": {
+     "value": null,
+     "class": "Unknown",
+     "evidence": []
+    }
+   },
+   "measured": {},
+   "models": {
+    "render-tile-32": "ill.pack.performance-16"
+   }
+  }
+ ],
+ "layers": {
+  "physical": "물리적 하드웨어 사양 (기준 기기 OS 보고값 또는 지정값)",
+  "parameters": "추상화된 성능 파라미터 (모델 입력)",
+  "measured": "기준 기기에서 직접 측정한 성능 지표",
+  "tasks": "작업별 실측 성능 (Evidence Registry의 measurement 레코드, 작업·조건별)",
+  "models": "검증된 모델 성능 (사전 등록 검증을 통과한 경우에만 Modeled)",
+  "target": "사용자가 원하는 목표 성능 (My Specs에서 생성, 하드웨어가 아님)",
+  "scope": "근거의 적용 범위 (각 레코드의 scope 필드)"
+ }
+}

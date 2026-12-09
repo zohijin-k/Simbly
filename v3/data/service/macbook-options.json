@@ -1,0 +1,225 @@
+{
+  "schema": "simbly-service-macbook-options-0.1.0",
+  "notice": "실제 판매 구성 옵션(제품 사양)이다. 성능 근거가 아니며 체험의 가상 성능 조건과 자동으로 연결하지 않는다. 가격은 다루지 않는다.",
+  "model": {
+    "id": "macbook-air-13-m5",
+    "label": "MacBook Air (13-inch, M5)",
+    "yearIntroduced": 2026,
+    "displayName": "MacBook Air",
+    "sizeLabel": "13 모델",
+    "chipLabel": "Apple M5 칩",
+    "displayLabel": "34.5cm Liquid Retina 디스플레이"
+  },
+  "source": {
+    "publisher": "Apple",
+    "title": "MacBook Air — 제품 사양",
+    "url": "https://www.apple.com/kr/macbook-air/specs/",
+    "checkedAt": "2026-11-30",
+    "pageDate": "2026년형 M5 모델",
+    "note": "Apple 한국 공식 제품 사양을 기준으로 정리했습니다. 판매 구성은 Apple Store에서 확인할 수 있습니다."
+  },
+  "groups": [
+    {
+      "id": "chip",
+      "label": "Apple M5 칩",
+      "question": "작업을 얼마나 빨리 끝내고, 화면을 얼마나 부드럽게 그리나",
+      "meaning": "두 구성 모두 10코어 CPU입니다. GPU 코어 수를 선택할 수 있습니다.",
+      "facts": [
+        "Apple M5 칩 · 10코어 CPU (super 코어 4개 + 효율 코어 6개, Apple 표기)",
+        "GPU 8코어 또는 10코어 구성",
+        "16코어 Neural Engine · 메모리 대역폭 153GB/s"
+      ],
+      "options": [
+        {
+          "id": "m5-10c-8g",
+          "label": "10코어 CPU · 8코어 GPU",
+          "cpuCores": 10,
+          "gpuCores": 8,
+          "detail": "16코어 Neural Engine",
+          "base": true
+        },
+        {
+          "id": "m5-10c-10g",
+          "label": "10코어 CPU · 10코어 GPU",
+          "cpuCores": 10,
+          "gpuCores": 10,
+          "detail": "16코어 Neural Engine",
+          "base": false
+        }
+      ],
+      "pairingNote": "24GB 이상 메모리 또는 1TB 이상 SSD를 고르면 10코어 GPU 구성이 필요합니다.",
+      "experiences": [
+        {
+          "id": "cpu",
+          "why": "같은 작업이 처리 성능에 따라 얼마나 빨리 끝나는지"
+        },
+        {
+          "id": "gpu",
+          "why": "프레임 수·간격·입력 지연이 움직임을 어떻게 바꾸는지"
+        }
+      ],
+      "notLinked": "8코어와 10코어 GPU, 이 칩의 CPU가 실제로 몇 배 빠른지는 측정하지 않았습니다. 체험의 1.0x·1.5x·2.0x, 30·45·60 fps는 이 칩의 성능이 아닙니다."
+    },
+    {
+      "id": "memory",
+      "label": "통합 메모리",
+      "question": "동시에 얼마나 많은 프로그램과 작업을 열어 둘 수 있나",
+      "meaning": "프로그램과 작업이 사용하는 공간입니다. CPU와 GPU가 함께 사용합니다.",
+      "facts": ["16GB 통합 메모리 (기본)", "24GB 또는 32GB로 구성 가능"],
+      "options": [
+        {
+          "id": "mem-16",
+          "label": "16GB",
+          "gb": 16,
+          "base": true,
+          "detail": "통합 메모리"
+        },
+        {
+          "id": "mem-24",
+          "label": "24GB",
+          "gb": 24,
+          "detail": "통합 메모리",
+          "requires": {
+            "chip": "m5-10c-10g"
+          }
+        },
+        {
+          "id": "mem-32",
+          "label": "32GB",
+          "gb": 32,
+          "detail": "통합 메모리",
+          "requires": {
+            "chip": "m5-10c-10g"
+          }
+        }
+      ],
+      "experiences": [
+        {
+          "id": "memory",
+          "why": "내가 고른 작업 조합이 이 용량 안에 들어가는지 (가상 수요 기준)"
+        }
+      ],
+      "notLinked": "용량이 실제 용량과 같을 뿐, 프로그램별 메모리 사용량은 예시 값입니다. 24GB를 골랐다고 프로그램 실행 속도를 높여 보여주지 않습니다.",
+      "pairingNote": "24GB 이상을 선택하면 칩이 10코어 GPU 구성으로 함께 변경됩니다."
+    },
+    {
+      "id": "storage",
+      "label": "SSD 저장 장치",
+      "question": "얼마나 많이 담을 수 있나",
+      "meaning": "사진, 영상, 앱과 파일을 보관하는 공간입니다.",
+      "facts": [
+        "512GB SSD (기본)",
+        "1TB, 2TB 또는 4TB로 구성 가능",
+        "1GB = 10억 바이트, 1TB = 1조 바이트. 실제 포맷 후 용량은 더 적음 (Apple 각주)"
+      ],
+      "options": [
+        {
+          "id": "ssd-512",
+          "label": "512GB",
+          "gb": 512,
+          "base": true,
+          "detail": "SSD 저장 장치"
+        },
+        {
+          "id": "ssd-1t",
+          "label": "1TB",
+          "gb": 1000,
+          "detail": "SSD 저장 장치",
+          "requires": {
+            "chip": "m5-10c-10g"
+          }
+        },
+        {
+          "id": "ssd-2t",
+          "label": "2TB",
+          "gb": 2000,
+          "detail": "SSD 저장 장치",
+          "requires": {
+            "chip": "m5-10c-10g"
+          }
+        },
+        {
+          "id": "ssd-4t",
+          "label": "4TB",
+          "gb": 4000,
+          "detail": "SSD 저장 장치",
+          "requires": {
+            "chip": "m5-10c-10g"
+          }
+        }
+      ],
+      "experiences": [
+        {
+          "id": "storage",
+          "why": "내 파일이 이 용량에 얼마나 들어가는지, 복사 시간은 속도에 따라 달라진다는 것"
+        }
+      ],
+      "notLinked": "이 지원 문서에는 SSD 전송 속도가 없습니다. 이 구성의 실제 전송 속도는 미확인이며, 체험의 500·1,500·3,000 MB/s는 이 SSD의 속도가 아닙니다.",
+      "pairingNote": "1TB 이상을 선택하면 칩이 10코어 GPU 구성으로 함께 변경됩니다."
+    }
+  ],
+  "storeSource": {
+    "publisher": "Apple",
+    "title": "MacBook Air 구입하기",
+    "url": "https://www.apple.com/kr/shop/buy-mac/macbook-air",
+    "checkedAt": "2026-11-30"
+  },
+  "colors": [
+    {
+      "id": "skyblue",
+      "label": "스카이 블루",
+      "images": [
+        {
+          "src": "assets/macbook-air/skyblue-open.png",
+          "alt": "스카이 블루 MacBook Air 13의 펼친 모습"
+        },
+        {
+          "src": "assets/macbook-air/skyblue-finish.png",
+          "alt": "스카이 블루 MacBook Air 13의 제품 외관"
+        }
+      ]
+    },
+    {
+      "id": "silver",
+      "label": "실버",
+      "images": [
+        {
+          "src": "assets/macbook-air/silver-open.png",
+          "alt": "실버 MacBook Air 13의 펼친 모습"
+        },
+        {
+          "src": "assets/macbook-air/silver-finish.png",
+          "alt": "실버 MacBook Air 13의 제품 외관"
+        }
+      ]
+    },
+    {
+      "id": "starlight",
+      "label": "스타라이트",
+      "images": [
+        {
+          "src": "assets/macbook-air/starlight-open.png",
+          "alt": "스타라이트 MacBook Air 13의 펼친 모습"
+        },
+        {
+          "src": "assets/macbook-air/starlight-finish.png",
+          "alt": "스타라이트 MacBook Air 13의 제품 외관"
+        }
+      ]
+    },
+    {
+      "id": "midnight",
+      "label": "미드나이트",
+      "images": [
+        {
+          "src": "assets/macbook-air/midnight-open.png",
+          "alt": "미드나이트 MacBook Air 13의 펼친 모습"
+        },
+        {
+          "src": "assets/macbook-air/midnight-finish.png",
+          "alt": "미드나이트 MacBook Air 13의 제품 외관"
+        }
+      ]
+    }
+  ]
+}

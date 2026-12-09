@@ -1,0 +1,61 @@
+{
+  "environment": "local Next dev proxy / Spring / PostgreSQL / TS CLI; 19 Fixture SKU; warm sequential samples",
+  "samples": 5,
+  "searchMs": [
+    6,
+    4,
+    3,
+    3,
+    2
+  ],
+  "evaluationMs": [
+    125,
+    127,
+    124,
+    123,
+    124
+  ],
+  "repeatedChangeMs": [
+    126,
+    125,
+    125,
+    123,
+    126,
+    123,
+    123,
+    133,
+    128,
+    125
+  ],
+  "comparisonMs": [
+    126,
+    126,
+    124,
+    125,
+    122
+  ],
+  "colorTokens": {
+    "light": {
+      "--bg": "#fbfbfa",
+      "--surface": "#fff",
+      "--text": "#202a25",
+      "--muted": "#626e65",
+      "--accent": "#c04a25",
+      "--green": "#286242",
+      "--red": "#aa302a",
+      "--amber": "#825b13",
+      "--unknown": "#5f6680"
+    },
+    "dark": {
+      "--bg": "#151b18",
+      "--surface": "#1b231e",
+      "--text": "#edf2ed",
+      "--muted": "#aab7ac",
+      "--accent": "#e5815b",
+      "--green": "#a0d7b2",
+      "--red": "#ffa39b",
+      "--amber": "#eac57d",
+      "--unknown": "#b9c0df"
+    }
+  }
+}

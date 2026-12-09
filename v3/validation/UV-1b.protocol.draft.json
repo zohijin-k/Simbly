@@ -1,0 +1,61 @@
+{
+  "id": "simbly-v3-uv-1b",
+  "status": "DRAFT — not registered, not run. Separate from UV-1 (v3/validation/UV-1.protocol.draft.json, kept unchanged). Registration requires owner approval of recruitment, consent, compensation, LLM provider/cost and data handling.",
+  "draftedAt": "2026-11-30T12:40:00+09:00",
+  "supersedes": null,
+  "relationToUv1": "UV-1 compares A vs B only. UV-1b adds condition C and splits the work into an exploratory pilot (UV-1b-P) and a confirmatory study (UV-1b-C). UV-1 stays on record as the earlier plan; neither is run.",
+  "question": "With the SAME performance information, does (B) an interactive experience before the numbers, or (C) an LLM explanation with spec-selection support, improve a beginner's decision compared with (A) numbers only?",
+  "conditions": {
+    "A": { "label": "numbers only", "content": "the engine's numbers table (completion times, measured ranges, evidence classes, verdicts against the participant's own goal)" },
+    "B": { "label": "experience → numbers", "content": "Studio experience (frame + TypeScript build replay) then the identical numbers table" },
+    "C": {
+      "label": "LLM explanation + selection support → numbers",
+      "content": "a chat panel answering questions about the identical numbers table, then the table itself",
+      "informationEquivalence": "The LLM receives ONLY the exploreSpecs()/goalBasedPicks() JSON the other arms see (same values, ranges, evidence classes, Unknowns, not-claimed lists). No web access, no tools, no other data.",
+      "fixedAtRegistration": ["provider and exact model ID/version", "system prompt (SHA256)", "temperature 0 and max tokens", "the JSON given to the model (SHA256 per task set)", "refusal/guardrail text"],
+      "guardrails": [
+        "never recommend a product, CPU model, core count, RAM size or price",
+        "never state a value that is not in the provided JSON; Unknown stays Unknown",
+        "never describe an example (Illustrative) pack as meeting a goal",
+        "always state that the reference devices are two laptops and do not represent the market",
+        "say 'difference not confirmed' when measured ranges overlap"
+      ],
+      "logging": "every prompt and response stored verbatim with the session; an automated check flags any number not present in the input JSON (hallucination audit, reported per session)",
+      "costNote": "LLM API calls are an external cost — not incurred before approval."
+    }
+  },
+  "design": {
+    "type": "between-subjects, 3 arms (each person sees one condition once; experience or explanation cannot be undone)",
+    "assignment": "permuted blocks of 6 (2 A, 2 B, 2 C), seed fixed at registration, concealed from the facilitator",
+    "sameForAllArms": ["identical numbers table and layout", "same neutral practice item", "same tasks and time limit", "question and option order shuffled per session from a recorded seed"],
+    "phases": {
+      "UV-1b-P (exploratory pilot)": {
+        "n": "9–12 (3–4 per arm)",
+        "purpose": "procedure, timing, comprehension of items, LLM guardrail failures, effect-size ranges for planning",
+        "analysis": "descriptive only (medians, ranges, per-item notes). No hypothesis tests. Pilot data never enter the confirmatory analysis.",
+        "decisionAfter": "go / revise / stop, written before the confirmatory registration"
+      },
+      "UV-1b-C (confirmatory)": {
+        "n": "fixed by a power analysis at registration using pilot ranges (expected ≥ 30 per arm)",
+        "hypotheses": ["H1: B > A on understanding of differences", "H2: C > A on understanding of differences", "H3: B vs C on calibrated confidence (two-sided)"],
+        "analysis": "pre-registered tests with Holm correction across H1–H3; secondary measures reported with intervals, not as confirmatory",
+        "registration": "separate REGISTRATION file written before the first confirmatory session"
+      }
+    }
+  },
+  "measures": {
+    "understanding": "accuracy on engine-keyed questions about which differences are measured, uncertain or unknown",
+    "personalCriterion": "whether the participant states a goal ('this task within N s is enough') — self-report, not scored as right/wrong",
+    "explanation": "free-text reason for the choice, coded for using measured evidence vs. names/grades/examples (two blinded coders, agreement reported)",
+    "confidence": "1–7 confidence per choice; calibration = confidence vs. correctness",
+    "decisionTime": "seconds from task start to final choice",
+    "limitsUnderstanding": "items on what the simulation cannot say (other devices, GPU, market, price)",
+    "definableGoalMet": "whether the final choice meets the participant's own stated goal according to the engine (only where a Measured verdict exists; otherwise 'not determinable')",
+    "overUnderSpec": "chose more than needed / less than needed relative to their own goal (engine-keyed)",
+    "llmOnly": "hallucination flags, guardrail violations, number of turns (C arm; reported, not compared)"
+  },
+  "notClaimed": "Purchase satisfaction, real-world buying outcomes, or that any arm finds the 'right' computer. The pilot shows feasibility only.",
+  "privacy": "No names, emails or device identifiers in study data; consent text, retention period and deletion process to be approved before registration.",
+  "approvalsRequired": ["recruitment channel and screening", "consent form", "compensation (external cost)", "LLM provider, model and API cost (external cost)", "data storage location and retention", "pilot → confirmatory decision"],
+  "currentState": "Plan only. No recruitment, no participant data, no LLM calls, no cost incurred. #/study keeps real sessions disabled; condition C is not implemented in the UI."
+}

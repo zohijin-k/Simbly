@@ -1,0 +1,42 @@
+{
+  "rowCount": 315,
+  "datasetCount": 9,
+  "algorithmCount": 7,
+  "summaryGroups": 63,
+  "measuredRepeatsPerGroup": 5,
+  "warmupsPerGroup": 1,
+  "summaryNearestRankLatencyAndTimeoutsMatch": true,
+  "originalChecksumsMatch": true,
+  "errors": [],
+  "conditions": {
+    "recordedAt": "2026-11-25T15:38:58.946Z",
+    "platform": "darwin",
+    "release": "25.6.0",
+    "architecture": "arm64",
+    "cpu": "Apple M2",
+    "logicalCpus": 8,
+    "totalMemoryBytes": 17179869184,
+    "node": "v26.13.1",
+    "v8": "14.6.202.34-node.40",
+    "typescript": "5.9.3",
+    "engineVersion": "simbly-1.0.0",
+    "compiledCoreSha256": "9ff5c8e4c6f20f159882cc47aa3e4a5fcb01e4ceb4fb9b9d1e4790255d5471ff",
+    "generatorSha256": "d755bbc26f72a0fb455d64153808e45fd68270e5ef6c860ffa0e41d1c877d415",
+    "build": "tsc ES2022, no instrumentation",
+    "nodeEnv": "production",
+    "repeats": 5,
+    "warmups": 1,
+    "timeLimitMs": 300,
+    "nodeLimit": 100000,
+    "clock": "performance.now monotonic",
+    "memoryUsage": "not reported: shared-process heap and GC do not isolate algorithm memory",
+    "concurrency": 1,
+    "externalSolver": "not installed or used"
+  },
+  "limits": [
+    "Historical timings were not remeasured or overwritten.",
+    "300ms cooperative deadline; large exhaustive timeouts are not optimality proofs.",
+    "Synthetic catalog and local core runtime only; no market or hardware throughput inference.",
+    "Current regression suite retains differential/exhaustive/Pareto checks separately."
+  ]
+}

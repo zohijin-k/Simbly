@@ -1,0 +1,8 @@
+{
+  "schema": "simbly-v3-registration-1",
+  "id": "simbly-v3-wk-1",
+  "file": "v3/workload-kit/protocol/WK-1.protocol.json",
+  "sha256": "2f4c3ebcf2ebde2272a5ebd3d60fe0329e6f50beb6d343eb11d8a289bce940c3",
+  "registeredAt": "2026-11-30T03:05:37.064Z",
+  "rule": "Registered before the first measurement. Only the first conforming attempt after this time is judged."
+}

@@ -1,0 +1,6 @@
+{
+ "assessments":[
+  {"package":"org.springframework:spring-webmvc","version":"6.2.19","advisory":"GHSA-j9f9-w8pj-32f8","status":"not_affected","justification":"No SSE or view-fragment endpoint. JSON RestControllers only.","source":"https://spring.io/security/cve-2026-47890/","expiresAt":"2026-12-26"},
+  {"package":"org.springframework:spring-webmvc","version":"6.2.19","advisory":"GHSA-pc63-qcmh-9cmg","status":"not_affected","justification":"No XsltView, wildcard implicit view controller or view rendering.","source":"https://spring.io/security/cve-2026-47884/","expiresAt":"2026-12-26"}
+ ]
+}

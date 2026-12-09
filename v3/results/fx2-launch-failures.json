@@ -1,0 +1,13 @@
+{
+  "schema": "simbly-v3-incident",
+  "protocol": { "id": "simbly-v3-fx-2", "sha256": "4bab8f97ecbdb71d6a1d9275d0b3b7e1679223bbdebd76e8c4ac974e43e9eeeb" },
+  "recordedAt": "2026-11-30T11:25:00+09:00",
+  "what": "phase4-queue.sh invoked run-fx2.mjs 700 times between 2026-11-30 04:39:46 and 11:19:34 KST. Every invocation crashed at chromium.launch() because the Playwright Chromium executable was missing (~/Library/Caches/ms-playwright removed, most likely during disk cleanup).",
+  "reachedSetup": false,
+  "inputsGivenOrStatisticsRead": false,
+  "filesWritten": "none (no fx2-invocation-*.json, no fx2-browser-judged.json)",
+  "countsAsInvocationUnderProtocol": false,
+  "why": "The protocol judges the first invocation whose setup was verified and caps setup-invalid invocations at 3. None of these reached open(), so none is a setup-invalid or judged invocation. F2 remains not judged.",
+  "causeOfRepetition": "Queue defect: the FX-2 loop retried after any exit that left no judged file and fewer than 3 setup-invalid files, so a crash before setup was retried every quiet window. Fixed in phase4-queue.sh: any runner exit other than a judged file or a recorded setup-invalid invocation now stops FX-2.",
+  "evidence": ["v3/results/phase4-queue.log", "v3/results/fx2-wait.log"]
+}

@@ -1,0 +1,98 @@
+{
+  "version": "2026-12-02.1",
+  "checkedAt": "2026-12-02",
+  "scope": "제작사 공식 요구 사양의 일부 항목을 대조합니다. 실제 프로젝트 성능이나 동시 실행 메모리의 예측값이 아닙니다.",
+  "apps": [
+    {
+      "id": "chrome",
+      "label": "Chrome",
+      "task": "웹 · 문서",
+      "version": "공식 시스템 요구 사양 · 확인일 기준",
+      "platforms": ["macos", "windows", "linux"],
+      "memory": { "minGb": null, "recommendedGb": null },
+      "diskFreeGb": null,
+      "os": "Mac: macOS 13 Ventura 이상",
+      "note": "참조한 Mac 요구 사양에는 RAM 수치가 없습니다. 탭 수와 사이트에 따른 실제 사용량은 별도 확인이 필요합니다.",
+      "experiences": ["memory", "storage"],
+      "source": {
+        "publisher": "Google",
+        "url": "https://support.google.com/chrome/a/answer/7100626?hl=en",
+        "checkedAt": "2026-12-02",
+        "section": "Mac"
+      }
+    },
+    {
+      "id": "vscode",
+      "label": "Visual Studio Code",
+      "task": "코딩",
+      "version": "공식 Hardware / Platforms · 확인일 기준",
+      "platforms": ["macos", "windows", "linux"],
+      "memory": { "minGb": null, "recommendedGb": 1 },
+      "diskFreeGb": null,
+      "os": "Apple 보안 업데이트 지원을 받는 macOS 버전",
+      "note": "1GB는 편집기 자체의 공식 하드웨어 권장 수치입니다. 빌드 도구·컨테이너·확장 기능·프로젝트의 요구량을 포함하지 않습니다.",
+      "experiences": ["cpu", "memory"],
+      "source": {
+        "publisher": "Microsoft",
+        "url": "https://code.visualstudio.com/docs/supporting/requirements",
+        "checkedAt": "2026-12-02",
+        "section": "Hardware / Platforms"
+      }
+    },
+    {
+      "id": "android-emulator",
+      "label": "Android Studio + 에뮬레이터",
+      "task": "Android 개발",
+      "version": "Rabbit 2 | 2026.2.2 Patch 3 · 설치 문서",
+      "platforms": ["macos", "windows", "linux"],
+      "memory": { "minGb": 16, "recommendedGb": 32 },
+      "diskFreeGb": 16,
+      "os": "Mac: macOS 12 이상 · Apple M1 또는 문서에 명시된 Intel CPU 이상",
+      "note": "최소 조건은 작은 프로젝트와 단일 가상 기기 기준입니다. 권장은 더 큰 프로젝트·여러 가상 기기를 위한 조건입니다. Studio 단독 실행과 다릅니다.",
+      "experiences": ["memory", "cpu", "storage"],
+      "source": {
+        "publisher": "Google",
+        "url": "https://developer.android.com/studio/install",
+        "checkedAt": "2026-12-02",
+        "section": "Mac · Studio & Emulator / Minimum and Recommended use cases"
+      }
+    },
+    {
+      "id": "photoshop27",
+      "label": "Photoshop 27.x",
+      "task": "사진 편집",
+      "version": "27.x · Mac 요구 사양 (28.x에 적용하지 않음)",
+      "platforms": ["macos", "windows"],
+      "memory": { "minGb": 8, "recommendedGb": 16 },
+      "diskFreeGb": 10,
+      "os": "Mac: macOS 26 / 15.x / 14.x · Metal 지원 등 추가 조건 있음",
+      "note": "설치 시 추가 여유 공간이 필요하며 권장 디스크 여유는 100GB입니다. 스크래치 디스크·이미지 크기·레이어 수에 따라 수요가 달라집니다. 대소문자를 구분하는 볼륨에는 설치할 수 없습니다.",
+      "experiences": ["memory", "cpu", "storage"],
+      "source": {
+        "publisher": "Adobe",
+        "url": "https://helpx.adobe.com/photoshop/desktop/get-started/technical-requirements-installation/adobe-photoshop-on-desktop-technical-requirements.html",
+        "checkedAt": "2026-12-02",
+        "section": "Technical requirements for version 27.x · macOS"
+      }
+    },
+    {
+      "id": "valorant",
+      "label": "VALORANT",
+      "task": "게임",
+      "version": "Minimum & Recommended PC Specs · 2026-05-21",
+      "platforms": ["windows"],
+      "unsupportedArchitectures": ["arm64"],
+      "memory": { "minGb": 4, "recommendedGb": null },
+      "diskFreeGb": null,
+      "os": "Windows 10 (Build 19041+) 64비트 / Windows 11 64비트",
+      "note": "ARM CPU, 가상 머신 및 클라우드 게이밍은 지원하지 않습니다. Apple Silicon MacBook은 공식 지원 실행 환경이 아닙니다.",
+      "experiences": ["gpu"],
+      "source": {
+        "publisher": "Riot Games",
+        "url": "https://support.riotgames.com/en-us/valorant/support-tools/minimum-recommended-pc-specs",
+        "checkedAt": "2026-12-02",
+        "section": "CPU / RAM / OS / Please Note"
+      }
+    }
+  ]
+}

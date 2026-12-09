@@ -1,0 +1,10 @@
+{
+  "schema": "simbly-xplat-registration-1",
+  "registeredAt": "2026-11-29",
+  "protocol": { "file": "lab/v2/xplat/protocol/xplat-protocol-1.json", "id": "simbly-v2-xplat-protocol-1", "sha256": "a453c2b273d25e63890baab39225e569f63bd2039304aacce4d5c1e2c3e7a724" },
+  "smokeProtocol": { "file": "lab/v2/xplat/protocol/xplat-smoke.json", "id": "simbly-v2-xplat-smoke-1", "sha256": "787ed556aa4e9ec8e8e8ce64c6e59506043897ea6f320ba19c9166fcf65e3fad", "evidence": false },
+  "statement": "Registered before any measurement on the device under test (Samsung Galaxy Book3 / Intel Core i7-1355U). At registration lab/v2/xplat/results/devices/ does not exist and no Windows or i7-1355U measurement is present in the repository.",
+  "derivedFrom": { "file": "lab/v2/measure/protocol-v2.json", "sha256": "8a0d5ffd3b31dddc1f314fda7562de6d8a8220b85ff5ee08e1a84420bb63f0b2" },
+  "integrity": "Repository file + SHA256 only (no external timestamp), same limitation as protocol-1/2. The importer and evaluator refuse results whose protocol.json does not hash to this value.",
+  "changePolicy": "This file and the protocol are never edited after registration. Any change (including Model C) requires a new protocol id and new measurements."
+}

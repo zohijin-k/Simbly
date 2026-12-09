@@ -1,0 +1,3580 @@
+{
+ "schema": "simbly-xplat-mac-reanalysis-1",
+ "engine": "simbly-sim-0.1.0",
+ "generatedAt": "2026-11-29T11:42:43.938Z",
+ "note": "Read-only re-analysis of the existing Mac measurements with the generalised cross-hardware code. Original files are unchanged.",
+ "protocol": "simbly-v2-feasibility-protocol-2",
+ "protocolSha256": "8a0d5ffd3b31dddc1f314fda7562de6d8a8220b85ff5ee08e1a84420bb63f0b2",
+ "runs": [
+  {
+   "file": "lab/v2/results/measurements-m2-run1.json",
+   "sha256": "6acb293fee2883088150d453976742b0d7a2e45880cad51ccb3fdafd03f8f752",
+   "role": "exploratory for M4 (M4 was designed after run 1)",
+   "device": "Apple M2 (Mac14,2)",
+   "topology": {
+    "P": 4,
+    "E": 4,
+    "logical": 8
+   },
+   "observed": {
+    "A-c1": {
+     "values": [
+      0.61424365234375,
+      0.61301953125,
+      0.62720361328125,
+      0.61025048828125,
+      0.611885498046875
+     ],
+     "median": 0.61301953125,
+     "cv": 0.011057323592633008,
+     "rateSumMedian": 1.633356847397974
+    },
+    "A-c2": {
+     "values": [
+      0.639260009765625,
+      0.676005615234375,
+      0.64006103515625,
+      0.693875244140625,
+      0.644938232421875
+     ],
+     "median": 0.644938232421875,
+     "cv": 0.03757560411051307,
+     "rateSumMedian": 3.1053542089635595
+    },
+    "A-c3": {
+     "values": [
+      0.6578515625,
+      0.66613671875,
+      0.65932568359375,
+      0.65849462890625,
+      0.671009521484375
+     ],
+     "median": 0.65932568359375,
+     "cv": 0.008714255405471251,
+     "rateSumMedian": 4.558497288087515
+    },
+    "A-c4": {
+     "values": [
+      0.67692333984375,
+      0.7179912109375,
+      0.753109375,
+      0.662255615234375,
+      0.664220703125
+     ],
+     "median": 0.67692333984375,
+     "cv": 0.05689082590044343,
+     "rateSumMedian": 5.929302786073953
+    },
+    "A-c5": {
+     "values": [
+      0.70620947265625,
+      0.72463232421875,
+      0.710141845703125,
+      0.716517333984375,
+      0.73708740234375
+     ],
+     "median": 0.716517333984375,
+     "cv": 0.017136050778909045,
+     "rateSumMedian": 7.124394540964728
+    },
+    "A-c6": {
+     "values": [
+      0.868347900390625,
+      0.735199462890625,
+      0.7572353515625,
+      0.727230224609375,
+      0.7247587890625
+     ],
+     "median": 0.735199462890625,
+     "cv": 0.07934986505596596,
+     "rateSumMedian": 8.25890013922767
+    },
+    "A-c7": {
+     "values": [
+      0.75884423828125,
+      0.77930224609375,
+      0.7863623046875,
+      0.7447529296875,
+      0.89120703125
+     ],
+     "median": 0.77930224609375,
+     "cv": 0.07297999997812249,
+     "rateSumMedian": 9.209673553039291
+    },
+    "A-c8": {
+     "values": [
+      0.78898779296875,
+      0.838592529296875,
+      0.867113525390625,
+      0.9085205078125,
+      0.888310546875
+     ],
+     "median": 0.867113525390625,
+     "cv": 0.05431410580978184,
+     "rateSumMedian": 10.08706803541535
+    },
+    "A-c10": {
+     "values": [
+      0.958066162109375,
+      1.019755615234375,
+      1.002636962890625,
+      0.96740380859375,
+      0.97221630859375
+     ],
+     "median": 0.97221630859375,
+     "cv": 0.026464579115509392,
+     "rateSumMedian": 10.474239881297292
+    },
+    "A-c12": {
+     "values": [
+      1.2059951171875,
+      1.32104345703125,
+      1.23863916015625,
+      1.3328974609375,
+      1.237428955078125
+     ],
+     "median": 1.23863916015625,
+     "cv": 0.044401622164401695,
+     "rateSumMedian": 9.877916891636565
+    },
+    "A-c16": {
+     "values": [
+      1.59915673828125,
+      1.598546630859375,
+      1.608355224609375,
+      1.574353515625,
+      1.660828369140625
+     ],
+     "median": 1.59915673828125,
+     "cv": 0.019883603358652965,
+     "rateSumMedian": 10.332885193393954
+    },
+    "B-s1": {
+     "values": [
+      0.420340087890625,
+      0.430284912109375,
+      0.418940673828125,
+      0.41641796875,
+      0.420806396484375
+     ],
+     "median": 0.420340087890625,
+     "cv": 0.012517641860912433,
+     "rateSumMedian": 2.3825949576938155
+    },
+    "B-s2": {
+     "values": [
+      0.438156494140625,
+      0.432177734375,
+      0.433227294921875,
+      0.432756591796875,
+      0.43379638671875
+     ],
+     "median": 0.433227294921875,
+     "cv": 0.005498260893751148,
+     "rateSumMedian": 4.62347623220907
+    },
+    "B-s3": {
+     "values": [
+      0.4515498046875,
+      0.45600341796875,
+      0.4736796875,
+      0.448704833984375,
+      0.467489501953125
+     ],
+     "median": 0.45600341796875,
+     "cv": 0.023258983054367872,
+     "rateSumMedian": 6.5906719473622655
+    },
+    "B-s4": {
+     "values": [
+      0.5514140625,
+      0.53395458984375,
+      0.56841650390625,
+      0.7234052734375,
+      0.552200439453125
+     ],
+     "median": 0.552200439453125,
+     "cv": 0.1328614104995197,
+     "rateSumMedian": 7.306307076929064
+    },
+    "B-s6": {
+     "values": [
+      0.820389404296875,
+      0.817262939453125,
+      0.916144287109375,
+      0.81106396484375,
+      0.835387939453125
+     ],
+     "median": 0.820389404296875,
+     "cv": 0.05174519592932071,
+     "rateSumMedian": 7.359262234307284
+    },
+    "B-s8": {
+     "values": [
+      1.095527587890625,
+      1.28513623046875,
+      1.122768798828125,
+      1.08746630859375,
+      1.129109130859375
+     ],
+     "median": 1.122768798828125,
+     "cv": 0.07066038121954683,
+     "rateSumMedian": 7.410330772110088
+    },
+    "P-t1": {
+     "values": [
+      0.16629345703125,
+      0.1674970703125,
+      0.160843017578125,
+      0.1632626953125,
+      0.1674384765625
+     ],
+     "median": 0.16629345703125,
+     "cv": 0.017696348166137285,
+     "rateSumMedian": 6.041101911147425
+    },
+    "C-p8-b0": {
+     "values": [
+      0.798631103515625,
+      0.845591552734375,
+      0.81660107421875,
+      0.7910205078125,
+      0.848757568359375
+     ],
+     "median": 0.81660107421875,
+     "cv": 0.03220197784298907,
+     "rateSumMedian": null
+    },
+    "C-p8-b2": {
+     "values": [
+      0.98597265625,
+      0.98712109375,
+      0.97267822265625,
+      1.00292431640625,
+      0.9696552734375
+     ],
+     "median": 0.98597265625,
+     "cv": 0.013497961538712692,
+     "rateSumMedian": null
+    },
+    "C-p8-b4": {
+     "values": [
+      1.1929189453125,
+      1.19574853515625,
+      1.374698486328125,
+      1.252449462890625,
+      1.3536767578125
+     ],
+     "median": 1.252449462890625,
+     "cv": 0.06758499536002663,
+     "rateSumMedian": null
+    },
+    "C-p8-b8": {
+     "values": [
+      1.616479248046875,
+      1.652252197265625,
+      1.57108447265625,
+      1.6140576171875,
+      1.5837578125
+     ],
+     "median": 1.6140576171875,
+     "cv": 0.01971141537474523,
+     "rateSumMedian": null
+    },
+    "C-p4-b0": {
+     "values": [
+      1.315066650390625,
+      1.323642822265625,
+      1.335111328125,
+      1.316143310546875,
+      1.297691162109375
+     ],
+     "median": 1.316143310546875,
+     "cv": 0.010379384630804851,
+     "rateSumMedian": null
+    },
+    "C-p4-b4": {
+     "values": [
+      1.58478125,
+      1.58018212890625,
+      1.59226806640625,
+      1.64059912109375,
+      1.560159912109375
+     ],
+     "median": 1.58478125,
+     "cv": 0.018761606879965927,
+     "rateSumMedian": null
+    },
+    "D-c4-s2": {
+     "values": [
+      0.72986962890625,
+      0.72627880859375,
+      0.718019775390625,
+      0.708998291015625,
+      0.7030615234375
+     ],
+     "median": 0.718019775390625,
+     "cv": 0.015754875941035796,
+     "rateSumMedian": 9.457043004850687
+    },
+    "D-c4-s4": {
+     "values": [
+      0.81534912109375,
+      0.77016162109375,
+      0.770592529296875,
+      0.77195947265625,
+      0.7677783203125
+     ],
+     "median": 0.770592529296875,
+     "cv": 0.02603013802741455,
+     "rateSumMedian": 11.693540552132507
+    },
+    "D-c2-s6": {
+     "values": [
+      0.81490869140625,
+      0.833366943359375,
+      0.90082568359375,
+      0.85634716796875,
+      0.830811279296875
+     ],
+     "median": 0.833366943359375,
+     "cv": 0.03942069881454486,
+     "rateSumMedian": 9.86853495627736
+    },
+    "E-p8-bs4": {
+     "values": [
+      1.21329345703125,
+      1.293397705078125,
+      1.20094189453125,
+      1.161506103515625,
+      1.235890869140625
+     ],
+     "median": 1.21329345703125,
+     "cv": 0.039838127985796154,
+     "rateSumMedian": null
+    }
+   },
+   "calibration": {
+    "hardware": {
+     "B-structure-M4": {
+      "pCores": 4,
+      "eCores": 4,
+      "streamRatePerSpeed": 12527469610.336552,
+      "memoryBandwidth": 63654256637.51051,
+      "pSpeed": [
+       1.631269395219616,
+       1.5816214956525734,
+       1.531973596085531,
+       1.4823256965184883
+      ],
+      "eSpeed": 1.039441312335349,
+      "id": "B-structure-M4",
+      "evidence": "Calibrated from registered calibration scenarios of one session"
+     },
+     "M1-logical-homogeneous": {
+      "pCores": 8,
+      "eCores": 0,
+      "streamRatePerSpeed": 12527469610.336552,
+      "memoryBandwidth": null,
+      "pSpeed": [
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616
+      ],
+      "eSpeed": 0,
+      "id": "M1-logical-homogeneous",
+      "evidence": "Calibrated from registered calibration scenarios of one session"
+     },
+     "M2-static-placement": {
+      "pCores": 4,
+      "eCores": 4,
+      "streamRatePerSpeed": 12527469610.336552,
+      "memoryBandwidth": 61205367309.569916,
+      "pSpeed": [
+       1.631269395219616,
+       1.5799369813104238,
+       1.5286045674012314,
+       1.4772721534920392
+      ],
+      "eSpeed": 1.1532515301840218,
+      "id": "M2-static-placement",
+      "evidence": "Calibrated from registered calibration scenarios of one session"
+     }
+    },
+    "policy": {
+     "B-structure-M4": "fairShare",
+     "M1-logical-homogeneous": "fairShare",
+     "M2-static-placement": "static",
+     "B-ratio-transfer": "fairShare"
+    },
+    "work": {
+     "compute": 1,
+     "tile": 0.2712694270803464,
+     "stream": 8589934592
+    },
+    "single": {
+     "compute": 0.61301953125,
+     "tile": 0.16629345703125,
+     "stream": 0.420340087890625
+    },
+    "failures": {},
+    "derived": {
+     "pSingleCUps": 1.631269395219616,
+     "pAllCoreToSingleRatio": 0.9086946036395935,
+     "eToPSingleRatio": 0.6371978260497004,
+     "memoryBandwidthGBps": 63.654256637510514,
+     "singleThreadStreamGBps": 20.435677774885825,
+     "bandwidthToSingleStreamRatio": 3.1148590880473574,
+     "singleThreadSeconds": {
+      "compute": 0.61301953125,
+      "tile": 0.16629345703125,
+      "stream": 0.420340087890625
+     }
+    }
+   },
+   "rows": [
+    {
+     "id": "A-c1",
+     "family": "A compute scaling",
+     "split": "calibration",
+     "threads": 1,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.61301953125,
+     "measuredCv": 0.011057323592633008,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.61301953125,
+      "M1-logical-homogeneous": 0.61301953125,
+      "M2-static-placement": 0.61301953125
+     },
+     "ape": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     },
+     "signedPe": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     }
+    },
+    {
+     "id": "A-c2",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 2,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.644938232421875,
+     "measuredCv": 0.03757560411051307,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.6322625247246038,
+      "M1-logical-homogeneous": 0.61301953125,
+      "M2-static-placement": 0.632936637238901
+     },
+     "ape": {
+      "A-independent": 0.049491097856012904,
+      "B-structure-M4": 0.01965414214888664,
+      "M1-logical-homogeneous": 0.049491097856012904,
+      "M2-static-placement": 0.018608906372173814
+     },
+     "signedPe": {
+      "A-independent": -0.049491097856012904,
+      "B-structure-M4": -0.01965414214888664,
+      "M1-logical-homogeneous": -0.049491097856012904,
+      "M2-static-placement": -0.018608906372173814
+     }
+    },
+    {
+     "id": "A-c3",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 3,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.65932568359375,
+     "measuredCv": 0.008714255405471251,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.6527527645092451,
+      "M1-logical-homogeneous": 0.61301953125,
+      "M2-static-placement": 0.6541914248628029
+     },
+     "ape": {
+      "A-independent": 0.07023259292941789,
+      "B-structure-M4": 0.009969153709708701,
+      "M1-logical-homogeneous": 0.07023259292941789,
+      "M2-static-placement": 0.007787135946171645
+     },
+     "signedPe": {
+      "A-independent": -0.07023259292941789,
+      "B-structure-M4": -0.009969153709708701,
+      "M1-logical-homogeneous": -0.07023259292941789,
+      "M2-static-placement": -0.007787135946171645
+     }
+    },
+    {
+     "id": "A-c4",
+     "family": "A compute scaling",
+     "split": "calibration",
+     "threads": 4,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.67692333984375,
+     "measuredCv": 0.05689082590044343,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.6746155735872905,
+      "M1-logical-homogeneous": 0.61301953125,
+      "M2-static-placement": 0.67692333984375
+     },
+     "ape": {
+      "A-independent": 0.09440331693763214,
+      "B-structure-M4": 0.0034091988274361188,
+      "M1-logical-homogeneous": 0.09440331693763214,
+      "M2-static-placement": 0
+     },
+     "signedPe": {
+      "A-independent": -0.09440331693763214,
+      "B-structure-M4": -0.0034091988274361188,
+      "M1-logical-homogeneous": -0.09440331693763214,
+      "M2-static-placement": 0
+     }
+    },
+    {
+     "id": "A-c5",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 5,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.716517333984375,
+     "measuredCv": 0.017136050778909045,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.7174893968543499,
+      "M1-logical-homogeneous": 0.61301953125,
+      "M2-static-placement": 0.867113525390625
+     },
+     "ape": {
+      "A-independent": 0.14444563700762053,
+      "B-structure-M4": 0.0013566494819734023,
+      "M1-logical-homogeneous": 0.14444563700762053,
+      "M2-static-placement": 0.21017801560894833
+     },
+     "signedPe": {
+      "A-independent": -0.14444563700762053,
+      "B-structure-M4": 0.0013566494819734023,
+      "M1-logical-homogeneous": -0.14444563700762053,
+      "M2-static-placement": 0.21017801560894833
+     }
+    },
+    {
+     "id": "A-c6",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 6,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.735199462890625,
+     "measuredCv": 0.07934986505596596,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.7492334021075171,
+      "M1-logical-homogeneous": 0.61301953125,
+      "M2-static-placement": 0.867113525390625
+     },
+     "ape": {
+      "A-independent": 0.1661861002458344,
+      "B-structure-M4": 0.019088614621281256,
+      "M1-logical-homogeneous": 0.1661861002458344,
+      "M2-static-placement": 0.1794262226217442
+     },
+     "signedPe": {
+      "A-independent": -0.1661861002458344,
+      "B-structure-M4": 0.019088614621281256,
+      "M1-logical-homogeneous": -0.1661861002458344,
+      "M2-static-placement": 0.1794262226217442
+     }
+    },
+    {
+     "id": "A-c7",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 7,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.77930224609375,
+     "measuredCv": 0.07297999997812249,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.7736835541792837,
+      "M1-logical-homogeneous": 0.61301953125,
+      "M2-static-placement": 0.867113525390625
+     },
+     "ape": {
+      "A-independent": 0.21337384266148543,
+      "B-structure-M4": 0.007209900834534951,
+      "M1-logical-homogeneous": 0.21337384266148543,
+      "M2-static-placement": 0.11267936123247277
+     },
+     "signedPe": {
+      "A-independent": -0.21337384266148543,
+      "B-structure-M4": -0.007209900834534951,
+      "M1-logical-homogeneous": -0.21337384266148543,
+      "M2-static-placement": 0.11267936123247277
+     }
+    },
+    {
+     "id": "A-c8",
+     "family": "A compute scaling",
+     "split": "calibration",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.867113525390625,
+     "measuredCv": 0.05431410580978184,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.7930946804276797,
+      "M1-logical-homogeneous": 0.61301953125,
+      "M2-static-placement": 0.867113525390625
+     },
+     "ape": {
+      "A-independent": 0.29303428755324573,
+      "B-structure-M4": 0.08536234621597055,
+      "M1-logical-homogeneous": 0.29303428755324573,
+      "M2-static-placement": 0
+     },
+     "signedPe": {
+      "A-independent": -0.29303428755324573,
+      "B-structure-M4": -0.08536234621597055,
+      "M1-logical-homogeneous": -0.29303428755324573,
+      "M2-static-placement": 0
+     }
+    },
+    {
+     "id": "A-c10",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 10,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 0.97221630859375,
+     "measuredCv": 0.026464579115509392,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.9913683505345997,
+      "M1-logical-homogeneous": 0.7662744140625,
+      "M2-static-placement": 0.9503811030153285
+     },
+     "ape": {
+      "A-independent": 0.3694617896950378,
+      "B-structure-M4": 0.019699362962293823,
+      "M1-logical-homogeneous": 0.21182723711879722,
+      "M2-static-placement": 0.02245920520506872
+     },
+     "signedPe": {
+      "A-independent": -0.3694617896950378,
+      "B-structure-M4": 0.019699362962293823,
+      "M1-logical-homogeneous": -0.21182723711879722,
+      "M2-static-placement": -0.02245920520506872
+     }
+    },
+    {
+     "id": "A-c12",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 12,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 1.23863916015625,
+     "measuredCv": 0.044401622164401695,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 1.1896420206415197,
+      "M1-logical-homogeneous": 0.9195292968750001,
+      "M2-static-placement": 1.1404573236183944
+     },
+     "ape": {
+      "A-independent": 0.5050862664695103,
+      "B-structure-M4": 0.03955723433493704,
+      "M1-logical-homogeneous": 0.2576293997042653,
+      "M2-static-placement": 0.07926589090358682
+     },
+     "signedPe": {
+      "A-independent": -0.5050862664695103,
+      "B-structure-M4": -0.03955723433493704,
+      "M1-logical-homogeneous": -0.2576293997042653,
+      "M2-static-placement": -0.07926589090358682
+     }
+    },
+    {
+     "id": "A-c16",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 16,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 1.59915673828125,
+     "measuredCv": 0.019883603358652965,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 1.5861893608553594,
+      "M1-logical-homogeneous": 1.2260390625,
+      "M2-static-placement": 1.5206097648245258
+     },
+     "ape": {
+      "A-independent": 0.6166607584014158,
+      "B-structure-M4": 0.008108884586152347,
+      "M1-logical-homogeneous": 0.23332151680283159,
+      "M2-static-placement": 0.04911774535693434
+     },
+     "signedPe": {
+      "A-independent": -0.6166607584014158,
+      "B-structure-M4": -0.008108884586152347,
+      "M1-logical-homogeneous": -0.23332151680283159,
+      "M2-static-placement": -0.04911774535693434
+     }
+    },
+    {
+     "id": "B-s1",
+     "family": "B memory-stream scaling",
+     "split": "calibration",
+     "threads": 1,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.420340087890625,
+     "measuredCv": 0.012517641860912433,
+     "predicted": {
+      "A-independent": 0.420340087890625,
+      "B-structure-M4": 0.420340087890625,
+      "M1-logical-homogeneous": 0.420340087890625,
+      "M2-static-placement": 0.420340087890625
+     },
+     "ape": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     },
+     "signedPe": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     }
+    },
+    {
+     "id": "B-s2",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "threads": 2,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.433227294921875,
+     "measuredCv": 0.005498260893751148,
+     "predicted": {
+      "A-independent": 0.420340087890625,
+      "B-structure-M4": 0.433534776079271,
+      "M1-logical-homogeneous": 0.420340087890625,
+      "M2-static-placement": 0.43399700688769255
+     },
+     "ape": {
+      "A-independent": 0.029746987741328713,
+      "B-structure-M4": 0.0007097455792840392,
+      "M1-logical-homogeneous": 0.029746987741328713,
+      "M2-static-placement": 0.0017766931466226
+     },
+     "signedPe": {
+      "A-independent": -0.029746987741328713,
+      "B-structure-M4": 0.0007097455792840392,
+      "M1-logical-homogeneous": -0.029746987741328713,
+      "M2-static-placement": 0.0017766931466226
+     }
+    },
+    {
+     "id": "B-s3",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "threads": 3,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.45600341796875,
+     "measuredCv": 0.023258983054367872,
+     "predicted": {
+      "A-independent": 0.420340087890625,
+      "B-structure-M4": 0.44758468599717155,
+      "M1-logical-homogeneous": 0.420340087890625,
+      "M2-static-placement": 0.4485711580239701
+     },
+     "ape": {
+      "A-independent": 0.07820847097371761,
+      "B-structure-M4": 0.018461993133909754,
+      "M1-logical-homogeneous": 0.07820847097371761,
+      "M2-static-placement": 0.016298693500778217
+     },
+     "signedPe": {
+      "A-independent": -0.07820847097371761,
+      "B-structure-M4": -0.018461993133909754,
+      "M1-logical-homogeneous": -0.07820847097371761,
+      "M2-static-placement": -0.016298693500778217
+     }
+    },
+    {
+     "id": "B-s4",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "threads": 4,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.552200439453125,
+     "measuredCv": 0.1328614104995197,
+     "predicted": {
+      "A-independent": 0.420340087890625,
+      "B-structure-M4": 0.539786970786056,
+      "M1-logical-homogeneous": 0.420340087890625,
+      "M2-static-placement": 0.5613843994140625
+     },
+     "ape": {
+      "A-independent": 0.23879073999486258,
+      "B-structure-M4": 0.022480005049186128,
+      "M1-logical-homogeneous": 0.23879073999486258,
+      "M2-static-placement": 0.01663156945335438
+     },
+     "signedPe": {
+      "A-independent": -0.23879073999486258,
+      "B-structure-M4": -0.022480005049186128,
+      "M1-logical-homogeneous": -0.23879073999486258,
+      "M2-static-placement": 0.01663156945335438
+     }
+    },
+    {
+     "id": "B-s6",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "threads": 6,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.820389404296875,
+     "measuredCv": 0.05174519592932071,
+     "predicted": {
+      "A-independent": 0.420340087890625,
+      "B-structure-M4": 0.809680456179084,
+      "M1-logical-homogeneous": 0.420340087890625,
+      "M2-static-placement": 0.8420765991210937
+     },
+     "ape": {
+      "A-independent": 0.48763345103063255,
+      "B-structure-M4": 0.013053493940440678,
+      "M1-logical-homogeneous": 0.48763345103063255,
+      "M2-static-placement": 0.026435244910075283
+     },
+     "signedPe": {
+      "A-independent": -0.48763345103063255,
+      "B-structure-M4": -0.013053493940440678,
+      "M1-logical-homogeneous": -0.48763345103063255,
+      "M2-static-placement": 0.026435244910075283
+     }
+    },
+    {
+     "id": "B-s8",
+     "family": "B memory-stream scaling",
+     "split": "calibration",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 1.122768798828125,
+     "measuredCv": 0.07066038121954683,
+     "predicted": {
+      "A-independent": 0.420340087890625,
+      "B-structure-M4": 1.079573941572112,
+      "M1-logical-homogeneous": 0.420340087890625,
+      "M2-static-placement": 1.1227687988281247
+     },
+     "ape": {
+      "A-independent": 0.625621865935935,
+      "B-structure-M4": 0.03847172926527445,
+      "M1-logical-homogeneous": 0.625621865935935,
+      "M2-static-placement": 1.9776520790102773e-16
+     },
+     "signedPe": {
+      "A-independent": -0.625621865935935,
+      "B-structure-M4": -0.03847172926527445,
+      "M1-logical-homogeneous": -0.625621865935935,
+      "M2-static-placement": -1.9776520790102773e-16
+     }
+    },
+    {
+     "id": "P-t1",
+     "family": "P tile calibration",
+     "split": "calibration",
+     "threads": 1,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.16629345703125,
+     "measuredCv": 0.017696348166137285,
+     "predicted": {
+      "A-independent": 0.16629345703125,
+      "B-structure-M4": 0.16629345703125,
+      "M1-logical-homogeneous": 0.16629345703125,
+      "M2-static-placement": 0.16629345703125
+     },
+     "ape": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     },
+     "signedPe": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     }
+    },
+    {
+     "id": "C-p8-b0",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.81660107421875,
+     "measuredCv": 0.03220197784298907,
+     "predicted": {
+      "A-independent": 0.665173828125,
+      "B-structure-M4": 0.8605693583203484,
+      "M1-logical-homogeneous": 0.665173828125,
+      "M2-static-placement": 0.9408855569853369
+     },
+     "ape": {
+      "A-independent": 0.1854360113824511,
+      "B-structure-M4": 0.05384303975311734,
+      "M1-logical-homogeneous": 0.1854360113824511,
+      "M2-static-placement": 0.15219730501272136
+     },
+     "signedPe": {
+      "A-independent": -0.1854360113824511,
+      "B-structure-M4": 0.05384303975311734,
+      "M1-logical-homogeneous": -0.1854360113824511,
+      "M2-static-placement": 0.15219730501272136
+     }
+    },
+    {
+     "id": "C-p8-b2",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 10,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 0.98597265625,
+     "measuredCv": 0.013497961538712692,
+     "predicted": {
+      "A-independent": 0.665173828125,
+      "B-structure-M4": 1.0757116979004355,
+      "M1-logical-homogeneous": 0.83146728515625,
+      "M2-static-placement": 1.0312373492918234
+     },
+     "ape": {
+      "A-independent": 0.3253628040204588,
+      "B-structure-M4": 0.09101575087461819,
+      "M1-logical-homogeneous": 0.15670350502557354,
+      "M2-static-placement": 0.04590866973327736
+     },
+     "signedPe": {
+      "A-independent": -0.3253628040204588,
+      "B-structure-M4": 0.09101575087461819,
+      "M1-logical-homogeneous": -0.15670350502557354,
+      "M2-static-placement": 0.04590866973327736
+     }
+    },
+    {
+     "id": "C-p8-b4",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 12,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 1.252449462890625,
+     "measuredCv": 0.06758499536002663,
+     "predicted": {
+      "A-independent": 0.665173828125,
+      "B-structure-M4": 1.2908540374805226,
+      "M1-logical-homogeneous": 0.9977607421875001,
+      "M2-static-placement": 1.2374848191501882
+     },
+     "ape": {
+      "A-independent": 0.4689016620360922,
+      "B-structure-M4": 0.030663572246069436,
+      "M1-logical-homogeneous": 0.20335249305413822,
+      "M2-static-placement": 0.011948301455532485
+     },
+     "signedPe": {
+      "A-independent": -0.4689016620360922,
+      "B-structure-M4": 0.030663572246069436,
+      "M1-logical-homogeneous": -0.20335249305413822,
+      "M2-static-placement": -0.011948301455532485
+     }
+    },
+    {
+     "id": "C-p8-b8",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 16,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 1.6140576171875,
+     "measuredCv": 0.01971141537474523,
+     "predicted": {
+      "A-independent": 0.665173828125,
+      "B-structure-M4": 1.7211387166406968,
+      "M1-logical-homogeneous": 1.33034765625,
+      "M2-static-placement": 1.6499797588669176
+     },
+     "ape": {
+      "A-independent": 0.587887185041097,
+      "B-structure-M4": 0.06634279861693282,
+      "M1-logical-homogeneous": 0.1757743700821941,
+      "M2-static-placement": 0.02225579886176057
+     },
+     "signedPe": {
+      "A-independent": -0.587887185041097,
+      "B-structure-M4": 0.06634279861693282,
+      "M1-logical-homogeneous": -0.1757743700821941,
+      "M2-static-placement": 0.02225579886176057
+     }
+    },
+    {
+     "id": "C-p4-b0",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 4,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 1.316143310546875,
+     "measuredCv": 0.010379384630804851,
+     "predicted": {
+      "A-independent": 1.33034765625,
+      "B-structure-M4": 1.4640206411720287,
+      "M1-logical-homogeneous": 1.33034765625,
+      "M2-static-placement": 1.4690288526138295
+     },
+     "ape": {
+      "A-independent": 0.010792400485037627,
+      "B-structure-M4": 0.11235655679753351,
+      "M1-logical-homogeneous": 0.010792400485037627,
+      "M2-static-placement": 0.11616177420939718
+     },
+     "signedPe": {
+      "A-independent": 0.010792400485037627,
+      "B-structure-M4": 0.11235655679753351,
+      "M1-logical-homogeneous": 0.010792400485037627,
+      "M2-static-placement": 0.11616177420939718
+     }
+    },
+    {
+     "id": "C-p4-b4",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 1.58478125,
+     "measuredCv": 0.018761606879965927,
+     "predicted": {
+      "A-independent": 1.33034765625,
+      "B-structure-M4": 1.7211387166406968,
+      "M1-logical-homogeneous": 1.33034765625,
+      "M2-static-placement": 1.8817711139706739
+     },
+     "ape": {
+      "A-independent": 0.16054808431763057,
+      "B-structure-M4": 0.08604182226455342,
+      "M1-logical-homogeneous": 0.16054808431763057,
+      "M2-static-placement": 0.1874011722252985
+     },
+     "signedPe": {
+      "A-independent": -0.16054808431763057,
+      "B-structure-M4": 0.08604182226455342,
+      "M1-logical-homogeneous": -0.16054808431763057,
+      "M2-static-placement": 0.1874011722252985
+     }
+    },
+    {
+     "id": "D-c4-s2",
+     "family": "D mixed compute + stream",
+     "split": "held-out",
+     "threads": 6,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.718019775390625,
+     "measuredCv": 0.015754875941035796,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.7257801172918671,
+      "M1-logical-homogeneous": 0.61301953125,
+      "M2-static-placement": 0.67692333984375
+     },
+     "ape": {
+      "A-independent": 0.14623586667024824,
+      "B-structure-M4": 0.010807977951610342,
+      "M1-logical-homogeneous": 0.14623586667024824,
+      "M2-static-placement": 0.05723579900639547
+     },
+     "signedPe": {
+      "A-independent": -0.14623586667024824,
+      "B-structure-M4": 0.010807977951610342,
+      "M1-logical-homogeneous": -0.14623586667024824,
+      "M2-static-placement": -0.05723579900639547
+     }
+    },
+    {
+     "id": "D-c4-s4",
+     "family": "D mixed compute + stream",
+     "split": "held-out",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.770592529296875,
+     "measuredCv": 0.02603013802741455,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.7558552660338629,
+      "M1-logical-homogeneous": 0.61301953125,
+      "M2-static-placement": 0.67692333984375
+     },
+     "ape": {
+      "A-independent": 0.20448290381254033,
+      "B-structure-M4": 0.019124586214791288,
+      "M1-logical-homogeneous": 0.20448290381254033,
+      "M2-static-placement": 0.12155475934680195
+     },
+     "signedPe": {
+      "A-independent": -0.20448290381254033,
+      "B-structure-M4": -0.019124586214791288,
+      "M1-logical-homogeneous": -0.20448290381254033,
+      "M2-static-placement": -0.12155475934680195
+     }
+    },
+    {
+     "id": "D-c2-s6",
+     "family": "D mixed compute + stream",
+     "split": "held-out",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.833366943359375,
+     "measuredCv": 0.03942069881454486,
+     "predicted": {
+      "A-independent": 0.61301953125,
+      "B-structure-M4": 0.809680456179084,
+      "M1-logical-homogeneous": 0.61301953125,
+      "M2-static-placement": 0.8420765991210937
+     },
+     "ape": {
+      "A-independent": 0.2644062304908992,
+      "B-structure-M4": 0.02842263827361412,
+      "M1-logical-homogeneous": 0.2644062304908992,
+      "M2-static-placement": 0.010451165397333002
+     },
+     "signedPe": {
+      "A-independent": -0.2644062304908992,
+      "B-structure-M4": -0.02842263827361412,
+      "M1-logical-homogeneous": -0.2644062304908992,
+      "M2-static-placement": 0.010451165397333002
+     }
+    },
+    {
+     "id": "E-p8-bs4",
+     "family": "E render-like job + background memory stream",
+     "split": "held-out",
+     "threads": 12,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 1.21329345703125,
+     "measuredCv": 0.039838127985796154,
+     "predicted": {
+      "A-independent": 0.665173828125,
+      "B-structure-M4": 1.2908540374805226,
+      "M1-logical-homogeneous": 0.9977607421875001,
+      "M2-static-placement": 1.2374848191501882
+     },
+     "ape": {
+      "A-independent": 0.451761794090127,
+      "B-structure-M4": 0.06392565623740527,
+      "M1-logical-homogeneous": 0.17764269113519046,
+      "M2-static-placement": 0.019938591095785628
+     },
+     "signedPe": {
+      "A-independent": -0.451761794090127,
+      "B-structure-M4": 0.06392565623740527,
+      "M1-logical-homogeneous": -0.17764269113519046,
+      "M2-static-placement": 0.019938591095785628
+     }
+    }
+   ],
+   "perModel": {
+    "A-independent": {
+     "heldOut": {
+      "n": 22,
+      "medianApe": 0.20892837323701288,
+      "maxApe": 0.6166607584014158,
+      "meanApe": 0.2625060307887936,
+      "worst": "A-c16",
+      "maeSeconds": 0.2877119473544034,
+      "rmseSeconds": 0.4016501177214081,
+      "meanSignedPe": -0.261524903471972,
+      "medianSignedPe": -0.20892837323701288,
+      "overPredicted": 1
+     },
+     "calibrationFit": {
+      "n": 6,
+      "medianApe": 0.04720165846881607,
+      "maxApe": 0.625621865935935,
+      "meanApe": 0.1688432450711355,
+      "worst": "B-s8",
+      "maeSeconds": 0.17007108561197917,
+      "rmseSeconds": 0.3060646850369054,
+      "meanSignedPe": -0.1688432450711355,
+      "medianSignedPe": -0.04720165846881607,
+      "overPredicted": 0
+     },
+     "byFamily": {
+      "A compute scaling": {
+       "n": 8,
+       "medianApe": 0.18977997145365993,
+       "maxApe": 0.6166607584014158,
+       "meanApe": 0.2668672606582919,
+       "worst": "A-c16",
+       "maeSeconds": 0.30514236450195314,
+       "rmseSeconds": 0.4400769210277428,
+       "meanSignedPe": -0.2668672606582919,
+       "medianSignedPe": -0.18977997145365993,
+       "overPredicted": 0
+      },
+      "B memory-stream scaling": {
+       "n": 4,
+       "medianApe": 0.1584996054842901,
+       "maxApe": 0.48763345103063255,
+       "meanApe": 0.20859491243513537,
+       "worst": "B-s6",
+       "maeSeconds": 0.14511505126953128,
+       "rmseSeconds": 0.21146191210748902,
+       "meanSignedPe": -0.20859491243513537,
+       "medianSignedPe": -0.1584996054842901,
+       "overPredicted": 0
+      },
+      "C render-like job + background compute": {
+       "n": 6,
+       "medianApe": 0.255399407701455,
+       "maxApe": 0.587887185041097,
+       "meanApe": 0.28982135788046126,
+       "worst": "C-p8-b8",
+       "maeSeconds": 0.37950390625,
+       "rmseSeconds": 0.48922616317102924,
+       "meanSignedPe": -0.2862238910521154,
+       "medianSignedPe": -0.255399407701455,
+       "overPredicted": 1
+      },
+      "D mixed compute + stream": {
+       "n": 3,
+       "medianApe": 0.20448290381254033,
+       "maxApe": 0.2644062304908992,
+       "meanApe": 0.20504166699122925,
+       "worst": "D-c2-s6",
+       "maeSeconds": 0.16097355143229172,
+       "rmseSeconds": 0.16773717835388602,
+       "meanSignedPe": -0.20504166699122925,
+       "medianSignedPe": -0.20448290381254033,
+       "overPredicted": 0
+      },
+      "E render-like job + background memory stream": {
+       "n": 1,
+       "medianApe": 0.451761794090127,
+       "maxApe": 0.451761794090127,
+       "meanApe": 0.451761794090127,
+       "worst": "E-p8-bs4",
+       "maeSeconds": 0.5481196289062499,
+       "rmseSeconds": 0.5481196289062499,
+       "meanSignedPe": -0.451761794090127,
+       "medianSignedPe": -0.451761794090127,
+       "overPredicted": 0
+      }
+     },
+     "byConcurrency": {
+      "1-4 threads (<= P cores)": {
+       "n": 6,
+       "medianApe": 0.0598618453927154,
+       "maxApe": 0.23879073999486258,
+       "meanApe": 0.07954371499672956,
+       "worst": "B-s4",
+       "maeSeconds": 0.04547334798177086,
+       "rmseSeconds": 0.06081383093473286,
+       "meanSignedPe": -0.07594624816838369,
+       "medianSignedPe": -0.0598618453927154,
+       "overPredicted": 1
+      },
+      "5-8 threads (<= physical cores)": {
+       "n": 9,
+       "medianApe": 0.1854360113824511,
+       "maxApe": 0.48763345103063255,
+       "meanApe": 0.2191942364021492,
+       "worst": "B-s6",
+       "maeSeconds": 0.18675458441840276,
+       "rmseSeconds": 0.206936134853758,
+       "meanSignedPe": -0.2191942364021492,
+       "medianSignedPe": -0.1854360113824511,
+       "overPredicted": 0
+      },
+      ">8 threads (oversubscribed)": {
+       "n": 7,
+       "medianApe": 0.4689016620360922,
+       "maxApe": 0.6166607584014158,
+       "meanApe": 0.4750174656791056,
+       "worst": "A-c16",
+       "maeSeconds": 0.6251473563058035,
+       "rmseSeconds": 0.6699156629299369,
+       "meanSignedPe": -0.4750174656791056,
+       "medianSignedPe": -0.4689016620360922,
+       "overPredicted": 0
+      }
+     }
+    },
+    "B-structure-M4": {
+     "heldOut": {
+      "n": 22,
+      "medianApe": 0.019676752555590232,
+      "maxApe": 0.11235655679753351,
+      "meanApe": 0.03372243543694702,
+      "worst": "C-p4-b0",
+      "maeSeconds": 0.038182317246964144,
+      "rmseSeconds": 0.05797785905955062,
+      "meanSignedPe": 0.01680952341638687,
+      "medianSignedPe": 0.0010331975306287207,
+      "overPredicted": 12
+     },
+     "calibrationFit": {
+      "n": 6,
+      "medianApe": 0.0017045994137180594,
+      "maxApe": 0.08536234621597055,
+      "meanApe": 0.021207212384780186,
+      "worst": "A-c8",
+      "maeSeconds": 0.019920244745902965,
+      "rmseSeconds": 0.03499978782819101,
+      "meanSignedPe": -0.021207212384780186,
+      "medianSignedPe": -0.0017045994137180594,
+      "overPredicted": 0
+     },
+     "byFamily": {
+      "A compute scaling": {
+       "n": 8,
+       "medianApe": 0.014528884165494978,
+       "maxApe": 0.03955723433493704,
+       "meanApe": 0.015580492834971019,
+       "worst": "A-c12",
+       "maeSeconds": 0.015123734958072496,
+       "rmseSeconds": 0.020521379566046237,
+       "meanSignedPe": -0.005544336068583899,
+       "medianSignedPe": -0.0076593927103436495,
+       "overPredicted": 3
+      },
+      "B memory-stream scaling": {
+       "n": 4,
+       "medianApe": 0.015757743537175215,
+       "maxApe": 0.022480005049186128,
+       "meanApe": 0.01367630942570515,
+       "worst": "B-s4",
+       "maeSeconds": 0.007962157478458617,
+       "rmseSeconds": 0.00921609145475015,
+       "meanSignedPe": -0.01332143663606313,
+       "medianSignedPe": -0.015757743537175215,
+       "overPredicted": 1
+      },
+      "C render-like job + background compute": {
+       "n": 6,
+       "medianApe": 0.07619231044074312,
+       "maxApe": 0.11235655679753351,
+       "meanApe": 0.07337725675880412,
+       "worst": "C-p4-b0",
+       "maeSeconds": 0.09390463284349648,
+       "rmseSeconds": 0.10278508519738623,
+       "meanSignedPe": 0.07337725675880412,
+       "medianSignedPe": 0.07619231044074312,
+       "overPredicted": 6
+      },
+      "D mixed compute + stream": {
+       "n": 3,
+       "medianApe": 0.019124586214791288,
+       "maxApe": 0.02842263827361412,
+       "meanApe": 0.01945173414667192,
+       "worst": "D-c2-s6",
+       "maeSeconds": 0.015394697448181746,
+       "rmseSeconds": 0.01671784984031131,
+       "meanSignedPe": -0.012246415512265024,
+       "medianSignedPe": -0.019124586214791288,
+       "overPredicted": 1
+      },
+      "E render-like job + background memory stream": {
+       "n": 1,
+       "medianApe": 0.06392565623740527,
+       "maxApe": 0.06392565623740527,
+       "meanApe": 0.06392565623740527,
+       "worst": "E-p8-bs4",
+       "maeSeconds": 0.07756058044927272,
+       "rmseSeconds": 0.07756058044927272,
+       "meanSignedPe": 0.06392565623740527,
+       "medianSignedPe": 0.06392565623740527,
+       "overPredicted": 1
+      }
+     },
+     "byConcurrency": {
+      "1-4 threads (<= P cores)": {
+       "n": 6,
+       "medianApe": 0.019058067641398196,
+       "maxApe": 0.11235655679753351,
+       "meanApe": 0.03060526606975146,
+       "worst": "C-p4-b0",
+       "maeSeconds": 0.03137760653382888,
+       "rmseSeconds": 0.060959885089511764,
+       "meanSignedPe": 0.00708350138918772,
+       "medianSignedPe": -0.014215573421809229,
+       "overPredicted": 2
+      },
+      "5-8 threads (<= physical cores)": {
+       "n": 9,
+       "medianApe": 0.019088614621281256,
+       "maxApe": 0.08604182226455342,
+       "meanApe": 0.026549858148435204,
+       "worst": "C-p4-b4",
+       "maeSeconds": 0.028649276133996086,
+       "rmseSeconds": 0.049113446733210386,
+       "meanSignedPe": 0.011480831645461636,
+       "medianSignedPe": 0.0013566494819734023,
+       "overPredicted": 5
+      },
+      ">8 threads (oversubscribed)": {
+       "n": 7,
+       "medianApe": 0.03955723433493704,
+       "maxApe": 0.09101575087461819,
+       "meanApe": 0.0456161799797727,
+       "worst": "C-p8-b2",
+       "maeSeconds": 0.05627169357489618,
+       "rmseSeconds": 0.06540607847892455,
+       "meanSignedPe": 0.03199728885946145,
+       "medianSignedPe": 0.030663572246069436,
+       "overPredicted": 5
+      }
+     }
+    },
+    "M1-logical-homogeneous": {
+     "heldOut": {
+      "n": 22,
+      "medianApe": 0.1767085306086923,
+      "maxApe": 0.48763345103063255,
+      "meanApe": 0.17573916502375955,
+      "worst": "B-s6",
+      "maeSeconds": 0.17091988858309656,
+      "rmseSeconds": 0.20301555284933348,
+      "meanSignedPe": -0.17475803770693796,
+      "medianSignedPe": -0.1767085306086923,
+      "overPredicted": 1
+     },
+     "calibrationFit": {
+      "n": 6,
+      "medianApe": 0.04720165846881607,
+      "maxApe": 0.625621865935935,
+      "meanApe": 0.1688432450711355,
+      "worst": "B-s8",
+      "maeSeconds": 0.17007108561197917,
+      "rmseSeconds": 0.3060646850369054,
+      "meanSignedPe": -0.1688432450711355,
+      "medianSignedPe": -0.04720165846881607,
+      "overPredicted": 0
+     },
+     "byFamily": {
+      "A compute scaling": {
+       "n": 8,
+       "medianApe": 0.1890066686823158,
+       "maxApe": 0.2576293997042653,
+       "meanApe": 0.16831342804078317,
+       "worst": "A-c12",
+       "maeSeconds": 0.17104434204101565,
+       "rmseSeconds": 0.20612881412439707,
+       "meanSignedPe": -0.16831342804078317,
+       "medianSignedPe": -0.1890066686823158,
+       "overPredicted": 0
+      },
+      "B memory-stream scaling": {
+       "n": 4,
+       "medianApe": 0.1584996054842901,
+       "maxApe": 0.48763345103063255,
+       "meanApe": 0.20859491243513537,
+       "worst": "B-s6",
+       "maeSeconds": 0.14511505126953128,
+       "rmseSeconds": 0.21146191210748902,
+       "meanSignedPe": -0.20859491243513537,
+       "medianSignedPe": -0.1584996054842901,
+       "overPredicted": 0
+      },
+      "C render-like job + background compute": {
+       "n": 6,
+       "medianApe": 0.16816122719991233,
+       "maxApe": 0.20335249305413822,
+       "meanApe": 0.1487678107245042,
+       "worst": "C-p8-b4",
+       "maeSeconds": 0.18549487304687498,
+       "rmseSeconds": 0.2070016199656018,
+       "meanSignedPe": -0.14517034389615832,
+       "medianSignedPe": -0.16816122719991233,
+       "overPredicted": 1
+      },
+      "D mixed compute + stream": {
+       "n": 3,
+       "medianApe": 0.20448290381254033,
+       "maxApe": 0.2644062304908992,
+       "meanApe": 0.20504166699122925,
+       "worst": "D-c2-s6",
+       "maeSeconds": 0.16097355143229172,
+       "rmseSeconds": 0.16773717835388602,
+       "meanSignedPe": -0.20504166699122925,
+       "medianSignedPe": -0.20448290381254033,
+       "overPredicted": 0
+      },
+      "E render-like job + background memory stream": {
+       "n": 1,
+       "medianApe": 0.17764269113519046,
+       "maxApe": 0.17764269113519046,
+       "meanApe": 0.17764269113519046,
+       "worst": "E-p8-bs4",
+       "maeSeconds": 0.2155327148437498,
+       "rmseSeconds": 0.2155327148437498,
+       "meanSignedPe": -0.17764269113519046,
+       "medianSignedPe": -0.17764269113519046,
+       "overPredicted": 0
+      }
+     },
+     "byConcurrency": {
+      "1-4 threads (<= P cores)": {
+       "n": 6,
+       "medianApe": 0.0598618453927154,
+       "maxApe": 0.23879073999486258,
+       "meanApe": 0.07954371499672956,
+       "worst": "B-s4",
+       "maeSeconds": 0.04547334798177086,
+       "rmseSeconds": 0.06081383093473286,
+       "meanSignedPe": -0.07594624816838369,
+       "medianSignedPe": -0.0598618453927154,
+       "overPredicted": 1
+      },
+      "5-8 threads (<= physical cores)": {
+       "n": 9,
+       "medianApe": 0.1854360113824511,
+       "maxApe": 0.48763345103063255,
+       "meanApe": 0.2191942364021492,
+       "worst": "B-s6",
+       "maeSeconds": 0.18675458441840276,
+       "rmseSeconds": 0.206936134853758,
+       "meanSignedPe": -0.2191942364021492,
+       "medianSignedPe": -0.1854360113824511,
+       "overPredicted": 0
+      },
+      ">8 threads (oversubscribed)": {
+       "n": 7,
+       "medianApe": 0.20335249305413822,
+       "maxApe": 0.2576293997042653,
+       "meanApe": 0.2023216018461415,
+       "worst": "A-c12",
+       "maeSeconds": 0.25808660016741064,
+       "rmseSeconds": 0.2670323458203378,
+       "meanSignedPe": -0.2023216018461415,
+       "medianSignedPe": -0.20335249305413822,
+       "overPredicted": 0
+      }
+     }
+    },
+    "M2-static-placement": {
+     "heldOut": {
+      "n": 22,
+      "medianApe": 0.03617195732167632,
+      "maxApe": 0.21017801560894833,
+      "meanApe": 0.06753263730010159,
+      "worst": "A-c5",
+      "maeSeconds": 0.06650329725147051,
+      "rmseSeconds": 0.09689945293476122,
+      "meanSignedPe": 0.032598415746152166,
+      "medianSignedPe": 0.013541367425343691,
+      "overPredicted": 13
+     },
+     "calibrationFit": {
+      "n": 6,
+      "medianApe": 0,
+      "maxApe": 1.9776520790102773e-16,
+      "meanApe": 3.296086798350462e-17,
+      "worst": "B-s8",
+      "maeSeconds": 3.700743415417188e-17,
+      "rmseSeconds": 9.064933036736789e-17,
+      "meanSignedPe": -3.296086798350462e-17,
+      "medianSignedPe": 0,
+      "overPredicted": 0
+     },
+     "byFamily": {
+      "A compute scaling": {
+       "n": 8,
+       "medianApe": 0.06419181813026058,
+       "maxApe": 0.21017801560894833,
+       "meanApe": 0.08494031040588759,
+       "worst": "A-c5",
+       "maeSeconds": 0.07325267533625593,
+       "rmseSeconds": 0.08961572733799113,
+       "meanSignedPe": 0.04063058945990375,
+       "medianSignedPe": -0.01319802115917273,
+       "overPredicted": 3
+      },
+      "B memory-stream scaling": {
+       "n": 4,
+       "medianApe": 0.016465131477066297,
+       "maxApe": 0.026435244910075283,
+       "meanApe": 0.015285550252707619,
+       "worst": "B-s6",
+       "maeSeconds": 0.009768281673938395,
+       "rmseSeconds": 0.012354255180957101,
+       "meanSignedPe": 0.007136203502318512,
+       "medianSignedPe": 0.00920413129998849,
+       "overPredicted": 3
+      },
+      "C render-like job + background compute": {
+       "n": 6,
+       "medianApe": 0.08103522197133727,
+       "maxApe": 0.1874011722252985,
+       "meanApe": 0.08931217024966458,
+       "worst": "C-p4-b4",
+       "maeSeconds": 0.11171856121098223,
+       "rmseSeconds": 0.14752786979204346,
+       "meanSignedPe": 0.0853294030978204,
+       "medianSignedPe": 0.08103522197133727,
+       "overPredicted": 5
+      },
+      "D mixed compute + stream": {
+       "n": 3,
+       "medianApe": 0.05723579900639547,
+       "maxApe": 0.12155475934680195,
+       "meanApe": 0.06308057458351014,
+       "worst": "D-c4-s4",
+       "maeSeconds": 0.047825093587239596,
+       "rmseSeconds": 0.05926970044058918,
+       "meanSignedPe": -0.05611313098528813,
+       "medianSignedPe": -0.05723579900639547,
+       "overPredicted": 1
+      },
+      "E render-like job + background memory stream": {
+       "n": 1,
+       "medianApe": 0.019938591095785628,
+       "maxApe": 0.019938591095785628,
+       "meanApe": 0.019938591095785628,
+       "worst": "E-p8-bs4",
+       "maeSeconds": 0.024191362118938242,
+       "rmseSeconds": 0.024191362118938242,
+       "meanSignedPe": 0.019938591095785628,
+       "medianSignedPe": 0.019938591095785628,
+       "overPredicted": 1
+      }
+     },
+     "byConcurrency": {
+      "1-4 threads (<= P cores)": {
+       "n": 6,
+       "medianApe": 0.016465131477066297,
+       "maxApe": 0.11616177420939718,
+       "meanApe": 0.029544128771416305,
+       "worst": "C-p4-b0",
+       "maeSeconds": 0.031234554642068424,
+       "rmseSeconds": 0.0628285549965407,
+       "meanSignedPe": 0.015312550165041747,
+       "medianSignedPe": -0.0030052213997745223,
+       "overPredicted": 3
+      },
+      "5-8 threads (<= physical cores)": {
+       "n": 9,
+       "medianApe": 0.12155475934680195,
+       "maxApe": 0.21017801560894833,
+       "meanApe": 0.11750656059575454,
+       "worst": "A-c5",
+       "maeSeconds": 0.10630648394736926,
+       "rmseSeconds": 0.1343502851468041,
+       "meanSignedPe": 0.07777532540615513,
+       "medianSignedPe": 0.11267936123247277,
+       "overPredicted": 7
+      },
+      ">8 threads (oversubscribed)": {
+       "n": 7,
+       "medianApe": 0.02245920520506872,
+       "maxApe": 0.07926589090358682,
+       "meanApe": 0.03584202894456371,
+       "worst": "A-c12",
+       "maeSeconds": 0.04555812230765964,
+       "rmseSeconds": 0.05402979539141067,
+       "meanSignedPe": -0.01066972617575697,
+       "medianSignedPe": -0.011948301455532485,
+       "overPredicted": 3
+      }
+     }
+    }
+   },
+   "calibrationCost": {
+    "A-independent": {
+     "conditions": [
+      "A-c1",
+      "P-t1",
+      "B-s1"
+     ],
+     "conditionCount": 3,
+     "runs": 15,
+     "measuredSeconds": 21.0087275390625,
+     "fractionOfSessionTime": 0.07953057393208231
+    },
+    "B-structure-M4": {
+     "conditions": [
+      "A-c1",
+      "A-c4",
+      "A-c8",
+      "B-s1",
+      "B-s8",
+      "P-t1"
+     ],
+     "conditionCount": 6,
+     "runs": 30,
+     "measuredSeconds": 49.494760742187495,
+     "fractionOfSessionTime": 0.18736721303745005
+    },
+    "M1-logical-homogeneous": {
+     "conditions": [
+      "A-c1",
+      "P-t1",
+      "B-s1"
+     ],
+     "conditionCount": 3,
+     "runs": 15,
+     "measuredSeconds": 21.0087275390625,
+     "fractionOfSessionTime": 0.07953057393208231
+    },
+    "M2-static-placement": {
+     "conditions": [
+      "A-c1",
+      "A-c4",
+      "A-c8",
+      "B-s1",
+      "B-s8",
+      "P-t1"
+     ],
+     "conditionCount": 6,
+     "runs": 30,
+     "measuredSeconds": 49.494760742187495,
+     "fractionOfSessionTime": 0.18736721303745005
+    }
+   },
+   "repeatability": {
+    "fractionCvAtMostThreshold": 0.7142857142857143,
+    "threshold": 0.05,
+    "maxCv": 0.1328614104995197,
+    "aboveThreshold": [
+     {
+      "id": "A-c4",
+      "cv": 0.05689082590044343
+     },
+     {
+      "id": "A-c6",
+      "cv": 0.07934986505596596
+     },
+     {
+      "id": "A-c7",
+      "cv": 0.07297999997812249
+     },
+     {
+      "id": "A-c8",
+      "cv": 0.05431410580978184
+     },
+     {
+      "id": "B-s4",
+      "cv": 0.1328614104995197
+     },
+     {
+      "id": "B-s6",
+      "cv": 0.05174519592932071
+     },
+     {
+      "id": "B-s8",
+      "cv": 0.07066038121954683
+     },
+     {
+      "id": "C-p8-b4",
+      "cv": 0.06758499536002663
+     }
+    ],
+    "drift": {
+     "spearmanOrderVsNormalisedValue": 0.03666028003202268,
+     "meanNormalisedFirstHalf": 1.007517365502091,
+     "meanNormalisedSecondHalf": 1.0143620546805594,
+     "note": "Positive rho / second half > first half = runs got slower over the session (e.g. sustained power or thermal limits)."
+    },
+    "startSkew": {
+     "medianSeconds": 0.001067626953125,
+     "maxSeconds": 0.078722900390625,
+     "maxFractionOfMakespan": 0.04894621485732085
+    }
+   },
+   "sessionSeconds": 264.15913403320315
+  },
+  {
+   "file": "lab/v2/results/measurements-m2-run2.json",
+   "sha256": "cfe2ae5f3fe665f6b4179c9dd2b3e3f2e185ca130033452b7188ad36db6eb269",
+   "role": "confirmatory for M4 (protocol-2)",
+   "device": "Apple M2 (Mac14,2)",
+   "topology": {
+    "P": 4,
+    "E": 4,
+    "logical": 8
+   },
+   "observed": {
+    "A-c1": {
+     "values": [
+      0.618732177734375,
+      0.60420654296875,
+      0.6405576171875,
+      0.6142978515625,
+      0.61297265625
+     ],
+     "median": 0.6142978515625,
+     "cv": 0.021981140520864622,
+     "rateSumMedian": 1.6300229858710118
+    },
+    "A-c2": {
+     "values": [
+      0.63628515625,
+      0.627706298828125,
+      0.685583984375,
+      0.63495068359375,
+      0.636179931640625
+     ],
+     "median": 0.636179931640625,
+     "cv": 0.036384906181756785,
+     "rateSumMedian": 3.148238212071326
+    },
+    "A-c3": {
+     "values": [
+      0.653561279296875,
+      0.6571953125,
+      0.65851416015625,
+      0.654156005859375,
+      0.660131103515625
+     ],
+     "median": 0.6571953125,
+     "cv": 0.004282103890428547,
+     "rateSumMedian": 4.570068589657724
+    },
+    "A-c4": {
+     "values": [
+      0.66566064453125,
+      0.6855263671875,
+      0.68845751953125,
+      0.660505615234375,
+      0.669119873046875
+     ],
+     "median": 0.669119873046875,
+     "cv": 0.01843433495096358,
+     "rateSumMedian": 6.005282306530591
+    },
+    "A-c5": {
+     "values": [
+      0.694384765625,
+      0.70960595703125,
+      0.697506591796875,
+      0.70686572265625,
+      0.70213720703125
+     ],
+     "median": 0.70213720703125,
+     "cv": 0.008998960750093174,
+     "rateSumMedian": 7.241435183826101
+    },
+    "A-c6": {
+     "values": [
+      0.7155771484375,
+      0.8661767578125,
+      0.725203369140625,
+      0.764660400390625,
+      0.733340576171875
+     ],
+     "median": 0.733340576171875,
+     "cv": 0.08096563940550242,
+     "rateSumMedian": 8.33070090872313
+    },
+    "A-c7": {
+     "values": [
+      0.77858154296875,
+      0.742846923828125,
+      0.774700927734375,
+      0.744279541015625,
+      0.746063232421875
+     ],
+     "median": 0.746063232421875,
+     "cv": 0.023439958440666316,
+     "rateSumMedian": 9.52286368663227
+    },
+    "A-c8": {
+     "values": [
+      0.801208740234375,
+      0.810282470703125,
+      0.803187255859375,
+      0.82371044921875,
+      0.870279052734375
+     ],
+     "median": 0.810282470703125,
+     "cv": 0.03472509503858724,
+     "rateSumMedian": 10.204767685501846
+    },
+    "A-c10": {
+     "values": [
+      1.01408251953125,
+      1.017580810546875,
+      1.017629638671875,
+      0.9757041015625,
+      0.98181982421875
+     ],
+     "median": 1.01408251953125,
+     "cv": 0.020766649784753632,
+     "rateSumMedian": 10.204602323519051
+    },
+    "A-c12": {
+     "values": [
+      1.188669677734375,
+      1.251872802734375,
+      1.203877685546875,
+      1.194806884765625,
+      1.198534912109375
+     ],
+     "median": 1.198534912109375,
+     "cv": 0.02102401995256814,
+     "rateSumMedian": 10.254651705872176
+    },
+    "A-c16": {
+     "values": [
+      1.6026123046875,
+      1.58787255859375,
+      1.60590185546875,
+      1.662037841796875,
+      1.60307666015625
+     ],
+     "median": 1.60307666015625,
+     "cv": 0.017788901289798934,
+     "rateSumMedian": 10.313252475009826
+    },
+    "B-s1": {
+     "values": [
+      0.424824951171875,
+      0.410781005859375,
+      0.42345703125,
+      0.415529296875,
+      0.4159921875
+     ],
+     "median": 0.4159921875,
+     "cv": 0.014075391664574341,
+     "rateSumMedian": 2.407422101145818
+    },
+    "B-s2": {
+     "values": [
+      0.440586181640625,
+      0.45939453125,
+      0.441844482421875,
+      0.42818017578125,
+      0.4740185546875
+     ],
+     "median": 0.441844482421875,
+     "cv": 0.040001830051541565,
+     "rateSumMedian": 4.545122006902352
+    },
+    "B-s3": {
+     "values": [
+      0.44563623046875,
+      0.45885595703125,
+      0.464123046875,
+      0.453201904296875,
+      0.447139892578125
+     ],
+     "median": 0.453201904296875,
+     "cv": 0.01719308721684073,
+     "rateSumMedian": 6.658808172319741
+    },
+    "B-s4": {
+     "values": [
+      0.535909912109375,
+      0.5321220703125,
+      0.547598388671875,
+      0.566843017578125,
+      0.533924560546875
+     ],
+     "median": 0.535909912109375,
+     "cv": 0.02667715632859881,
+     "rateSumMedian": 7.503019611100772
+    },
+    "B-s6": {
+     "values": [
+      0.809649169921875,
+      0.860906494140625,
+      0.807727783203125,
+      0.85564990234375,
+      0.842263916015625
+     ],
+     "median": 0.842263916015625,
+     "cv": 0.030149132344429792,
+     "rateSumMedian": 7.19790113418717
+    },
+    "B-s8": {
+     "values": [
+      1.110431640625,
+      1.15008203125,
+      1.108928466796875,
+      1.096413818359375,
+      1.13710791015625
+     ],
+     "median": 1.110431640625,
+     "cv": 0.019785464923738727,
+     "rateSumMedian": 7.376520580609636
+    },
+    "P-t1": {
+     "values": [
+      0.166138427734375,
+      0.16349609375,
+      0.165031005859375,
+      0.165693359375,
+      0.16389501953125
+     ],
+     "median": 0.165031005859375,
+     "cv": 0.006882482567621139,
+     "rateSumMedian": 6.085882861613026
+    },
+    "C-p8-b0": {
+     "values": [
+      0.823792724609375,
+      0.801723876953125,
+      0.824634765625,
+      0.832171630859375,
+      0.802129150390625
+     ],
+     "median": 0.823792724609375,
+     "cv": 0.017193282214092505,
+     "rateSumMedian": null
+    },
+    "C-p8-b2": {
+     "values": [
+      1.025417236328125,
+      0.991193359375,
+      0.958861328125,
+      0.985141357421875,
+      0.989412841796875
+     ],
+     "median": 0.989412841796875,
+     "cv": 0.023953182463129,
+     "rateSumMedian": null
+    },
+    "C-p8-b4": {
+     "values": [
+      1.229303955078125,
+      1.16795947265625,
+      1.1869296875,
+      1.1230205078125,
+      1.153607177734375
+     ],
+     "median": 1.16795947265625,
+     "cv": 0.033749922075034376,
+     "rateSumMedian": null
+    },
+    "C-p8-b8": {
+     "values": [
+      1.56352392578125,
+      1.54413818359375,
+      1.638296142578125,
+      1.59327001953125,
+      1.586778564453125
+     ],
+     "median": 1.586778564453125,
+     "cv": 0.02239850114652539,
+     "rateSumMedian": null
+    },
+    "C-p4-b0": {
+     "values": [
+      1.32015234375,
+      1.318975830078125,
+      1.313513671875,
+      1.32165771484375,
+      1.321136962890625
+     ],
+     "median": 1.32015234375,
+     "cv": 0.0024861813294160626,
+     "rateSumMedian": null
+    },
+    "C-p4-b4": {
+     "values": [
+      1.56817919921875,
+      1.561049560546875,
+      1.6539580078125,
+      1.557251953125,
+      1.62888525390625
+     ],
+     "median": 1.56817919921875,
+     "cv": 0.027908481372626963,
+     "rateSumMedian": null
+    },
+    "D-c4-s2": {
+     "values": [
+      0.7273408203125,
+      0.69658984375,
+      0.710096923828125,
+      0.741924072265625,
+      0.760246826171875
+     ],
+     "median": 0.7273408203125,
+     "cv": 0.03463956616403029,
+     "rateSumMedian": 9.347895842711422
+    },
+    "D-c4-s4": {
+     "values": [
+      0.74985546875,
+      0.761877197265625,
+      0.78365185546875,
+      0.761426513671875,
+      0.767030029296875
+     ],
+     "median": 0.761877197265625,
+     "cv": 0.016062862200856214,
+     "rateSumMedian": 11.813188780959825
+    },
+    "D-c2-s6": {
+     "values": [
+      0.8536650390625,
+      0.89209375,
+      0.835820068359375,
+      0.84269091796875,
+      0.825232421875
+     ],
+     "median": 0.84269091796875,
+     "cv": 0.030303050955762488,
+     "rateSumMedian": 9.694404137743682
+    },
+    "E-p8-bs4": {
+     "values": [
+      1.205210205078125,
+      1.146389892578125,
+      1.2012099609375,
+      1.254082275390625,
+      1.242547119140625
+     ],
+     "median": 1.205210205078125,
+     "cv": 0.03494186320863616,
+     "rateSumMedian": null
+    }
+   },
+   "calibration": {
+    "hardware": {
+     "B-structure-M4": {
+      "pCores": 4,
+      "eCores": 4,
+      "streamRatePerSpeed": 12684801598.414635,
+      "memoryBandwidth": 63363829303.97864,
+      "pSpeed": [
+       1.6278748126115785,
+       1.5856900672852683,
+       1.543505321958958,
+       1.5013205766326478
+      ],
+      "eSpeed": 1.0498713447428136,
+      "id": "B-structure-M4",
+      "evidence": "Calibrated from registered calibration scenarios of one session"
+     },
+     "M1-logical-homogeneous": {
+      "pCores": 8,
+      "eCores": 0,
+      "streamRatePerSpeed": 12684801598.414635,
+      "memoryBandwidth": null,
+      "pSpeed": [
+       1.6278748126115785,
+       1.6278748126115785,
+       1.6278748126115785,
+       1.6278748126115785,
+       1.6278748126115785,
+       1.6278748126115785,
+       1.6278748126115785,
+       1.6278748126115785
+      ],
+      "eSpeed": 0,
+      "id": "M1-logical-homogeneous",
+      "evidence": "Calibrated from registered calibration scenarios of one session"
+     },
+     "M2-static-placement": {
+      "pCores": 4,
+      "eCores": 4,
+      "streamRatePerSpeed": 12684801598.414635,
+      "memoryBandwidth": 61885373418.68396,
+      "pSpeed": [
+       1.6278748126115785,
+       1.5834167159656616,
+       1.5389586193197446,
+       1.4945005226738277
+      ],
+      "eSpeed": 1.2341375213661565,
+      "id": "M2-static-placement",
+      "evidence": "Calibrated from registered calibration scenarios of one session"
+     }
+    },
+    "policy": {
+     "B-structure-M4": "fairShare",
+     "M1-logical-homogeneous": "fairShare",
+     "M2-static-placement": "static",
+     "B-ratio-transfer": "fairShare"
+    },
+    "work": {
+     "compute": 1,
+     "tile": 0.2686498177384304,
+     "stream": 8589934592
+    },
+    "single": {
+     "compute": 0.6142978515625,
+     "tile": 0.165031005859375,
+     "stream": 0.4159921875
+    },
+    "failures": {},
+    "derived": {
+     "pSingleCUps": 1.6278748126115785,
+     "pAllCoreToSingleRatio": 0.9222580047320093,
+     "eToPSingleRatio": 0.6449337114925432,
+     "memoryBandwidthGBps": 63.36382930397864,
+     "singleThreadStreamGBps": 20.649269025034275,
+     "bandwidthToSingleStreamRatio": 3.0685749324665723,
+     "singleThreadSeconds": {
+      "compute": 0.6142978515625,
+      "tile": 0.165031005859375,
+      "stream": 0.4159921875
+     }
+    }
+   },
+   "rows": [
+    {
+     "id": "A-c1",
+     "family": "A compute scaling",
+     "split": "calibration",
+     "threads": 1,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.6142978515625,
+     "measuredCv": 0.021981140520864622,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.6142978515625,
+      "M1-logical-homogeneous": 0.6142978515625,
+      "M2-static-placement": 0.6142978515625
+     },
+     "ape": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     },
+     "signedPe": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     }
+    },
+    {
+     "id": "A-c2",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 2,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.636179931640625,
+     "measuredCv": 0.036384906181756785,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.6306402623256757,
+      "M1-logical-homogeneous": 0.6142978515625,
+      "M2-static-placement": 0.6315456884577226
+     },
+     "ape": {
+      "A-independent": 0.03439605525074321,
+      "B-structure-M4": 0.008707708369019483,
+      "M1-logical-homogeneous": 0.03439605525074321,
+      "M2-static-placement": 0.00728448502132296
+     },
+     "signedPe": {
+      "A-independent": -0.03439605525074321,
+      "B-structure-M4": -0.008707708369019483,
+      "M1-logical-homogeneous": -0.03439605525074321,
+      "M2-static-placement": -0.00728448502132296
+     }
+    },
+    {
+     "id": "A-c3",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 3,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.6571953125,
+     "measuredCv": 0.004282103890428547,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.6478759650344699,
+      "M1-logical-homogeneous": 0.6142978515625,
+      "M2-static-placement": 0.6497900511724111
+     },
+     "ape": {
+      "A-independent": 0.06527353455141985,
+      "B-structure-M4": 0.014180483774418419,
+      "M1-logical-homogeneous": 0.06527353455141985,
+      "M2-static-placement": 0.011267976485436202
+     },
+     "signedPe": {
+      "A-independent": -0.06527353455141985,
+      "B-structure-M4": -0.014180483774418419,
+      "M1-logical-homogeneous": -0.06527353455141985,
+      "M2-static-placement": -0.011267976485436202
+     }
+    },
+    {
+     "id": "A-c4",
+     "family": "A compute scaling",
+     "split": "calibration",
+     "threads": 4,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.669119873046875,
+     "measuredCv": 0.01843433495096358,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.666080259982133,
+      "M1-logical-homogeneous": 0.6142978515625,
+      "M2-static-placement": 0.669119873046875
+     },
+     "ape": {
+      "A-independent": 0.08193153976243422,
+      "B-structure-M4": 0.004542703313983093,
+      "M1-logical-homogeneous": 0.08193153976243422,
+      "M2-static-placement": 0
+     },
+     "signedPe": {
+      "A-independent": -0.08193153976243422,
+      "B-structure-M4": -0.004542703313983093,
+      "M1-logical-homogeneous": -0.08193153976243422,
+      "M2-static-placement": 0
+     }
+    },
+    {
+     "id": "A-c5",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 5,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.70213720703125,
+     "measuredCv": 0.008998960750093174,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.7087017869692371,
+      "M1-logical-homogeneous": 0.6142978515624999,
+      "M2-static-placement": 0.8102824707031251
+     },
+     "ape": {
+      "A-independent": 0.12510283544173514,
+      "B-structure-M4": 0.0093494261125161,
+      "M1-logical-homogeneous": 0.1251028354417353,
+      "M2-static-placement": 0.1540229781143927
+     },
+     "signedPe": {
+      "A-independent": -0.12510283544173514,
+      "B-structure-M4": 0.0093494261125161,
+      "M1-logical-homogeneous": -0.1251028354417353,
+      "M2-static-placement": 0.1540229781143927
+     }
+    },
+    {
+     "id": "A-c6",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 6,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.733340576171875,
+     "measuredCv": 0.08096563940550242,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.7402814924012102,
+      "M1-logical-homogeneous": 0.6142978515625,
+      "M2-static-placement": 0.8102824707031251
+     },
+     "ape": {
+      "A-independent": 0.16232938484161358,
+      "B-structure-M4": 0.00946479228732664,
+      "M1-logical-homogeneous": 0.16232938484161358,
+      "M2-static-placement": 0.10491972901989953
+     },
+     "signedPe": {
+      "A-independent": -0.16232938484161358,
+      "B-structure-M4": 0.00946479228732664,
+      "M1-logical-homogeneous": -0.16232938484161358,
+      "M2-static-placement": 0.10491972901989953
+     }
+    },
+    {
+     "id": "A-c7",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 7,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.746063232421875,
+     "measuredCv": 0.023439958440666316,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.764618160539394,
+      "M1-logical-homogeneous": 0.6142978515625,
+      "M2-static-placement": 0.8102824707031251
+     },
+     "ape": {
+      "A-independent": 0.17661422669448187,
+      "B-structure-M4": 0.024870449730227156,
+      "M1-logical-homogeneous": 0.17661422669448187,
+      "M2-static-placement": 0.0860774737186568
+     },
+     "signedPe": {
+      "A-independent": -0.17661422669448187,
+      "B-structure-M4": 0.024870449730227156,
+      "M1-logical-homogeneous": -0.17661422669448187,
+      "M2-static-placement": 0.0860774737186568
+     }
+    },
+    {
+     "id": "A-c8",
+     "family": "A compute scaling",
+     "split": "calibration",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.810282470703125,
+     "measuredCv": 0.03472509503858724,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.7839472927311995,
+      "M1-logical-homogeneous": 0.6142978515625,
+      "M2-static-placement": 0.8102824707031251
+     },
+     "ape": {
+      "A-independent": 0.24187197209210104,
+      "B-structure-M4": 0.032501231267008775,
+      "M1-logical-homogeneous": 0.24187197209210104,
+      "M2-static-placement": 1.370167891774528e-16
+     },
+     "signedPe": {
+      "A-independent": -0.24187197209210104,
+      "B-structure-M4": -0.032501231267008775,
+      "M1-logical-homogeneous": -0.24187197209210104,
+      "M2-static-placement": 1.370167891774528e-16
+     }
+    },
+    {
+     "id": "A-c10",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 10,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 1.01408251953125,
+     "measuredCv": 0.020766649784753632,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.9799341159139994,
+      "M1-logical-homogeneous": 0.767872314453125,
+      "M2-static-placement": 0.9162079981478723
+     },
+     "ape": {
+      "A-independent": 0.3942328757954989,
+      "B-structure-M4": 0.03367418623194033,
+      "M1-logical-homogeneous": 0.24279109474437377,
+      "M2-static-placement": 0.09651534219189496
+     },
+     "signedPe": {
+      "A-independent": -0.3942328757954989,
+      "B-structure-M4": -0.03367418623194033,
+      "M1-logical-homogeneous": -0.24279109474437377,
+      "M2-static-placement": -0.09651534219189496
+     }
+    },
+    {
+     "id": "A-c12",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 12,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 1.198534912109375,
+     "measuredCv": 0.02102401995256814,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 1.175920939096799,
+      "M1-logical-homogeneous": 0.92144677734375,
+      "M2-static-placement": 1.0994495977774468
+     },
+     "ape": {
+      "A-independent": 0.48745935945965924,
+      "B-structure-M4": 0.018868013592341772,
+      "M1-logical-homogeneous": 0.23118903918948888,
+      "M2-static-placement": 0.08267203010176968
+     },
+     "signedPe": {
+      "A-independent": -0.48745935945965924,
+      "B-structure-M4": -0.018868013592341772,
+      "M1-logical-homogeneous": -0.23118903918948888,
+      "M2-static-placement": -0.08267203010176968
+     }
+    },
+    {
+     "id": "A-c16",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "threads": 16,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 1.60307666015625,
+     "measuredCv": 0.017788901289798934,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 1.567894585462399,
+      "M1-logical-homogeneous": 1.228595703125,
+      "M2-static-placement": 1.4659327970365958
+     },
+     "ape": {
+      "A-independent": 0.6168007015318748,
+      "B-structure-M4": 0.021946595299080704,
+      "M1-logical-homogeneous": 0.23360140306374974,
+      "M2-static-placement": 0.08555040849156081
+     },
+     "signedPe": {
+      "A-independent": -0.6168007015318748,
+      "B-structure-M4": -0.021946595299080704,
+      "M1-logical-homogeneous": -0.23360140306374974,
+      "M2-static-placement": -0.08555040849156081
+     }
+    },
+    {
+     "id": "B-s1",
+     "family": "B memory-stream scaling",
+     "split": "calibration",
+     "threads": 1,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.4159921875,
+     "measuredCv": 0.014075391664574341,
+     "predicted": {
+      "A-independent": 0.4159921875,
+      "B-structure-M4": 0.4159921875,
+      "M1-logical-homogeneous": 0.4159921875,
+      "M2-static-placement": 0.4159921875
+     },
+     "ape": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     },
+     "signedPe": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     }
+    },
+    {
+     "id": "B-s2",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "threads": 2,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.441844482421875,
+     "measuredCv": 0.040001830051541565,
+     "predicted": {
+      "A-independent": 0.4159921875,
+      "B-structure-M4": 0.42705899358617644,
+      "M1-logical-homogeneous": 0.4159921875,
+      "M2-static-placement": 0.42767213295550977
+     },
+     "ape": {
+      "A-independent": 0.058509941733732314,
+      "B-structure-M4": 0.033463106192149594,
+      "M1-logical-homogeneous": 0.058509941733732314,
+      "M2-static-placement": 0.03207542479354406
+     },
+     "signedPe": {
+      "A-independent": -0.058509941733732314,
+      "B-structure-M4": -0.033463106192149594,
+      "M1-logical-homogeneous": -0.058509941733732314,
+      "M2-static-placement": -0.03207542479354406
+     }
+    },
+    {
+     "id": "B-s3",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "threads": 3,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.453201904296875,
+     "measuredCv": 0.01719308721684073,
+     "predicted": {
+      "A-independent": 0.4159921875,
+      "B-structure-M4": 0.4387307219744393,
+      "M1-logical-homogeneous": 0.4159921875,
+      "M2-static-placement": 0.44002690895858765
+     },
+     "ape": {
+      "A-independent": 0.08210406100257772,
+      "B-structure-M4": 0.03193098304581749,
+      "M1-logical-homogeneous": 0.08210406100257772,
+      "M2-static-placement": 0.02907091786987933
+     },
+     "signedPe": {
+      "A-independent": -0.08210406100257772,
+      "B-structure-M4": -0.03193098304581749,
+      "M1-logical-homogeneous": -0.08210406100257772,
+      "M2-static-placement": -0.02907091786987933
+     }
+    },
+    {
+     "id": "B-s4",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "threads": 4,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.535909912109375,
+     "measuredCv": 0.02667715632859881,
+     "predicted": {
+      "A-independent": 0.4159921875,
+      "B-structure-M4": 0.5422610777382821,
+      "M1-logical-homogeneous": 0.4159921875,
+      "M2-static-placement": 0.5552158203125
+     },
+     "ape": {
+      "A-independent": 0.2237647072758392,
+      "B-structure-M4": 0.011851181486658,
+      "M1-logical-homogeneous": 0.2237647072758392,
+      "M2-static-placement": 0.036024540257402204
+     },
+     "signedPe": {
+      "A-independent": -0.2237647072758392,
+      "B-structure-M4": 0.011851181486658,
+      "M1-logical-homogeneous": -0.2237647072758392,
+      "M2-static-placement": 0.036024540257402204
+     }
+    },
+    {
+     "id": "B-s6",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "threads": 6,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.842263916015625,
+     "measuredCv": 0.030149132344429792,
+     "predicted": {
+      "A-independent": 0.4159921875,
+      "B-structure-M4": 0.8133916166074232,
+      "M1-logical-homogeneous": 0.4159921875,
+      "M2-static-placement": 0.8328237304687499
+     },
+     "ape": {
+      "A-independent": 0.5061023277978314,
+      "B-structure-M4": 0.0342793972995825,
+      "M1-logical-homogeneous": 0.5061023277978314,
+      "M2-static-placement": 0.01120810872622016
+     },
+     "signedPe": {
+      "A-independent": -0.5061023277978314,
+      "B-structure-M4": -0.0342793972995825,
+      "M1-logical-homogeneous": -0.5061023277978314,
+      "M2-static-placement": -0.01120810872622016
+     }
+    },
+    {
+     "id": "B-s8",
+     "family": "B memory-stream scaling",
+     "split": "calibration",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 1.110431640625,
+     "measuredCv": 0.019785464923738727,
+     "predicted": {
+      "A-independent": 0.4159921875,
+      "B-structure-M4": 1.0845221554765643,
+      "M1-logical-homogeneous": 0.4159921875,
+      "M2-static-placement": 1.110431640625
+     },
+     "ape": {
+      "A-independent": 0.6253779410807664,
+      "B-structure-M4": 0.02333280519082906,
+      "M1-logical-homogeneous": 0.6253779410807664,
+      "M2-static-placement": 0
+     },
+     "signedPe": {
+      "A-independent": -0.6253779410807664,
+      "B-structure-M4": -0.02333280519082906,
+      "M1-logical-homogeneous": -0.6253779410807664,
+      "M2-static-placement": 0
+     }
+    },
+    {
+     "id": "P-t1",
+     "family": "P tile calibration",
+     "split": "calibration",
+     "threads": 1,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 0.165031005859375,
+     "measuredCv": 0.006882482567621139,
+     "predicted": {
+      "A-independent": 0.165031005859375,
+      "B-structure-M4": 0.165031005859375,
+      "M1-logical-homogeneous": 0.165031005859375,
+      "M2-static-placement": 0.165031005859375
+     },
+     "ape": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     },
+     "signedPe": {
+      "A-independent": 0,
+      "B-structure-M4": 0,
+      "M1-logical-homogeneous": 0,
+      "M2-static-placement": 0
+     }
+    },
+    {
+     "id": "C-p8-b0",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.823792724609375,
+     "measuredCv": 0.017193282214092505,
+     "predicted": {
+      "A-independent": 0.6601240234375,
+      "B-structure-M4": 0.8424291892350906,
+      "M1-logical-homogeneous": 0.6601240234375,
+      "M2-static-placement": 0.8707289522841584
+     },
+     "ape": {
+      "A-independent": 0.1986770413024505,
+      "B-structure-M4": 0.022622759425986152,
+      "M1-logical-homogeneous": 0.1986770413024505,
+      "M2-static-placement": 0.05697577348360232
+     },
+     "signedPe": {
+      "A-independent": -0.1986770413024505,
+      "B-structure-M4": 0.022622759425986152,
+      "M1-logical-homogeneous": -0.1986770413024505,
+      "M2-static-placement": 0.05697577348360232
+     }
+    },
+    {
+     "id": "C-p8-b2",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 10,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 0.989412841796875,
+     "measuredCv": 0.023953182463129,
+     "predicted": {
+      "A-independent": 0.6601240234375,
+      "B-structure-M4": 1.0530364865438633,
+      "M1-logical-homogeneous": 0.8251550292968749,
+      "M2-static-placement": 0.9845564468516723
+     },
+     "ape": {
+      "A-independent": 0.3328123554181416,
+      "B-structure-M4": 0.06430444609091708,
+      "M1-logical-homogeneous": 0.16601544427267706,
+      "M2-static-placement": 0.004908360534701596
+     },
+     "signedPe": {
+      "A-independent": -0.3328123554181416,
+      "B-structure-M4": 0.06430444609091708,
+      "M1-logical-homogeneous": -0.16601544427267706,
+      "M2-static-placement": -0.004908360534701596
+     }
+    },
+    {
+     "id": "C-p8-b4",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 12,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 1.16795947265625,
+     "measuredCv": 0.033749922075034376,
+     "predicted": {
+      "A-independent": 0.6601240234375,
+      "B-structure-M4": 1.263643783852636,
+      "M1-logical-homogeneous": 0.9901860351562499,
+      "M2-static-placement": 1.1814677362220067
+     },
+     "ape": {
+      "A-independent": 0.4348057112493787,
+      "B-structure-M4": 0.08192434192838415,
+      "M1-logical-homogeneous": 0.1522085668740681,
+      "M2-static-placement": 0.011565695456054865
+     },
+     "signedPe": {
+      "A-independent": -0.4348057112493787,
+      "B-structure-M4": 0.08192434192838415,
+      "M1-logical-homogeneous": -0.1522085668740681,
+      "M2-static-placement": 0.011565695456054865
+     }
+    },
+    {
+     "id": "C-p8-b8",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 16,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 1.586778564453125,
+     "measuredCv": 0.02239850114652539,
+     "predicted": {
+      "A-independent": 0.6601240234375,
+      "B-structure-M4": 1.6848583784701812,
+      "M1-logical-homogeneous": 1.320248046875,
+      "M2-static-placement": 1.5752903149626758
+     },
+     "ape": {
+      "A-independent": 0.5839847863932998,
+      "B-structure-M4": 0.06181064971145418,
+      "M1-logical-homogeneous": 0.16796957278659946,
+      "M2-static-placement": 0.007239982785126983
+     },
+     "signedPe": {
+      "A-independent": -0.5839847863932998,
+      "B-structure-M4": 0.06181064971145418,
+      "M1-logical-homogeneous": -0.16796957278659946,
+      "M2-static-placement": -0.007239982785126983
+     }
+    },
+    {
+     "id": "C-p4-b0",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 4,
+     "concurrency": "1-4 threads (<= P cores)",
+     "measuredMedian": 1.32015234375,
+     "measuredCv": 0.0024861813294160626,
+     "predicted": {
+      "A-independent": 1.320248046875,
+      "B-structure-M4": 1.4315387235469308,
+      "M1-logical-homogeneous": 1.320248046875,
+      "M2-static-placement": 1.4380714555136374
+     },
+     "ape": {
+      "A-independent": 0.00007249400075153817,
+      "B-structure-M4": 0.08437388330541361,
+      "M1-logical-homogeneous": 0.00007249400075153817,
+      "M2-static-placement": 0.08932235156184969
+     },
+     "signedPe": {
+      "A-independent": 0.00007249400075153817,
+      "B-structure-M4": 0.08437388330541361,
+      "M1-logical-homogeneous": 0.00007249400075153817,
+      "M2-static-placement": 0.08932235156184969
+     }
+    },
+    {
+     "id": "C-p4-b4",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 1.56817919921875,
+     "measuredCv": 0.027908481372626963,
+     "predicted": {
+      "A-independent": 1.320248046875,
+      "B-structure-M4": 1.6848583784701814,
+      "M1-logical-homogeneous": 1.320248046875,
+      "M2-static-placement": 1.7414579045683172
+     },
+     "ape": {
+      "A-independent": 0.1581012887221477,
+      "B-structure-M4": 0.07440423856505671,
+      "M1-logical-homogeneous": 0.1581012887221477,
+      "M2-static-placement": 0.1104967502667379
+     },
+     "signedPe": {
+      "A-independent": -0.1581012887221477,
+      "B-structure-M4": 0.07440423856505671,
+      "M1-logical-homogeneous": -0.1581012887221477,
+      "M2-static-placement": 0.1104967502667379
+     }
+    },
+    {
+     "id": "D-c4-s2",
+     "family": "D mixed compute + stream",
+     "split": "held-out",
+     "threads": 6,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.7273408203125,
+     "measuredCv": 0.03463956616403029,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.7163280883127964,
+      "M1-logical-homogeneous": 0.6142978515625,
+      "M2-static-placement": 0.669119873046875
+     },
+     "ape": {
+      "A-independent": 0.15541953042238352,
+      "B-structure-M4": 0.015141088870788333,
+      "M1-logical-homogeneous": 0.15541953042238352,
+      "M2-static-placement": 0.08004630792014467
+     },
+     "signedPe": {
+      "A-independent": -0.15541953042238352,
+      "B-structure-M4": -0.015141088870788333,
+      "M1-logical-homogeneous": -0.15541953042238352,
+      "M2-static-placement": -0.08004630792014467
+     }
+    },
+    {
+     "id": "D-c4-s4",
+     "family": "D mixed compute + stream",
+     "split": "held-out",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.761877197265625,
+     "measuredCv": 0.016062862200856214,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.7476095984988198,
+      "M1-logical-homogeneous": 0.6142978515625,
+      "M2-static-placement": 0.669119873046875
+     },
+     "ape": {
+      "A-independent": 0.19370489920526138,
+      "B-structure-M4": 0.018726900894279995,
+      "M1-logical-homogeneous": 0.19370489920526138,
+      "M2-static-placement": 0.12174839272215483
+     },
+     "signedPe": {
+      "A-independent": -0.19370489920526138,
+      "B-structure-M4": -0.018726900894279995,
+      "M1-logical-homogeneous": -0.19370489920526138,
+      "M2-static-placement": -0.12174839272215483
+     }
+    },
+    {
+     "id": "D-c2-s6",
+     "family": "D mixed compute + stream",
+     "split": "held-out",
+     "threads": 8,
+     "concurrency": "5-8 threads (<= physical cores)",
+     "measuredMedian": 0.84269091796875,
+     "measuredCv": 0.030303050955762488,
+     "predicted": {
+      "A-independent": 0.6142978515625,
+      "B-structure-M4": 0.8133916166074232,
+      "M1-logical-homogeneous": 0.6142978515625,
+      "M2-static-placement": 0.8328237304687499
+     },
+     "ape": {
+      "A-independent": 0.27102827565387333,
+      "B-structure-M4": 0.03476873992180995,
+      "M1-logical-homogeneous": 0.27102827565387333,
+      "M2-static-placement": 0.011709141856879431
+     },
+     "signedPe": {
+      "A-independent": -0.27102827565387333,
+      "B-structure-M4": -0.03476873992180995,
+      "M1-logical-homogeneous": -0.27102827565387333,
+      "M2-static-placement": -0.011709141856879431
+     }
+    },
+    {
+     "id": "E-p8-bs4",
+     "family": "E render-like job + background memory stream",
+     "split": "held-out",
+     "threads": 12,
+     "concurrency": ">8 threads (oversubscribed)",
+     "measuredMedian": 1.205210205078125,
+     "measuredCv": 0.03494186320863616,
+     "predicted": {
+      "A-independent": 0.6601240234375,
+      "B-structure-M4": 1.263643783852636,
+      "M1-logical-homogeneous": 0.9901860351562499,
+      "M2-static-placement": 1.1814677362220067
+     },
+     "ape": {
+      "A-independent": 0.4522747810663378,
+      "B-structure-M4": 0.04848413872393581,
+      "M1-logical-homogeneous": 0.1784121715995067,
+      "M2-static-placement": 0.019699857133701627
+     },
+     "signedPe": {
+      "A-independent": -0.4522747810663378,
+      "B-structure-M4": 0.04848413872393581,
+      "M1-logical-homogeneous": -0.1784121715995067,
+      "M2-static-placement": -0.019699857133701627
+     }
+    }
+   ],
+   "perModel": {
+    "A-independent": {
+     "heldOut": {
+      "n": 22,
+      "medianApe": 0.19619097025385596,
+      "maxApe": 0.6168007015318748,
+      "meanApe": 0.2597077806732288,
+      "worst": "A-c16",
+      "maeSeconds": 0.2815934059836648,
+      "rmseSeconds": 0.3940274387322034,
+      "meanSignedPe": -0.2597011903095241,
+      "medianSignedPe": -0.19619097025385596,
+      "overPredicted": 1
+     },
+     "calibrationFit": {
+      "n": 6,
+      "medianApe": 0.04096576988121711,
+      "maxApe": 0.6253779410807664,
+      "meanApe": 0.15819690882255028,
+      "worst": "B-s8",
+      "maeSeconds": 0.157541015625,
+      "rmseSeconds": 0.29542669114234255,
+      "meanSignedPe": -0.15819690882255028,
+      "medianSignedPe": -0.04096576988121711,
+      "overPredicted": 0
+     },
+     "byFamily": {
+      "A compute scaling": {
+       "n": 8,
+       "medianApe": 0.1694718057680477,
+       "maxApe": 0.6168007015318748,
+       "meanApe": 0.2577761216958783,
+       "worst": "A-c16",
+       "maeSeconds": 0.29702844238281245,
+       "rmseSeconds": 0.43594900960597543,
+       "meanSignedPe": -0.2577761216958783,
+       "medianSignedPe": -0.1694718057680477,
+       "overPredicted": 0
+      },
+      "B memory-stream scaling": {
+       "n": 4,
+       "medianApe": 0.15293438413920846,
+       "maxApe": 0.5061023277978314,
+       "meanApe": 0.21762025945249514,
+       "worst": "B-s6",
+       "maeSeconds": 0.1523128662109375,
+       "rmseSeconds": 0.22256501936738615,
+       "meanSignedPe": -0.21762025945249514,
+       "medianSignedPe": -0.15293438413920846,
+       "overPredicted": 0
+      },
+      "C render-like job + background compute": {
+       "n": 6,
+       "medianApe": 0.265744698360296,
+       "maxApe": 0.5839847863932998,
+       "meanApe": 0.28474227951436165,
+       "worst": "C-p8-b8",
+       "maeSeconds": 0.36257906087239583,
+       "rmseSeconds": 0.46784504503262586,
+       "meanSignedPe": -0.28471811484744447,
+       "medianSignedPe": -0.265744698360296,
+       "overPredicted": 1
+      },
+      "D mixed compute + stream": {
+       "n": 3,
+       "medianApe": 0.19370489920526138,
+       "maxApe": 0.27102827565387333,
+       "meanApe": 0.20671756842717273,
+       "worst": "D-c2-s6",
+       "maeSeconds": 0.16300512695312494,
+       "rmseSeconds": 0.17002134066485655,
+       "meanSignedPe": -0.20671756842717273,
+       "medianSignedPe": -0.19370489920526138,
+       "overPredicted": 0
+      },
+      "E render-like job + background memory stream": {
+       "n": 1,
+       "medianApe": 0.4522747810663378,
+       "maxApe": 0.4522747810663378,
+       "meanApe": 0.4522747810663378,
+       "worst": "E-p8-bs4",
+       "maeSeconds": 0.5450861816406251,
+       "rmseSeconds": 0.5450861816406251,
+       "meanSignedPe": -0.4522747810663378,
+       "medianSignedPe": -0.4522747810663378,
+       "overPredicted": 0
+      }
+     },
+     "byConcurrency": {
+      "1-4 threads (<= P cores)": {
+       "n": 6,
+       "medianApe": 0.06189173814257608,
+       "maxApe": 0.2237647072758392,
+       "meanApe": 0.07735346563584397,
+       "worst": "B-s4",
+       "maeSeconds": 0.041309163411458315,
+       "rmseSeconds": 0.05590496637872627,
+       "meanSignedPe": -0.07732930096892679,
+       "medianSignedPe": -0.06189173814257608,
+       "overPredicted": 1
+      },
+      "5-8 threads (<= physical cores)": {
+       "n": 9,
+       "medianApe": 0.17661422669448187,
+       "maxApe": 0.5061023277978314,
+       "meanApe": 0.2163422011201976,
+       "worst": "B-s6",
+       "maeSeconds": 0.18505938042534717,
+       "rmseSeconds": 0.20974473736386162,
+       "meanSignedPe": -0.2163422011201976,
+       "medianSignedPe": -0.17661422669448187,
+       "overPredicted": 0
+      },
+      ">8 threads (oversubscribed)": {
+       "n": 7,
+       "medianApe": 0.4522747810663378,
+       "maxApe": 0.6168007015318748,
+       "meanApe": 0.471767224416313,
+       "worst": "A-c16",
+       "maeSeconds": 0.6116665039062499,
+       "rmseSeconds": 0.6547605679247044,
+       "meanSignedPe": -0.471767224416313,
+       "medianSignedPe": -0.4522747810663378,
+       "overPredicted": 0
+      }
+     }
+    },
+    "B-structure-M4": {
+     "heldOut": {
+      "n": 22,
+      "medianApe": 0.028400716388022322,
+      "maxApe": 0.08437388330541361,
+      "meanApe": 0.034506705039050185,
+      "worst": "C-p4-b0",
+      "maeSeconds": 0.03729304696004983,
+      "rmseSeconds": 0.051592593978313235,
+      "meanSignedPe": 0.010353322903483954,
+      "medianSignedPe": 0.00032085887174830834,
+      "overPredicted": 11
+     },
+     "calibrationFit": {
+      "n": 6,
+      "medianApe": 0.0022713516569915467,
+      "maxApe": 0.032501231267008775,
+      "meanApe": 0.010062789961970154,
+      "worst": "A-c8",
+      "maeSeconds": 0.009214046030850557,
+      "rmseSeconds": 0.015133198973632765,
+      "meanSignedPe": -0.010062789961970154,
+      "medianSignedPe": -0.0022713516569915467,
+      "overPredicted": 0
+     },
+     "byFamily": {
+      "A compute scaling": {
+       "n": 8,
+       "medianApe": 0.016524248683380094,
+       "maxApe": 0.03367418623194033,
+       "meanApe": 0.017632706924608825,
+       "worst": "A-c10",
+       "maeSeconds": 0.01735798654862479,
+       "rmseSeconds": 0.02082179502167538,
+       "meanSignedPe": -0.006711539892091351,
+       "medianSignedPe": -0.011444096071718951,
+       "overPredicted": 3
+      },
+      "B memory-stream scaling": {
+       "n": 4,
+       "medianApe": 0.03269704461898354,
+       "maxApe": 0.0342793972995825,
+       "meanApe": 0.027881167006051893,
+       "worst": "B-s6",
+       "maeSeconds": 0.016120034048810808,
+       "rmseSeconds": 0.018041429931427308,
+       "meanSignedPe": -0.021955576262722896,
+       "medianSignedPe": -0.03269704461898354,
+       "overPredicted": 1
+      },
+      "C render-like job + background compute": {
+       "n": 6,
+       "medianApe": 0.0693543423279869,
+       "maxApe": 0.08437388330541361,
+       "meanApe": 0.06490671983786865,
+       "worst": "C-p4-b0",
+       "maeSeconds": 0.08401496560575135,
+       "rmseSeconds": 0.09054591817271264,
+       "meanSignedPe": 0.06490671983786865,
+       "medianSignedPe": 0.0693543423279869,
+       "overPredicted": 6
+      },
+      "D mixed compute + stream": {
+       "n": 3,
+       "medianApe": 0.018726900894279995,
+       "maxApe": 0.03476873992180995,
+       "meanApe": 0.022878909895626093,
+       "worst": "D-c2-s6",
+       "maeSeconds": 0.018193210709278523,
+       "rmseSeconds": 0.019860292889160188,
+       "meanSignedPe": -0.022878909895626093,
+       "medianSignedPe": -0.018726900894279995,
+       "overPredicted": 0
+      },
+      "E render-like job + background memory stream": {
+       "n": 1,
+       "medianApe": 0.04848413872393581,
+       "maxApe": 0.04848413872393581,
+       "meanApe": 0.04848413872393581,
+       "worst": "E-p8-bs4",
+       "maeSeconds": 0.05843357877451094,
+       "rmseSeconds": 0.05843357877451094,
+       "meanSignedPe": 0.04848413872393581,
+       "medianSignedPe": 0.04848413872393581,
+       "overPredicted": 1
+      }
+     },
+     "byConcurrency": {
+      "1-4 threads (<= P cores)": {
+       "n": 6,
+       "medianApe": 0.023055733410117955,
+       "maxApe": 0.08437388330541361,
+       "meanApe": 0.0307512243622461,
+       "worst": "C-p4-b0",
+       "maeSeconds": 0.02697553889407527,
+       "rmseSeconds": 0.04653462309638193,
+       "meanSignedPe": 0.0013237972351111034,
+       "medianSignedPe": -0.011444096071718951,
+       "overPredicted": 2
+      },
+      "5-8 threads (<= physical cores)": {
+       "n": 9,
+       "medianApe": 0.022622759425986152,
+       "maxApe": 0.07440423856505671,
+       "meanApe": 0.027069754789730394,
+       "worst": "C-p4-b4",
+       "maeSeconds": 0.02786977774422508,
+       "rmseSeconds": 0.042705460806020425,
+       "meanSignedPe": 0.0041995043482946645,
+       "medianSignedPe": 0.0093494261125161,
+       "overPredicted": 5
+      },
+      ">8 threads (oversubscribed)": {
+       "n": 7,
+       "medianApe": 0.04848413872393581,
+       "maxApe": 0.08192434192838415,
+       "meanApe": 0.047287481654007715,
+       "worst": "C-p8-b4",
+       "maeSeconds": 0.058252257151231265,
+       "rmseSeconds": 0.06453445619071475,
+       "meanSignedPe": 0.026004968761618345,
+       "medianSignedPe": 0.04848413872393581,
+       "overPredicted": 4
+      }
+     }
+    },
+    "M1-logical-homogeneous": {
+     "heldOut": {
+      "n": 22,
+      "medianApe": 0.16699250852963826,
+      "maxApe": 0.5061023277978314,
+      "meanApe": 0.17197217711033208,
+      "worst": "B-s6",
+      "maeSeconds": 0.16521611993963067,
+      "rmseSeconds": 0.19865217506209296,
+      "meanSignedPe": -0.1719655867466274,
+      "medianSignedPe": -0.16699250852963826,
+      "overPredicted": 1
+     },
+     "calibrationFit": {
+      "n": 6,
+      "medianApe": 0.04096576988121711,
+      "maxApe": 0.6253779410807664,
+      "meanApe": 0.15819690882255028,
+      "worst": "B-s8",
+      "maeSeconds": 0.157541015625,
+      "rmseSeconds": 0.29542669114234255,
+      "meanSignedPe": -0.15819690882255028,
+      "medianSignedPe": -0.04096576988121711,
+      "overPredicted": 0
+     },
+     "byFamily": {
+      "A compute scaling": {
+       "n": 8,
+       "medianApe": 0.1694718057680477,
+       "maxApe": 0.24279109474437377,
+       "meanApe": 0.15891219672220078,
+       "worst": "A-c10",
+       "maeSeconds": 0.16265078735351557,
+       "rmseSeconds": 0.1997502636167163,
+       "meanSignedPe": -0.15891219672220078,
+       "medianSignedPe": -0.1694718057680477,
+       "overPredicted": 0
+      },
+      "B memory-stream scaling": {
+       "n": 4,
+       "medianApe": 0.15293438413920846,
+       "maxApe": 0.5061023277978314,
+       "meanApe": 0.21762025945249514,
+       "worst": "B-s6",
+       "maeSeconds": 0.1523128662109375,
+       "rmseSeconds": 0.22256501936738615,
+       "meanSignedPe": -0.21762025945249514,
+       "medianSignedPe": -0.15293438413920846,
+       "overPredicted": 0
+      },
+      "C render-like job + background compute": {
+       "n": 6,
+       "medianApe": 0.1620583664974124,
+       "maxApe": 0.1986770413024505,
+       "meanApe": 0.14050740132644907,
+       "worst": "C-p8-b0",
+       "maeSeconds": 0.1700428873697917,
+       "rmseSeconds": 0.19056051097275778,
+       "meanSignedPe": -0.1404832366595319,
+       "medianSignedPe": -0.1620583664974124,
+       "overPredicted": 1
+      },
+      "D mixed compute + stream": {
+       "n": 3,
+       "medianApe": 0.19370489920526138,
+       "maxApe": 0.27102827565387333,
+       "meanApe": 0.20671756842717273,
+       "worst": "D-c2-s6",
+       "maeSeconds": 0.16300512695312494,
+       "rmseSeconds": 0.17002134066485655,
+       "meanSignedPe": -0.20671756842717273,
+       "medianSignedPe": -0.19370489920526138,
+       "overPredicted": 0
+      },
+      "E render-like job + background memory stream": {
+       "n": 1,
+       "medianApe": 0.1784121715995067,
+       "maxApe": 0.1784121715995067,
+       "meanApe": 0.1784121715995067,
+       "worst": "E-p8-bs4",
+       "maeSeconds": 0.21502416992187512,
+       "rmseSeconds": 0.21502416992187512,
+       "meanSignedPe": -0.1784121715995067,
+       "medianSignedPe": -0.1784121715995067,
+       "overPredicted": 0
+      }
+     },
+     "byConcurrency": {
+      "1-4 threads (<= P cores)": {
+       "n": 6,
+       "medianApe": 0.06189173814257608,
+       "maxApe": 0.2237647072758392,
+       "meanApe": 0.07735346563584397,
+       "worst": "B-s4",
+       "maeSeconds": 0.041309163411458315,
+       "rmseSeconds": 0.05590496637872627,
+       "meanSignedPe": -0.07732930096892679,
+       "medianSignedPe": -0.06189173814257608,
+       "overPredicted": 1
+      },
+      "5-8 threads (<= physical cores)": {
+       "n": 9,
+       "medianApe": 0.17661422669448187,
+       "maxApe": 0.5061023277978314,
+       "meanApe": 0.21634220112019764,
+       "worst": "B-s6",
+       "maeSeconds": 0.1850593804253472,
+       "rmseSeconds": 0.20974473736386162,
+       "meanSignedPe": -0.21634220112019764,
+       "medianSignedPe": -0.17661422669448187,
+       "overPredicted": 0
+      },
+      ">8 threads (oversubscribed)": {
+       "n": 7,
+       "medianApe": 0.1784121715995067,
+       "maxApe": 0.24279109474437377,
+       "meanApe": 0.19602675607578052,
+       "worst": "A-c10",
+       "maeSeconds": 0.24590931919642858,
+       "rmseSeconds": 0.25452791628830157,
+       "meanSignedPe": -0.19602675607578052,
+       "medianSignedPe": -0.1784121715995067,
+       "overPredicted": 0
+      }
+     }
+    },
+    "M2-static-placement": {
+     "heldOut": {
+      "n": 22,
+      "medianApe": 0.04650015687050226,
+      "maxApe": 0.1540229781143927,
+      "meanApe": 0.05683645584149696,
+      "worst": "A-c5",
+      "maeSeconds": 0.05473263268247131,
+      "rmseSeconds": 0.07384998601293082,
+      "meanSignedPe": 0.002200388874739032,
+      "medianSignedPe": -0.00924629687377156,
+      "overPredicted": 8
+     },
+     "calibrationFit": {
+      "n": 6,
+      "medianApe": 0,
+      "maxApe": 1.370167891774528e-16,
+      "meanApe": 2.2836131529575468e-17,
+      "worst": "A-c8",
+      "maeSeconds": 1.850371707708594e-17,
+      "rmseSeconds": 4.5324665183683945e-17,
+      "meanSignedPe": 2.2836131529575468e-17,
+      "medianSignedPe": 0,
+      "overPredicted": 1
+     },
+     "byFamily": {
+      "A compute scaling": {
+       "n": 8,
+       "medianApe": 0.08581394110510882,
+       "maxApe": 0.1540229781143927,
+       "meanApe": 0.07853880289311671,
+       "worst": "A-c5",
+       "maeSeconds": 0.07443119997872831,
+       "rmseSeconds": 0.08661815521515555,
+       "meanSignedPe": 0.007716242320120557,
+       "medianSignedPe": -0.00927623075337958,
+       "overPredicted": 3
+      },
+      "B memory-stream scaling": {
+       "n": 4,
+       "medianApe": 0.030573171331711696,
+       "maxApe": 0.036024540257402204,
+       "meanApe": 0.02709474791176144,
+       "worst": "B-s4",
+       "maeSeconds": 0.014023359638663191,
+       "rmseSeconds": 0.014459176897973809,
+       "meanSignedPe": -0.009082477783060337,
+       "medianSignedPe": -0.020139513298049746,
+       "overPredicted": 1
+      },
+      "C render-like job + background compute": {
+       "n": 6,
+       "medianApe": 0.03427073446982859,
+       "maxApe": 0.1104967502667379,
+       "meanApe": 0.04675148568134555,
+       "worst": "C-p4-b4",
+       "maeSeconds": 0.061331158798232734,
+       "rmseSeconds": 0.08800707712817474,
+       "meanSignedPe": 0.04270203790806937,
+       "medianSignedPe": 0.03427073446982859,
+       "overPredicted": 4
+      },
+      "D mixed compute + stream": {
+       "n": 3,
+       "medianApe": 0.08004630792014467,
+       "maxApe": 0.12174839272215483,
+       "meanApe": 0.07116794749972631,
+       "worst": "D-c4-s4",
+       "maeSeconds": 0.05361515299479166,
+       "rmseSeconds": 0.06348480470655725,
+       "meanSignedPe": -0.07116794749972631,
+       "medianSignedPe": -0.08004630792014467,
+       "overPredicted": 0
+      },
+      "E render-like job + background memory stream": {
+       "n": 1,
+       "medianApe": 0.019699857133701627,
+       "maxApe": 0.019699857133701627,
+       "meanApe": 0.019699857133701627,
+       "worst": "E-p8-bs4",
+       "maeSeconds": 0.023742468856118304,
+       "rmseSeconds": 0.023742468856118304,
+       "meanSignedPe": -0.019699857133701627,
+       "medianSignedPe": -0.019699857133701627,
+       "overPredicted": 0
+      }
+     },
+     "byConcurrency": {
+      "1-4 threads (<= P cores)": {
+       "n": 6,
+       "medianApe": 0.030573171331711696,
+       "maxApe": 0.08932235156184969,
+       "meanApe": 0.03417428266490574,
+       "worst": "C-p4-b0",
+       "maeSeconds": 0.029435311546984384,
+       "rmseSeconds": 0.04954524044991864,
+       "meanSignedPe": 0.007608014608178224,
+       "medianSignedPe": -0.00927623075337958,
+       "overPredicted": 2
+      },
+      "5-8 threads (<= physical cores)": {
+       "n": 9,
+       "medianApe": 0.0860774737186568,
+       "maxApe": 0.1540229781143927,
+       "meanApe": 0.08191162842540983,
+       "worst": "A-c5",
+       "maeSeconds": 0.07108966378221954,
+       "rmseSeconds": 0.08573094951270592,
+       "meanSignedPe": 0.03197563926421003,
+       "medianSignedPe": 0.05697577348360232,
+       "overPredicted": 5
+      },
+      ">8 threads (oversubscribed)": {
+       "n": 7,
+       "medianApe": 0.019699857133701627,
+       "maxApe": 0.09651534219189496,
+       "meanApe": 0.04402166809925866,
+       "worst": "A-c10",
+       "maeSeconds": 0.05538558224178382,
+       "rmseSeconds": 0.07474480689445827,
+       "meanSignedPe": -0.04071718368324299,
+       "medianSignedPe": -0.019699857133701627,
+       "overPredicted": 1
+      }
+     }
+    }
+   },
+   "calibrationCost": {
+    "A-independent": {
+     "conditions": [
+      "A-c1",
+      "P-t1",
+      "B-s1"
+     ],
+     "conditionCount": 3,
+     "runs": 15,
+     "measuredSeconds": 21.005605224609376,
+     "fractionOfSessionTime": 0.08006728730018771
+    },
+    "B-structure-M4": {
+     "conditions": [
+      "A-c1",
+      "A-c4",
+      "A-c8",
+      "B-s1",
+      "B-s8",
+      "P-t1"
+     ],
+     "conditionCount": 6,
+     "runs": 30,
+     "measuredSeconds": 49.08650708007812,
+     "fractionOfSessionTime": 0.18710355749896754
+    },
+    "M1-logical-homogeneous": {
+     "conditions": [
+      "A-c1",
+      "P-t1",
+      "B-s1"
+     ],
+     "conditionCount": 3,
+     "runs": 15,
+     "measuredSeconds": 21.005605224609376,
+     "fractionOfSessionTime": 0.08006728730018771
+    },
+    "M2-static-placement": {
+     "conditions": [
+      "A-c1",
+      "A-c4",
+      "A-c8",
+      "B-s1",
+      "B-s8",
+      "P-t1"
+     ],
+     "conditionCount": 6,
+     "runs": 30,
+     "measuredSeconds": 49.08650708007812,
+     "fractionOfSessionTime": 0.18710355749896754
+    }
+   },
+   "repeatability": {
+    "fractionCvAtMostThreshold": 0.9642857142857143,
+    "threshold": 0.05,
+    "maxCv": 0.08096563940550242,
+    "aboveThreshold": [
+     {
+      "id": "A-c6",
+      "cv": 0.08096563940550242
+     }
+    ],
+    "drift": {
+     "spearmanOrderVsNormalisedValue": 0.079858727146053,
+     "meanNormalisedFirstHalf": 1.0028406108568384,
+     "meanNormalisedSecondHalf": 1.00821836122083,
+     "note": "Positive rho / second half > first half = runs got slower over the session (e.g. sustained power or thermal limits)."
+    },
+    "startSkew": {
+     "medianSeconds": 0.001002197265625,
+     "maxSeconds": 0.10297802734375,
+     "maxFractionOfMakespan": 0.06423774352357725
+    }
+   },
+   "sessionSeconds": 262.3494055175781
+  }
+ ]
+}

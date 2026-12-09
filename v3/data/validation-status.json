@@ -1,0 +1,161 @@
+{
+  "schema": "simbly-v3-validation-status-1",
+  "note": "Experience-element status from registered protocols (EVP-1/2, DEV-1, FX-1). Written from v3/results/*-evaluation.json and fx1-browser-run1.json; tests/validation-status.test.mjs and tests/dev-engine.test.mjs check consistency.",
+  "elements": {
+    "render.taskCompletionReproduction": {
+      "status": "fail",
+      "protocol": "simbly-v3-evp-1",
+      "criterion": "V1",
+      "action": "R1 model outputs shown as Unknown"
+    },
+    "render.repeatability": {
+      "status": "fail",
+      "protocol": "simbly-v3-evp-1",
+      "criterion": "V2",
+      "action": "EVP-1 sessions flagged"
+    },
+    "render.measuredReplaySessionStability": {
+      "status": "fail",
+      "protocol": "simbly-v3-evp-1",
+      "criterion": "V3",
+      "action": "sessions labeled with date and difference"
+    },
+    "render.replayFidelity": {
+      "status": "pass",
+      "protocol": "simbly-v3-evp-1",
+      "criterion": "V4"
+    },
+    "frame.presentedTiming": {
+      "status": "pass",
+      "protocol": "simbly-v3-evp-1",
+      "criterion": "V5",
+      "scope": "headless Chromium timing pipeline only; no physical display"
+    },
+    "frame.inputLatency": {
+      "status": "fail",
+      "protocol": "simbly-v3-evp-1",
+      "criterion": "V6",
+      "action": "configured delay only; measured latency shown as not validated"
+    },
+    "frame.synchronizedInput": {
+      "status": "pass",
+      "protocol": "simbly-v3-evp-1",
+      "criterion": "V7"
+    },
+    "engine.determinism": {
+      "status": "pass",
+      "protocol": "simbly-v3-evp-1",
+      "criterion": "V8"
+    },
+    "browser.limitHandling": {
+      "status": "pass-vacuous",
+      "protocol": "simbly-v3-evp-1",
+      "criterion": "V9"
+    },
+    "render.evp2": {
+      "protocol": "simbly-v3-evp-2",
+      "evaluation": "v3/results/evp2-measurement-evaluation.json",
+      "judgedAttempt": "v3/data/measurements/r1-evp2-a4.json",
+      "status": "judged",
+      "detail": "first conforming attempt r1-evp2-a4.json judged; earlier non-conforming attempts (r1-evp2-a1.json, r1-evp2-a2.json, r1-evp2-a3.json) excluded by the registered rule"
+    },
+    "dev.repeatability": {
+      "protocol": "simbly-v3-dev-1",
+      "evaluation": "v3/results/dev1-evaluation.json",
+      "criterion": "D1",
+      "status": "fail",
+      "detail": "7/8 cells CV <= 5%",
+      "action": "values stay Measured with a repeatability flag"
+    },
+    "dev.outputDeterminism": {
+      "protocol": "simbly-v3-dev-1",
+      "evaluation": "v3/results/dev1-evaluation.json",
+      "criterion": "D2",
+      "status": "pass"
+    },
+    "dev.replayFidelity": {
+      "protocol": "simbly-v3-dev-1",
+      "evaluation": "v3/results/dev1-evaluation.json",
+      "criterion": "D3",
+      "status": "pass",
+      "detail": "judged by node --test v3/tests/dev-engine.test.mjs on the rebuilt registry"
+    },
+    "frame.equalMeanPacing": {
+      "status": "pass",
+      "protocol": "simbly-v3-fx-1",
+      "criterion": "F1",
+      "judgedRun": "v3/results/fx1-browser-run1.json"
+    },
+    "frame.multiScreenSelfLoad": {
+      "status": "not-judged",
+      "protocol": "simbly-v3-fx-1",
+      "criterion": "F2",
+      "judgedRun": "v3/results/fx1-browser-run1.json",
+      "detail": "judged run 1: runner error (single-screen setup used side-by-side mode, which requires >= 2 conditions); not judged. A later regression run passed but never replaces run 1."
+    },
+    "frame.limitHandlingExecuted": {
+      "status": "pass",
+      "protocol": "simbly-v3-fx-1",
+      "criterion": "F3",
+      "judgedRun": "v3/results/fx1-browser-run1.json",
+      "scope": "headless Chromium; warning path executed under injected main-thread load (slow refreshes 48%); no false positive without load"
+    },
+    "frame.sequentialSameInput": {
+      "status": "pass",
+      "protocol": "simbly-v3-fx-1",
+      "criterion": "F4",
+      "judgedRun": "v3/results/fx1-browser-run1.json"
+    },
+    "frame.photonDisclosure": {
+      "status": "pass",
+      "protocol": "simbly-v3-fx-1",
+      "criterion": "F5",
+      "judgedRun": "v3/results/fx1-browser-run1.json"
+    },
+    "dev.ecoreClampIndicator": {
+      "protocol": "simbly-v3-dev-1",
+      "evaluation": "v3/results/dev1-evaluation.json",
+      "criterion": "D4",
+      "status": "pass",
+      "detail": "ratio 3.02"
+    },
+    "render.evp2.taskCompletionReproduction": {
+      "protocol": "simbly-v3-evp-2",
+      "evaluation": "v3/results/evp2-measurement-evaluation.json",
+      "judgedAttempt": "v3/data/measurements/r1-evp2-a4.json",
+      "criterion": "V1",
+      "status": "pass",
+      "detail": "median APE 3.1%, max 9.1% (C-p4-b0)",
+      "action": "model.r1.B render-job outputs shown as Modeled again; EVP-1 V1 FAIL and EVP-2 V1 PASS both disclosed"
+    },
+    "render.evp2.repeatability": {
+      "protocol": "simbly-v3-evp-2",
+      "evaluation": "v3/results/evp2-measurement-evaluation.json",
+      "judgedAttempt": "v3/data/measurements/r1-evp2-a4.json",
+      "criterion": "V2",
+      "status": "fail",
+      "detail": "5/7 scenarios CV <= 5% (needs >= 90%)",
+      "action": "EVP-2 timelines selectable with a repeatability flag; not the default replay"
+    },
+    "render.evp2.sessionStability": {
+      "protocol": "simbly-v3-evp-2",
+      "evaluation": "v3/results/evp2-measurement-evaluation.json",
+      "judgedAttempt": "v3/data/measurements/r1-evp2-a4.json",
+      "criterion": "V3",
+      "status": "pass",
+      "detail": "max |Δ| vs v2 run 2 7.0%"
+    },
+    "frame.multiScreenSelfLoad.fx2": {
+      "status": "pass",
+      "protocol": "simbly-v3-fx-2",
+      "criterion": "F2",
+      "judgedRun": "v3/results/fx2-browser-judged.json",
+      "judgedRunSha256": "4e14a90d7ca2c484bf937810dc80b02138254b50fa07e9cc7011cb09ad57163c",
+      "invocation": 1,
+      "detail": "retest of FX-1 F2 after a runner setup fix (registered); max lane mean-interval error 1.2%, draw p95 ratio 1",
+      "environment": "headless Chromium 159.0.8154.6; external CPU 56% before (precondition), 150% after",
+      "scope": "headless Chromium timing pipeline only; no physical display",
+      "note": "FX-1 F2 stays not-judged on record (frame.multiScreenSelfLoad). Not blind: the FX-1 regression run had been seen (FX-2 priorKnowledgeDisclosure). 700 earlier launches crashed before setup and are not invocations (v3/results/fx2-launch-failures.json)."
+    }
+  }
+}

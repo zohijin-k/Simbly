@@ -1,0 +1,5 @@
+
+> simbly@0.1.0 contracts
+> node scripts/generate-types.mjs --check && node scripts/validate-fixtures.mjs
+
+PASS: 19 fixture components, 19 prices, 11 scenarios

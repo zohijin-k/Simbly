@@ -1,0 +1,7 @@
+{
+  "protocol": "validation/FX-1.protocol.json",
+  "sha256": "a0c9f9075e458a21da42e5ba30da285fa9c82809dc2dbe52e9b25478009bb946",
+  "registeredAt": "2026-11-29T17:05:37Z",
+  "measurementsBeforeRegistration": 0,
+  "note": "Registered before the frame UI changes it validates were run in a browser. Repository-internal record only."
+}

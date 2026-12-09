@@ -1,0 +1,13 @@
+{
+ "schema": "simbly-blender-scene-manifest-1",
+ "id": "blender-scene-simbly-procedural-1",
+ "origin": "Self-authored Blender Python script (procedural scene, no .blend, no external assets). Rights held by the project owner.",
+ "sceneSha256": "6905b9234d45c190dd324e864c2cbd20c1ddc7d7d2e050361f4a3940e5b698f1",
+ "files": [
+  {
+   "path": "scene.py",
+   "sha256": "cfce66d6b827208386daa968cf17cddab6acbadfcda488f0be4405400c782d05",
+   "bytes": 9888
+  }
+ ]
+}

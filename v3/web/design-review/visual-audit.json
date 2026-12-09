@@ -1,0 +1,1922 @@
+[
+  {
+    "id": "home",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "Find your performance."
+    ],
+    "overflow": false,
+    "path": "#/",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "cpu",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "처리 속도"
+    ],
+    "overflow": false,
+    "path": "#/studio/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "gpu",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "화면 움직임"
+    ],
+    "overflow": false,
+    "path": "#/studio/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "memory",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "메모리"
+    ],
+    "overflow": false,
+    "path": "#/studio/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "storage",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "저장 공간"
+    ],
+    "overflow": false,
+    "path": "#/studio/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "explore",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "사양 이해"
+    ],
+    "overflow": false,
+    "path": "#/explore",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "compare-cpu",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "compare-gpu",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "compare-memory",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "compare-storage",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "records",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "내 기록"
+    ],
+    "overflow": false,
+    "path": "#/my-specs",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "mac",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "MacBook 모델 비교"
+    ],
+    "overflow": false,
+    "path": "#/mac",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "home",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "Find your performance."
+    ],
+    "overflow": false,
+    "path": "#/",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "cpu",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "처리 속도"
+    ],
+    "overflow": false,
+    "path": "#/studio/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "gpu",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "화면 움직임"
+    ],
+    "overflow": false,
+    "path": "#/studio/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "memory",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "메모리"
+    ],
+    "overflow": false,
+    "path": "#/studio/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "storage",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "저장 공간"
+    ],
+    "overflow": false,
+    "path": "#/studio/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "explore",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "사양 이해"
+    ],
+    "overflow": false,
+    "path": "#/explore",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "compare-cpu",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "compare-gpu",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "compare-memory",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "compare-storage",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "records",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "내 기록"
+    ],
+    "overflow": false,
+    "path": "#/my-specs",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "mac",
+    "size": {
+      "width": 1920,
+      "height": 1080
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "MacBook 모델 비교"
+    ],
+    "overflow": false,
+    "path": "#/mac",
+    "unloadedImages": [],
+    "viewportWidth": 1920
+  },
+  {
+    "id": "home",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "Find your performance."
+    ],
+    "overflow": false,
+    "path": "#/",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "cpu",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "처리 속도"
+    ],
+    "overflow": false,
+    "path": "#/studio/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "gpu",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "화면 움직임"
+    ],
+    "overflow": false,
+    "path": "#/studio/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "memory",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "메모리"
+    ],
+    "overflow": false,
+    "path": "#/studio/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "storage",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "저장 공간"
+    ],
+    "overflow": false,
+    "path": "#/studio/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "explore",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "사양 이해"
+    ],
+    "overflow": false,
+    "path": "#/explore",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "compare-cpu",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "compare-gpu",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "compare-memory",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "compare-storage",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "records",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "내 기록"
+    ],
+    "overflow": false,
+    "path": "#/my-specs",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "mac",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "MacBook 모델 비교"
+    ],
+    "overflow": false,
+    "path": "#/mac",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "home",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "Find your performance."
+    ],
+    "overflow": false,
+    "path": "#/",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "cpu",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "처리 속도"
+    ],
+    "overflow": false,
+    "path": "#/studio/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "gpu",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "화면 움직임"
+    ],
+    "overflow": false,
+    "path": "#/studio/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "memory",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "메모리"
+    ],
+    "overflow": false,
+    "path": "#/studio/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "storage",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "저장 공간"
+    ],
+    "overflow": false,
+    "path": "#/studio/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "explore",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "사양 이해"
+    ],
+    "overflow": false,
+    "path": "#/explore",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "compare-cpu",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "compare-gpu",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "compare-memory",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "compare-storage",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "records",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "내 기록"
+    ],
+    "overflow": false,
+    "path": "#/my-specs",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "mac",
+    "size": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "MacBook 모델 비교"
+    ],
+    "overflow": false,
+    "path": "#/mac",
+    "unloadedImages": [],
+    "viewportWidth": 1440
+  },
+  {
+    "id": "home",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "Find your performance."
+    ],
+    "overflow": false,
+    "path": "#/",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "cpu",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "처리 속도"
+    ],
+    "overflow": false,
+    "path": "#/studio/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "gpu",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "화면 움직임"
+    ],
+    "overflow": false,
+    "path": "#/studio/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "memory",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "메모리"
+    ],
+    "overflow": false,
+    "path": "#/studio/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "storage",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "저장 공간"
+    ],
+    "overflow": false,
+    "path": "#/studio/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "explore",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "사양 이해"
+    ],
+    "overflow": false,
+    "path": "#/explore",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "compare-cpu",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "compare-gpu",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "compare-memory",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "compare-storage",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "records",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "내 기록"
+    ],
+    "overflow": false,
+    "path": "#/my-specs",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "mac",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "MacBook 모델 비교"
+    ],
+    "overflow": false,
+    "path": "#/mac",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "home",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "Find your performance."
+    ],
+    "overflow": false,
+    "path": "#/",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "cpu",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "처리 속도"
+    ],
+    "overflow": false,
+    "path": "#/studio/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "gpu",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "화면 움직임"
+    ],
+    "overflow": false,
+    "path": "#/studio/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "memory",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "메모리"
+    ],
+    "overflow": false,
+    "path": "#/studio/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "storage",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "저장 공간"
+    ],
+    "overflow": false,
+    "path": "#/studio/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "explore",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "사양 이해"
+    ],
+    "overflow": false,
+    "path": "#/explore",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "compare-cpu",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "compare-gpu",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "compare-memory",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/memory",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "compare-storage",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/storage",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "records",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "내 기록"
+    ],
+    "overflow": false,
+    "path": "#/my-specs",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "mac",
+    "size": {
+      "width": 1280,
+      "height": 800
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "MacBook 모델 비교"
+    ],
+    "overflow": false,
+    "path": "#/mac",
+    "unloadedImages": [],
+    "viewportWidth": 1280
+  },
+  {
+    "id": "home",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "Find your performance."
+    ],
+    "overflow": false,
+    "path": "#/",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "cpu",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "처리 속도"
+    ],
+    "overflow": false,
+    "path": "#/studio/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "gpu",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "화면 움직임"
+    ],
+    "overflow": false,
+    "path": "#/studio/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "memory",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "메모리"
+    ],
+    "overflow": false,
+    "path": "#/studio/memory",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "storage",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "저장 공간"
+    ],
+    "overflow": false,
+    "path": "#/studio/storage",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "explore",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "사양 이해"
+    ],
+    "overflow": false,
+    "path": "#/explore",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "compare-cpu",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "compare-gpu",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "compare-memory",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/memory",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "compare-storage",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/storage",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "records",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "내 기록"
+    ],
+    "overflow": false,
+    "path": "#/my-specs",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "mac",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "MacBook 모델 비교"
+    ],
+    "overflow": false,
+    "path": "#/mac",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "home",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "Find your performance."
+    ],
+    "overflow": false,
+    "path": "#/",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "cpu",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "처리 속도"
+    ],
+    "overflow": false,
+    "path": "#/studio/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "gpu",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "화면 움직임"
+    ],
+    "overflow": false,
+    "path": "#/studio/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "memory",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "메모리"
+    ],
+    "overflow": false,
+    "path": "#/studio/memory",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "storage",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "저장 공간"
+    ],
+    "overflow": false,
+    "path": "#/studio/storage",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "explore",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "사양 이해"
+    ],
+    "overflow": false,
+    "path": "#/explore",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "compare-cpu",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "compare-gpu",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "compare-memory",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/memory",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "compare-storage",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/storage",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "records",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "내 기록"
+    ],
+    "overflow": false,
+    "path": "#/my-specs",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "mac",
+    "size": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "MacBook 모델 비교"
+    ],
+    "overflow": false,
+    "path": "#/mac",
+    "unloadedImages": [],
+    "viewportWidth": 768
+  },
+  {
+    "id": "home",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "Find your performance."
+    ],
+    "overflow": false,
+    "path": "#/",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "cpu",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "처리 속도"
+    ],
+    "overflow": false,
+    "path": "#/studio/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "gpu",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "화면 움직임"
+    ],
+    "overflow": false,
+    "path": "#/studio/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "memory",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "메모리"
+    ],
+    "overflow": false,
+    "path": "#/studio/memory",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "storage",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "저장 공간"
+    ],
+    "overflow": false,
+    "path": "#/studio/storage",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "explore",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "사양 이해"
+    ],
+    "overflow": false,
+    "path": "#/explore",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "compare-cpu",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "compare-gpu",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "compare-memory",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/memory",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "compare-storage",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/storage",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "records",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "내 기록"
+    ],
+    "overflow": false,
+    "path": "#/my-specs",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "mac",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "error": null,
+    "h1": [
+      "MacBook 모델 비교"
+    ],
+    "overflow": false,
+    "path": "#/mac",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "home",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "Find your performance."
+    ],
+    "overflow": false,
+    "path": "#/",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "cpu",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "처리 속도"
+    ],
+    "overflow": false,
+    "path": "#/studio/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "gpu",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "화면 움직임"
+    ],
+    "overflow": false,
+    "path": "#/studio/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "memory",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "메모리"
+    ],
+    "overflow": false,
+    "path": "#/studio/memory",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "storage",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "저장 공간"
+    ],
+    "overflow": false,
+    "path": "#/studio/storage",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "explore",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "사양 이해"
+    ],
+    "overflow": false,
+    "path": "#/explore",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "compare-cpu",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/cpu",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "compare-gpu",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/gpu",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "compare-memory",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/memory",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "compare-storage",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "상세 비교"
+    ],
+    "overflow": false,
+    "path": "#/compare/storage",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "records",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "내 기록"
+    ],
+    "overflow": false,
+    "path": "#/my-specs",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  },
+  {
+    "id": "mac",
+    "size": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "error": null,
+    "h1": [
+      "MacBook 모델 비교"
+    ],
+    "overflow": false,
+    "path": "#/mac",
+    "unloadedImages": [],
+    "viewportWidth": 390
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "name": "documentLinks",
+  "command": [
+    "python3",
+    "scripts/validate_phase0.py"
+  ],
+  "at": "2026-11-26T08:21:49.287Z",
+  "durationMs": 143.74350000000413,
+  "exitCode": 1,
+  "signal": null,
+  "passed": false
+}

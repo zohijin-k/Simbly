@@ -1,0 +1,3356 @@
+/* Shared surfaces, spacing and typography for the consumer service. */
+body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-6: 24px;
+  --ui-space-8: 32px;
+  --ui-space-12: 48px;
+  --ui-space-16: 64px;
+  --hangul-tracking: 0.03em;
+  --ui-gutter: var(--ui-space-12);
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+  --ui-heading: 650 44px / 52px;
+  --ui-section: 600 24px / 32px;
+  --ui-label: 600 16px / 24px;
+  --ui-body: 400 16px / 24px;
+  --ui-caption: 400 13px / 20px;
+  --ui-number: 600 32px / 40px;
+  --surface-radius: var(--ui-space-6);
+  --surface-control-radius: var(--ui-space-3);
+  --bg: #fff;
+  --surface: #fff;
+  --soft: #f5f5f7;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --border: #e5e5e7;
+  --mac-line: #d2d2d7;
+  --work-paper: #fff;
+  --work-chrome: #ededf0;
+  --work-ink: #343438;
+  --work-comment: #76767b;
+  --work-keyword: #76528b;
+}
+:root[data-theme="dark"]
+  body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  --bg: #171719;
+  --surface: #1d1d1f;
+  --soft: #232326;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --border: #38383c;
+  --mac-line: #515156;
+  --work-paper: #29292e;
+  --work-chrome: #323237;
+  --work-ink: #e2e2e7;
+  --work-comment: #a1a1a6;
+  --work-keyword: #c5afe3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])
+    body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+    --bg: #171719;
+    --surface: #1d1d1f;
+    --soft: #232326;
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --border: #38383c;
+    --mac-line: #515156;
+    --work-paper: #29292e;
+    --work-chrome: #323237;
+    --work-ink: #e2e2e7;
+    --work-comment: #a1a1a6;
+    --work-keyword: #c5afe3;
+  }
+}
+:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page) {
+  --product-canvas: var(--soft);
+  --product-line: var(--border);
+  --product-ink: var(--text);
+  --product-muted: var(--muted);
+  letter-spacing: normal;
+}
+body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page))
+  :is(.top-inner, .foot) {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--ui-gutter);
+}
+body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) .top-inner {
+  min-height: 56px;
+  padding-block: var(--ui-space-2);
+}
+body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  max-width: 1440px;
+  padding: var(--ui-space-6) var(--ui-gutter) var(--ui-space-12);
+  overflow: visible;
+}
+.page:is(.service-home, .svc-studio, .svc-compare, .mac-config.mac-purchase, .records-page, .decision-page) {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+.page.svc-studio,
+.service-experience > .tool-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-6);
+}
+.home-experience-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: var(--ui-space-6);
+}
+.svc-compare .svc-tabs a {
+  min-height: 44px;
+  padding-block: 8px;
+  line-height: 24px;
+}
+.svc-compare > .studio-head,
+.decision-page > .review-page-head {
+  margin: 0;
+  padding: 8px 0 0;
+}
+.page.svc-compare,
+.page.decision-page {
+  gap: var(--ui-space-6);
+}
+.compare-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
+  gap: 8px 16px;
+  align-items: start;
+}
+.compare-details > details {
+  padding: 8px 0 0;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.compare-details > details[open] {
+  grid-column: 1 / -1;
+}
+.compare-details > details > summary {
+  min-height: 40px;
+  padding-block: 8px;
+  cursor: pointer;
+}
+.svc-compare .comparison-highlights {
+  margin: 0;
+  padding: var(--ui-space-6);
+  gap: var(--ui-space-6);
+  border-radius: var(--surface-radius);
+}
+.comparison-outcome h2 {
+  margin: 0 0 8px;
+  line-height: 24px;
+}
+.comparison-outcome strong {
+  font-size: 32px;
+  line-height: 40px;
+}
+.comparison-outcome p {
+  margin: 4px 0 0;
+  line-height: 20px;
+}
+.decision-page .review-empty {
+  margin: 0;
+  padding: var(--ui-space-6);
+  border-radius: var(--surface-radius);
+}
+.page.svc-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+}
+.svc-studio > .tool-content {
+  grid-column: 1 / -1;
+}
+.svc-studio > .journey-studio-actions {
+  grid-column: 2;
+  grid-row: 1;
+}
+:is(.studio-experiences, .experience-switch) {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 4px;
+  justify-self: start;
+}
+:is(.studio-experiences, .experience-switch)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px 0;
+  border-radius: 999px;
+  background: var(--soft);
+}
+:is(.studio-experiences, .experience-switch) :is(a, button) {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--ui-space-3);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: none;
+}
+:is(.studio-experiences, .experience-switch) :is(a, button)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 6px 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+:is(.studio-experiences, .experience-switch) :is(a, button):focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+:is(.studio-experiences, .experience-switch) :is(a, button):is([aria-current="page"], [aria-selected="true"], [aria-checked="true"]) {
+  color: #fff;
+}
+:is(.studio-experiences, .experience-switch) :is(a, button):is([aria-current="page"], [aria-selected="true"], [aria-checked="true"])::after {
+  background: var(--accent-on-light);
+  box-shadow: inset 0 0 0 2px var(--selection-border);
+}
+@media (hover: hover) {
+  :is(.studio-experiences, .experience-switch) :is(a, button):hover:not([aria-current], [aria-selected="true"], [aria-checked="true"], :active) {
+    color: var(--text);
+  }
+}
+.service-experience .journey-studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.service-experience .journey-studio-actions .btn {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 14px;
+  line-height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soft);
+}
+.service-experience .journey-studio-actions a.btn {
+  color: var(--accent);
+  background: transparent;
+}
+.service-experience > .tool-content {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  flex: none;
+  padding: 0;
+  margin: 0;
+}
+.service-experience .tool-content > .experience-heading {
+  display: grid;
+  justify-items: start;
+  gap: var(--ui-space-1);
+  padding: 0;
+  margin: 0;
+}
+.service-experience .experience-heading .experience-title,
+.records-page .records-heading h1,
+.svc-compare .studio-head h1,
+.decision-page .review-page-head h1,
+.mac-config.mac-purchase .mac-config-heading h1 {
+  font: var(--ui-heading) var(--ui-font);
+  letter-spacing: 0;
+  margin: 0;
+}
+.service-experience .experience-heading .experience-description,
+.records-page .records-heading .lede,
+.svc-compare .studio-head .lede,
+.decision-page .review-page-head p,
+.mac-config.mac-purchase .mac-heading-copy p {
+  font: var(--ui-body) var(--ui-font);
+  color: var(--muted);
+  margin: 0;
+}
+.svc-compare .studio-head h1,
+.decision-page .review-page-head h1 {
+  margin-bottom: 8px;
+}
+.mac-config.mac-purchase .mac-heading-copy p { margin-top: var(--ui-space-1); }
+.service-experience .tool-content > .work-card {
+  --workbench-scene-height: clamp(208px, calc(100dvh - 504px), 360px);
+  --workbench-visual-gap: var(--ui-space-4);
+  --workbench-summary-height: 40px;
+  --workbench-meter-height: 7px;
+  --workbench-meter-caption-height: 20px;
+  --workbench-visual-content-height: calc(
+    var(--workbench-scene-height) + var(--workbench-summary-height) +
+    var(--workbench-meter-height) + var(--ui-space-2) +
+    var(--workbench-meter-caption-height) + 2 * var(--workbench-visual-gap)
+  );
+  --workbench-settings-height: 56px;
+  --workbench-choice-min-height: 64px;
+  flex: none;
+  height: auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-rows: auto auto auto;
+  gap: var(--ui-space-4) var(--ui-space-8);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  isolation: auto;
+}
+.service-experience .work-card > :is(.experience-visual, .memory-live) {
+  padding: var(--ui-space-6);
+  gap: var(--workbench-visual-gap);
+  border: 0;
+  border-radius: var(--surface-radius);
+  background: var(--soft);
+  overflow: hidden;
+}
+.service-experience .work-card > :is(.experience-config, .memory-input) {
+  padding: 0;
+  gap: 16px;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.service-experience .work-card .work-card-footer {
+  gap: 16px 24px;
+  padding: var(--ui-space-4) var(--ui-space-6);
+  border: 0;
+  border-radius: var(--surface-radius);
+  background: var(--soft);
+}
+.service-experience :is(.experience-cpu, .gpu-workbench) > .experience-config {
+  gap: var(--ui-space-3);
+}
+.experience-switch {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.service-experience :is(.experience-cpu, .gpu-workbench) .work-card-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-3);
+  padding: var(--ui-space-3);
+}
+.service-experience :is(.experience-cpu, .gpu-workbench) .transport :is([data-action="run"], [data-action="demo"]) {
+  inline-size: 100%;
+  padding-inline: var(--ui-space-2);
+}
+.transport-pause-icon {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 4px);
+  align-items: center;
+  gap: var(--ui-space-1);
+  block-size: 1lh;
+}
+.transport-pause-icon::before,
+.transport-pause-icon::after {
+  content: "";
+  block-size: 16px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.service-experience .experience-cpu .work-card-footer > .experience-criterion {
+  margin-block-start: calc(var(--ui-space-1) + 2px);
+}
+.service-experience .experience-cpu .work-card-footer .svc-enough legend {
+  margin-block-end: var(--ui-space-2);
+  font-weight: 400;
+}
+.service-experience :is(.experience-cpu, .gpu-workbench) .work-card-footer > [data-action="reset"] {
+  justify-self: start;
+  min-height: 44px;
+  padding-inline: var(--ui-space-2);
+  color: var(--muted);
+}
+.service-experience .experience-cpu .work-card-footer .svc-enough-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.service-experience .experience-cpu .work-card-footer .svc-enough-opt {
+  justify-content: center;
+  min-height: var(--workbench-choice-min-height);
+  padding: var(--ui-space-2) 0;
+  font: var(--ui-label) var(--ui-font);
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.service-experience .experience-cpu .work-card-footer .svc-enough-opt > span {
+  color: var(--work-ink);
+}
+@media (max-width: 420px), (min-width: 901px) and (max-width: 1100px) {
+  .service-experience .experience-cpu .work-card-footer .svc-enough-opt {
+    font-size: 14px;
+  }
+}
+@media (max-width: 360px) {
+  .service-experience .experience-cpu .work-card-footer .svc-enough-opt {
+    font-size: 13px;
+  }
+}
+.service-experience .experience-cpu .rlanes {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  min-block-size: var(--workbench-visual-content-height);
+}
+.service-experience .experience-cpu :is(.tiles, .rlane:last-child:nth-child(3) .tiles) {
+  height: var(--workbench-scene-height);
+  flex: none;
+}
+.service-experience .work-card .work-card-scope {
+  padding: 0 4px !important;
+  border: 0;
+  background: transparent;
+  font-size: 12px !important;
+  line-height: 20px !important;
+}
+@media (min-width: 901px) {
+  .service-experience .tool-content > .work-card:is(.experience-cpu, .gpu-workbench, .experience-storage) {
+    grid-template-rows: auto auto;
+    row-gap: var(--ui-space-3);
+  }
+  .service-experience :is(.experience-cpu, .gpu-workbench) > .experience-visual {
+    min-block-size: calc(var(--workbench-visual-content-height) + var(--ui-space-12) + var(--ui-space-2));
+  }
+  .service-experience :is(.experience-cpu, .gpu-workbench) .work-card-footer {
+    flex: 1;
+    grid-template-rows: auto 1fr auto;
+  }
+  .service-experience :is(.experience-cpu, .gpu-workbench) .work-card-footer > .experience-criterion {
+    align-self: start;
+  }
+  .service-experience :is(.experience-cpu, .gpu-workbench, .experience-storage) > .work-card-scope {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+  .service-experience :is(.experience-cpu, .gpu-workbench, .experience-storage) > .experience-detail-actions {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+@media (min-width: 901px) and (min-height: 861px) {
+  .service-experience .experience-cpu .work-card-footer .svc-enough-row {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+  }
+  .service-experience .experience-cpu .work-card-footer .svc-enough-opt {
+    justify-content: start;
+    padding-inline: var(--ui-space-4);
+    font-size: 16px;
+  }
+}
+.service-experience .work-card :is(h2, h3, .ctl-label) {
+  font: var(--ui-label) var(--ui-font);
+}
+.service-experience .work-card :is(.controls, .studio-control-deck) {
+  gap: var(--ui-space-6);
+}
+:is(.service-home, .svc-compare, .decision-page, .records-page) .btn.primary,
+.svc-studio .work-card .btn.primary {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.service-experience .work-card .seg {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.service-experience .work-card .seg button {
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 24px;
+  border-radius: 8px;
+}
+.service-experience .work-card .work-card-info > summary {
+  min-height: 44px;
+  padding-block: 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.service-experience .work-card .workspace-desktop {
+  height: var(--workbench-scene-height);
+  min-height: 208px;
+  flex: none;
+}
+.service-experience .work-card .workspace-window {
+  box-shadow: 0 8px 24px #0000000c;
+  border-color: var(--border);
+  border-radius: 14px;
+}
+.service-experience .tool-content > .memory-workbench {
+  grid-template-rows: auto;
+}
+.service-experience .memory-card-summary {
+  gap: 16px;
+  align-items: baseline;
+  min-block-size: var(--workbench-summary-height);
+}
+.service-experience .work-card .memory-card-meter .workspace-meter {
+  height: var(--workbench-meter-height);
+}
+.service-experience .work-card .memory-number { font: var(--ui-number) var(--ui-font); }
+.service-experience .work-card :is(.memory-verdict, .storage-verdict) {
+  font-size: 16px;
+  line-height: 24px;
+}
+.service-experience .work-card .memory-verdict {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 450;
+}
+.memory-balance {
+  color: var(--text);
+  font-weight: 650;
+}
+.memory-balance:empty {
+  display: none;
+}
+.memory-verdict[data-status="over"] .memory-balance {
+  color: var(--red);
+}
+.service-experience .work-card .memory-card-meter .workspace-caption {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 16px;
+}
+.service-experience .work-card .memory-apps {
+  gap: 8px;
+}
+.service-experience .work-card .memory-app {
+  min-height: 80px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.service-experience .work-card .memory-app[aria-pressed="true"] {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.service-experience .work-card .memory-app .memory-app-name {
+  font-size: 14px;
+  line-height: 20px;
+}
+.service-experience .work-card .memory-app .memory-app-detail {
+  font-size: 12px;
+  line-height: 16px;
+}
+.service-experience .work-card .memory-section-title h2 {
+  font-size: 20px;
+  line-height: 28px;
+}
+.service-experience .work-card .memory-demand-shortcut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 8px 12px;
+  border-color: var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  min-height: 60px;
+  text-align: left;
+}
+.memory-settings-shortcut-copy {
+  display: grid;
+  gap: 4px;
+}
+.memory-settings-shortcut-copy strong {
+  font-size: 14px;
+  line-height: 20px;
+}
+.memory-settings-shortcut-copy > span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.memory-settings-shortcut-arrow {
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+@media (hover: hover) {
+  .service-experience .work-card .memory-demand-shortcut:hover {
+    border-color: var(--selection-border);
+  }
+}
+.service-experience .work-card .memory-demand-shortcut[aria-expanded="true"] {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.service-experience
+  .work-card
+  :is(.memory-capacity-option, .storage-capacity-option, .svc-enough-opt) {
+  background: var(--surface);
+  border-color: var(--border);
+  border-radius: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+}
+.service-experience
+  .work-card
+  :is(.memory-capacity-option, .svc-enough-opt):has(input:checked),
+.service-experience .work-card .storage-capacity-option.is-selected {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.service-experience :is(.memory-capacity-card, .experience-storage .work-card-footer) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-3);
+  border-radius: var(--surface-radius);
+  background: var(--soft);
+}
+.service-experience .work-card .memory-capacity-title {
+  font-size: 20px;
+  line-height: 28px;
+}
+.memory-capacity-card .memory-bars:has(> :nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.service-experience .memory-capacity-card .memory-capacity-option {
+  min-height: var(--workbench-choice-min-height);
+  padding: var(--ui-space-2);
+  margin: 0;
+}
+.service-experience .memory-capacity-card .memory-capacity-option .cap-label {
+  font-size: 16px !important;
+}
+.service-experience .memory-capacity-card .memory-capacity-option .cap-status {
+  font-size: 12px !important;
+  white-space: normal;
+  word-break: keep-all;
+}
+.service-experience .memory-capacity-card > .memory-save {
+  min-height: 44px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.service-experience .work-card .memory-card-actions > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 20px;
+  text-underline-offset: 3px;
+}
+.service-experience .work-card .memory-card-actions > a[hidden] {
+  display: none;
+}
+.service-experience .work-card .rlanes {
+  gap: 16px;
+}
+.service-experience .work-card .rl-head {
+  margin-bottom: 0;
+}
+.service-experience .work-card .rl-head h2 {
+  font-size: 14px;
+  line-height: 20px;
+}
+.service-experience .experience-cpu .rl-head h2 {
+  font-size: 18px;
+  line-height: 24px;
+  word-break: keep-all;
+}
+@media (max-width: 460px) {
+  .service-experience .experience-cpu .rl-head {
+    min-block-size: 48px;
+    justify-content: end;
+  }
+}
+.service-experience .work-card .rl-time {
+  font-size: 28px;
+  line-height: 36px;
+}
+.service-experience .work-card .rl-foot {
+  margin-top: 0;
+  grid-template-rows: 36px 20px;
+  min-height: 60px;
+}
+.service-experience .work-card .storage-config-pane > h2 {
+  margin-bottom: 16px;
+  font-size: 20px;
+  line-height: 28px;
+}
+.service-experience .work-card .storage-file-choice {
+  padding-block: 12px;
+}
+.service-experience .work-card .work-card-tabs {
+  padding: 0;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+}
+.service-experience .work-card .work-card-tabs button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 24px;
+}
+.service-experience .gpu-workbench .gpu-modebar {
+  display: grid;
+  gap: var(--ui-space-2);
+}
+.service-experience .gpu-workbench > .gpu-playground {
+  grid-row: 1;
+}
+.service-experience .gpu-workbench .gpu-playground > .frame-stage {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-block-size: var(--workbench-visual-content-height);
+  gap: var(--ui-space-3);
+}
+.service-experience .gpu-workbench .frame-stage > .lanes {
+  gap: var(--ui-space-4);
+}
+.service-experience .gpu-workbench .frame-stage > .lanes-1 {
+  max-width: none;
+}
+.service-experience .gpu-workbench .frame-stage .scene {
+  height: var(--workbench-scene-height);
+  border: 0;
+  border-radius: 12px 12px 0 0;
+}
+.service-experience .gpu-workbench .lane[data-chosen="true"] .scene {
+  border: 0;
+}
+.service-experience .gpu-workbench .lane-media {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.service-experience .gpu-workbench .lane[data-chosen="true"] .lane-media {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.service-experience .gpu-workbench .lane-cap {
+  padding: var(--ui-space-2);
+  min-height: 64px;
+}
+.service-experience .gpu-workbench .lane-cap :is(strong, .lane-condition-title) {
+  font-size: 16px;
+  line-height: 24px;
+}
+.service-experience .gpu-workbench .seq-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-2);
+}
+.service-experience .gpu-workbench .seq-bar .btn {
+  min-height: 44px;
+  padding: var(--ui-space-1) var(--ui-space-2);
+  font-size: 13px;
+}
+@media (min-width: 901px) {
+  .service-experience .gpu-workbench .lane-cap:has(> .seq-bar) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+}
+.service-experience .gpu-workbench .gpu-choice-row {
+  align-items: start;
+}
+.service-experience .gpu-workbench .gpu-choice-row .svc-enough-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--ui-space-2);
+}
+.service-experience .gpu-workbench .gpu-choice-row .svc-enough-opt {
+  padding: var(--ui-space-2) var(--ui-space-1);
+  font-size: 13px;
+  white-space: normal;
+  word-break: keep-all;
+  text-align: center;
+}
+.service-experience .gpu-workbench .gpu-choice-row .decision-outcome {
+  position: static;
+  min-height: 24px;
+  margin-top: var(--ui-space-1);
+}
+.service-experience .gpu-workbench .gpu-choice-row .decision-outcome[hidden] {
+  display: flex !important;
+  visibility: hidden;
+}
+@media (min-width: 901px) and (min-height: 861px) {
+  .service-experience .gpu-workbench .gpu-choice-row .svc-enough-row {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+  }
+  .service-experience .gpu-workbench .gpu-choice-row .svc-enough-opt {
+    justify-content: start;
+    min-height: var(--workbench-choice-min-height);
+    padding-inline: var(--ui-space-4);
+  }
+}
+/* Records are an overview followed by saved configurations and comparable criteria. */
+.page.records-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-12);
+}
+.records-page .records-heading {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+}
+.records-page .records-overview {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: var(--ui-space-4);
+  padding: var(--ui-space-4);
+  background: var(--soft);
+  border-radius: var(--surface-radius);
+}
+.records-page .purchase-profile-record,
+.records-page .personal-specification {
+  margin: 0;
+  padding: var(--ui-space-6);
+  background: transparent;
+  border: 0;
+  border-radius: var(--surface-radius);
+}
+.records-page .personal-specification { background: var(--surface); }
+.records-page :is(.purchase-profile-record, .personal-specification) > h2,
+.records-page .configuration-history > h2,
+.records-page .svc-summary > h2 {
+  margin: 0 0 16px;
+  font: var(--ui-section) var(--ui-font);
+}
+.records-page .purchase-profile-record {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.records-page .purchase-profile-record h2 {
+  font-size: 20px;
+  line-height: 28px;
+  margin: 0 0 8px;
+}
+.records-page .purchase-profile-record p {
+  margin: 0;
+}
+.records-page .records-work-name {
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--text);
+}
+.records-page .records-file-note,
+.records-page .records-local-note {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.records-page .records-profile-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.records-page .records-local-note {
+  padding-top: 8px;
+}
+.records-page .personal-capacity-goals {
+  gap: var(--ui-space-6);
+  padding: 0;
+  margin: 16px 0;
+  background: transparent;
+  border-radius: 0;
+}
+.records-page .personal-capacity-goals h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.records-page .personal-capacity-goals strong {
+  font: var(--ui-number) var(--ui-font);
+  font-variant-numeric: tabular-nums;
+}
+.records-page .personal-capacity-goals p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 20px;
+}
+.records-page .personal-performance-goals {
+  display: grid;
+  gap: 8px;
+}
+.records-page .personal-performance-goals p {
+  margin: 0;
+  gap: 8px 16px;
+  font-size: 14px;
+  line-height: 24px;
+}
+.records-page .personal-performance-goals :is(strong, span) {
+  font-size: 14px;
+  line-height: 24px;
+}
+.records-page .personal-performance-goals strong {
+  min-width: 112px;
+}
+.records-page .personal-specification > .small {
+  margin: 16px 0 8px;
+  font-size: 12px;
+  line-height: 20px;
+}
+.records-page .personal-specification > .btn {
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 24px;
+}
+.records-page .personal-scope {
+  margin: 16px 0 0;
+  padding: 12px 0 0;
+}
+.records-page .personal-scope > summary {
+  min-height: 32px;
+  font-size: 14px;
+  line-height: 24px;
+}
+.records-page .personal-scope dl > div {
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+}
+.records-page .personal-scope dl {
+  font-size: 14px;
+  line-height: 24px;
+}
+.records-page .configuration-history {
+  margin: 0;
+  padding: 0;
+}
+.records-page .configuration-history > p {
+  margin: -8px 0 24px;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--muted);
+}
+.records-page .configuration-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+}
+.records-page .configuration-record,
+.records-page .configuration-empty {
+  margin: 0;
+  padding: var(--ui-space-6);
+  background: var(--soft);
+  border: 0;
+  border-radius: var(--surface-radius);
+}
+.records-page .configuration-record h3 {
+  font-size: 20px;
+  line-height: 28px;
+}
+.records-page .configuration-record .actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.records-page .configuration-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.records-page .configuration-empty p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+.records-page .configuration-archive {
+  margin-top: 24px;
+  padding: 16px 0 0;
+}
+.records-page .configuration-archive > summary {
+  min-height: 40px;
+  font-size: 14px;
+  line-height: 24px;
+}
+.records-page .svc-myspecs,
+.records-page .svc-summary {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.records-page .svc-sum-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.records-page .svc-sum-list > li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: var(--ui-space-6);
+  background: var(--soft);
+  border: 0;
+  border-radius: var(--surface-radius);
+}
+.records-page .saved-entry-name strong {
+  font-size: 20px;
+  line-height: 28px;
+}
+.records-page .saved-entry-name .small {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 20px;
+}
+.records-page .svc-sum-cond {
+  display: block;
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+}
+.records-page .svc-sum-cond .saved-condition-detail {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.records-page .svc-sum-text {
+  margin-top: auto;
+  font-size: 14px;
+  line-height: 24px;
+}
+.records-page .svc-sum-text a {
+  min-height: 44px;
+  margin-top: 8px;
+  padding-block: 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.records-page .svc-summary > :is(.notice, [data-missing]) {
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+.records-page .svc-summary .actions {
+  gap: 8px;
+  margin-top: 24px;
+}
+.records-page .summary-empty {
+  padding: var(--ui-space-6);
+  border-radius: var(--surface-radius);
+  background: var(--soft);
+}
+.records-page .summary-empty > p {
+  margin-bottom: 16px;
+}
+.records-page > .research-goals {
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.records-page > .research-goals > summary {
+  min-height: 40px;
+  font-size: 14px;
+  line-height: 24px;
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  main:has(> :is(.svc-studio, .service-home, .svc-compare)) {
+    padding-top: 16px;
+  }
+  .page.svc-studio,
+  .service-experience > .tool-content {
+    gap: 16px;
+  }
+  .page.svc-studio:is([data-exp="memory"], [data-exp="cpu"], [data-exp="gpu"]) {
+    gap: var(--ui-space-2);
+  }
+  .service-experience .work-card > :is(.experience-visual, .memory-live) {
+    padding: 20px;
+  }
+  .svc-studio .work-card.memory-workbench > .memory-live,
+  .service-experience .work-card.experience-cpu > .experience-visual {
+    padding-block: 16px;
+  }
+  .service-experience .work-card > .memory-input {
+    gap: var(--ui-space-3);
+  }
+  .service-experience .work-card > .memory-input .memory-app {
+    min-height: 56px;
+    padding: var(--ui-space-1) var(--ui-space-2);
+  }
+  .service-experience .work-card .work-card-footer {
+    padding-block: 16px;
+  }
+  body:has(> main > :is(.svc-studio, .service-home, .svc-compare, .records-page, .mac-purchase, .decision-page)) {
+    --ui-heading: 650 36px / 44px;
+    --ui-gutter: var(--ui-space-8);
+  }
+  .service-experience > .tool-content {
+    gap: 12px;
+  }
+  .svc-studio:is([data-exp="memory"], [data-exp="cpu"], [data-exp="gpu"]) > .tool-content {
+    gap: var(--ui-space-2);
+  }
+  .service-experience .experience-cpu .work-card-footer .svc-enough-opt {
+    min-height: 44px;
+  }
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  .service-experience .tool-content > .work-card {
+    grid-template-columns: minmax(0, 1fr) 288px;
+  }
+  .records-page .records-overview {
+    grid-template-columns: 1fr;
+  }
+  .records-page .purchase-profile-record {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .records-page .records-profile-actions {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin: 0;
+    padding-top: 0;
+  }
+}
+@media (max-width: 900px) {
+  body:has(> main > :is(.svc-studio, .service-home, .svc-compare, .records-page, .mac-purchase, .decision-page)) {
+    --ui-heading: 650 32px / 40px;
+    --ui-section: 600 20px / 28px;
+    --ui-body: 400 14px / 20px;
+    --ui-gutter: var(--ui-space-4);
+  }
+  .page.svc-studio,
+  .service-experience > .tool-content {
+    gap: var(--ui-space-6);
+  }
+  .service-experience .journey-studio-actions .btn {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+  .service-experience .tool-content > .experience-heading {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .service-experience .experience-heading .experience-description,
+  .svc-compare .studio-head .lede,
+  .decision-page .review-page-head p {
+    font-size: 14px;
+    line-height: 24px;
+  }
+  .service-experience .tool-content > .work-card {
+    --workbench-scene-height: 240px;
+    --workbench-summary-height: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: visible;
+  }
+  .service-experience .work-card > :is(.experience-visual, .memory-live) {
+    padding: 16px;
+    border-radius: 20px;
+  }
+  .service-experience .work-card > :is(.experience-config, .memory-input) {
+    padding: 0;
+  }
+  .service-experience .work-card .work-card-footer {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+  .service-experience .work-card .workspace-desktop {
+    min-height: var(--workbench-scene-height);
+  }
+  .page.records-page {
+    gap: 32px;
+  }
+  .records-page .records-overview,
+  .records-page .configuration-records {
+    grid-template-columns: 1fr;
+    gap: var(--ui-space-6);
+  }
+  .records-page .purchase-profile-record,
+  .records-page .personal-specification {
+    padding: var(--ui-space-6);
+    border-radius: 20px;
+  }
+  .records-page .records-profile-actions {
+    padding-top: 16px;
+  }
+  .records-page .svc-sum-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .records-page .configuration-empty {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 600px) {
+  .records-page .personal-capacity-goals {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .records-page .personal-capacity-goals > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    align-items: baseline;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .records-page .personal-capacity-goals strong {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: 28px;
+    line-height: 36px;
+  }
+  .records-page .personal-capacity-goals p {
+    margin: 0;
+  }
+  .records-page .personal-scope dl > div {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .records-page .svc-sum-list {
+    grid-template-columns: 1fr;
+  }
+  .records-page .configuration-record-heading {
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+.records-page .personal-specification-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin-top: 16px;
+}
+.records-page .personal-specification-footer > .btn,
+.records-page .personal-specification-footer .personal-scope > summary {
+  min-height: 44px;
+  padding: 12px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.records-page .personal-specification-footer .personal-scope {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.records-page .personal-specification-footer:has(details[open]) {
+  display: block;
+}
+.records-page .personal-performance-goals > .btn {
+  justify-self: start;
+  padding: 8px 0;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 24px;
+}
+.records-page .summary-empty {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+.records-page .summary-empty > :is(h2, p) {
+  margin: 0;
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .service-experience :is(.experience-cpu, .gpu-workbench) > .experience-visual {
+    min-block-size: 368px;
+  }
+  .service-experience .gpu-workbench > .gpu-playground {
+    padding-block: var(--ui-space-4);
+  }
+  .service-experience .gpu-workbench .gpu-modebar {
+    gap: var(--ui-space-1);
+  }
+  .service-experience .gpu-workbench .gpu-choice-row {
+    row-gap: var(--ui-space-2);
+  }
+}
+@media (max-width: 900px) {
+  .service-experience .work-card .memory-card-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: end;
+  }
+  .service-experience .work-card .memory-card-amount {
+    display: grid;
+    gap: 4px;
+  }
+  .service-experience .work-card .memory-card-amount > span {
+    white-space: nowrap;
+    font-size: 12px;
+    line-height: 20px;
+  }
+  .service-experience .work-card :is(.memory-verdict, .storage-verdict) {
+    max-width: 160px;
+    white-space: normal;
+    text-align: right;
+    font-size: 14px;
+    line-height: 24px;
+  }
+  .service-experience .work-card .memory-verdict {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+.service-experience .tool-content > .experience-heading-with-tabs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 24px;
+}
+.service-experience .experience-heading-with-tabs > .work-card-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soft);
+}
+.service-experience .experience-heading-with-tabs > .work-card-tabs button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  line-height: 24px;
+  cursor: pointer;
+}
+.service-experience
+  .work-card.experience-storage
+  > :is(.experience-visual, .experience-config) {
+  grid-row: 1;
+}
+.service-experience .experience-storage > .experience-visual {
+  align-self: start;
+  width: 100%;
+}
+/* Both storage card columns end on one line: the shorter side gives the space to the scene or under the file list. */
+@media (min-width: 901px) {
+  .service-experience .experience-storage > .experience-visual {
+    align-self: stretch;
+  }
+  .service-experience .experience-storage .storage-mode-pane .workspace-desktop {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 160px;
+  }
+  .service-experience .experience-storage > .experience-config > .work-card-footer {
+    margin-top: auto;
+  }
+}
+.service-experience .storage-config-pane {
+  position: relative;
+}
+.service-experience .storage-config-pane [aria-label="파일 추가"] {
+  gap: 0;
+  margin: 0;
+}
+.service-experience .storage-config-pane .stor-file {
+  padding-block: 8px;
+  gap: 8px;
+}
+.service-experience .storage-config-pane .stor-file-name {
+  gap: 4px;
+}
+.service-experience .storage-config-pane .stor-file-name strong {
+  font-size: 14px;
+  line-height: 20px;
+}
+.service-experience .storage-config-pane .stor-file-name > span {
+  font-size: 12px;
+  line-height: 16px;
+}
+.service-experience .storage-config-pane [data-action="clear-files"] {
+  position: absolute;
+  right: 0;
+  top: -8px;
+  min-height: 44px;
+  padding: 12px 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  font-size: 12px;
+  line-height: 20px;
+}
+.service-experience .storage-config-pane [data-action="clear-files"]:focus {
+  outline: none;
+}
+.service-experience .storage-config-pane [data-action="clear-files"]:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.service-experience .storage-mode-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-2);
+}
+.service-experience .experience-storage .storage-capacity-choice .svc-enough legend {
+  margin-block-end: var(--ui-space-2);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.service-experience .storage-capacity-choice .svc-enough-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-2);
+}
+.service-experience .storage-capacity-choice .svc-enough-row:has(> :nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.service-experience .experience-storage .storage-capacity-choice .svc-enough-opt {
+  min-height: var(--workbench-choice-min-height);
+  padding: var(--ui-space-2);
+}
+.service-experience .storage-capacity-choice .storage-capacity-label small {
+  font-size: 12px !important;
+  white-space: normal;
+  word-break: keep-all;
+}
+.service-experience .experience-storage .storage-mode-footer .svc-enough-row {
+  flex-wrap: wrap;
+}
+.service-experience .experience-storage .storage-mode-footer .svc-enough-opt {
+  white-space: normal;
+  word-break: keep-all;
+}
+.service-experience .svc-enough-opt {
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .service-experience .tool-content > .experience-heading-with-tabs {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .service-experience .experience-heading-with-tabs .work-card-tabs {
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+  .service-experience .experience-heading-with-tabs > .work-card-tabs button {
+    min-height: 44px;
+  }
+}
+.service-experience .experience-heading-with-tabs .experience-title {
+  grid-column: 1;
+  grid-row: 1;
+}
+.service-experience .experience-heading-with-tabs .experience-description {
+  grid-column: 2;
+  grid-row: 1;
+}
+.service-experience .experience-heading-with-tabs .work-card-tabs {
+  grid-column: 3;
+  grid-row: 1;
+  order: 0;
+  width: auto;
+}
+.service-experience .work-card .svc-enough {
+  gap: 8px;
+}
+.service-experience .work-card .svc-enough legend {
+  margin-bottom: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.records-page .svc-summary {
+  display: block;
+}
+.records-page .svc-sum-list .saved-entry-name {
+  display: contents;
+}
+.records-page .svc-sum-list .saved-entry-name strong {
+  order: 0;
+}
+.records-page .svc-sum-list .svc-sum-cond {
+  order: 1;
+}
+.records-page .svc-sum-list .saved-entry-name .small {
+  order: 2;
+  margin: 0;
+}
+.records-page .svc-sum-list .svc-sum-text {
+  order: 3;
+}
+.memory-preset-group {
+  margin-bottom: 16px;
+}
+.memory-preset-group > h3,
+.memory-settings-dialog .memory-file-section > h3,
+.memory-settings-usage-heading > h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.memory-preset-group > .memory-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 100%;
+  margin: 0;
+  background: transparent;
+}
+.memory-preset-group .memory-presets button {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: normal;
+}
+.memory-preset-preview {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.memory-preset-group .memory-presets button[aria-pressed="true"] {
+  border-color: var(--selection-border);
+  color: var(--accent);
+  box-shadow: var(--selection-inset);
+}
+/* Settings open in a dialog, so the scene card only matches the fixed choice column; the scene takes the extra height. */
+:is(.svc-studio, .home-experience)[data-exp="memory"] .memory-workbench > .memory-live {
+  align-self: stretch;
+}
+:is(.svc-studio, .home-experience)[data-exp="memory"] .memory-workbench > .memory-live > .workspace-desktop {
+  flex: 1 0 auto;
+}
+:is(.memory-settings-dialog, .experience-dialog) {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  bottom: auto;
+  right: auto;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  width: min(640px, calc(100vw - 48px));
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 80px #0002;
+  overflow: hidden;
+}
+:is(.memory-settings-dialog, .experience-dialog)[open] {
+  display: flex;
+  flex-direction: column;
+}
+:is(.memory-settings-dialog, .experience-dialog)::backdrop {
+  background: #17171933;
+}
+.memory-settings-header,
+.memory-settings-footer,
+.experience-dialog-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  background: var(--surface);
+}
+.memory-settings-header,
+.experience-dialog-header {
+  border-bottom: 1px solid var(--border);
+}
+.memory-settings-header h2,
+.work-card .experience-dialog-header h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+}
+:is(.memory-settings-header, .work-profile-dialog .purchase-dialog-head) .btn.text {
+  border-color: transparent;
+}
+:is(.memory-settings-header, .work-profile-dialog .purchase-dialog-head) .btn.text:active:not(:focus-visible) {
+  outline: none;
+}
+.memory-settings-footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--border);
+}
+.memory-settings-dialog .btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 24px;
+}
+.memory-settings-dialog .btn.primary {
+  min-width: 96px;
+  border-radius: 999px;
+}
+.memory-settings-body,
+.experience-dialog-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px 24px 24px;
+  scroll-padding: 16px;
+}
+.memory-settings-dialog .memory-advanced {
+  margin: 0 0 16px;
+}
+.memory-settings-dialog .memory-file-section {
+  margin: 0 0 16px;
+}
+.memory-settings-dialog .memory-files {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 0;
+  border-top: 0;
+}
+.memory-settings-dialog .memory-file {
+  min-height: 48px;
+  padding-block: 4px;
+  line-height: 20px;
+}
+.memory-settings-dialog .memory-step {
+  width: 44px;
+  min-height: 44px;
+}
+.memory-settings-dialog .memory-file-section > p {
+  margin-top: 8px;
+  line-height: 20px;
+}
+.memory-settings-usage-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.memory-settings-usage-heading > h3 {
+  margin: 0;
+}
+.memory-settings-usage-heading > strong {
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.memory-settings-dialog [hidden] {
+  display: none !important;
+}
+.memory-settings-dialog .memory-advanced > p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+.memory-settings-dialog .memory-demands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+}
+.memory-settings-dialog .memory-demand-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  margin: 0;
+  padding: 4px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.memory-demand-subtotal {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.memory-settings-dialog .memory-demand-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.memory-settings-dialog .memory-demand-value input {
+  width: 72px;
+  height: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.memory-settings-dialog .memory-demand-value input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.memory-settings-dialog [data-action="reset-demands"] {
+  padding-left: 0;
+}
+.memory-settings-body > details {
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.memory-settings-body > details > summary,
+.memory-other-demands > summary {
+  min-height: 44px;
+  padding: 12px 0;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  :is(.memory-settings-dialog, .experience-dialog) {
+    width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    border-radius: 20px;
+  }
+  .memory-settings-header,
+  .memory-settings-footer,
+  .memory-settings-body,
+  .experience-dialog-header,
+  .experience-dialog-body {
+    padding: 16px;
+  }
+  .memory-preset-group > .memory-presets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .memory-settings-dialog .memory-files {
+    gap: 0 12px;
+  }
+  .memory-settings-dialog .memory-file {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .memory-settings-dialog .memory-demands {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* Every page reserves the same scrollbar space, so all pages share one content width and start line. */
+html {
+  scrollbar-gutter: stable;
+}
+html:has(.experience-dialog[open]) {
+  overflow: hidden;
+}
+.experience-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--ui-space-4);
+}
+.service-experience .experience-detail-actions > .btn,
+.service-experience .experience-dialog-header > .btn {
+  min-height: 44px;
+  padding: var(--ui-space-2) 0;
+  border: 0;
+  background: transparent;
+  font: var(--ui-caption) var(--ui-font);
+  color: var(--accent);
+  text-align: left;
+  white-space: nowrap;
+}
+.service-experience .experience-dialog-header > .btn {
+  min-width: 44px;
+  text-align: center;
+}
+.service-experience .experience-detail-actions > .btn:hover,
+.service-experience .experience-dialog-header > .btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.experience-dialog {
+  width: min(896px, calc(100% - var(--ui-space-12)));
+}
+.experience-dialog-compact {
+  width: min(480px, calc(100% - var(--ui-space-12)));
+}
+.service-experience .work-card .experience-dialog-header h2 {
+  font: var(--ui-section) var(--ui-font);
+  word-break: keep-all;
+}
+.experience-dialog-body,
+.experience-storage-details,
+.experience-diagnostics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ui-space-4);
+}
+.experience-dialog-compact .svc-checks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-2);
+}
+.experience-dialog-compact .svc-check {
+  justify-content: center;
+  padding-inline: var(--ui-space-2);
+  font-variant-numeric: tabular-nums;
+}
+.work-card .experience-dialog-body :is(p, li) {
+  font: var(--ui-body) var(--ui-font);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.work-card .experience-dialog-body .small {
+  font: var(--ui-caption) var(--ui-font);
+}
+.work-card .experience-dialog-body h3 {
+  margin-bottom: var(--ui-space-2);
+}
+.experience-dialog-body :is(.experience-evidence, .experience-spec-guide) {
+  border-top: 1px solid var(--border);
+  padding-top: var(--ui-space-4);
+}
+.experience-dialog-body .experience-evidence ul {
+  display: grid;
+  gap: var(--ui-space-2);
+  margin: 0;
+  padding-inline-start: var(--ui-space-6);
+}
+.experience-dialog-body .experience-spec-guide p + p {
+  margin-top: var(--ui-space-2);
+}
+.experience-dialog-body .svc-result {
+  min-width: 0;
+}
+.experience-dialog-body .svc-result h3 {
+  margin-bottom: 0;
+}
+.experience-dialog-body .experience-result-placeholder {
+  padding: var(--ui-space-3);
+  border-radius: var(--surface-control-radius);
+  background: var(--soft);
+  color: var(--muted);
+}
+.experience-dialog-body .svc-result:not([hidden]) + .experience-result-placeholder {
+  display: none;
+}
+.experience-dialog-body .storage-capacity-detail {
+  display: grid;
+  gap: var(--ui-space-3);
+}
+.experience-dialog-body .storage-capacity-detail h3 {
+  margin: 0;
+}
+.experience-dialog-body .storage-capacity-detail .cap-row {
+  margin: 0;
+  gap: var(--ui-space-1);
+}
+.experience-dialog-body .storage-capacity-detail .cap-head {
+  flex-direction: row;
+  align-items: baseline;
+  gap: var(--ui-space-1) var(--ui-space-2);
+}
+.experience-dialog-body .storage-legend h4 {
+  margin: 0 0 var(--ui-space-1);
+  font: var(--ui-label) var(--ui-font);
+}
+.experience-dialog-body .storage-legend .cap-legend {
+  margin: 0;
+}
+.experience-dialog-body .svc-table {
+  display: table;
+  min-width: 100%;
+  font-size: 14px;
+}
+.experience-dialog-body .svc-table thead {
+  display: table-header-group;
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  overflow: visible;
+}
+.experience-dialog-body .svc-table tbody {
+  display: table-row-group;
+}
+.experience-dialog-body .svc-table tr {
+  display: table-row;
+}
+.experience-dialog-body .svc-table :is(th, td) {
+  display: table-cell;
+  padding: var(--ui-space-2) var(--ui-space-3);
+  white-space: nowrap;
+}
+.experience-dialog-body .svc-table .mono {
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.experience-dialog-body .svc-next {
+  gap: var(--ui-space-2) var(--ui-space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.service-experience .experience-dialog-body .svc-next .btn {
+  min-height: 44px;
+  padding: var(--ui-space-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: var(--ui-caption) var(--ui-font);
+}
+.gpu-workbench .experience-dialog-body .svc-lane-editors {
+  padding: 0;
+}
+.gpu-workbench .experience-dialog-body .svc-lane-editor {
+  background: var(--soft);
+  border: 0;
+}
+.gpu-live-diagnostics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--ui-space-3);
+}
+.experience-dialog-body .lane-diagnostics {
+  margin: 0;
+  padding: var(--ui-space-3);
+  border: 0;
+  border-radius: var(--surface-control-radius);
+  background: var(--soft);
+}
+.experience-dialog-body .lane-diagnostics h4 {
+  font: var(--ui-label) var(--ui-font);
+  margin: 0 0 var(--ui-space-1);
+}
+.work-card .experience-dialog-body .lane-diagnostics .lane-stats {
+  color: var(--muted);
+  font: var(--ui-caption) var(--ui-font);
+}
+@media (max-width: 600px) {
+  :is(.experience-dialog, .experience-dialog-compact) {
+    width: calc(100% - var(--ui-space-8));
+  }
+  .gpu-workbench .experience-dialog-body .svc-lane-editor .seg button {
+    min-height: 44px;
+  }
+}
+
+:where(.top, #app) :is(button, .btn, summary):active:not(:disabled):not([aria-disabled="true"]) {
+  filter: brightness(0.94);
+}
+.top .icon-btn[aria-pressed="true"] {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.service-experience .work-card
+  :is(.memory-app, .memory-capacity-option):is(:focus-visible, :has(input:focus-visible)),
+.memory-settings-dialog .memory-presets button:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+  outline: 2px dashed var(--focus);
+  outline-offset: -2px;
+}
+.service-experience .work-card
+  :is(.memory-app[aria-pressed="true"]:focus-visible, .memory-capacity-option:has(input:checked:focus-visible)),
+.memory-settings-dialog .memory-presets button[aria-pressed="true"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+/* Keep the task, result and next action together on shorter screens. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .home-experience-toolbar {
+    margin-bottom: 12px;
+  }
+  .svc-compare .compare-selection {
+    padding-top: 0;
+    gap: 16px;
+  }
+  .page.svc-compare {
+    gap: 16px;
+  }
+  .page.records-page,
+  .page.decision-page {
+    gap: var(--ui-space-8);
+  }
+  .records-page .purchase-profile-record,
+  .records-page .personal-specification,
+  .records-page .configuration-empty {
+    padding: 16px;
+  }
+  .records-page .records-profile-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-top: 8px;
+  }
+  .decision-page .decision-tools {
+    margin-bottom: 0;
+    padding-block: 12px;
+  }
+  .svc-compare .compare-selection .svc-enough-opt {
+    min-height: 48px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mac-config.mac-purchase .mac-config-heading {
+    gap: 8px;
+    padding-block: 12px 8px;
+  }
+  .mac-config.mac-purchase .mac-model-switch {
+    margin-top: 0;
+  }
+  .mac-config.mac-purchase .mac-config-options > .mac-config-step {
+    padding-block: 8px;
+  }
+  body main:has(> :is(.svc-studio, .service-home, .svc-compare, .records-page, .mac-purchase, .decision-page)) {
+    padding-block: var(--ui-space-3) var(--ui-space-8);
+  }
+  .page.svc-studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .svc-studio > .journey-studio-actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .page.svc-studio,
+  .service-experience > .tool-content,
+  .service-experience .tool-content > .work-card,
+  .page.svc-compare,
+  .page.records-page {
+    gap: 12px;
+  }
+  .home-experience-toolbar {
+    margin-bottom: 12px;
+  }
+  .service-experience .tool-content > .experience-heading {
+    gap: 4px;
+  }
+  .service-experience .experience-heading .experience-description {
+    line-height: 20px;
+  }
+  .service-experience .experience-heading-with-tabs .work-card-tabs {
+    margin-top: 0;
+  }
+  .service-experience .work-card > :is(.experience-visual, .memory-live) {
+    padding: 12px;
+  }
+  .service-experience .work-card .work-card-footer {
+    padding: 12px 16px;
+  }
+  .service-experience .tool-content > .work-card {
+    --workbench-scene-height: clamp(148px, calc(100svh - 668px), 208px);
+    --workbench-visual-gap: var(--ui-space-3);
+  }
+  .service-experience .gpu-workbench .frame-stage > .lanes {
+    gap: 8px;
+  }
+  .service-experience .experience-storage > .experience-visual {
+    gap: 8px;
+  }
+  .service-experience .experience-storage .copy-lanes {
+    gap: 4px;
+  }
+  .service-experience .experience-storage .copy-lane {
+    padding-block: 4px;
+  }
+  .svc-compare .comparison-highlights {
+    grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+    padding: 12px;
+    gap: 8px;
+  }
+  .svc-compare .compare-layout,
+  .svc-compare .svc-cmp-body {
+    gap: 12px;
+  }
+  .svc-compare .comparison-outcome {
+    border: 0;
+    padding: 0;
+  }
+  .svc-compare .comparison-outcome strong {
+    font-size: 22px;
+    line-height: 28px;
+    overflow-wrap: anywhere;
+  }
+  .svc-compare .comparison-outcome p {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .svc-compare .compare-selection {
+    gap: 12px;
+    padding-top: 0;
+  }
+  .svc-compare .compare-selection .svc-enough-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 8px;
+  }
+  .svc-compare .compare-selection .svc-enough-opt {
+    min-height: 44px;
+    padding: 8px;
+    font-size: 13px;
+  }
+  .records-page .records-overview {
+    gap: 12px;
+  }
+  .records-page .purchase-profile-record,
+  .records-page .personal-specification {
+    padding: 16px;
+  }
+  .records-page .personal-capacity-goals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .records-page .personal-capacity-goals > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 0;
+    border: 0;
+  }
+  .records-page .personal-capacity-goals strong {
+    font-size: 24px;
+    line-height: 32px;
+    overflow-wrap: anywhere;
+  }
+  .records-page .records-profile-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-top: 8px;
+  }
+}
+
+/* The scene and its numbers share an edge; controls use the same type and spacing. */
+:is(.service-experience, .mac-purchase, .records-page) :is(.btn, summary) {
+  word-break: keep-all;
+}
+:is(.service-experience, .mac-purchase, .records-page) :is(.btn.text:not(.danger), a:not(.btn, .studio-experiences a)) {
+  color: var(--accent);
+}
+:is(.service-experience, .mac-purchase, .records-page) .btn:not(.text) {
+  border-radius: var(--surface-control-radius);
+}
+:is(.service-experience, .mac-purchase, .records-page) .btn.primary {
+  border-radius: 999px;
+}
+.service-experience .work-card :is(.memory-app-name, .ctl-label) {
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+.service-experience .work-card .memory-card-meter .workspace-caption,
+.mac-purchase :is(.chip-scene-caption, .purchase-preview-scope),
+.records-page .personal-capacity-goals p {
+  color: var(--muted);
+  font: var(--ui-caption) var(--ui-font);
+}
+.service-experience .work-card .memory-card-meter .workspace-caption {
+  line-height: var(--workbench-meter-caption-height);
+}
+.service-experience .work-card .memory-app {
+  min-height: 72px;
+  gap: var(--ui-space-1);
+}
+.service-experience .work-card .memory-demand-shortcut {
+  min-height: var(--workbench-settings-height);
+}
+.service-experience .work-card .memory-card-actions {
+  gap: var(--ui-space-2) var(--ui-space-4);
+}
+.service-experience .work-card .memory-card-actions > a {
+  min-height: 40px;
+}
+.service-experience .work-card :is(.svc-enough-opt, .svc-check),
+.svc-compare .svc-enough-opt,
+.records-page .configuration-diff-select {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--surface-control-radius);
+  background: var(--surface);
+  color: var(--text);
+}
+.records-page .configuration-diff-select {
+  padding-inline: var(--ui-space-3);
+  cursor: pointer;
+}
+:is(.service-experience .work-card, .svc-compare) :is(.svc-enough-opt, .svc-check) > input,
+.records-page .configuration-diff-select > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+}
+.service-experience .work-card :is(.svc-enough-opt, .svc-check):has(input:checked),
+.svc-compare .svc-enough-opt:has(input:checked),
+.records-page .configuration-diff-select:has(input:checked) {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+  color: var(--text);
+}
+.service-experience .work-card .seg button,
+.memory-settings-dialog .memory-presets button {
+  background: transparent;
+}
+.service-experience .work-card .seg button.on {
+  box-shadow: inset 0 0 0 2px var(--selection-border);
+}
+.service-experience .work-card .seg button:focus-visible,
+.service-experience .experience-heading-with-tabs > .work-card-tabs button:focus-visible {
+  box-shadow: none;
+  outline: 2px dashed var(--focus);
+  outline-offset: -2px;
+}
+.service-experience .work-card .seg button.on:focus-visible,
+.service-experience .experience-heading-with-tabs > .work-card-tabs button[aria-selected="true"]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.service-experience .work-card :is(.svc-enough-opt, .svc-check):has(input:focus-visible),
+.svc-compare .svc-enough-opt:has(input:focus-visible),
+.records-page .configuration-diff-select:has(input:focus-visible),
+.work-profile-dialog .work-profile-app:has(input:focus-visible),
+.mac-config.mac-purchase .mac-config-options .mac-choice:has(input:focus-visible) {
+  border-color: transparent;
+  box-shadow: none;
+  outline: 2px dashed var(--focus);
+  outline-offset: -2px;
+}
+.service-experience .work-card :is(.svc-enough-opt, .svc-check):has(input:checked:focus-visible),
+.svc-compare .svc-enough-opt:has(input:checked:focus-visible),
+.records-page .configuration-diff-select:has(input:checked:focus-visible),
+.work-profile-dialog .work-profile-app:has(input:checked:focus-visible),
+.mac-config.mac-purchase .mac-config-options .mac-choice:has(input:checked:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.service-experience .experience-heading-with-tabs {
+  align-items: end;
+}
+.service-experience .experience-heading-with-tabs > .experience-description {
+  grid-column: 1;
+  grid-row: 2;
+}
+.service-experience .experience-heading-with-tabs > .work-card-tabs {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  body main:has(> :is(.svc-studio, .service-home, .svc-compare, .mac-purchase)) {
+    padding-top: var(--ui-space-3);
+  }
+  .service-experience .work-card .memory-card-actions > a {
+    min-height: 32px;
+  }
+  .service-experience .tool-content > .work-card {
+    --workbench-scene-height: 192px;
+  }
+  .service-experience .work-card .workspace-desktop {
+    min-height: var(--workbench-scene-height);
+  }
+}
+@media (max-width: 900px) {
+  .service-experience .tool-content > .experience-heading-with-tabs {
+    align-items: start;
+  }
+  .service-experience .work-card > .memory-live {
+    width: 100%;
+  }
+  .service-experience .experience-config,
+  .service-experience .memory-input {
+    gap: var(--ui-space-3);
+  }
+  .service-experience .work-card .memory-app {
+    min-height: 56px;
+    padding: var(--ui-space-2);
+  }
+  .service-experience .experience-cpu .rlane[data-phase="ready"] .rl-time {
+    font: var(--ui-label) var(--ui-font);
+    white-space: nowrap;
+  }
+  .records-page .records-overview {
+    gap: var(--ui-space-2);
+  }
+}
+
+.mac-config.mac-purchase .mac-config-heading {
+  padding: 0 0 var(--ui-space-6);
+}
+body:has(> main > .mac-purchase) {
+  overflow: visible;
+}
+body main:has(> .mac-purchase),
+.mac-config.mac-purchase .mac-config-layout,
+.mac-config.mac-purchase .mac-product {
+  height: auto;
+}
+body:has(> main > .mac-purchase) > .foot,
+.page.svc-mac.mac-config.mac-purchase {
+  display: block;
+}
+.mac-config.mac-purchase .mac-options-jump {
+  display: none;
+}
+.mac-config.mac-purchase .mac-config-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(352px, 34%);
+  gap: var(--ui-space-8);
+  align-items: start;
+}
+.mac-config.mac-purchase .mac-product {
+  display: block;
+  min-height: 0;
+  align-self: start;
+}
+.mac-config.mac-purchase .purchase-preview {
+  height: auto;
+  margin: 0;
+  padding: var(--ui-space-6);
+  border-radius: var(--surface-radius);
+  background: var(--soft);
+  box-shadow: none;
+}
+.mac-config.mac-purchase .mac-preview-toolbar {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--ui-space-2) var(--ui-space-4);
+  margin: 0 0 var(--ui-space-3);
+}
+.mac-config.mac-purchase .mac-sim-heading {
+  margin-right: auto;
+  font: var(--ui-section) var(--ui-font);
+}
+.mac-config.mac-purchase :is(.purchase-more > summary, .work-profile-button) {
+  min-height: 44px;
+  padding: var(--ui-space-2) 0;
+  line-height: 24px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.mac-config.mac-purchase .work-profile-button {
+  border-color: transparent;
+  background: transparent;
+}
+.mac-purchase .chip-work-context {
+  margin-bottom: var(--ui-space-2);
+  gap: var(--ui-space-2);
+}
+.mac-purchase .chip-work {
+  flex: none;
+  min-height: 0;
+  height: clamp(240px, calc(100svh - 556px), 392px);
+}
+.mac-purchase .chip-work-stage:has(.work-app) {
+  border-radius: var(--surface-control-radius);
+}
+.mac-purchase .work-phone-screen {
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 5 / 6;
+  margin-block: var(--ui-space-2);
+}
+.mac-purchase .work-short-code {
+  align-content: start;
+  min-height: 0;
+  padding: var(--ui-space-6) var(--ui-space-4);
+  overflow: auto;
+  font-size: 15px;
+  line-height: 24px;
+}
+.mac-purchase .work-short-code .code-keyword {
+  color: var(--work-keyword);
+}
+.mac-purchase .work-photo-details:not([open]) {
+  inset: auto var(--ui-space-2) 0 auto;
+}
+.mac-purchase .work-photo-details:not([open]) > summary {
+  padding-inline: var(--ui-space-2);
+  color: #f5f5f7;
+  background: #1d1d1fe6;
+  border-radius: var(--surface-control-radius);
+}
+.mac-purchase [data-impact="chip"] > .impact-key {
+  position: static;
+  margin: var(--ui-space-2) 0 var(--ui-space-4);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.mac-purchase .chip-source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-1) var(--ui-space-3);
+}
+.mac-config.mac-purchase [data-impact="chip"] .chip-example-action {
+  width: auto;
+  min-width: 160px;
+  padding-inline: var(--ui-space-4);
+  white-space: nowrap;
+}
+.mac-purchase .chip-scene-caption {
+  flex: 1 1 220px;
+}
+.mac-purchase .impact-panel {
+  display: block;
+}
+.mac-purchase .impact-capacities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-4);
+  background: var(--surface);
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border-radius: var(--surface-control-radius);
+}
+.mac-purchase .impact-capacities .impact-panel + .impact-panel {
+  padding-left: var(--ui-space-4);
+  border-left: 1px solid var(--border);
+}
+.mac-purchase .impact-capacities h3 {
+  display: block;
+  margin: 0;
+  color: var(--text);
+  font: var(--ui-label) var(--ui-font);
+}
+.mac-purchase .impact-capacities .impact-value {
+  font: var(--ui-number) var(--ui-font);
+  font-variant-numeric: tabular-nums;
+}
+.mac-purchase .impact-capacities .impact-value-row {
+  min-height: 0;
+  gap: 0 var(--ui-space-2);
+}
+.mac-purchase .impact-capacities :is(.impact-context, .impact-result) {
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  white-space: normal;
+  font: var(--ui-caption) var(--ui-font);
+}
+.mac-purchase .impact-capacities .impact-result {
+  margin-top: var(--ui-space-1);
+}
+.mac-purchase .impact-capacity-basis > summary,
+.mac-purchase .mac-product-details > summary {
+  min-height: 40px;
+  padding-block: var(--ui-space-2);
+  color: var(--accent);
+  font: var(--ui-caption) var(--ui-font);
+  cursor: pointer;
+}
+.mac-purchase .impact-capacities .impact-graph {
+  height: auto;
+  margin: 0;
+  gap: var(--ui-space-2);
+}
+.mac-config.mac-purchase .purchase-preview-scope {
+  display: block;
+  margin-top: var(--ui-space-2);
+}
+.mac-config.mac-purchase .mac-product-details {
+  margin: var(--ui-space-2) 0 0;
+}
+.mac-config.mac-purchase .mac-product-details figure {
+  margin: 0;
+  border-radius: var(--surface-radius);
+  overflow: hidden;
+  background: var(--soft);
+}
+.mac-config.mac-purchase .mac-product-details .mac-product-gallery {
+  display: block;
+  aspect-ratio: 3 / 1;
+  border-radius: 0;
+  background: var(--soft);
+}
+.mac-config.mac-purchase .mac-product-details .mac-catalog-image {
+  height: 170%;
+}
+.mac-config.mac-purchase .mac-product-details .mac-product-caption {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: var(--ui-space-2) var(--ui-space-4);
+}
+.mac-config.mac-purchase .mac-model-switch {
+  display: grid;
+  gap: var(--ui-space-2);
+  margin: 0;
+}
+.mac-config.mac-purchase .mac-model-switch > span {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  color: var(--text);
+  font: var(--ui-label) var(--ui-font);
+}
+.mac-config.mac-purchase .mac-model-switch select {
+  border-color: var(--mac-line);
+  background-color: var(--surface);
+  border-radius: var(--surface-control-radius);
+}
+.mac-config.mac-purchase .mac-config-options {
+  margin: 0;
+  gap: var(--ui-space-4);
+}
+.mac-config.mac-purchase .mac-config-options > .mac-config-step {
+  padding: 0;
+}
+.mac-config.mac-purchase .mac-config-options .mac-option-title {
+  font: var(--ui-label) var(--ui-font);
+}
+.mac-config.mac-purchase .mac-config-options .novice-option-help {
+  margin: 0;
+  font: var(--ui-caption) var(--ui-font);
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 88px), 1fr));
+  gap: var(--ui-space-2);
+  margin: var(--ui-space-2) 0 0;
+}
+.mac-config.mac-purchase .mac-config-options [data-group="chip"] .mac-choice-list {
+  grid-template-columns: 1fr;
+}
+.mac-config.mac-purchase .mac-config-options :is(.mac-choice, [data-group="chip"] .mac-choice) {
+  position: relative;
+  min-height: 48px;
+  height: auto;
+  padding: var(--ui-space-2) var(--ui-space-4);
+  border: 1px solid var(--mac-line);
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice.is-selected {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice-copy strong {
+  font: var(--ui-label) var(--ui-font);
+}
+.mac-config.mac-purchase .mac-config-compatibility {
+  min-height: 0;
+  margin: 0;
+  font: var(--ui-caption) var(--ui-font);
+}
+.mac-config.mac-purchase .mac-config-compatibility:empty {
+  display: none;
+}
+@media (min-width: 901px) {
+  .mac-config.mac-purchase .mac-product {
+    position: sticky;
+    top: 72px;
+  }
+  .mac-config.mac-purchase .mac-product:has(details[open]) {
+    position: relative;
+    top: auto;
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .mac-config.mac-purchase .mac-config-heading {
+    padding-bottom: var(--ui-space-3);
+  }
+  .mac-config.mac-purchase .purchase-preview {
+    padding: var(--ui-space-4);
+  }
+  .mac-purchase .chip-work {
+    height: 224px;
+  }
+}
+@media (max-width: 900px) {
+  .mac-config.mac-purchase .mac-config-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-6);
+  }
+  .mac-config.mac-purchase .mac-options-jump {
+    display: inline-flex;
+    min-height: 44px;
+    padding: var(--ui-space-2) 0;
+    border: 0;
+    white-space: nowrap;
+  }
+  .mac-config.mac-purchase .mac-config-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--ui-space-2) var(--ui-space-4);
+    padding: 0 0 var(--ui-space-3);
+  }
+  .mac-config.mac-purchase .purchase-preview {
+    padding: var(--ui-space-3);
+  }
+  .mac-purchase .chip-work {
+    height: clamp(216px, 58vw, 320px);
+  }
+  .mac-purchase .work-app-phone,
+  .mac-purchase .work-app-code {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .mac-purchase .chip-work-stage .work-editor,
+  .mac-purchase .chip-work-stage .work-run-preview {
+    min-height: 0;
+  }
+  .mac-purchase :is(.work-app-phone, .work-app-code) .work-run-preview {
+    border-left: 1px solid var(--border);
+    border-top: 0;
+  }
+  .mac-purchase .work-phone-screen {
+    flex: none;
+    width: min(100% - 16px, 116px);
+    margin: auto;
+  }
+  .mac-purchase .work-app .work-pane-head {
+    padding-inline: var(--ui-space-2);
+  }
+  .mac-purchase .work-pane-head > strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mac-purchase .work-app-photo .work-photo-preview {
+    min-height: 0;
+  }
+  .mac-purchase .chip-work:has(.work-photo-details[open]) {
+    height: auto;
+  }
+  .mac-purchase .work-app-photo:has(.work-photo-details[open]) .work-photo-preview {
+    min-height: 200px;
+  }
+  .mac-purchase .work-short-code {
+    font-size: 12px;
+    line-height: 20px;
+    padding: var(--ui-space-3) var(--ui-space-2);
+  }
+  .mac-purchase .impact-capacities {
+    gap: var(--ui-space-2);
+    padding-inline: var(--ui-space-3);
+  }
+  .mac-purchase .impact-capacities .impact-panel + .impact-panel {
+    padding-left: var(--ui-space-2);
+  }
+}
+@media (390px <= width <= 640px) {
+  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) .top-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--ui-space-3);
+  }
+  .top-inner .brand {
+    font-size: 20px;
+  }
+  .top-inner .nav {
+    justify-content: end;
+    gap: var(--ui-space-3);
+  }
+  .top-inner .nav a {
+    padding-inline: 0;
+    font-size: 13px;
+  }
+}
+
+/* Storage mode tabs use the same switch as the experience menu: one track, filled selection, white text. */
+.service-experience .experience-heading-with-tabs > .work-card-tabs {
+  position: relative;
+  isolation: isolate;
+  gap: 4px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: transparent;
+}
+.service-experience .experience-heading-with-tabs > .work-card-tabs::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px 0;
+  border-radius: 999px;
+  background: var(--soft);
+}
+.service-experience .experience-heading-with-tabs > .work-card-tabs button {
+  position: relative;
+  isolation: isolate;
+  min-height: 44px;
+  padding: 0 var(--ui-space-4);
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  font-weight: 550;
+  line-height: 20px;
+}
+.service-experience .experience-heading-with-tabs > .work-card-tabs button::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 6px 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.service-experience .experience-heading-with-tabs > .work-card-tabs button[aria-selected="true"] {
+  color: #fff;
+  font-weight: 550;
+  box-shadow: none;
+}
+.service-experience .experience-heading-with-tabs > .work-card-tabs button[aria-selected="true"]::after {
+  background: var(--accent-on-light);
+  box-shadow: inset 0 0 0 2px var(--selection-border);
+}
+@media (hover: hover) {
+  .service-experience .experience-heading-with-tabs > .work-card-tabs button:hover:not([aria-selected="true"]) {
+    color: var(--text);
+  }
+}
+
+/* Copy choices use the same even three-column cards as the capacity choices. */
+.service-experience .experience-storage .storage-config-pane .seg {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-2);
+  width: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.service-experience .experience-storage .storage-config-pane .seg button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-height: var(--workbench-choice-min-height);
+  padding: var(--ui-space-2);
+  border: 1px solid;
+  border-color: var(--border) !important;
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: none;
+  color: var(--text);
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.service-experience .experience-storage .storage-config-pane .seg button strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.service-experience .experience-storage .storage-config-pane .seg button small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 450;
+  line-height: 16px;
+}
+.service-experience .experience-storage .storage-config-pane .seg button.on {
+  border-color: var(--selection-border) !important;
+  box-shadow: var(--selection-inset);
+}
+.service-experience .work-card .storage-capacity-label strong {
+  font-size: 16px !important;
+}
+
+/* Result choices share one card size, type and spacing across CPU, GPU and storage. */
+.service-experience .work-card-footer .svc-enough:is([data-enough="cpu"], [data-enough="gpu"]),
+.service-experience .work-card-footer .svc-enough:is([data-enough="cpu"], [data-enough="gpu"]) > .svc-enough-row {
+  gap: var(--ui-space-2);
+}
+.service-experience .work-card-footer .svc-enough:is([data-enough="cpu"], [data-enough="gpu"]) legend {
+  margin-block-end: var(--ui-space-2);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 20px;
+}
+.service-experience .work-card-footer .svc-enough:is([data-enough="cpu"], [data-enough="gpu"]) .svc-enough-opt {
+  justify-content: start;
+  min-height: var(--workbench-choice-min-height);
+  padding: var(--ui-space-2) var(--ui-space-4);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 24px;
+}
+
+.service-experience .experience-storage .storage-config-pane > .controls {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--ui-space-6);
+}
+.service-experience .experience-storage .storage-config-pane > .controls > .ctl {
+  margin: 0;
+}
+
+/* Right-column switches (GPU view and mode, CPU complexity) are taller; the fill keeps an even 4px ring in the track. */
+.service-experience .work-card .experience-switch::before {
+  inset: 0;
+}
+.service-experience .work-card .experience-switch :is(a, button) {
+  min-height: 56px;
+}
+.service-experience .work-card .experience-switch :is(a, button)::after {
+  inset: 4px 0;
+}
+/* A control label sits 8px above its own choices (the gap alone, no extra margin). */
+.service-experience .work-card .ctl > .ctl-label {
+  margin: 0;
+}
+.service-experience .experience-cpu .work-card-footer > .experience-criterion {
+  margin-block-start: 0;
+}
+
+/* Hover: a 2px tinted forest-green ring on unselected choices, lighter than the selected ring. Size never changes. */
+:root {
+  --hover-ring: color-mix(in srgb, var(--selection-border) 55%, var(--bg));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --hover-ring: color-mix(in srgb, var(--selection-border) 75%, var(--bg));
+  }
+}
+:root[data-theme="dark"] {
+  --hover-ring: color-mix(in srgb, var(--selection-border) 75%, var(--bg));
+}
+@media (hover: hover) {
+  :is(
+      .memory-app:not([aria-pressed="true"]),
+      .memory-capacity-option:not(.on),
+      .memory-demand-shortcut:not([aria-expanded="true"]),
+      .memory-settings-dialog .memory-presets button:not([aria-pressed="true"]),
+      .experience-storage .storage-config-pane .seg button:not(.on),
+      .svc-enough-opt:not(:has(input:checked, input:disabled)),
+      .svc-check:not(:has(input:checked, input:disabled)),
+      .records-page .configuration-diff-select:not(:has(input:checked)),
+      .work-profile-dialog .work-profile-app:not(:has(input:checked)),
+      .mac-config .mac-choice:not(.is-selected),
+      .mac-config select
+    ):hover:not(:disabled, :focus-visible, :has(:focus-visible)) {
+    border-color: var(--hover-ring) !important;
+    box-shadow: inset 0 0 0 1px var(--hover-ring) !important;
+  }
+}
+
+/* Storage capacity choices stack as full-width rows: capacity on the left, space left on the right. */
+.service-experience .experience-storage .storage-capacity-choice .svc-enough-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  gap: var(--ui-space-2);
+}
+.service-experience .experience-storage .storage-capacity-choice .svc-enough-opt {
+  min-height: 48px;
+  padding: var(--ui-space-2) var(--ui-space-4);
+}
+.service-experience .experience-storage .storage-capacity-choice .svc-enough-opt > span {
+  flex: 1;
+  min-width: 0;
+}
+.service-experience .experience-storage .storage-config-pane > h2 {
+  margin: 0;
+}
+.service-experience .experience-storage > .experience-config > .work-card-footer {
+  padding: var(--ui-space-3);
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .service-experience .experience-storage .storage-config-pane .stor-file {
+    padding-block: var(--ui-space-1);
+  }
+}
+/* The save confirmation sits on the title row, so choosing a capacity never changes the card height. */
+.service-experience .experience-storage .storage-capacity-choice {
+  position: relative;
+}
+.service-experience .experience-storage .storage-capacity-choice .decision-outcome {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 28px;
+  margin: 0;
+  align-items: center;
+}
+
+/* The copy tab mirrors the fill tab: title, then full-width 48px rows (name left, size right); result rows match the capacity rows. */
+.service-experience .experience-storage .storage-config-pane .seg {
+  grid-template-columns: minmax(0, 1fr);
+}
+.service-experience .experience-storage .storage-config-pane .seg button {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-4);
+  min-height: 48px;
+  padding: var(--ui-space-2) var(--ui-space-4);
+}
+.service-experience .experience-storage .storage-config-pane .seg button strong {
+  font-size: 16px;
+  line-height: 24px;
+}
+.service-experience .experience-storage .storage-config-pane .seg button small {
+  font-size: 13px;
+  line-height: 20px;
+}
+.service-experience .experience-storage .storage-config-pane .ctl:has(> .seg[aria-label="옮길 파일"]) > .ctl-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .service-experience .experience-storage .storage-config-pane > .controls {
+    gap: var(--ui-space-4);
+  }
+}
+
+/* Storage scenes: the file scene, the amount, then the rows (capacity rows when filling, speed lanes when moving). */
+.work-card [data-stage="storage-move"] {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  min-height: 0;
+}
+.work-card [data-stage="storage-move"][data-status="over"] .storage-verdict,
+.service-experience .storage-drives .cap-row.st-full .cap-status {
+  color: var(--red);
+}
+.service-experience .storage-drives .cap-rows {
+  gap: var(--ui-space-2);
+}
+.service-experience .storage-drives .cap-row {
+  display: grid;
+  gap: var(--ui-space-1);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.service-experience .storage-drives .cap-head {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ui-space-4);
+}
+.service-experience .work-card .storage-drives .cap-label {
+  font-size: 14px !important;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--muted);
+}
+.service-experience .work-card .storage-drives .cap-row.hl .cap-label {
+  color: var(--text);
+}
+.service-experience .storage-drives .cap-status {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.service-experience .storage-drives .cap-row.hl .cap-status {
+  color: var(--text);
+  font-weight: 600;
+}
+.service-experience .storage-drives :is(.cap-head .ev, .cap-detail, .cap-line, .cap-label::after) {
+  display: none;
+}
+.service-experience .work-card .storage-drives .cap-track {
+  height: 8px;
+  border-radius: 4px;
+}
+.service-experience .storage-drives .cap-seg {
+  top: 0;
+  bottom: 0;
+}
+.service-experience .storage-drives .cap-seg.kind-move {
+  background: var(--accent);
+}
+.service-experience .storage-move-scene .storage-window {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* Desktop: both storage tabs share one cell, so switching tabs never changes the card height. */
+@media (min-width: 901px) {
+  .service-experience .experience-storage > .experience-visual {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  }
+  .service-experience .experience-storage > .experience-visual > .storage-mode-pane {
+    grid-area: 1 / 1;
+  }
+  .service-experience .experience-storage > .experience-config {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    row-gap: var(--ui-space-4);
+  }
+  .service-experience .experience-storage > .experience-config > .storage-config-pane {
+    grid-area: 1 / 1;
+  }
+  .service-experience .experience-storage > .experience-config > .work-card-footer {
+    grid-area: 2 / 1;
+    align-self: end;
+    margin-top: 0;
+  }
+  .service-experience .experience-storage .work-card-footer > .storage-mode-footer {
+    grid-area: 1 / 1;
+  }
+  .service-experience .experience-storage :is(.storage-mode-pane, .storage-config-pane, .storage-mode-footer)[hidden] {
+    display: flex !important;
+    visibility: hidden;
+  }
+  .service-experience .experience-storage .storage-mode-footer[hidden] {
+    display: grid !important;
+  }
+}
+
+/* Copy tab: the file choices fill the column down to the capacity card, each showing name over size like the fill rows. */
+.service-experience .experience-storage .storage-config-pane .seg[aria-label="옮길 파일"] button {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+}
+@media (min-width: 901px) {
+  .service-experience .experience-storage .storage-config-pane:has(.seg[aria-label="옮길 파일"]) > .controls,
+  .service-experience .experience-storage .storage-config-pane > .controls > .ctl:has(> .seg[aria-label="옮길 파일"]) {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .service-experience .experience-storage .storage-config-pane > .controls > .ctl:has(> .seg[aria-label="옮길 파일"]) {
+    flex-direction: column;
+  }
+  .service-experience .experience-storage .storage-config-pane .seg[aria-label="옮길 파일"] {
+    flex: 1 1 auto;
+    grid-auto-rows: minmax(64px, 1fr);
+  }
+}
+
+/* Move tab: the file being copied, whether it fits, then one lane per transfer speed on a shared clock. */
+.work-card [data-stage="storage-move"] > .storage-move-scene {
+  flex: 1 1 0;
+  min-height: 136px;
+}
+.work-card [data-stage="storage-move"] > [data-stage="storage-copy"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  min-height: 0;
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-lanes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-3);
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-lane {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 64px;
+  grid-template-areas:
+    "head track time"
+    "head state result";
+  align-items: center;
+  gap: var(--ui-space-1) var(--ui-space-3);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-head {
+  grid-area: head;
+  align-self: start;
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-head strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-head .ev,
+.service-experience .work-card [data-stage="storage-copy"] .copy-result {
+  display: none;
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-track {
+  grid-area: track;
+  height: 12px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-fill {
+  border-radius: 6px;
+  background: var(--accent);
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-foot {
+  display: contents;
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-state {
+  grid-area: state;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-time {
+  grid-area: time;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: right;
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-lane[data-state="done"] .copy-state {
+  color: var(--text);
+}
+.service-experience .work-card [data-stage="storage-copy"] .copy-lane[data-refused="true"] .copy-state {
+  color: var(--red);
+}
+.work-card [data-stage="storage-move"] > .transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.work-card [data-stage="storage-move"] > .transport .btn {
+  min-height: 44px;
+  margin: 0;
+}
+.work-card [data-stage="storage-move"] > .transport {
+  align-items: center;
+}
+.service-experience .work-card [data-stage="storage-move"] > .transport .copy-clock {
+  margin: 0 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+@media (max-width: 900px) {
+  .work-card [data-stage="storage-move"] > .storage-move-scene {
+    flex: 0 0 auto;
+    height: 180px;
+  }
+  .work-card [data-stage="storage-move"] > .transport .copy-clock {
+    flex-basis: 100%;
+    margin: 0;
+  }
+}
+.work-card [data-stage="storage-move"] .storage-verdict {
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.work-card [data-stage="storage-move"] .storage-verdict > span {
+  white-space: nowrap;
+}
+
+/* Spec menu: a local navigation bar. Plain text items on one divider line; the current item is underlined. */
+.studio-experiences {
+  gap: var(--ui-space-8);
+  padding-inline: 0;
+  align-self: stretch;
+}
+.studio-experiences::before {
+  content: none;
+}
+.studio-experiences :is(a, button) {
+  min-width: 0;
+  min-height: 56px;
+  padding: 0;
+  border-radius: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+.studio-experiences :is(a, button)::after {
+  inset: auto 0 -1px;
+  height: 2px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.studio-experiences :is(a, button):is([aria-current="page"], [aria-selected="true"]) {
+  color: var(--text);
+}
+.studio-experiences :is(a, button):is([aria-current="page"], [aria-selected="true"])::after {
+  background: var(--accent);
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .studio-experiences :is(a, button):hover:not([aria-current], [aria-selected="true"], :active)::after {
+    background: var(--border);
+  }
+}
+.studio-experiences :is(a, button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  text-decoration: none;
+}
+/* The divider runs under the whole row; the work button sits on the same line, above it. */
+.page.svc-studio > .studio-experiences {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: stretch;
+  border-bottom: 1px solid var(--border);
+}
+.page.svc-studio > .journey-studio-actions {
+  align-self: center;
+  z-index: 1;
+}
+.home-experience-toolbar {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.home-experience-toolbar > .studio-experiences {
+  align-self: stretch;
+}
+@media (max-width: 600px) {
+  .studio-experiences {
+    gap: var(--ui-space-6);
+  }
+  .studio-experiences :is(a, button) {
+    min-height: 48px;
+  }
+}
+
+/* CPU and GPU right column: the result choices stack in one column at one shared height, with the save note right below them. */
+@media (min-width: 901px) {
+  .service-experience .tool-content > :is(.experience-cpu, .gpu-workbench) .work-card-footer > .experience-criterion {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    min-height: 0;
+  }
+  .service-experience .tool-content > :is(.experience-cpu, .gpu-workbench) .work-card-footer .svc-enough[data-enough] {
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .service-experience .tool-content > :is(.experience-cpu, .gpu-workbench) .work-card-footer .svc-enough[data-enough] > .svc-enough-row {
+    flex: 0 0 auto;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 64px;
+  }
+  .service-experience .tool-content > :is(.experience-cpu, .gpu-workbench) .work-card-footer .svc-enough[data-enough] .svc-enough-opt {
+    justify-content: start;
+    min-height: 48px;
+    padding-inline: var(--ui-space-4);
+    text-align: left;
+  }
+}
+/* CPU and GPU choices share one height: 64px, or 52px on short screens so CPU's three choices still fit. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .service-experience .tool-content > :is(.experience-cpu, .gpu-workbench) .work-card-footer .svc-enough[data-enough] > .svc-enough-row {
+    grid-auto-rows: 52px;
+  }
+}
+
+/* CPU and GPU right column: every switch is named 4px above it, in the same type as the result legend (14px).
+   GPU shows its "비교 항목" and "보기" labels too, so its column fills like CPU's instead of leaving a gap. */
+@media (min-width: 901px) {
+  .service-experience .tool-content > :is(.experience-cpu, .gpu-workbench) > .experience-config .ctl {
+    gap: var(--ui-space-1);
+  }
+  .service-experience .tool-content > :is(.experience-cpu, .gpu-workbench) > .experience-config .ctl > .ctl-label {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 550;
+    line-height: 20px;
+  }
+  .service-experience .tool-content > .gpu-workbench .gpu-modebar {
+    gap: var(--ui-space-1);
+  }
+  .service-experience .tool-content > .gpu-workbench .gpu-modebar > .ctl {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+/* Short screens: right-column switches are 48px instead of 56px, so GPU keeps both labels inside the shared card height. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .service-experience .tool-content > :is(.experience-cpu, .gpu-workbench) > .experience-config .experience-switch :is(a, button) {
+    min-height: 48px;
+  }
+}
+
+/* Spare height in the CPU and GPU right column goes between the switches and the action card, so the card stays equally tight on both pages
+   (CPU has one switch where GPU has two). */
+@media (min-width: 901px) {
+  .service-experience .tool-content > :is(.experience-cpu, .gpu-workbench) > .experience-config > .work-card-footer {
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+}
+
+/* The reset link is a 44px row like the detail links, which keeps the spare gap above the action card even. */
+@media (min-width: 901px) {
+  .service-experience .tool-content > :is(.experience-cpu, .gpu-workbench) > .experience-config > .work-card-footer > .btn.text {
+    min-height: 44px;
+    height: 44px;
+    padding-block: 0;
+  }
+}

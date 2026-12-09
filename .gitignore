@@ -1,0 +1,34 @@
+node_modules/
+.next*/
+**/dist/
+**/target/
+.runtime/
+.env
+.env.*
+!.env.example
+!.env.sample
+.DS_Store
+__pycache__/
+playwright-report/
+test-results/
+*.zip
+*.tgz
+*.tar.gz
+deploy/approvals.json
+
+# 검수·테스트 스크린샷: 로컬에만 보관 (리뷰 페이지의 html·json·로그는 저장소에 남김)
+# 앱이 쓰는 이미지(v3/web/assets)와 측정 원본(v3/data/measurements)은 제외하지 않는다.
+v3/results/screenshots/
+lab/v2/results/screenshots/
+v3/results/design/**/*.png
+v3/results/design/**/*.jpg
+v3/web/master-review/**/*.png
+v3/web/master-review/**/*.jpg
+v3/web/design-review/**/*.png
+v3/web/design-review/**/*.jpg
+v3/web/interaction-review/**/*.png
+v3/web/interaction-review/**/*.jpg
+v3/web/workspace-review/**/*.png
+v3/web/workspace-review/**/*.jpg
+docs/testing/**/*.png
+docs/testing/**/*.jpg

@@ -1,0 +1,410 @@
+{
+  "inputCount": 126,
+  "accepted": 97,
+  "rejected": [
+    {
+      "id": "cpu-r5-9600x",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "cpu-r7-9700x",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "cpu-r7-9800x3d",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "cpu-r9-9900x",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "cpu-i5-14600k",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "cpu-cu7-265k",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "gpu-rtx-5060-ti-16gb",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "gpu-rx-9060-xt-16gb",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "gpu-rtx-5070",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "gpu-rtx-5070-ti-16gb",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "gpu-rtx-5080-fe",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "gpu-rog-astral-5080-oc",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "mb-b650-tomahawk",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "mb-b850-edge",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "mb-x870e-hero",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "mb-z890-tomahawk",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "mb-z790-tomahawk",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "ram-ddr5-32gb-6000",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "ram-ddr5-64gb-6000",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "ssd-sn850x-2tb",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "ssd-t705-2tb",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "ssd-sn850x-4tb",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "psu-750w-gold",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "psu-850w-gold",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "psu-1000w-plat",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "case-h7-flow",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "case-meshify-2",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "case-pop-air-mini",
+      "reason": "Missing specification origin or generic chipset"
+    },
+    {
+      "id": "case-o11-d-evo",
+      "reason": "Missing specification origin or generic chipset"
+    }
+  ],
+  "duplicates": [],
+  "conflicts": [],
+  "missingFields": [
+    {
+      "id": "real-amd-ryzen-9-9950x3d2-dual-edition@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-9-9950x3d2-dual-edition@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-9-9950x3d@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-9-9950x3d@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-9-9950x@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-9-9950x@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-9-9900x3d@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-9-9900x3d@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-7-9850x3d@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-7-9850x3d@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-cpu-intel-core-ultra-9-285k@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-cpu-intel-core-ultra-9-285k@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-cpu-intel-core-ultra-7-265kf@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-cpu-intel-core-ultra-7-265kf@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-cpu-intel-core-ultra-5-245kf@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-cpu-intel-core-ultra-5-245kf@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-cpu-intel-core-ultra-5-225f@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-cpu-intel-core-ultra-5-225f@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-cpu-intel-core-ultra-5-225@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-cpu-intel-core-ultra-5-225@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-cpu-intel-core-i7-14700k@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-cpu-intel-core-i7-14700k@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-cpu-intel-core-i7-14700kf@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-cpu-intel-core-i7-14700kf@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-cpu-intel-core-i9-14900k@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-cpu-intel-core-i9-14900k@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-cpu-intel-core-i9-14900kf@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-cpu-intel-core-i9-14900kf@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-9-7950x3d@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-9-7950x3d@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-9-7950x@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-9-7950x@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-9-7900x@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-9-7900x@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-9-7900@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-9-7900@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-7-7800x3d@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-7-7800x3d@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-7-7700x@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-7-7700x@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-5-7600x@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-5-7600x@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-5-7600@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-5-7600@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-7-8700g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-7-8700g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-amd-ryzen-5-8600g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "memoryMaxBytes"
+    },
+    {
+      "id": "real-amd-ryzen-5-8600g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "powerLimitMw"
+    },
+    {
+      "id": "real-gpu-nvidia-asus-rog-astral-rtx5090-o32g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-nvidia-asus-tuf-rtx5080-o16g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-nvidia-asus-prime-rtx5070-o12g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-nvidia-asus-tuf-rtx5060ti-o8g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-nvidia-asus-dual-rtx5060ti-o8g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-nvidia-asus-dual-rtx5060-o8g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-nvidia-asus-dual-rtx5050-8g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-nvidia-asus-prime-rtx5050-o8g@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-amd-radeon-rx-9070-xt-16gb@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-amd-radeon-rx-9070-16gb@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-amd-radeon-rx-9070-gre-12gb@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-amd-radeon-rx-9060-xt-8gb@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-amd-radeon-rx-7900-xtx-24gb@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-amd-radeon-rx-7900-gre-16gb@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-amd-radeon-rx-7800-xt-16gb@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-amd-radeon-rx-7700-xt-12gb@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-amd-radeon-rx-7600-8gb@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-intel-arc-b580-12gb@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    },
+    {
+      "id": "real-gpu-intel-arc-b570-10gb@real-pc-2.1.1-n2-f07f8282ff17",
+      "field": "recommendedPsuMw"
+    }
+  ],
+  "categoryCounts": {
+    "CPU": 24,
+    "GPU": 19,
+    "Motherboard": 11,
+    "Memory": 11,
+    "Storage": 12,
+    "PSU": 9,
+    "Case": 11
+  },
+  "staleCount": 97,
+  "version": "real-pc-2.1.1-n2-f07f8282ff17",
+  "idempotent": true,
+  "added": 0,
+  "changed": 0,
+  "removed": 0,
+  "previousVersion": "real-pc-2.1.1-n2-f07f8282ff17"
+}

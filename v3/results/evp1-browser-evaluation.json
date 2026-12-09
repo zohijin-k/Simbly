@@ -1,0 +1,15 @@
+{
+  "schema": "simbly-v3-evp1-browser-evaluation-1",
+  "protocol": { "id": "simbly-v3-evp-1", "sha256": "3be40644fc152ccc79eca8e6832ea43d21d3d5f950d15a03aa7acdb6c3489999" },
+  "judgedRun": { "file": "v3/results/evp1-browser-run1.json", "sha256": "79df1fa7ce9494c8e8d3abc8c9c84bb1e618bc7080757204565f8a5abb655262", "rule": "first browser run is judged; later e2e runs are regression runs only" },
+  "environment": { "browser": "Chromium 159.0.8154.6 headless", "display": "headless requestAnimationFrame at 60.24 Hz — not a physical display", "loadAverage1m": 8.9, "note": "Concurrent external CPU load from an unrelated process (see evp1-diagnosis.json)." },
+  "V5-frame-presentation": { "pass": true, "lanes": [["steady-60", 16.81, 16.67], ["low-30", 33.33, 33.33], ["laggy-60", 16.74, 16.67]], "unit": "mean presented interval ms vs expected", "overRefresh": "smooth-120 flagged not representable at 60.24 Hz", "scope": "browser timing pipeline only" },
+  "V6-input-latency": {
+    "pass": false,
+    "lanes": [["steady-60", 46.8, [0, 54.0]], ["low-30", 80.2, [0, 70.7]], ["laggy-60", 164.0, [120, 174.0]]],
+    "unit": "median input→refresh ms (n=84 each) vs registered window",
+    "analysisNotJudged": "The registered upper bound allows one mean frame interval, but a frame must START after the input takes effect and then COMPLETE (up to two frame intervals) plus event dispatch alignment. The 30 fps lane exceeds the bound; the criterion is kept unchanged."
+  },
+  "V7-synchronized-input": { "pass": true, "detail": "all 3 lanes share an identical input-log fingerprint (84 logged inputs)" },
+  "V9-browser-limit-handling": { "pass": true, "vacuous": true, "detail": "CDP 8x CPU throttling did not slow refreshes (slow fraction 0), so the warning path was not exercised in the browser. Detection logic is unit-tested; a supplementary main-thread-load check is run outside the judged criteria." }
+}

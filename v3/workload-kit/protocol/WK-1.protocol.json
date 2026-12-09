@@ -1,0 +1,250 @@
+{
+  "id": "simbly-v3-wk-1",
+  "status": "final",
+  "title": "Simbly v3 Workload Kit Protocol 1 (R2 Windows: TypeScript build, tile render, Blender 4.5.17 CPU, concurrent work)",
+  "registration": {
+    "state": "registered on the Mac before any R2 measurement (see WK-1.REGISTRATION.json)",
+    "derivedFrom": "WK-1.protocol.draft.json (kept unchanged)",
+    "rule": "The importer classifies a result as registered only if WK-1.REGISTRATION.json exists, its sha256 equals this file and its registeredAt predates the result. Otherwise the result is exploratory (--allow-unregistered) and never enters v3 evidence."
+  },
+  "evidence": true,
+  "separateFrom": "DEV-1, EVP-1/2, BLD-1 (R1 Mac) and the v2 xplat protocol. Nothing here re-judges them. No Windows value is merged into the R1 evidence.",
+  "purpose": "Run the same v3 jobs as the Mac reference device on the user's Windows laptop (R2) and record them so that the Mac can judge, per workload, whether the jobs are comparable.",
+  "deviceUnderTest": {
+    "id": "R2",
+    "label": "Samsung Galaxy Book3 (user-provided)",
+    "declared": {
+      "cpu": "Intel Core i7-1355U",
+      "topology": "2P + 8E, 10 physical cores / 12 logical processors",
+      "os": "Windows 11",
+      "vendorPerformanceMode": "Samsung Settings optimization mode (user-reported; recorded unchanged, never altered by the kit)"
+    },
+    "note": "Declared values are what the owner reported; the kit records OS, CPU topology, memory, power plan and sensors on the device. A mismatch between declared and recorded topology is a caveat at import, not an edit."
+  },
+  "runtime": {
+    "node": "v26.13.1",
+    "windowsZip": "node-v26.13.1-win-x64.zip",
+    "windowsZipSha256": "e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f1f7",
+    "windowsZipSource": "https://nodejs.org/dist/v26.13.1/",
+    "rule": "Same Node/V8 version as the Mac (R1) DEV-1 / EVP runs. A different version is a recorded deviation and requires -AllowNodeVersionMismatch."
+  },
+  "cooldownMs": 1000,
+  "restBetweenWorkloadsSeconds": 60,
+  "quietRule": {
+    "maxSystemCpuPercent": 100,
+    "sampleSeconds": 1,
+    "waitStepSeconds": 5,
+    "maxWaitSeconds": 60,
+    "enforce": true,
+    "note": "Windows equivalent of the R1 rule 'external CPU <= 100%': whole-system busy time over 1 s (os.cpus), 100% = one logical CPU. The kit is idle between runs. Exceeded after 60 s → workload stops (aborted, non-conforming)."
+  },
+  "workloads": [
+    {
+      "id": "tsc",
+      "label": "TypeScript build (same fixture, compiler, tsconfig and command as DEV-1)",
+      "fixtureSha256": "0d9ceea4542c9c55720c6a581fcaecf1ddd1dae6e776367f2a576ca6334b9780",
+      "typescript": "5.9.3",
+      "typesNode": "26.0.0",
+      "command": "node tools/node_modules/typescript/bin/tsc -p tsconfig.json --extendedDiagnostics --pretty false",
+      "scenarios": [
+        "full",
+        "incremental"
+      ],
+      "profile": "default",
+      "background": [
+        0,
+        4
+      ],
+      "backgroundWorker": "node/worker.mjs role=background, compute (byte-identical to lab/v2/measure/worker.mjs)",
+      "repetitions": 5,
+      "orderSeed": 20261211,
+      "warmup": [
+        "full"
+      ],
+      "perRunTimeoutSeconds": 120,
+      "perWorkloadSeconds": 900,
+      "notComparable": {
+        "ecore-clamp": "macOS QoS background clamp (taskpolicy -c background) has no Windows equivalent; R1 ecore-clamp cells are not comparable with any R2 cell."
+      }
+    },
+    {
+      "id": "tiles",
+      "label": "Self-made 32-tile CPU render job (render-tile-32; byte-identical v2 worker/kernels/harness-lib)",
+      "units": {
+        "compute": {
+          "iterations": 330000000
+        },
+        "tile": {
+          "iterations": 82500000
+        }
+      },
+      "expectedChecksums": {
+        "compute": 2935881088,
+        "tile": 1735417422
+      },
+      "scenarios": [
+        {
+          "id": "C-p8-b0",
+          "pool": {
+            "kind": "tile",
+            "workers": 8,
+            "tiles": 32
+          }
+        },
+        {
+          "id": "C-p8-b4",
+          "pool": {
+            "kind": "tile",
+            "workers": 8,
+            "tiles": 32
+          },
+          "background": [
+            {
+              "kind": "compute",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "id": "C-p4-b0",
+          "pool": {
+            "kind": "tile",
+            "workers": 4,
+            "tiles": 32
+          }
+        },
+        {
+          "id": "C-p4-b4",
+          "pool": {
+            "kind": "tile",
+            "workers": 4,
+            "tiles": 32
+          },
+          "background": [
+            {
+              "kind": "compute",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "warmupScenarios": [
+        {
+          "id": "P-t1",
+          "tasks": [
+            {
+              "kind": "tile",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "repetitions": 5,
+      "orderSeed": 20261212,
+      "perRunTimeoutSeconds": 60,
+      "perWorkloadSeconds": 900,
+      "note": "Completion time only (harness-lib runScenario); per-tile timelines are not recorded on R2."
+    },
+    {
+      "id": "blender",
+      "label": "Blender Cycles CPU render (optional; BLD-1 scene and adapter; Blender 4.5.17 LTS only)",
+      "optional": true,
+      "requires": "a user-provided portable Blender (blender-portable\\ folder or -BlenderPath) AND the -Blender switch. Never downloaded by the kit. Absent → recorded 'not-installed' and skipped; never a failure.",
+      "sceneSha256": "6905b9234d45c190dd324e864c2cbd20c1ddc7d7d2e050361f4a3940e5b698f1",
+      "presets": [
+        "res360-s32",
+        "res360-s128",
+        "res720-s32",
+        "res720-s128"
+      ],
+      "device": "CPU",
+      "background": [
+        0,
+        4
+      ],
+      "repetitions": 5,
+      "orderSeed": 20261213,
+      "warmup": [
+        "res360-s32"
+      ],
+      "perRunTimeoutSeconds": 900,
+      "perWorkloadSeconds": 5400,
+      "gpu": "not run, not supported, never inferred from CPU",
+      "blender": {
+        "version": "4.5.17",
+        "build": "official blender.org Windows x64 portable zip (blender-4.5.17-windows-x64.zip)",
+        "archiveSha256": "must equal the windows-x64 SHA256 recorded in v3/validation/BLD-1.REGISTRATION.json (official .sha256 file); checked on the Mac at import",
+        "otherVersion": "any other version is recorded as version-mismatch and skipped (never a failure, never compared)"
+      },
+      "requiresBld1": "R2 Blender values enter v3 evidence only if BLD-1 is registered before the R2 result was created, the detected version is 4.5.17 and the device is CPU. Otherwise they stay exploratory."
+    }
+  ],
+  "concurrentWork": "background 4 (four compute threads of the same worker) for the TypeScript build and the tile render (C-p8-b4, C-p4-b4) and Blender — the same concurrent-work condition as the v3 EVP/DEV-1 records.",
+  "safety": {
+    "minFreeMemoryBytes": 2147483648,
+    "preWorkloadIdle": {
+      "sampleSeconds": 10,
+      "warnBusyFraction": 0.1,
+      "abortBusyFraction": 0.3,
+      "maxWaitSeconds": 120
+    },
+    "telemetryEveryRuns": 5,
+    "thermal": {
+      "sensor": "Windows ACPI thermal zones (not CPU junction temperature)",
+      "pauseAtC": 95,
+      "resumeBelowC": 85,
+      "maxPauseSeconds": 120,
+      "ifUnavailable": "Temperature recorded as Unknown; run count, per-run timeouts and per-workload caps bound the total load."
+    },
+    "power": {
+      "requireAc": true,
+      "abortBelowBatteryPercent": 30,
+      "abortOnSwitchToBattery": true
+    },
+    "stop": "Ctrl+C, or create a file named STOP in the kit folder. Partial results are written with status 'aborted'."
+  },
+  "criteria": {
+    "W1": {
+      "name": "repeatability",
+      "metric": "CV of wall/job time per cell",
+      "pass": "CV <= 5% in every cell",
+      "note": "judged on the Mac"
+    },
+    "W2": {
+      "name": "tsc output determinism and identity",
+      "metric": "exit code, emitted-output SHA256, tsc 'Files' count",
+      "pass": "all runs exit 0, one output hash per scenario, equal to the R1 DEV-1 hash and file count"
+    },
+    "W3": {
+      "name": "tile job integrity",
+      "metric": "warm-up tile checksum, tile counts",
+      "pass": "checksum 1735417422, 32 tiles per run"
+    },
+    "W4": {
+      "name": "Blender output determinism on R2 (only if run)",
+      "metric": "exit code, decoded PNG size, pixel SHA256 per preset",
+      "pass": "every run exits 0, PNG decodes at the preset size, one pixel hash per preset"
+    },
+    "W5": {
+      "name": "comparability (Mac)",
+      "metric": "v3/workload-kit/tools/evaluate-comparability.mjs",
+      "pass": "reported per workload as comparable / comparable-with-caveats / not-comparable; never pass/fail of the device",
+      "note": "Comparability is judged per workload before any R1/R2 number is shown side by side."
+    },
+    "W6": {
+      "name": "Blender cross-platform image comparison R2 vs R1 (only if both ran, same Blender version)",
+      "metric": "v3/measure/blender/png.mjs compareImages on decoded RGB, per preset, R2 kept PNG vs R1 BLD-1 kept PNG",
+      "pass": "PSNR >= 40 dB AND meanAbsDiff <= 1.0 (8-bit levels) for the preset",
+      "why": "x86-64 and arm64 builds may differ in floating-point results, so file hashes are not expected to match across platforms. The tolerance was fixed before any R2 Blender image exists.",
+      "onFail": "R2 and R1 Blender times for that preset are shown separately and never compared as the same job."
+    }
+  },
+  "judgment": "Only the first conforming attempt after registration is judged. Smoke results are never evidence.",
+  "scope": "One user-provided laptop. These jobs only. Not transferable to other devices, programs or GPU work.",
+  "cpuGpu": "CPU only. A record whose device is not CPU is rejected at import. CPU and GPU results are never mixed or converted.",
+  "dataHandling": {
+    "raw": "the result zip and its .sha256 are kept byte-for-byte under v3/data/raw/r2/ (never edited)",
+    "normalized": "only after import validation passes (integrity, registration, conformance, comparability) is a normalized record written to v3/data/measurements/ with a pointer to the raw zip SHA256",
+    "scope": "R2 values describe this one laptop in its recorded power mode only; never the desktop or laptop market"
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "bottom": 1057,
+    "overflow": false,
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "bottom": 877,
+    "overflow": false,
+    "size": [
+      1440,
+      900
+    ]
+  },
+  {
+    "bottom": 777,
+    "overflow": false,
+    "size": [
+      1280,
+      800
+    ]
+  },
+  {
+    "bottom": 803.9765625,
+    "overflow": false,
+    "size": [
+      768,
+      1024
+    ]
+  },
+  {
+    "bottom": 834.28125,
+    "overflow": false,
+    "size": [
+      390,
+      844
+    ]
+  }
+]

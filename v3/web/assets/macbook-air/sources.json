@@ -1,0 +1,58 @@
+[
+  {
+    "file": "skyblue-open.png",
+    "source": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-air-finish-select-202601-13inch-skyblue_AV1?wid=1600&hei=1025&fmt=png&qlt=90",
+    "publisher": "Apple",
+    "checkedAt": "2026-11-30",
+    "sha256": "bceefd9cd8efdb3ee20d2d04805dc4fb1ec9cedc7058602b8ce0c74b400e716b"
+  },
+  {
+    "file": "skyblue-finish.png",
+    "source": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-air-finish-select-202601-13inch-skyblue?wid=1600&hei=1025&fmt=png&qlt=90",
+    "publisher": "Apple",
+    "checkedAt": "2026-11-30",
+    "sha256": "f99964a1d6146b5fbf01b380ece97a3b7123844128ebb1bb1b2c97fb26b5fd60"
+  },
+  {
+    "file": "silver-open.png",
+    "source": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-air-finish-select-202601-13inch-silver_AV1?wid=1600&hei=1025&fmt=png&qlt=90",
+    "publisher": "Apple",
+    "checkedAt": "2026-11-30",
+    "sha256": "b0b8e683d63e2c42817cffb05fd352457bba31597bafa1314b0d6decbed5ef33"
+  },
+  {
+    "file": "silver-finish.png",
+    "source": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-air-finish-select-202601-13inch-silver?wid=1600&hei=1025&fmt=png&qlt=90",
+    "publisher": "Apple",
+    "checkedAt": "2026-11-30",
+    "sha256": "886e562fb7586f4f753c8bda3911a5385632a3080c3a211226f5f7a50de4ee25"
+  },
+  {
+    "file": "starlight-open.png",
+    "source": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-air-finish-select-202601-13inch-starlight_AV1?wid=1600&hei=1025&fmt=png&qlt=90",
+    "publisher": "Apple",
+    "checkedAt": "2026-11-30",
+    "sha256": "0bd7f16978947713038cd6cfee87f428fed72736f4ffdd582c42bc13dbc8a526"
+  },
+  {
+    "file": "starlight-finish.png",
+    "source": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-air-finish-select-202601-13inch-starlight?wid=1600&hei=1025&fmt=png&qlt=90",
+    "publisher": "Apple",
+    "checkedAt": "2026-11-30",
+    "sha256": "166a451257948087d45e56ac0b62e6f7c5c9fdb82b682f410d09a8d106921289"
+  },
+  {
+    "file": "midnight-open.png",
+    "source": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-air-finish-select-202601-13inch-midnight_AV1?wid=1600&hei=1025&fmt=png&qlt=90",
+    "publisher": "Apple",
+    "checkedAt": "2026-11-30",
+    "sha256": "d6aa1989672a34d7e207d641c558d124b2ad9488f777b54fee2cc852efac48de"
+  },
+  {
+    "file": "midnight-finish.png",
+    "source": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/macbook-air-finish-select-202601-13inch-midnight?wid=1600&hei=1025&fmt=png&qlt=90",
+    "publisher": "Apple",
+    "checkedAt": "2026-11-30",
+    "sha256": "b567df2e6e68d231b3bcabc2c0d4eaa6f477862525ff3c5daeefc4e479878e42"
+  }
+]

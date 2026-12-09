@@ -1,0 +1,5955 @@
+{
+ "schema": "simbly-v2-measurement-1",
+ "protocol": "simbly-v2-feasibility-protocol-2",
+ "protocolSha256": "8a0d5ffd3b31dddc1f314fda7562de6d8a8220b85ff5ee08e1a84420bb63f0b2",
+ "startedAt": "2026-11-29T10:51:28.826Z",
+ "finishedAt": "2026-11-29T10:56:01.468Z",
+ "environment": {
+  "before": {
+   "model": "Mac14,2",
+   "cpu": "Apple M2",
+   "performanceCores": 4,
+   "efficiencyCores": 4,
+   "memoryBytes": 17179869184,
+   "os": "macOS 26.6.2 (25G83)",
+   "node": "v26.13.1",
+   "power": "Now drawing from 'AC Power'",
+   "loadAverage": [
+    3.91552734375,
+    4.708984375,
+    4.1181640625
+   ],
+   "thermalNote": "Fanless MacBook Air class device if model is Mac14,2; sustained load may throttle."
+  },
+  "after": {
+   "model": "Mac14,2",
+   "cpu": "Apple M2",
+   "performanceCores": 4,
+   "efficiencyCores": 4,
+   "memoryBytes": 17179869184,
+   "os": "macOS 26.6.2 (25G83)",
+   "node": "v26.13.1",
+   "power": "Now drawing from 'AC Power'",
+   "loadAverage": [
+    8.8955078125,
+    6.67578125,
+    5.13134765625
+   ],
+   "thermalNote": "Fanless MacBook Air class device if model is Mac14,2; sustained load may throttle."
+  }
+ },
+ "dataClass": "Directly Measured Data",
+ "scope": "One development machine. Synthetic controlled kernels only. Not transferable to other CPUs/GPUs or to real applications without separate evidence.",
+ "runs": [
+  {
+   "scenario": "B-s3",
+   "rep": 3,
+   "order": 0,
+   "loadBefore": 3.91552734375,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000683349609375,
+     "end": 0.44519384765625,
+     "duration": 0.444510498046875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00063916015625,
+     "end": 0.444791015625,
+     "duration": 0.44415185546875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000666259765625,
+     "end": 0.44563623046875,
+     "duration": 0.444969970703125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.44563623046875
+  },
+  {
+   "scenario": "A-c3",
+   "rep": 1,
+   "order": 1,
+   "loadBefore": 3.91552734375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.002417236328125,
+     "end": 0.653561279296875,
+     "duration": 0.65114404296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001139892578125,
+     "end": 0.652056884765625,
+     "duration": 0.6509169921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000665283203125,
+     "end": 0.65302099609375,
+     "duration": 0.652355712890625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.653561279296875
+  },
+  {
+   "scenario": "A-c10",
+   "rep": 4,
+   "order": 2,
+   "loadBefore": 3.91552734375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000840576171875,
+     "end": 1.00507958984375,
+     "duration": 1.004239013671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.026848388671875,
+     "end": 1.007111572265625,
+     "duration": 0.98026318359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0010166015625,
+     "end": 0.9800615234375,
+     "duration": 0.979044921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00106298828125,
+     "end": 0.972135009765625,
+     "duration": 0.971072021484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001361572265625,
+     "end": 0.979003662109375,
+     "duration": 0.97764208984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.013275146484375,
+     "end": 0.99684423828125,
+     "duration": 0.983569091796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000917236328125,
+     "end": 0.99645361328125,
+     "duration": 0.995536376953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001417236328125,
+     "end": 0.99616650390625,
+     "duration": 0.994749267578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.023258056640625,
+     "end": 1.01408251953125,
+     "duration": 0.990824462890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00128515625,
+     "end": 0.98922802734375,
+     "duration": 0.98794287109375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.01408251953125
+  },
+  {
+   "scenario": "C-p8-b4",
+   "rep": 3,
+   "order": 3,
+   "loadBefore": 3.76171875,
+   "tasks": [],
+   "backgroundRounds": [
+    84,
+    84,
+    86,
+    84
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.229303955078125,
+    "meanTileSeconds": 0.29833206176757815
+   },
+   "makespan": 1.229303955078125
+  },
+  {
+   "scenario": "B-s4",
+   "rep": 3,
+   "order": 4,
+   "loadBefore": 3.76171875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000572265625,
+     "end": 0.5313740234375,
+     "duration": 0.5308017578125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000583984375,
+     "end": 0.533371826171875,
+     "duration": 0.532787841796875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0005771484375,
+     "end": 0.535909912109375,
+     "duration": 0.535332763671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000595458984375,
+     "end": 0.534167724609375,
+     "duration": 0.533572265625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.535909912109375
+  },
+  {
+   "scenario": "A-c1",
+   "rep": 0,
+   "order": 5,
+   "loadBefore": 3.76171875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000652099609375,
+     "end": 0.618732177734375,
+     "duration": 0.618080078125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.618732177734375
+  },
+  {
+   "scenario": "A-c10",
+   "rep": 2,
+   "order": 6,
+   "loadBefore": 3.62060546875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000648681640625,
+     "end": 0.974203125,
+     "duration": 0.973554443359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00147412109375,
+     "end": 0.99560205078125,
+     "duration": 0.9941279296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.02153076171875,
+     "end": 0.987281494140625,
+     "duration": 0.965750732421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00091748046875,
+     "end": 0.9803154296875,
+     "duration": 0.97939794921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000662841796875,
+     "end": 0.976229248046875,
+     "duration": 0.97556640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.032025390625,
+     "end": 1.017580810546875,
+     "duration": 0.985555419921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00179443359375,
+     "end": 1.001372314453125,
+     "duration": 0.999577880859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001687255859375,
+     "end": 0.977982666015625,
+     "duration": 0.97629541015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.03527001953125,
+     "end": 0.998317626953125,
+     "duration": 0.963047607421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00076611328125,
+     "end": 0.98865673828125,
+     "duration": 0.987890625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.017580810546875
+  },
+  {
+   "scenario": "A-c3",
+   "rep": 3,
+   "order": 7,
+   "loadBefore": 3.62060546875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000645751953125,
+     "end": 0.6569189453125,
+     "duration": 0.656273193359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0006552734375,
+     "end": 0.6571953125,
+     "duration": 0.6565400390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0006484375,
+     "end": 0.657171142578125,
+     "duration": 0.656522705078125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.6571953125
+  },
+  {
+   "scenario": "C-p8-b2",
+   "rep": 4,
+   "order": 8,
+   "loadBefore": 3.62060546875,
+   "tasks": [],
+   "backgroundRounds": [
+    77,
+    84
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.025417236328125,
+    "meanTileSeconds": 0.2487781524658203
+   },
+   "makespan": 1.025417236328125
+  },
+  {
+   "scenario": "C-p4-b0",
+   "rep": 1,
+   "order": 9,
+   "loadBefore": 4.93212890625,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.32015234375,
+    "meanTileSeconds": 0.16470201110839844
+   },
+   "makespan": 1.32015234375
+  },
+  {
+   "scenario": "B-s4",
+   "rep": 2,
+   "order": 10,
+   "loadBefore": 4.93212890625,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00072900390625,
+     "end": 0.531899169921875,
+     "duration": 0.531170166015625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000617431640625,
+     "end": 0.5321220703125,
+     "duration": 0.531504638671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0006220703125,
+     "end": 0.529772216796875,
+     "duration": 0.529150146484375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0007392578125,
+     "end": 0.529926513671875,
+     "duration": 0.529187255859375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.5321220703125
+  },
+  {
+   "scenario": "A-c5",
+   "rep": 4,
+   "order": 11,
+   "loadBefore": 4.697265625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00074853515625,
+     "end": 0.694254150390625,
+     "duration": 0.693505615234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000765380859375,
+     "end": 0.677710693359375,
+     "duration": 0.6769453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00077294921875,
+     "end": 0.6932724609375,
+     "duration": 0.69249951171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000727783203125,
+     "end": 0.694384765625,
+     "duration": 0.693656982421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000951416015625,
+     "end": 0.69307861328125,
+     "duration": 0.692127197265625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.694384765625
+  },
+  {
+   "scenario": "C-p8-b4",
+   "rep": 0,
+   "order": 12,
+   "loadBefore": 4.697265625,
+   "tasks": [],
+   "backgroundRounds": [
+    84,
+    83,
+    81,
+    78
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.16795947265625,
+    "meanTileSeconds": 0.28483411407470705
+   },
+   "makespan": 1.16795947265625
+  },
+  {
+   "scenario": "D-c4-s4",
+   "rep": 3,
+   "order": 13,
+   "loadBefore": 4.697265625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0010966796875,
+     "end": 0.74985546875,
+     "duration": 0.7487587890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00104736328125,
+     "end": 0.73790625,
+     "duration": 0.73685888671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0007177734375,
+     "end": 0.744045654296875,
+     "duration": 0.743327880859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00119091796875,
+     "end": 0.7426826171875,
+     "duration": 0.74149169921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.000751708984375,
+     "end": 0.608911376953125,
+     "duration": 0.60815966796875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001162353515625,
+     "end": 0.591404052734375,
+     "duration": 0.59024169921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0006416015625,
+     "end": 0.615397705078125,
+     "duration": 0.614756103515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000619873046875,
+     "end": 0.64384326171875,
+     "duration": 0.643223388671875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.74985546875
+  },
+  {
+   "scenario": "D-c2-s6",
+   "rep": 3,
+   "order": 14,
+   "loadBefore": 5.04150390625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001507080078125,
+     "end": 0.7855859375,
+     "duration": 0.784078857421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001088623046875,
+     "end": 0.840779541015625,
+     "duration": 0.83969091796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.00133203125,
+     "end": 0.85311669921875,
+     "duration": 0.85178466796875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00122021484375,
+     "end": 0.832323974609375,
+     "duration": 0.831103759765625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001105224609375,
+     "end": 0.84603564453125,
+     "duration": 0.844930419921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001553466796875,
+     "end": 0.84185986328125,
+     "duration": 0.840306396484375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.003405029296875,
+     "end": 0.838098388671875,
+     "duration": 0.834693359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001837158203125,
+     "end": 0.8536650390625,
+     "duration": 0.851827880859375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.8536650390625
+  },
+  {
+   "scenario": "A-c7",
+   "rep": 0,
+   "order": 15,
+   "loadBefore": 5.04150390625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001049560546875,
+     "end": 0.769533447265625,
+     "duration": 0.76848388671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000718017578125,
+     "end": 0.755029296875,
+     "duration": 0.754311279296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000807861328125,
+     "end": 0.767237060546875,
+     "duration": 0.76642919921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000885498046875,
+     "end": 0.765414306640625,
+     "duration": 0.76452880859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000919677734375,
+     "end": 0.771327392578125,
+     "duration": 0.77040771484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0010390625,
+     "end": 0.77858154296875,
+     "duration": 0.77754248046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001047119140625,
+     "end": 0.759322509765625,
+     "duration": 0.758275390625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.77858154296875
+  },
+  {
+   "scenario": "A-c2",
+   "rep": 4,
+   "order": 16,
+   "loadBefore": 5.0380859375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000671142578125,
+     "end": 0.63628515625,
+     "duration": 0.635614013671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000671875,
+     "end": 0.635610107421875,
+     "duration": 0.634938232421875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.63628515625
+  },
+  {
+   "scenario": "B-s4",
+   "rep": 4,
+   "order": 17,
+   "loadBefore": 5.0380859375,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000519775390625,
+     "end": 0.547598388671875,
+     "duration": 0.54707861328125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00053857421875,
+     "end": 0.541046142578125,
+     "duration": 0.540507568359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0005302734375,
+     "end": 0.543135009765625,
+     "duration": 0.542604736328125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000567138671875,
+     "end": 0.546014892578125,
+     "duration": 0.54544775390625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.547598388671875
+  },
+  {
+   "scenario": "A-c5",
+   "rep": 2,
+   "order": 18,
+   "loadBefore": 5.0380859375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0006640625,
+     "end": 0.704858642578125,
+     "duration": 0.704194580078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0006572265625,
+     "end": 0.70960595703125,
+     "duration": 0.70894873046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000657470703125,
+     "end": 0.699885009765625,
+     "duration": 0.6992275390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000657470703125,
+     "end": 0.694700439453125,
+     "duration": 0.69404296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000982666015625,
+     "end": 0.702689208984375,
+     "duration": 0.70170654296875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.70960595703125
+  },
+  {
+   "scenario": "E-p8-bs4",
+   "rep": 1,
+   "order": 19,
+   "loadBefore": 4.79443359375,
+   "tasks": [],
+   "backgroundRounds": [
+    65,
+    66,
+    66,
+    66
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.205210205078125,
+    "meanTileSeconds": 0.2929783477783203
+   },
+   "makespan": 1.205210205078125
+  },
+  {
+   "scenario": "A-c16",
+   "rep": 0,
+   "order": 20,
+   "loadBefore": 4.79443359375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001605224609375,
+     "end": 1.5746748046875,
+     "duration": 1.573069580078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001182861328125,
+     "end": 1.46231787109375,
+     "duration": 1.461135009765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001349853515625,
+     "end": 1.58388525390625,
+     "duration": 1.582535400390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.04362890625,
+     "end": 1.596679443359375,
+     "duration": 1.553050537109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001076904296875,
+     "end": 1.545776123046875,
+     "duration": 1.54469921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00145849609375,
+     "end": 1.574530517578125,
+     "duration": 1.573072021484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.04470703125,
+     "end": 1.564797607421875,
+     "duration": 1.520090576171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00110107421875,
+     "end": 1.577400390625,
+     "duration": 1.57629931640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.011431640625,
+     "end": 1.56896484375,
+     "duration": 1.557533203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001763427734375,
+     "end": 1.590317138671875,
+     "duration": 1.5885537109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.021588623046875,
+     "end": 1.6026123046875,
+     "duration": 1.581023681640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.04880126953125,
+     "end": 1.57006103515625,
+     "duration": 1.521259765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00353662109375,
+     "end": 1.5840390625,
+     "duration": 1.58050244140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.04312255859375,
+     "end": 1.573499267578125,
+     "duration": 1.530376708984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.052758056640625,
+     "end": 1.5893837890625,
+     "duration": 1.536625732421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0242744140625,
+     "end": 1.57774853515625,
+     "duration": 1.55347412109375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.6026123046875
+  },
+  {
+   "scenario": "C-p4-b4",
+   "rep": 2,
+   "order": 21,
+   "loadBefore": 4.73046875,
+   "tasks": [],
+   "backgroundRounds": [
+    147,
+    150,
+    146,
+    147
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.56817919921875,
+    "meanTileSeconds": 0.19478849029541015
+   },
+   "makespan": 1.56817919921875
+  },
+  {
+   "scenario": "C-p8-b0",
+   "rep": 3,
+   "order": 22,
+   "loadBefore": 4.73046875,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.823792724609375,
+    "meanTileSeconds": 0.20214187622070312
+   },
+   "makespan": 0.823792724609375
+  },
+  {
+   "scenario": "P-t1",
+   "rep": 4,
+   "order": 23,
+   "loadBefore": 4.591796875,
+   "tasks": [
+    {
+     "kind": "tile",
+     "start": 0.00072265625,
+     "end": 0.166138427734375,
+     "duration": 0.165415771484375,
+     "checksum": 1735417422
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.166138427734375
+  },
+  {
+   "scenario": "A-c1",
+   "rep": 3,
+   "order": 24,
+   "loadBefore": 4.591796875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00073779296875,
+     "end": 0.60420654296875,
+     "duration": 0.60346875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.60420654296875
+  },
+  {
+   "scenario": "C-p4-b0",
+   "rep": 0,
+   "order": 25,
+   "loadBefore": 4.591796875,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.318975830078125,
+    "meanTileSeconds": 0.16446585845947265
+   },
+   "makespan": 1.318975830078125
+  },
+  {
+   "scenario": "D-c2-s6",
+   "rep": 4,
+   "order": 26,
+   "loadBefore": 4.3837890625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00123828125,
+     "end": 0.81462646484375,
+     "duration": 0.81338818359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001046875,
+     "end": 0.89209375,
+     "duration": 0.891046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.00125,
+     "end": 0.8244697265625,
+     "duration": 0.8232197265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001118896484375,
+     "end": 0.814342529296875,
+     "duration": 0.8132236328125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001854248046875,
+     "end": 0.847865478515625,
+     "duration": 0.84601123046875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0011005859375,
+     "end": 0.833859619140625,
+     "duration": 0.832759033203125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00117724609375,
+     "end": 0.8401513671875,
+     "duration": 0.83897412109375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00212109375,
+     "end": 0.8450498046875,
+     "duration": 0.8429287109375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.89209375
+  },
+  {
+   "scenario": "C-p8-b2",
+   "rep": 2,
+   "order": 27,
+   "loadBefore": 4.3837890625,
+   "tasks": [],
+   "backgroundRounds": [
+    80,
+    83
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.991193359375,
+    "meanTileSeconds": 0.2395404815673828
+   },
+   "makespan": 0.991193359375
+  },
+  {
+   "scenario": "B-s1",
+   "rep": 4,
+   "order": 28,
+   "loadBefore": 4.3837890625,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000634765625,
+     "end": 0.424824951171875,
+     "duration": 0.424190185546875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.424824951171875
+  },
+  {
+   "scenario": "B-s1",
+   "rep": 0,
+   "order": 29,
+   "loadBefore": 4.27294921875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00063427734375,
+     "end": 0.410781005859375,
+     "duration": 0.410146728515625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.410781005859375
+  },
+  {
+   "scenario": "A-c7",
+   "rep": 1,
+   "order": 30,
+   "loadBefore": 4.27294921875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000453857421875,
+     "end": 0.716771240234375,
+     "duration": 0.7163173828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000428955078125,
+     "end": 0.731160400390625,
+     "duration": 0.7307314453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000440185546875,
+     "end": 0.742846923828125,
+     "duration": 0.74240673828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001002197265625,
+     "end": 0.72659130859375,
+     "duration": 0.725589111328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0004541015625,
+     "end": 0.72701513671875,
+     "duration": 0.72656103515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000993408203125,
+     "end": 0.737778076171875,
+     "duration": 0.73678466796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0010009765625,
+     "end": 0.73556982421875,
+     "duration": 0.73456884765625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.742846923828125
+  },
+  {
+   "scenario": "C-p8-b0",
+   "rep": 2,
+   "order": 31,
+   "loadBefore": 4.27294921875,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.801723876953125,
+    "meanTileSeconds": 0.19062247467041016
+   },
+   "makespan": 0.801723876953125
+  },
+  {
+   "scenario": "A-c12",
+   "rep": 0,
+   "order": 32,
+   "loadBefore": 4.0107421875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0013447265625,
+     "end": 1.18217822265625,
+     "duration": 1.18083349609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.011550048828125,
+     "end": 1.188669677734375,
+     "duration": 1.17711962890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000910400390625,
+     "end": 1.159712890625,
+     "duration": 1.158802490234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00171875,
+     "end": 1.1448076171875,
+     "duration": 1.1430888671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.023273681640625,
+     "end": 1.152179443359375,
+     "duration": 1.12890576171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001146728515625,
+     "end": 1.176756591796875,
+     "duration": 1.17560986328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0117177734375,
+     "end": 1.17756689453125,
+     "duration": 1.16584912109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00140673828125,
+     "end": 1.164435302734375,
+     "duration": 1.163028564453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.029966552734375,
+     "end": 1.17549755859375,
+     "duration": 1.145531005859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001219970703125,
+     "end": 1.146282470703125,
+     "duration": 1.1450625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001481689453125,
+     "end": 1.1693193359375,
+     "duration": 1.167837646484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0011865234375,
+     "end": 1.17552490234375,
+     "duration": 1.17433837890625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.188669677734375
+  },
+  {
+   "scenario": "B-s4",
+   "rep": 0,
+   "order": 33,
+   "loadBefore": 4.0107421875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00066845703125,
+     "end": 0.56621142578125,
+     "duration": 0.56554296875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000728515625,
+     "end": 0.562875,
+     "duration": 0.562146484375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000662353515625,
+     "end": 0.566843017578125,
+     "duration": 0.5661806640625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000647705078125,
+     "end": 0.560486572265625,
+     "duration": 0.5598388671875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.566843017578125
+  },
+  {
+   "scenario": "B-s4",
+   "rep": 1,
+   "order": 34,
+   "loadBefore": 4.0107421875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.0006904296875,
+     "end": 0.532437744140625,
+     "duration": 0.531747314453125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000605224609375,
+     "end": 0.5316396484375,
+     "duration": 0.531034423828125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000576416015625,
+     "end": 0.533924560546875,
+     "duration": 0.53334814453125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000576171875,
+     "end": 0.533316650390625,
+     "duration": 0.532740478515625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.533924560546875
+  },
+  {
+   "scenario": "P-t1",
+   "rep": 0,
+   "order": 35,
+   "loadBefore": 4.08984375,
+   "tasks": [
+    {
+     "kind": "tile",
+     "start": 0.00070751953125,
+     "end": 0.16349609375,
+     "duration": 0.16278857421875,
+     "checksum": 1735417422
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.16349609375
+  },
+  {
+   "scenario": "A-c5",
+   "rep": 1,
+   "order": 36,
+   "loadBefore": 4.08984375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000672607421875,
+     "end": 0.697506591796875,
+     "duration": 0.696833984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000650146484375,
+     "end": 0.696610107421875,
+     "duration": 0.6959599609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00066064453125,
+     "end": 0.6778701171875,
+     "duration": 0.67720947265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000669921875,
+     "end": 0.6835595703125,
+     "duration": 0.6828896484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00097412109375,
+     "end": 0.6882646484375,
+     "duration": 0.68729052734375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.697506591796875
+  },
+  {
+   "scenario": "D-c4-s2",
+   "rep": 3,
+   "order": 37,
+   "loadBefore": 4.08984375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0007333984375,
+     "end": 0.718540771484375,
+     "duration": 0.717807373046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00063330078125,
+     "end": 0.7273408203125,
+     "duration": 0.72670751953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000625732421875,
+     "end": 0.7184208984375,
+     "duration": 0.717795166015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0007216796875,
+     "end": 0.712010009765625,
+     "duration": 0.711288330078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.0010947265625,
+     "end": 0.500149658203125,
+     "duration": 0.499054931640625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00109130859375,
+     "end": 0.542393310546875,
+     "duration": 0.541302001953125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.7273408203125
+  },
+  {
+   "scenario": "D-c2-s6",
+   "rep": 0,
+   "order": 38,
+   "loadBefore": 3.76220703125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00074462890625,
+     "end": 0.808414306640625,
+     "duration": 0.807669677734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00125390625,
+     "end": 0.795647216796875,
+     "duration": 0.794393310546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.00076171875,
+     "end": 0.82786669921875,
+     "duration": 0.82710498046875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001254150390625,
+     "end": 0.822345703125,
+     "duration": 0.821091552734375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00106689453125,
+     "end": 0.7978720703125,
+     "duration": 0.79680517578125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001251953125,
+     "end": 0.816216552734375,
+     "duration": 0.814964599609375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000716796875,
+     "end": 0.817498779296875,
+     "duration": 0.816781982421875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000982177734375,
+     "end": 0.835820068359375,
+     "duration": 0.834837890625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.835820068359375
+  },
+  {
+   "scenario": "A-c6",
+   "rep": 4,
+   "order": 39,
+   "loadBefore": 3.76220703125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000493896484375,
+     "end": 0.698553955078125,
+     "duration": 0.69806005859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00052587890625,
+     "end": 0.712735107421875,
+     "duration": 0.712209228515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00052294921875,
+     "end": 0.69927587890625,
+     "duration": 0.6987529296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00097509765625,
+     "end": 0.7155771484375,
+     "duration": 0.71460205078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000972412109375,
+     "end": 0.711636474609375,
+     "duration": 0.7106640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000525390625,
+     "end": 0.70694873046875,
+     "duration": 0.70642333984375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.7155771484375
+  },
+  {
+   "scenario": "A-c16",
+   "rep": 2,
+   "order": 40,
+   "loadBefore": 3.76220703125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.010103515625,
+     "end": 1.560140380859375,
+     "duration": 1.550036865234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000526611328125,
+     "end": 1.565384765625,
+     "duration": 1.564858154296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000540771484375,
+     "end": 1.549466552734375,
+     "duration": 1.54892578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00109130859375,
+     "end": 1.481761474609375,
+     "duration": 1.480670166015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.012613525390625,
+     "end": 1.552666259765625,
+     "duration": 1.540052734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001814208984375,
+     "end": 1.55159130859375,
+     "duration": 1.549777099609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0546376953125,
+     "end": 1.58787255859375,
+     "duration": 1.53323486328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.010322998046875,
+     "end": 1.557481689453125,
+     "duration": 1.54715869140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000575927734375,
+     "end": 1.493857666015625,
+     "duration": 1.49328173828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001425048828125,
+     "end": 1.52708740234375,
+     "duration": 1.525662353515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.03431591796875,
+     "end": 1.579223388671875,
+     "duration": 1.544907470703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.042108154296875,
+     "end": 1.57483740234375,
+     "duration": 1.532729248046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000547119140625,
+     "end": 1.532867431640625,
+     "duration": 1.5323203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001393310546875,
+     "end": 1.575264404296875,
+     "duration": 1.57387109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.010966796875,
+     "end": 1.5716923828125,
+     "duration": 1.5607255859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.022776611328125,
+     "end": 1.57873046875,
+     "duration": 1.555953857421875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.58787255859375
+  },
+  {
+   "scenario": "B-s6",
+   "rep": 0,
+   "order": 41,
+   "loadBefore": 4.98193359375,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00105078125,
+     "end": 0.808069580078125,
+     "duration": 0.807018798828125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0005830078125,
+     "end": 0.801255126953125,
+     "duration": 0.800672119140625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000538330078125,
+     "end": 0.80569970703125,
+     "duration": 0.805161376953125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0007880859375,
+     "end": 0.806896484375,
+     "duration": 0.8061083984375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000579833984375,
+     "end": 0.806121826171875,
+     "duration": 0.8055419921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0005751953125,
+     "end": 0.809649169921875,
+     "duration": 0.809073974609375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.809649169921875
+  },
+  {
+   "scenario": "C-p8-b2",
+   "rep": 0,
+   "order": 42,
+   "loadBefore": 4.98193359375,
+   "tasks": [],
+   "backgroundRounds": [
+    72,
+    71
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.958861328125,
+    "meanTileSeconds": 0.23604783630371093
+   },
+   "makespan": 0.958861328125
+  },
+  {
+   "scenario": "A-c5",
+   "rep": 0,
+   "order": 43,
+   "loadBefore": 5.70361328125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00071875,
+     "end": 0.67613916015625,
+     "duration": 0.67542041015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000729736328125,
+     "end": 0.70686572265625,
+     "duration": 0.706135986328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00073583984375,
+     "end": 0.698937744140625,
+     "duration": 0.698201904296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000864013671875,
+     "end": 0.706279541015625,
+     "duration": 0.70541552734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001006591796875,
+     "end": 0.67745654296875,
+     "duration": 0.676449951171875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.70686572265625
+  },
+  {
+   "scenario": "D-c4-s4",
+   "rep": 0,
+   "order": 44,
+   "loadBefore": 5.70361328125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00119580078125,
+     "end": 0.75973974609375,
+     "duration": 0.7585439453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000861328125,
+     "end": 0.75551953125,
+     "duration": 0.754658203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00090869140625,
+     "end": 0.761877197265625,
+     "duration": 0.760968505859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001101318359375,
+     "end": 0.75581396484375,
+     "duration": 0.754712646484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.00250244140625,
+     "end": 0.617699951171875,
+     "duration": 0.615197509765625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00159814453125,
+     "end": 0.61803173828125,
+     "duration": 0.61643359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.005301025390625,
+     "end": 0.629613037109375,
+     "duration": 0.62431201171875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.010007080078125,
+     "end": 0.62384521484375,
+     "duration": 0.613838134765625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.761877197265625
+  },
+  {
+   "scenario": "C-p8-b4",
+   "rep": 1,
+   "order": 45,
+   "loadBefore": 5.70361328125,
+   "tasks": [],
+   "backgroundRounds": [
+    84,
+    82,
+    84,
+    84
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.1869296875,
+    "meanTileSeconds": 0.28923509216308596
+   },
+   "makespan": 1.1869296875
+  },
+  {
+   "scenario": "A-c2",
+   "rep": 3,
+   "order": 46,
+   "loadBefore": 8.36962890625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000462158203125,
+     "end": 0.6269208984375,
+     "duration": 0.626458740234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00059326171875,
+     "end": 0.627706298828125,
+     "duration": 0.627113037109375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.627706298828125
+  },
+  {
+   "scenario": "A-c12",
+   "rep": 1,
+   "order": 47,
+   "loadBefore": 8.36962890625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00227685546875,
+     "end": 1.217819091796875,
+     "duration": 1.215542236328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0009736328125,
+     "end": 1.2259775390625,
+     "duration": 1.22500390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.015495849609375,
+     "end": 1.236950439453125,
+     "duration": 1.22145458984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00648828125,
+     "end": 1.243088623046875,
+     "duration": 1.236600341796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00109912109375,
+     "end": 1.22008056640625,
+     "duration": 1.2189814453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001010009765625,
+     "end": 1.228537353515625,
+     "duration": 1.22752734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.01551904296875,
+     "end": 1.238716552734375,
+     "duration": 1.223197509765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001817626953125,
+     "end": 1.22744970703125,
+     "duration": 1.225632080078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0135390625,
+     "end": 1.251872802734375,
+     "duration": 1.238333740234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001411865234375,
+     "end": 1.24130078125,
+     "duration": 1.239888916015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.015507080078125,
+     "end": 1.202023193359375,
+     "duration": 1.18651611328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.014005126953125,
+     "end": 1.237177978515625,
+     "duration": 1.2231728515625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.251872802734375
+  },
+  {
+   "scenario": "C-p8-b8",
+   "rep": 1,
+   "order": 48,
+   "loadBefore": 11.142578125,
+   "tasks": [],
+   "backgroundRounds": [
+    67,
+    68,
+    66,
+    73,
+    73,
+    82,
+    68,
+    73
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.56352392578125,
+    "meanTileSeconds": 0.38514156341552735
+   },
+   "makespan": 1.56352392578125
+  },
+  {
+   "scenario": "C-p8-b2",
+   "rep": 1,
+   "order": 49,
+   "loadBefore": 11.142578125,
+   "tasks": [],
+   "backgroundRounds": [
+    83,
+    82
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.985141357421875,
+    "meanTileSeconds": 0.24223487091064452
+   },
+   "makespan": 0.985141357421875
+  },
+  {
+   "scenario": "A-c5",
+   "rep": 3,
+   "order": 50,
+   "loadBefore": 10.490234375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0006318359375,
+     "end": 0.68593408203125,
+     "duration": 0.68530224609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000663330078125,
+     "end": 0.70213720703125,
+     "duration": 0.701473876953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000666748046875,
+     "end": 0.688630859375,
+     "duration": 0.687964111328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00065087890625,
+     "end": 0.695056884765625,
+     "duration": 0.694406005859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00099072265625,
+     "end": 0.684512451171875,
+     "duration": 0.683521728515625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.70213720703125
+  },
+  {
+   "scenario": "C-p8-b4",
+   "rep": 2,
+   "order": 51,
+   "loadBefore": 10.490234375,
+   "tasks": [],
+   "backgroundRounds": [
+    71,
+    81,
+    71,
+    71
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.1230205078125,
+    "meanTileSeconds": 0.27442626953125
+   },
+   "makespan": 1.1230205078125
+  },
+  {
+   "scenario": "A-c8",
+   "rep": 4,
+   "order": 52,
+   "loadBefore": 10.21044921875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001031982421875,
+     "end": 0.772174072265625,
+     "duration": 0.77114208984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00062255859375,
+     "end": 0.76863671875,
+     "duration": 0.76801416015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00073779296875,
+     "end": 0.79600537109375,
+     "duration": 0.795267578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00063720703125,
+     "end": 0.75015283203125,
+     "duration": 0.749515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000865234375,
+     "end": 0.731276611328125,
+     "duration": 0.730411376953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000865234375,
+     "end": 0.78290234375,
+     "duration": 0.782037109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000870361328125,
+     "end": 0.801208740234375,
+     "duration": 0.80033837890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00101025390625,
+     "end": 0.786975341796875,
+     "duration": 0.785965087890625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.801208740234375
+  },
+  {
+   "scenario": "A-c4",
+   "rep": 4,
+   "order": 53,
+   "loadBefore": 10.21044921875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000689208984375,
+     "end": 0.6625205078125,
+     "duration": 0.661831298828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00065869140625,
+     "end": 0.66566064453125,
+     "duration": 0.665001953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00066162109375,
+     "end": 0.660989501953125,
+     "duration": 0.660327880859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000726806640625,
+     "end": 0.660987548828125,
+     "duration": 0.6602607421875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.66566064453125
+  },
+  {
+   "scenario": "A-c3",
+   "rep": 0,
+   "order": 54,
+   "loadBefore": 10.21044921875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000716552734375,
+     "end": 0.65851416015625,
+     "duration": 0.657797607421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00073876953125,
+     "end": 0.657943115234375,
+     "duration": 0.657204345703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000744873046875,
+     "end": 0.6581201171875,
+     "duration": 0.657375244140625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.65851416015625
+  },
+  {
+   "scenario": "B-s2",
+   "rep": 1,
+   "order": 55,
+   "loadBefore": 9.79296875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00054833984375,
+     "end": 0.43873388671875,
+     "duration": 0.438185546875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00055126953125,
+     "end": 0.440586181640625,
+     "duration": 0.440034912109375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.440586181640625
+  },
+  {
+   "scenario": "B-s6",
+   "rep": 4,
+   "order": 56,
+   "loadBefore": 9.79296875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00094921875,
+     "end": 0.843640869140625,
+     "duration": 0.842691650390625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00060693359375,
+     "end": 0.844412353515625,
+     "duration": 0.843805419921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00089599609375,
+     "end": 0.84031787109375,
+     "duration": 0.839421875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000606689453125,
+     "end": 0.841865478515625,
+     "duration": 0.8412587890625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000755126953125,
+     "end": 0.860906494140625,
+     "duration": 0.8601513671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000748291015625,
+     "end": 0.8435634765625,
+     "duration": 0.842815185546875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.860906494140625
+  },
+  {
+   "scenario": "B-s1",
+   "rep": 1,
+   "order": 57,
+   "loadBefore": 9.79296875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00059326171875,
+     "end": 0.42345703125,
+     "duration": 0.42286376953125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.42345703125
+  },
+  {
+   "scenario": "P-t1",
+   "rep": 3,
+   "order": 58,
+   "loadBefore": 9.64892578125,
+   "tasks": [
+    {
+     "kind": "tile",
+     "start": 0.00071630859375,
+     "end": 0.165031005859375,
+     "duration": 0.164314697265625,
+     "checksum": 1735417422
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.165031005859375
+  },
+  {
+   "scenario": "A-c4",
+   "rep": 1,
+   "order": 59,
+   "loadBefore": 9.64892578125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000724853515625,
+     "end": 0.682625244140625,
+     "duration": 0.681900390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000783447265625,
+     "end": 0.678123779296875,
+     "duration": 0.67734033203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000784423828125,
+     "end": 0.681870361328125,
+     "duration": 0.6810859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000779541015625,
+     "end": 0.6855263671875,
+     "duration": 0.684746826171875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.6855263671875
+  },
+  {
+   "scenario": "A-c1",
+   "rep": 4,
+   "order": 60,
+   "loadBefore": 9.64892578125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000736572265625,
+     "end": 0.6405576171875,
+     "duration": 0.639821044921875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.6405576171875
+  },
+  {
+   "scenario": "C-p4-b0",
+   "rep": 4,
+   "order": 61,
+   "loadBefore": 9.64892578125,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.313513671875,
+    "meanTileSeconds": 0.1637902069091797
+   },
+   "makespan": 1.313513671875
+  },
+  {
+   "scenario": "A-c8",
+   "rep": 0,
+   "order": 62,
+   "loadBefore": 9.2763671875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00048095703125,
+     "end": 0.789321533203125,
+     "duration": 0.788840576171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00102099609375,
+     "end": 0.810282470703125,
+     "duration": 0.809261474609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000489501953125,
+     "end": 0.798235595703125,
+     "duration": 0.79774609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00046240234375,
+     "end": 0.80455029296875,
+     "duration": 0.804087890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001020751953125,
+     "end": 0.78604052734375,
+     "duration": 0.785019775390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000474365234375,
+     "end": 0.7513115234375,
+     "duration": 0.750837158203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0010390625,
+     "end": 0.791030517578125,
+     "duration": 0.789991455078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001103515625,
+     "end": 0.805679931640625,
+     "duration": 0.804576416015625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.810282470703125
+  },
+  {
+   "scenario": "D-c4-s4",
+   "rep": 4,
+   "order": 63,
+   "loadBefore": 9.2763671875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001112060546875,
+     "end": 0.725075439453125,
+     "duration": 0.72396337890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00055908203125,
+     "end": 0.742385009765625,
+     "duration": 0.741825927734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000556396484375,
+     "end": 0.73614599609375,
+     "duration": 0.735589599609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000556396484375,
+     "end": 0.78365185546875,
+     "duration": 0.783095458984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.001125732421875,
+     "end": 0.661496826171875,
+     "duration": 0.66037109375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00063720703125,
+     "end": 0.63512353515625,
+     "duration": 0.634486328125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001130859375,
+     "end": 0.613652099609375,
+     "duration": 0.612521240234375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001116943359375,
+     "end": 0.6047021484375,
+     "duration": 0.603585205078125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.78365185546875
+  },
+  {
+   "scenario": "B-s1",
+   "rep": 2,
+   "order": 64,
+   "loadBefore": 8.693359375,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00061181640625,
+     "end": 0.415529296875,
+     "duration": 0.41491748046875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.415529296875
+  },
+  {
+   "scenario": "E-p8-bs4",
+   "rep": 0,
+   "order": 65,
+   "loadBefore": 8.693359375,
+   "tasks": [],
+   "backgroundRounds": [
+    63,
+    64,
+    57,
+    63
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.146389892578125,
+    "meanTileSeconds": 0.280622802734375
+   },
+   "makespan": 1.146389892578125
+  },
+  {
+   "scenario": "A-c2",
+   "rep": 2,
+   "order": 66,
+   "loadBefore": 8.693359375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00076708984375,
+     "end": 0.685583984375,
+     "duration": 0.68481689453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0007666015625,
+     "end": 0.680891357421875,
+     "duration": 0.680124755859375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.685583984375
+  },
+  {
+   "scenario": "A-c10",
+   "rep": 3,
+   "order": 67,
+   "loadBefore": 8.2373046875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00098828125,
+     "end": 1.007841552734375,
+     "duration": 1.006853271484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001071533203125,
+     "end": 0.997486328125,
+     "duration": 0.996414794921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0010517578125,
+     "end": 0.993779541015625,
+     "duration": 0.992727783203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001336669921875,
+     "end": 1.017629638671875,
+     "duration": 1.01629296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00116455078125,
+     "end": 0.993707763671875,
+     "duration": 0.992543212890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001484619140625,
+     "end": 0.997794189453125,
+     "duration": 0.9963095703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.011628662109375,
+     "end": 1.000111572265625,
+     "duration": 0.98848291015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0012978515625,
+     "end": 1.0057890625,
+     "duration": 1.0044912109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.011739990234375,
+     "end": 0.99870458984375,
+     "duration": 0.986964599609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001283447265625,
+     "end": 1.009513427734375,
+     "duration": 1.00822998046875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.017629638671875
+  },
+  {
+   "scenario": "C-p8-b4",
+   "rep": 4,
+   "order": 68,
+   "loadBefore": 8.2373046875,
+   "tasks": [],
+   "backgroundRounds": [
+    77,
+    81,
+    79,
+    80
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.153607177734375,
+    "meanTileSeconds": 0.2802399597167969
+   },
+   "makespan": 1.153607177734375
+  },
+  {
+   "scenario": "A-c8",
+   "rep": 3,
+   "order": 69,
+   "loadBefore": 7.65771484375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000755859375,
+     "end": 0.7846083984375,
+     "duration": 0.7838525390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000755615234375,
+     "end": 0.757901611328125,
+     "duration": 0.75714599609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00058642578125,
+     "end": 0.76907958984375,
+     "duration": 0.7684931640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000571533203125,
+     "end": 0.7800234375,
+     "duration": 0.779451904296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001004638671875,
+     "end": 0.770855712890625,
+     "duration": 0.76985107421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000790771484375,
+     "end": 0.784439208984375,
+     "duration": 0.7836484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001015625,
+     "end": 0.803187255859375,
+     "duration": 0.802171630859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00079052734375,
+     "end": 0.78205224609375,
+     "duration": 0.78126171875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.803187255859375
+  },
+  {
+   "scenario": "A-c3",
+   "rep": 4,
+   "order": 70,
+   "loadBefore": 7.65771484375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0005712890625,
+     "end": 0.654156005859375,
+     "duration": 0.653584716796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00057177734375,
+     "end": 0.6541171875,
+     "duration": 0.65354541015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0006015625,
+     "end": 0.653517578125,
+     "duration": 0.652916015625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.654156005859375
+  },
+  {
+   "scenario": "D-c4-s4",
+   "rep": 1,
+   "order": 71,
+   "loadBefore": 7.65771484375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000957275390625,
+     "end": 0.761426513671875,
+     "duration": 0.76046923828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00093017578125,
+     "end": 0.74009814453125,
+     "duration": 0.73916796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0010419921875,
+     "end": 0.74507666015625,
+     "duration": 0.74403466796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000933837890625,
+     "end": 0.74800927734375,
+     "duration": 0.747075439453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.001813720703125,
+     "end": 0.631658935546875,
+     "duration": 0.62984521484375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001879150390625,
+     "end": 0.617673583984375,
+     "duration": 0.61579443359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001961181640625,
+     "end": 0.6010419921875,
+     "duration": 0.599080810546875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00103466796875,
+     "end": 0.633174560546875,
+     "duration": 0.632139892578125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.761426513671875
+  },
+  {
+   "scenario": "E-p8-bs4",
+   "rep": 3,
+   "order": 72,
+   "loadBefore": 7.20458984375,
+   "tasks": [],
+   "backgroundRounds": [
+    67,
+    65,
+    65,
+    65
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.2012099609375,
+    "meanTileSeconds": 0.2923602294921875
+   },
+   "makespan": 1.2012099609375
+  },
+  {
+   "scenario": "A-c4",
+   "rep": 2,
+   "order": 73,
+   "loadBefore": 7.20458984375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0007109375,
+     "end": 0.68625732421875,
+     "duration": 0.68554638671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00069873046875,
+     "end": 0.6822958984375,
+     "duration": 0.68159716796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000709716796875,
+     "end": 0.683095703125,
+     "duration": 0.682385986328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0007236328125,
+     "end": 0.68845751953125,
+     "duration": 0.68773388671875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.68845751953125
+  },
+  {
+   "scenario": "A-c12",
+   "rep": 3,
+   "order": 74,
+   "loadBefore": 6.70751953125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.023455078125,
+     "end": 1.19162939453125,
+     "duration": 1.16817431640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00227294921875,
+     "end": 1.161724365234375,
+     "duration": 1.159451416015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.003414306640625,
+     "end": 1.17895166015625,
+     "duration": 1.175537353515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0136416015625,
+     "end": 1.187941650390625,
+     "duration": 1.174300048828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0246298828125,
+     "end": 1.202857666015625,
+     "duration": 1.178227783203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001014404296875,
+     "end": 1.167764892578125,
+     "duration": 1.16675048828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.034171875,
+     "end": 1.201165283203125,
+     "duration": 1.166993408203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.013844482421875,
+     "end": 1.199288330078125,
+     "duration": 1.18544384765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00084912109375,
+     "end": 1.1667822265625,
+     "duration": 1.16593310546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.013525390625,
+     "end": 1.186424072265625,
+     "duration": 1.172898681640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.046817138671875,
+     "end": 1.203877685546875,
+     "duration": 1.157060546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.01462744140625,
+     "end": 1.18685009765625,
+     "duration": 1.17222265625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.203877685546875
+  },
+  {
+   "scenario": "B-s6",
+   "rep": 3,
+   "order": 75,
+   "loadBefore": 6.70751953125,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.001111572265625,
+     "end": 0.80499755859375,
+     "duration": 0.803885986328125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0010908203125,
+     "end": 0.807077392578125,
+     "duration": 0.805986572265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000796630859375,
+     "end": 0.807727783203125,
+     "duration": 0.80693115234375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0006123046875,
+     "end": 0.80237548828125,
+     "duration": 0.80176318359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00061181640625,
+     "end": 0.805480712890625,
+     "duration": 0.804868896484375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000655517578125,
+     "end": 0.806034423828125,
+     "duration": 0.80537890625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.807727783203125
+  },
+  {
+   "scenario": "D-c4-s2",
+   "rep": 2,
+   "order": 76,
+   "loadBefore": 6.70751953125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0011298828125,
+     "end": 0.689617919921875,
+     "duration": 0.688488037109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000724609375,
+     "end": 0.693964111328125,
+     "duration": 0.693239501953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000630126953125,
+     "end": 0.68691064453125,
+     "duration": 0.686280517578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000689453125,
+     "end": 0.69658984375,
+     "duration": 0.695900390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.000665283203125,
+     "end": 0.527083251953125,
+     "duration": 0.52641796875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00114990234375,
+     "end": 0.526358154296875,
+     "duration": 0.525208251953125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.69658984375
+  },
+  {
+   "scenario": "P-t1",
+   "rep": 1,
+   "order": 77,
+   "loadBefore": 6.330078125,
+   "tasks": [
+    {
+     "kind": "tile",
+     "start": 0.000860595703125,
+     "end": 0.165693359375,
+     "duration": 0.164832763671875,
+     "checksum": 1735417422
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.165693359375
+  },
+  {
+   "scenario": "A-c1",
+   "rep": 1,
+   "order": 78,
+   "loadBefore": 6.330078125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0008095703125,
+     "end": 0.6142978515625,
+     "duration": 0.61348828125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.6142978515625
+  },
+  {
+   "scenario": "A-c1",
+   "rep": 2,
+   "order": 79,
+   "loadBefore": 6.330078125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00072900390625,
+     "end": 0.61297265625,
+     "duration": 0.61224365234375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.61297265625
+  },
+  {
+   "scenario": "C-p4-b4",
+   "rep": 3,
+   "order": 80,
+   "loadBefore": 5.90283203125,
+   "tasks": [],
+   "backgroundRounds": [
+    139,
+    140,
+    138,
+    144
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.561049560546875,
+    "meanTileSeconds": 0.1917176742553711
+   },
+   "makespan": 1.561049560546875
+  },
+  {
+   "scenario": "A-c6",
+   "rep": 0,
+   "order": 81,
+   "loadBefore": 5.90283203125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000686767578125,
+     "end": 0.789820556640625,
+     "duration": 0.7891337890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000682373046875,
+     "end": 0.777060546875,
+     "duration": 0.776378173828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000660888671875,
+     "end": 0.783154052734375,
+     "duration": 0.7824931640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000869140625,
+     "end": 0.79531396484375,
+     "duration": 0.79444482421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000997802734375,
+     "end": 0.8661767578125,
+     "duration": 0.865178955078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000797607421875,
+     "end": 0.797871826171875,
+     "duration": 0.79707421875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.8661767578125
+  },
+  {
+   "scenario": "C-p4-b4",
+   "rep": 4,
+   "order": 82,
+   "loadBefore": 5.90283203125,
+   "tasks": [],
+   "backgroundRounds": [
+    152,
+    158,
+    148,
+    151
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.6539580078125,
+    "meanTileSeconds": 0.20029097747802735
+   },
+   "makespan": 1.6539580078125
+  },
+  {
+   "scenario": "B-s2",
+   "rep": 0,
+   "order": 83,
+   "loadBefore": 5.58984375,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00065869140625,
+     "end": 0.458961669921875,
+     "duration": 0.458302978515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000656982421875,
+     "end": 0.45939453125,
+     "duration": 0.458737548828125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.45939453125
+  },
+  {
+   "scenario": "C-p4-b0",
+   "rep": 3,
+   "order": 84,
+   "loadBefore": 5.58984375,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.32165771484375,
+    "meanTileSeconds": 0.16484211730957032
+   },
+   "makespan": 1.32165771484375
+  },
+  {
+   "scenario": "C-p8-b8",
+   "rep": 4,
+   "order": 85,
+   "loadBefore": 5.54248046875,
+   "tasks": [],
+   "backgroundRounds": [
+    73,
+    71,
+    72,
+    71,
+    73,
+    66,
+    67,
+    67
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.54413818359375,
+    "meanTileSeconds": 0.37970542144775393
+   },
+   "makespan": 1.54413818359375
+  },
+  {
+   "scenario": "B-s3",
+   "rep": 2,
+   "order": 86,
+   "loadBefore": 5.54248046875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.001130615234375,
+     "end": 0.449844482421875,
+     "duration": 0.4487138671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000823974609375,
+     "end": 0.448707763671875,
+     "duration": 0.4478837890625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.003792236328125,
+     "end": 0.45885595703125,
+     "duration": 0.455063720703125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.45885595703125
+  },
+  {
+   "scenario": "A-c7",
+   "rep": 4,
+   "order": 87,
+   "loadBefore": 5.2587890625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000727783203125,
+     "end": 0.767908447265625,
+     "duration": 0.7671806640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00094775390625,
+     "end": 0.7418857421875,
+     "duration": 0.74093798828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00099951171875,
+     "end": 0.774700927734375,
+     "duration": 0.773701416015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00071728515625,
+     "end": 0.764219970703125,
+     "duration": 0.763502685546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001075927734375,
+     "end": 0.76610302734375,
+     "duration": 0.765027099609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000952392578125,
+     "end": 0.746226318359375,
+     "duration": 0.74527392578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000998291015625,
+     "end": 0.766673583984375,
+     "duration": 0.76567529296875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.774700927734375
+  },
+  {
+   "scenario": "D-c4-s4",
+   "rep": 2,
+   "order": 88,
+   "loadBefore": 5.2587890625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00101904296875,
+     "end": 0.746224365234375,
+     "duration": 0.745205322265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000841796875,
+     "end": 0.755368896484375,
+     "duration": 0.754527099609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00075390625,
+     "end": 0.738268798828125,
+     "duration": 0.737514892578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00069384765625,
+     "end": 0.767030029296875,
+     "duration": 0.766336181640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.000896240234375,
+     "end": 0.653640869140625,
+     "duration": 0.65274462890625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001129150390625,
+     "end": 0.625527099609375,
+     "duration": 0.62439794921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001137939453125,
+     "end": 0.5614384765625,
+     "duration": 0.560300537109375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000795166015625,
+     "end": 0.6069765625,
+     "duration": 0.606181396484375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.767030029296875
+  },
+  {
+   "scenario": "C-p4-b0",
+   "rep": 2,
+   "order": 89,
+   "loadBefore": 5.2587890625,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.321136962890625,
+    "meanTileSeconds": 0.16479308319091795
+   },
+   "makespan": 1.321136962890625
+  },
+  {
+   "scenario": "A-c2",
+   "rep": 0,
+   "order": 90,
+   "loadBefore": 5.23779296875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000650634765625,
+     "end": 0.634634033203125,
+     "duration": 0.6339833984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000656005859375,
+     "end": 0.63495068359375,
+     "duration": 0.634294677734375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.63495068359375
+  },
+  {
+   "scenario": "A-c16",
+   "rep": 1,
+   "order": 91,
+   "loadBefore": 5.23779296875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.012828369140625,
+     "end": 1.57556689453125,
+     "duration": 1.562738525390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.01046826171875,
+     "end": 1.588895751953125,
+     "duration": 1.578427490234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.01018408203125,
+     "end": 1.58872412109375,
+     "duration": 1.5785400390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.010114013671875,
+     "end": 1.593098876953125,
+     "duration": 1.58298486328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00057177734375,
+     "end": 1.569806396484375,
+     "duration": 1.569234619140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0104541015625,
+     "end": 1.570887451171875,
+     "duration": 1.560433349609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001109375,
+     "end": 1.578909423828125,
+     "duration": 1.577800048828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001152099609375,
+     "end": 1.56122021484375,
+     "duration": 1.560068115234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000485107421875,
+     "end": 1.60590185546875,
+     "duration": 1.605416748046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0005166015625,
+     "end": 1.573020751953125,
+     "duration": 1.572504150390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.013194580078125,
+     "end": 1.589832275390625,
+     "duration": 1.5766376953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.012748291015625,
+     "end": 1.58543505859375,
+     "duration": 1.572686767578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00056591796875,
+     "end": 1.580595947265625,
+     "duration": 1.580030029296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001081298828125,
+     "end": 1.570655029296875,
+     "duration": 1.56957373046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001083984375,
+     "end": 1.568490478515625,
+     "duration": 1.567406494140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.011744384765625,
+     "end": 1.60450634765625,
+     "duration": 1.592761962890625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.60590185546875
+  },
+  {
+   "scenario": "A-c16",
+   "rep": 3,
+   "order": 92,
+   "loadBefore": 6.580078125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.043369384765625,
+     "end": 1.658340576171875,
+     "duration": 1.61497119140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.011410888671875,
+     "end": 1.541638916015625,
+     "duration": 1.53022802734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001712158203125,
+     "end": 1.65205810546875,
+     "duration": 1.650345947265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0016767578125,
+     "end": 1.609710205078125,
+     "duration": 1.608033447265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001736328125,
+     "end": 1.609235595703125,
+     "duration": 1.607499267578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001417236328125,
+     "end": 1.641436767578125,
+     "duration": 1.64001953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001853515625,
+     "end": 1.64668994140625,
+     "duration": 1.64483642578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001109619140625,
+     "end": 1.6109228515625,
+     "duration": 1.609813232421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.021950927734375,
+     "end": 1.646120361328125,
+     "duration": 1.62416943359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001519287109375,
+     "end": 1.639698974609375,
+     "duration": 1.6381796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.026771484375,
+     "end": 1.645714111328125,
+     "duration": 1.618942626953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001244140625,
+     "end": 1.620032958984375,
+     "duration": 1.618788818359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.03095947265625,
+     "end": 1.6600830078125,
+     "duration": 1.62912353515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.020219482421875,
+     "end": 1.6433369140625,
+     "duration": 1.623117431640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0397119140625,
+     "end": 1.662037841796875,
+     "duration": 1.622325927734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.036842529296875,
+     "end": 1.6503037109375,
+     "duration": 1.613461181640625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.662037841796875
+  },
+  {
+   "scenario": "A-c3",
+   "rep": 2,
+   "order": 93,
+   "loadBefore": 6.580078125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00090869140625,
+     "end": 0.66002392578125,
+     "duration": 0.659115234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00079833984375,
+     "end": 0.660131103515625,
+     "duration": 0.659332763671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000800048828125,
+     "end": 0.6596650390625,
+     "duration": 0.658864990234375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.660131103515625
+  },
+  {
+   "scenario": "C-p8-b0",
+   "rep": 1,
+   "order": 94,
+   "loadBefore": 6.1328125,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.824634765625,
+    "meanTileSeconds": 0.2005102310180664
+   },
+   "makespan": 0.824634765625
+  },
+  {
+   "scenario": "A-c12",
+   "rep": 2,
+   "order": 95,
+   "loadBefore": 6.1328125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.007857177734375,
+     "end": 1.16771630859375,
+     "duration": 1.159859130859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00140576171875,
+     "end": 1.172939208984375,
+     "duration": 1.171533447265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002166748046875,
+     "end": 1.19214453125,
+     "duration": 1.189977783203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001119873046875,
+     "end": 1.194806884765625,
+     "duration": 1.19368701171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001012939453125,
+     "end": 1.187431884765625,
+     "duration": 1.1864189453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001191162109375,
+     "end": 1.17770703125,
+     "duration": 1.176515869140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.02222900390625,
+     "end": 1.190533447265625,
+     "duration": 1.168304443359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0027509765625,
+     "end": 1.184066162109375,
+     "duration": 1.181315185546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001550048828125,
+     "end": 1.173650634765625,
+     "duration": 1.1721005859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00134130859375,
+     "end": 1.176512939453125,
+     "duration": 1.175171630859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.011970703125,
+     "end": 1.1773828125,
+     "duration": 1.165412109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.032451171875,
+     "end": 1.187399169921875,
+     "duration": 1.154947998046875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.194806884765625
+  },
+  {
+   "scenario": "A-c8",
+   "rep": 1,
+   "order": 96,
+   "loadBefore": 6.1328125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001060791015625,
+     "end": 0.79346826171875,
+     "duration": 0.792407470703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000686279296875,
+     "end": 0.78185498046875,
+     "duration": 0.781168701171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000712158203125,
+     "end": 0.82371044921875,
+     "duration": 0.822998291015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000697021484375,
+     "end": 0.763746826171875,
+     "duration": 0.7630498046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001061767578125,
+     "end": 0.791565185546875,
+     "duration": 0.79050341796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001057373046875,
+     "end": 0.7874345703125,
+     "duration": 0.786377197265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000708251953125,
+     "end": 0.772938720703125,
+     "duration": 0.77223046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001057373046875,
+     "end": 0.783976318359375,
+     "duration": 0.7829189453125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.82371044921875
+  },
+  {
+   "scenario": "B-s2",
+   "rep": 3,
+   "order": 97,
+   "loadBefore": 6.3623046875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000598388671875,
+     "end": 0.441844482421875,
+     "duration": 0.44124609375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0005791015625,
+     "end": 0.439404052734375,
+     "duration": 0.438824951171875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.441844482421875
+  },
+  {
+   "scenario": "A-c7",
+   "rep": 2,
+   "order": 98,
+   "loadBefore": 6.3623046875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0006787109375,
+     "end": 0.722806396484375,
+     "duration": 0.722127685546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000865966796875,
+     "end": 0.734578369140625,
+     "duration": 0.73371240234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00070166015625,
+     "end": 0.73677880859375,
+     "duration": 0.7360771484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000822021484375,
+     "end": 0.734869384765625,
+     "duration": 0.73404736328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00108935546875,
+     "end": 0.744279541015625,
+     "duration": 0.743190185546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001052490234375,
+     "end": 0.739135986328125,
+     "duration": 0.73808349609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000927001953125,
+     "end": 0.73955517578125,
+     "duration": 0.738628173828125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.744279541015625
+  },
+  {
+   "scenario": "A-c2",
+   "rep": 1,
+   "order": 99,
+   "loadBefore": 6.3623046875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000642822265625,
+     "end": 0.636179931640625,
+     "duration": 0.635537109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000644775390625,
+     "end": 0.636026611328125,
+     "duration": 0.6353818359375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.636179931640625
+  },
+  {
+   "scenario": "A-c6",
+   "rep": 3,
+   "order": 100,
+   "loadBefore": 6.0126953125,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0005615234375,
+     "end": 0.713405517578125,
+     "duration": 0.712843994140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000556396484375,
+     "end": 0.724604248046875,
+     "duration": 0.7240478515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000996337890625,
+     "end": 0.7236240234375,
+     "duration": 0.722627685546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0005791015625,
+     "end": 0.723645263671875,
+     "duration": 0.723066162109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00056982421875,
+     "end": 0.715320556640625,
+     "duration": 0.714750732421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0009951171875,
+     "end": 0.725203369140625,
+     "duration": 0.724208251953125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.725203369140625
+  },
+  {
+   "scenario": "B-s2",
+   "rep": 4,
+   "order": 101,
+   "loadBefore": 6.0126953125,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000614990234375,
+     "end": 0.42818017578125,
+     "duration": 0.427565185546875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000609130859375,
+     "end": 0.4281337890625,
+     "duration": 0.427524658203125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.42818017578125
+  },
+  {
+   "scenario": "C-p8-b8",
+   "rep": 2,
+   "order": 102,
+   "loadBefore": 6.0126953125,
+   "tasks": [],
+   "backgroundRounds": [
+    82,
+    85,
+    81,
+    84,
+    85,
+    82,
+    80,
+    84
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.638296142578125,
+    "meanTileSeconds": 0.3858616409301758
+   },
+   "makespan": 1.638296142578125
+  },
+  {
+   "scenario": "B-s6",
+   "rep": 1,
+   "order": 103,
+   "loadBefore": 7.69287109375,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.0006279296875,
+     "end": 0.852231201171875,
+     "duration": 0.851603271484375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000682373046875,
+     "end": 0.832472900390625,
+     "duration": 0.83179052734375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000879638671875,
+     "end": 0.85564990234375,
+     "duration": 0.854770263671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000751708984375,
+     "end": 0.85314892578125,
+     "duration": 0.852397216796875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000616455078125,
+     "end": 0.847033935546875,
+     "duration": 0.84641748046875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00108349609375,
+     "end": 0.852231201171875,
+     "duration": 0.851147705078125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.85564990234375
+  },
+  {
+   "scenario": "D-c4-s2",
+   "rep": 0,
+   "order": 104,
+   "loadBefore": 7.69287109375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0011181640625,
+     "end": 0.688457763671875,
+     "duration": 0.687339599609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0006611328125,
+     "end": 0.710096923828125,
+     "duration": 0.709435791015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001140380859375,
+     "end": 0.682929931640625,
+     "duration": 0.68178955078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000661376953125,
+     "end": 0.6867705078125,
+     "duration": 0.686109130859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.000736572265625,
+     "end": 0.56748046875,
+     "duration": 0.566743896484375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00115234375,
+     "end": 0.558332275390625,
+     "duration": 0.557179931640625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.710096923828125
+  },
+  {
+   "scenario": "B-s3",
+   "rep": 0,
+   "order": 105,
+   "loadBefore": 7.55712890625,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.0006552734375,
+     "end": 0.464123046875,
+     "duration": 0.4634677734375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000633544921875,
+     "end": 0.460815673828125,
+     "duration": 0.46018212890625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0006298828125,
+     "end": 0.462257568359375,
+     "duration": 0.461627685546875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.464123046875
+  },
+  {
+   "scenario": "A-c16",
+   "rep": 4,
+   "order": 106,
+   "loadBefore": 7.55712890625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00052783203125,
+     "end": 1.5116015625,
+     "duration": 1.51107373046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0957939453125,
+     "end": 1.5951318359375,
+     "duration": 1.499337890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000664306640625,
+     "end": 1.3021796875,
+     "duration": 1.301515380859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00050634765625,
+     "end": 1.533520751953125,
+     "duration": 1.533014404296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.10297802734375,
+     "end": 1.60307666015625,
+     "duration": 1.5000986328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0541455078125,
+     "end": 1.546591796875,
+     "duration": 1.4924462890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002038818359375,
+     "end": 1.55276708984375,
+     "duration": 1.550728271484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0020888671875,
+     "end": 1.523236572265625,
+     "duration": 1.521147705078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.096281982421875,
+     "end": 1.578091064453125,
+     "duration": 1.48180908203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0018203125,
+     "end": 1.534515869140625,
+     "duration": 1.532695556640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001989013671875,
+     "end": 1.5160546875,
+     "duration": 1.514065673828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.09587109375,
+     "end": 1.588931396484375,
+     "duration": 1.493060302734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0859345703125,
+     "end": 1.580377685546875,
+     "duration": 1.494443115234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.063437255859375,
+     "end": 1.585060791015625,
+     "duration": 1.52162353515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.052617431640625,
+     "end": 1.56794189453125,
+     "duration": 1.515324462890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000542236328125,
+     "end": 1.5071630859375,
+     "duration": 1.506620849609375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.60307666015625
+  },
+  {
+   "scenario": "E-p8-bs4",
+   "rep": 4,
+   "order": 107,
+   "loadBefore": 7.11181640625,
+   "tasks": [],
+   "backgroundRounds": [
+    65,
+    65,
+    65,
+    73
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.254082275390625,
+    "meanTileSeconds": 0.3064083938598633
+   },
+   "makespan": 1.254082275390625
+  },
+  {
+   "scenario": "A-c4",
+   "rep": 0,
+   "order": 108,
+   "loadBefore": 7.11181640625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00077685546875,
+     "end": 0.660505615234375,
+     "duration": 0.659728759765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000778076171875,
+     "end": 0.659576904296875,
+     "duration": 0.658798828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0007216796875,
+     "end": 0.65978466796875,
+     "duration": 0.65906298828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000775146484375,
+     "end": 0.65885546875,
+     "duration": 0.658080322265625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.660505615234375
+  },
+  {
+   "scenario": "B-s8",
+   "rep": 4,
+   "order": 109,
+   "loadBefore": 7.11181640625,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.001125,
+     "end": 1.110431640625,
+     "duration": 1.109306640625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001118896484375,
+     "end": 1.08100244140625,
+     "duration": 1.079883544921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00067822265625,
+     "end": 1.0701767578125,
+     "duration": 1.06949853515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001048095703125,
+     "end": 1.076406005859375,
+     "duration": 1.07535791015625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00102880859375,
+     "end": 1.0717109375,
+     "duration": 1.07068212890625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000587890625,
+     "end": 1.063543212890625,
+     "duration": 1.062955322265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00068701171875,
+     "end": 1.04128173828125,
+     "duration": 1.0405947265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0006845703125,
+     "end": 1.082007568359375,
+     "duration": 1.081322998046875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.110431640625
+  },
+  {
+   "scenario": "B-s1",
+   "rep": 3,
+   "order": 110,
+   "loadBefore": 7.1826171875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000610107421875,
+     "end": 0.4159921875,
+     "duration": 0.415382080078125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.4159921875
+  },
+  {
+   "scenario": "C-p8-b0",
+   "rep": 4,
+   "order": 111,
+   "loadBefore": 7.1826171875,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.832171630859375,
+    "meanTileSeconds": 0.2054793472290039
+   },
+   "makespan": 0.832171630859375
+  },
+  {
+   "scenario": "A-c12",
+   "rep": 4,
+   "order": 112,
+   "loadBefore": 6.6875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0122548828125,
+     "end": 1.198534912109375,
+     "duration": 1.186280029296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.02106884765625,
+     "end": 1.177144287109375,
+     "duration": 1.156075439453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00091259765625,
+     "end": 1.163943359375,
+     "duration": 1.16303076171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001565673828125,
+     "end": 1.182009033203125,
+     "duration": 1.180443359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.01109912109375,
+     "end": 1.1846484375,
+     "duration": 1.17354931640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0014521484375,
+     "end": 1.168795654296875,
+     "duration": 1.167343505859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00086962890625,
+     "end": 1.125921875,
+     "duration": 1.12505224609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001291748046875,
+     "end": 1.14506201171875,
+     "duration": 1.143770263671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0232255859375,
+     "end": 1.191703369140625,
+     "duration": 1.168477783203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00135986328125,
+     "end": 1.15938720703125,
+     "duration": 1.15802734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00104345703125,
+     "end": 1.183928466796875,
+     "duration": 1.182885009765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000928955078125,
+     "end": 1.16962890625,
+     "duration": 1.168699951171875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.198534912109375
+  },
+  {
+   "scenario": "C-p8-b0",
+   "rep": 0,
+   "order": 113,
+   "loadBefore": 6.6875,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.802129150390625,
+    "meanTileSeconds": 0.19626233673095703
+   },
+   "makespan": 0.802129150390625
+  },
+  {
+   "scenario": "E-p8-bs4",
+   "rep": 2,
+   "order": 114,
+   "loadBefore": 6.6875,
+   "tasks": [],
+   "backgroundRounds": [
+    63,
+    57,
+    71,
+    62
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.242547119140625,
+    "meanTileSeconds": 0.30450433349609374
+   },
+   "makespan": 1.242547119140625
+  },
+  {
+   "scenario": "A-c10",
+   "rep": 1,
+   "order": 115,
+   "loadBefore": 7.43310546875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0010869140625,
+     "end": 0.967195068359375,
+     "duration": 0.966108154296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0013369140625,
+     "end": 0.95392724609375,
+     "duration": 0.95259033203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.010854248046875,
+     "end": 0.966253173828125,
+     "duration": 0.95539892578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000748779296875,
+     "end": 0.963373779296875,
+     "duration": 0.962625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.024814453125,
+     "end": 0.96514892578125,
+     "duration": 0.94033447265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00153955078125,
+     "end": 0.96077783203125,
+     "duration": 0.95923828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.011927978515625,
+     "end": 0.9757041015625,
+     "duration": 0.963776123046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00059814453125,
+     "end": 0.952367431640625,
+     "duration": 0.951769287109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000906982421875,
+     "end": 0.933522216796875,
+     "duration": 0.932615234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0019794921875,
+     "end": 0.975280029296875,
+     "duration": 0.973300537109375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.9757041015625
+  },
+  {
+   "scenario": "B-s8",
+   "rep": 0,
+   "order": 116,
+   "loadBefore": 7.43310546875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00378466796875,
+     "end": 1.15008203125,
+     "duration": 1.14629736328125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.002522705078125,
+     "end": 1.125243896484375,
+     "duration": 1.12272119140625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0010751953125,
+     "end": 1.115640625,
+     "duration": 1.1145654296875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001215576171875,
+     "end": 1.1048974609375,
+     "duration": 1.103681884765625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001113037109375,
+     "end": 1.11600048828125,
+     "duration": 1.114887451171875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001321044921875,
+     "end": 1.109931396484375,
+     "duration": 1.1086103515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00149609375,
+     "end": 1.11173046875,
+     "duration": 1.110234375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00160986328125,
+     "end": 1.11991943359375,
+     "duration": 1.1183095703125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.15008203125
+  },
+  {
+   "scenario": "B-s3",
+   "rep": 4,
+   "order": 117,
+   "loadBefore": 7.07763671875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00055322265625,
+     "end": 0.45115771484375,
+     "duration": 0.4506044921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000553466796875,
+     "end": 0.450032958984375,
+     "duration": 0.4494794921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00053564453125,
+     "end": 0.453201904296875,
+     "duration": 0.452666259765625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.453201904296875
+  },
+  {
+   "scenario": "D-c4-s2",
+   "rep": 4,
+   "order": 118,
+   "loadBefore": 7.07763671875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001116455078125,
+     "end": 0.738552001953125,
+     "duration": 0.737435546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000837890625,
+     "end": 0.741924072265625,
+     "duration": 0.741086181640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000697998046875,
+     "end": 0.730603515625,
+     "duration": 0.729905517578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000690673828125,
+     "end": 0.7404228515625,
+     "duration": 0.739732177734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.001313720703125,
+     "end": 0.561365966796875,
+     "duration": 0.56005224609375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00073583984375,
+     "end": 0.590630859375,
+     "duration": 0.58989501953125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.741924072265625
+  },
+  {
+   "scenario": "A-c4",
+   "rep": 3,
+   "order": 119,
+   "loadBefore": 7.07763671875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0007822265625,
+     "end": 0.665663818359375,
+     "duration": 0.664881591796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000794189453125,
+     "end": 0.669119873046875,
+     "duration": 0.66832568359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0009150390625,
+     "end": 0.664529541015625,
+     "duration": 0.663614501953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000771484375,
+     "end": 0.668292724609375,
+     "duration": 0.667521240234375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.669119873046875
+  },
+  {
+   "scenario": "A-c7",
+   "rep": 3,
+   "order": 120,
+   "loadBefore": 6.6708984375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0005234375,
+     "end": 0.72673779296875,
+     "duration": 0.72621435546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00054443359375,
+     "end": 0.725187744140625,
+     "duration": 0.724643310546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00101708984375,
+     "end": 0.73985205078125,
+     "duration": 0.7388349609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001034423828125,
+     "end": 0.73140576171875,
+     "duration": 0.730371337890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001018310546875,
+     "end": 0.735506591796875,
+     "duration": 0.73448828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0006103515625,
+     "end": 0.745158203125,
+     "duration": 0.7445478515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0005419921875,
+     "end": 0.746063232421875,
+     "duration": 0.745521240234375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.746063232421875
+  },
+  {
+   "scenario": "B-s8",
+   "rep": 2,
+   "order": 121,
+   "loadBefore": 6.6708984375,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00103662109375,
+     "end": 1.07336669921875,
+     "duration": 1.072330078125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00121044921875,
+     "end": 1.06762353515625,
+     "duration": 1.0664130859375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001315673828125,
+     "end": 1.0712802734375,
+     "duration": 1.069964599609375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00134375,
+     "end": 1.108928466796875,
+     "duration": 1.107584716796875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000918701171875,
+     "end": 1.059653076171875,
+     "duration": 1.058734375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000910888671875,
+     "end": 1.07722216796875,
+     "duration": 1.076311279296875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000990966796875,
+     "end": 1.068737548828125,
+     "duration": 1.06774658203125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0011953125,
+     "end": 1.074105712890625,
+     "duration": 1.072910400390625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.108928466796875
+  },
+  {
+   "scenario": "A-c10",
+   "rep": 0,
+   "order": 122,
+   "loadBefore": 6.6708984375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00099951171875,
+     "end": 0.9605888671875,
+     "duration": 0.95958935546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001375,
+     "end": 0.9632470703125,
+     "duration": 0.9618720703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001104736328125,
+     "end": 0.95577001953125,
+     "duration": 0.954665283203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.013913330078125,
+     "end": 0.967978515625,
+     "duration": 0.954065185546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00118896484375,
+     "end": 0.8305498046875,
+     "duration": 0.82936083984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.01393212890625,
+     "end": 0.98181982421875,
+     "duration": 0.9678876953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.004171875,
+     "end": 0.857396240234375,
+     "duration": 0.853224365234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00111865234375,
+     "end": 0.966484130859375,
+     "duration": 0.965365478515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001235595703125,
+     "end": 0.96681689453125,
+     "duration": 0.965581298828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000984375,
+     "end": 0.969774658203125,
+     "duration": 0.968790283203125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.98181982421875
+  },
+  {
+   "scenario": "B-s8",
+   "rep": 3,
+   "order": 123,
+   "loadBefore": 7.73779296875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00121923828125,
+     "end": 1.090865966796875,
+     "duration": 1.089646728515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00071435546875,
+     "end": 1.096413818359375,
+     "duration": 1.095699462890625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001043212890625,
+     "end": 1.087640869140625,
+     "duration": 1.08659765625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000620849609375,
+     "end": 1.088412353515625,
+     "duration": 1.08779150390625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0006826171875,
+     "end": 1.070146728515625,
+     "duration": 1.069464111328125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00119873046875,
+     "end": 1.082839111328125,
+     "duration": 1.081640380859375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00069775390625,
+     "end": 1.09075390625,
+     "duration": 1.09005615234375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00106494140625,
+     "end": 1.0768173828125,
+     "duration": 1.07575244140625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.096413818359375
+  },
+  {
+   "scenario": "C-p4-b4",
+   "rep": 0,
+   "order": 124,
+   "loadBefore": 7.73779296875,
+   "tasks": [],
+   "backgroundRounds": [
+    135,
+    141,
+    143,
+    136
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.557251953125,
+    "meanTileSeconds": 0.19379172515869142
+   },
+   "makespan": 1.557251953125
+  },
+  {
+   "scenario": "C-p4-b4",
+   "rep": 1,
+   "order": 125,
+   "loadBefore": 7.8388671875,
+   "tasks": [],
+   "backgroundRounds": [
+    139,
+    142,
+    144,
+    144
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.62888525390625,
+    "meanTileSeconds": 0.19840309143066406
+   },
+   "makespan": 1.62888525390625
+  },
+  {
+   "scenario": "A-c6",
+   "rep": 1,
+   "order": 126,
+   "loadBefore": 7.8388671875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000905029296875,
+     "end": 0.744687255859375,
+     "duration": 0.7437822265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000902587890625,
+     "end": 0.74997021484375,
+     "duration": 0.749067626953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00061962890625,
+     "end": 0.763632080078125,
+     "duration": 0.763012451171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00059619140625,
+     "end": 0.749837158203125,
+     "duration": 0.749240966796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00075634765625,
+     "end": 0.762432373046875,
+     "duration": 0.761676025390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00075830078125,
+     "end": 0.764660400390625,
+     "duration": 0.763902099609375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.764660400390625
+  },
+  {
+   "scenario": "C-p8-b8",
+   "rep": 3,
+   "order": 127,
+   "loadBefore": 8.091796875,
+   "tasks": [],
+   "backgroundRounds": [
+    81,
+    76,
+    82,
+    91,
+    78,
+    80,
+    77,
+    80
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.59327001953125,
+    "meanTileSeconds": 0.38077798461914064
+   },
+   "makespan": 1.59327001953125
+  },
+  {
+   "scenario": "C-p8-b2",
+   "rep": 3,
+   "order": 128,
+   "loadBefore": 8.091796875,
+   "tasks": [],
+   "backgroundRounds": [
+    83,
+    83
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.989412841796875,
+    "meanTileSeconds": 0.24305736541748046
+   },
+   "makespan": 0.989412841796875
+  },
+  {
+   "scenario": "B-s8",
+   "rep": 1,
+   "order": 129,
+   "loadBefore": 8.96484375,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00090966796875,
+     "end": 1.1210478515625,
+     "duration": 1.12013818359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001040283203125,
+     "end": 1.13710791015625,
+     "duration": 1.136067626953125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00093701171875,
+     "end": 1.074568115234375,
+     "duration": 1.073631103515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00107861328125,
+     "end": 1.061327392578125,
+     "duration": 1.060248779296875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00104052734375,
+     "end": 1.102989501953125,
+     "duration": 1.101948974609375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0007646484375,
+     "end": 1.129954345703125,
+     "duration": 1.129189697265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00074951171875,
+     "end": 1.10066796875,
+     "duration": 1.09991845703125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00095556640625,
+     "end": 1.125032470703125,
+     "duration": 1.124076904296875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.13710791015625
+  },
+  {
+   "scenario": "D-c2-s6",
+   "rep": 2,
+   "order": 130,
+   "loadBefore": 8.96484375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00107080078125,
+     "end": 0.822811279296875,
+     "duration": 0.821740478515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0008876953125,
+     "end": 0.818626708984375,
+     "duration": 0.817739013671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.00113671875,
+     "end": 0.827987548828125,
+     "duration": 0.826850830078125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00102587890625,
+     "end": 0.835591796875,
+     "duration": 0.83456591796875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00098779296875,
+     "end": 0.81742724609375,
+     "duration": 0.816439453125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000932373046875,
+     "end": 0.84269091796875,
+     "duration": 0.841758544921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00114501953125,
+     "end": 0.821114990234375,
+     "duration": 0.819969970703125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00117529296875,
+     "end": 0.824506103515625,
+     "duration": 0.823330810546875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.84269091796875
+  },
+  {
+   "scenario": "D-c4-s2",
+   "rep": 1,
+   "order": 131,
+   "loadBefore": 8.32666015625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000640625,
+     "end": 0.74350390625,
+     "duration": 0.74286328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000745849609375,
+     "end": 0.760246826171875,
+     "duration": 0.7595009765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001037109375,
+     "end": 0.7496328125,
+     "duration": 0.748595703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000697998046875,
+     "end": 0.75488330078125,
+     "duration": 0.754185302734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.001071044921875,
+     "end": 0.50649658203125,
+     "duration": 0.505425537109375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000627685546875,
+     "end": 0.5572314453125,
+     "duration": 0.556603759765625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.760246826171875
+  },
+  {
+   "scenario": "A-c6",
+   "rep": 2,
+   "order": 132,
+   "loadBefore": 8.32666015625,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000716796875,
+     "end": 0.733340576171875,
+     "duration": 0.732623779296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000707763671875,
+     "end": 0.71475390625,
+     "duration": 0.714046142578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000725830078125,
+     "end": 0.69948388671875,
+     "duration": 0.698758056640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000717529296875,
+     "end": 0.71525,
+     "duration": 0.714532470703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001074462890625,
+     "end": 0.721718994140625,
+     "duration": 0.72064453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001052001953125,
+     "end": 0.7072197265625,
+     "duration": 0.706167724609375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.733340576171875
+  },
+  {
+   "scenario": "C-p8-b8",
+   "rep": 0,
+   "order": 133,
+   "loadBefore": 8.32666015625,
+   "tasks": [],
+   "backgroundRounds": [
+    79,
+    81,
+    79,
+    79,
+    81,
+    78,
+    70,
+    82
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.586778564453125,
+    "meanTileSeconds": 0.3827176818847656
+   },
+   "makespan": 1.586778564453125
+  },
+  {
+   "scenario": "P-t1",
+   "rep": 2,
+   "order": 134,
+   "loadBefore": 9.50146484375,
+   "tasks": [
+    {
+     "kind": "tile",
+     "start": 0.000703369140625,
+     "end": 0.16389501953125,
+     "duration": 0.163191650390625,
+     "checksum": 1735417422
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.16389501953125
+  },
+  {
+   "scenario": "D-c2-s6",
+   "rep": 1,
+   "order": 135,
+   "loadBefore": 9.50146484375,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00126220703125,
+     "end": 0.77367041015625,
+     "duration": 0.772408203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00068359375,
+     "end": 0.797837158203125,
+     "duration": 0.797153564453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.000800537109375,
+     "end": 0.803735107421875,
+     "duration": 0.8029345703125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001122314453125,
+     "end": 0.811727294921875,
+     "duration": 0.81060498046875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00141455078125,
+     "end": 0.801752197265625,
+     "duration": 0.800337646484375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000683837890625,
+     "end": 0.8116484375,
+     "duration": 0.810964599609375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001241455078125,
+     "end": 0.814072998046875,
+     "duration": 0.81283154296875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000797119140625,
+     "end": 0.825232421875,
+     "duration": 0.824435302734375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.825232421875
+  },
+  {
+   "scenario": "B-s3",
+   "rep": 1,
+   "order": 136,
+   "loadBefore": 9.50146484375,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000642578125,
+     "end": 0.44693505859375,
+     "duration": 0.44629248046875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0006455078125,
+     "end": 0.447139892578125,
+     "duration": 0.446494384765625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00064208984375,
+     "end": 0.446139404296875,
+     "duration": 0.445497314453125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.447139892578125
+  },
+  {
+   "scenario": "B-s2",
+   "rep": 2,
+   "order": 137,
+   "loadBefore": 9.060546875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000652099609375,
+     "end": 0.4740185546875,
+     "duration": 0.473366455078125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000666748046875,
+     "end": 0.472634765625,
+     "duration": 0.471968017578125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.4740185546875
+  },
+  {
+   "scenario": "A-c8",
+   "rep": 2,
+   "order": 138,
+   "loadBefore": 9.060546875,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00059326171875,
+     "end": 0.779684326171875,
+     "duration": 0.779091064453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001042236328125,
+     "end": 0.775642578125,
+     "duration": 0.774600341796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000531982421875,
+     "end": 0.870279052734375,
+     "duration": 0.8697470703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00905419921875,
+     "end": 0.766605224609375,
+     "duration": 0.757551025390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00053125,
+     "end": 0.774804443359375,
+     "duration": 0.774273193359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001134521484375,
+     "end": 0.7656279296875,
+     "duration": 0.764493408203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00104296875,
+     "end": 0.777528076171875,
+     "duration": 0.776485107421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001032470703125,
+     "end": 0.78658740234375,
+     "duration": 0.785554931640625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.870279052734375
+  },
+  {
+   "scenario": "B-s6",
+   "rep": 2,
+   "order": 139,
+   "loadBefore": 9.060546875,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00077685546875,
+     "end": 0.82576416015625,
+     "duration": 0.8249873046875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000635009765625,
+     "end": 0.83171923828125,
+     "duration": 0.831084228515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00073193359375,
+     "end": 0.835319091796875,
+     "duration": 0.834587158203125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00067138671875,
+     "end": 0.842263916015625,
+     "duration": 0.841592529296875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00114697265625,
+     "end": 0.831563232421875,
+     "duration": 0.830416259765625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0010029296875,
+     "end": 0.84001513671875,
+     "duration": 0.83901220703125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.842263916015625
+  }
+ ]
+}

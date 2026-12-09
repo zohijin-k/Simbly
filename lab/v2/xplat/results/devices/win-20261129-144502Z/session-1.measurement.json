@@ -1,0 +1,7111 @@
+{
+ "schema": "simbly-xplat-measurement-1",
+ "kitVersion": "simbly-xplat-kit-1.0.0",
+ "kitIntegrity": {
+  "status": "verified",
+  "kitVersion": "simbly-xplat-kit-1.0.0",
+  "manifestSha256": "1f73cf2224b08a4d6786f41eb94b1b65b33cf6b81135dfb071aa66299292a99c",
+  "files": 18
+ },
+ "protocol": "simbly-v2-xplat-protocol-1",
+ "protocolSha256": "a453c2b273d25e63890baab39225e569f63bd2039304aacce4d5c1e2c3e7a724",
+ "evidence": true,
+ "session": {
+  "index": 1,
+  "orderSeed": 20261201,
+  "role": "confirmatory"
+ },
+ "platform": "win32",
+ "startedAt": "2026-11-29T14:45:09.218Z",
+ "finishedAt": "2026-11-29T14:50:05.376Z",
+ "status": "complete",
+ "abortReason": null,
+ "powerEvidence": "Measured",
+ "deviations": [],
+ "dataClass": "Directly Measured Data",
+ "scope": "One device. Synthetic controlled kernels only. Not transferable to other CPUs/GPUs or to real applications without separate evidence.",
+ "environment": {
+  "before": {
+   "t": "2026-11-29T14:45:09.218Z",
+   "freeMemBytes": 7596679168,
+   "loadAverage": [
+    0,
+    0,
+    0
+   ],
+   "telemetry": {
+    "t": "2026-11-29T14:45:02.9054672Z",
+    "powerSource": "AC",
+    "batteryPercent": 51,
+    "temperatureC": null,
+    "zones": [],
+    "passiveLimited": false,
+    "cpu": {
+     "processorFrequencyMHz": 1366,
+     "percentOfMaximumFrequency": 69,
+     "perf": "1149089639504",
+     "perfBase": "2501768065",
+     "sys100ns": "134404371030245504"
+    },
+    "sampleMs": 156.56050000000002
+   }
+  },
+  "after": {
+   "t": "2026-11-29T14:50:05.376Z",
+   "freeMemBytes": 7678496768,
+   "loadAverage": [
+    0,
+    0,
+    0
+   ],
+   "telemetry": {
+    "afterOrder": 139,
+    "t": "2026-11-29T14:50:04.3618677Z",
+    "powerSource": "AC",
+    "batteryPercent": 51,
+    "temperatureC": null,
+    "zones": [],
+    "passiveLimited": false,
+    "cpu": {
+     "processorFrequencyMHz": 1346,
+     "percentOfMaximumFrequency": 71,
+     "perf": "1158406328964",
+     "perfBase": "2556756202",
+     "sys100ns": "134404374043992906"
+    },
+    "sampleMs": 61.068000000000005,
+    "effectivePerformancePctSincePrev": 172.23700353038643
+   }
+  }
+ },
+ "preIdle": {
+  "verdict": "ok",
+  "busyFraction": 0.03155507182559136,
+  "waitedSeconds": 10.0115781,
+  "samples": [
+   0.03155507182559136
+  ]
+ },
+ "warmup": [
+  {
+   "scenario": "A-c1",
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000759765625,
+     "end": 0.53411767578125,
+     "duration": 0.53335791015625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.53411767578125
+  },
+  {
+   "scenario": "B-s1",
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000721435546875,
+     "end": 0.668529052734375,
+     "duration": 0.6678076171875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.668529052734375
+  },
+  {
+   "scenario": "P-t1",
+   "tasks": [
+    {
+     "kind": "tile",
+     "start": 0.000529296875,
+     "end": 0.137088623046875,
+     "duration": 0.136559326171875,
+     "checksum": 1735417422
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.137088623046875
+  }
+ ],
+ "runs": [
+  {
+   "scenario": "C-p8-b0",
+   "rep": 3,
+   "order": 0,
+   "loadBefore": 0,
+   "cpuBusyBefore": null,
+   "restMsBefore": 0.5066999999980908,
+   "freeMemBefore": 7622885376,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.8567001953125,
+    "meanTileSeconds": 0.19126383972167968
+   },
+   "makespan": 0.8567001953125,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c5",
+   "rep": 3,
+   "order": 1,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.06115826260609092,
+   "restMsBefore": 1002.3963000000003,
+   "freeMemBefore": 7591350272,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00069287109375,
+     "end": 0.67284765625,
+     "duration": 0.67215478515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001176513671875,
+     "end": 0.628744140625,
+     "duration": 0.627567626953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000743896484375,
+     "end": 0.570986328125,
+     "duration": 0.570242431640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001303466796875,
+     "end": 0.612869384765625,
+     "duration": 0.61156591796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00128515625,
+     "end": 0.68793359375,
+     "duration": 0.6866484375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.68793359375,
+   "startSkew": 0.001303466796875
+  },
+  {
+   "scenario": "P-t1",
+   "rep": 2,
+   "order": 2,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03511984021304926,
+   "restMsBefore": 1009.2608,
+   "freeMemBefore": 7577628672,
+   "tasks": [
+    {
+     "kind": "tile",
+     "start": 0.0004228515625,
+     "end": 0.105561767578125,
+     "duration": 0.105138916015625,
+     "checksum": 1735417422
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.105561767578125,
+   "startSkew": 0.0004228515625
+  },
+  {
+   "scenario": "B-s3",
+   "rep": 4,
+   "order": 3,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.045428168780568656,
+   "restMsBefore": 1003.8214000000007,
+   "freeMemBefore": 7585128448,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000974853515625,
+     "end": 0.70960986328125,
+     "duration": 0.708635009765625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000676025390625,
+     "end": 0.74578271484375,
+     "duration": 0.745106689453125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000688720703125,
+     "end": 0.90402001953125,
+     "duration": 0.903331298828125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.90402001953125,
+   "startSkew": 0.000974853515625
+  },
+  {
+   "scenario": "A-c7",
+   "rep": 3,
+   "order": 4,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02444462796267244,
+   "restMsBefore": 1013.1029000000017,
+   "freeMemBefore": 7577661440,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001547119140625,
+     "end": 0.717048095703125,
+     "duration": 0.7155009765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001391845703125,
+     "end": 0.758158935546875,
+     "duration": 0.75676708984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001705078125,
+     "end": 0.62561962890625,
+     "duration": 0.62391455078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00078125,
+     "end": 0.711713623046875,
+     "duration": 0.710932373046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00133642578125,
+     "end": 0.76013525390625,
+     "duration": 0.758798828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001635498046875,
+     "end": 0.720128173828125,
+     "duration": 0.71849267578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0008447265625,
+     "end": 0.6906455078125,
+     "duration": 0.68980078125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.76013525390625,
+   "startSkew": 0.001705078125
+  },
+  {
+   "scenario": "C-p4-b4",
+   "rep": 0,
+   "order": 5,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03753600297314874,
+   "restMsBefore": 1008.2912000000033,
+   "freeMemBefore": 7587008512,
+   "tasks": [],
+   "backgroundRounds": [
+    162,
+    152,
+    178,
+    151
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.586053466796875,
+    "meanTileSeconds": 0.1881102066040039
+   },
+   "makespan": 1.586053466796875,
+   "startSkew": null
+  },
+  {
+   "scenario": "B-s2",
+   "rep": 3,
+   "order": 6,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.028950442182546277,
+   "restMsBefore": 1007.2757999999994,
+   "freeMemBefore": 7590637568,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00082958984375,
+     "end": 0.646313232421875,
+     "duration": 0.645483642578125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000833740234375,
+     "end": 0.682520263671875,
+     "duration": 0.6816865234375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.682520263671875,
+   "startSkew": 0.000833740234375
+  },
+  {
+   "scenario": "C-p8-b8",
+   "rep": 2,
+   "order": 7,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.028759382643164355,
+   "restMsBefore": 1012.1488000000027,
+   "freeMemBefore": 7595524096,
+   "tasks": [],
+   "backgroundRounds": [
+    79,
+    80,
+    81,
+    123,
+    98,
+    79,
+    85,
+    116
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.206982421875,
+    "meanTileSeconds": 0.2686748275756836
+   },
+   "makespan": 1.206982421875,
+   "startSkew": null
+  },
+  {
+   "scenario": "B-s6",
+   "rep": 0,
+   "order": 8,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.023153890680558953,
+   "restMsBefore": 1016.8233000000037,
+   "freeMemBefore": 7564111872,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000974609375,
+     "end": 1.17902685546875,
+     "duration": 1.17805224609375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001554931640625,
+     "end": 0.972263671875,
+     "duration": 0.970708740234375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00157666015625,
+     "end": 1.542595458984375,
+     "duration": 1.541018798828125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001072021484375,
+     "end": 1.2149716796875,
+     "duration": 1.213899658203125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001231689453125,
+     "end": 1.19419775390625,
+     "duration": 1.192966064453125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001625732421875,
+     "end": 1.557297119140625,
+     "duration": 1.55567138671875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.557297119140625,
+   "startSkew": 0.001625732421875
+  },
+  {
+   "scenario": "A-c3",
+   "rep": 2,
+   "order": 9,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.031536456143301694,
+   "restMsBefore": 1010.7911999999997,
+   "freeMemBefore": 7578816512,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000571044921875,
+     "end": 0.5108505859375,
+     "duration": 0.510279541015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000446533203125,
+     "end": 0.537544677734375,
+     "duration": 0.53709814453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002650390625,
+     "end": 0.503053955078125,
+     "duration": 0.500403564453125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.537544677734375,
+   "startSkew": 0.002650390625
+  },
+  {
+   "scenario": "A-c10",
+   "rep": 0,
+   "order": 10,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.024249422632794504,
+   "restMsBefore": 1014.3523000000059,
+   "freeMemBefore": 7581896704,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001603759765625,
+     "end": 0.802749267578125,
+     "duration": 0.8011455078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001770263671875,
+     "end": 0.704856201171875,
+     "duration": 0.7030859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001824951171875,
+     "end": 0.82510595703125,
+     "duration": 0.823281005859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00111376953125,
+     "end": 0.783986328125,
+     "duration": 0.78287255859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001315185546875,
+     "end": 0.827566650390625,
+     "duration": 0.82625146484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002064453125,
+     "end": 0.83534033203125,
+     "duration": 0.83327587890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0016806640625,
+     "end": 0.728376220703125,
+     "duration": 0.726695556640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001971923828125,
+     "end": 0.811832275390625,
+     "duration": 0.8098603515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001221923828125,
+     "end": 0.744649658203125,
+     "duration": 0.743427734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00212451171875,
+     "end": 0.780610107421875,
+     "duration": 0.778485595703125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.83534033203125,
+   "startSkew": 0.00212451171875
+  },
+  {
+   "scenario": "A-c10",
+   "rep": 3,
+   "order": 11,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.023823654090716406,
+   "restMsBefore": 1013.0795999999973,
+   "freeMemBefore": 7576420352,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0018994140625,
+     "end": 0.769735595703125,
+     "duration": 0.767836181640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002107666015625,
+     "end": 0.8349560546875,
+     "duration": 0.832848388671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001568603515625,
+     "end": 0.812351318359375,
+     "duration": 0.81078271484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00205224609375,
+     "end": 0.7313466796875,
+     "duration": 0.72929443359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00185546875,
+     "end": 0.81355029296875,
+     "duration": 0.81169482421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001921630859375,
+     "end": 0.832987548828125,
+     "duration": 0.83106591796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001915283203125,
+     "end": 0.76615185546875,
+     "duration": 0.764236572265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.004199951171875,
+     "end": 0.66094921875,
+     "duration": 0.656749267578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002004150390625,
+     "end": 0.78893603515625,
+     "duration": 0.786931884765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001786865234375,
+     "end": 0.838929443359375,
+     "duration": 0.837142578125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.838929443359375,
+   "startSkew": 0.004199951171875
+  },
+  {
+   "scenario": "A-c7",
+   "rep": 1,
+   "order": 12,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.035252937744812085,
+   "restMsBefore": 1005.9087999999974,
+   "freeMemBefore": 7573999616,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001125244140625,
+     "end": 0.751212158203125,
+     "duration": 0.7500869140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001113037109375,
+     "end": 0.73574462890625,
+     "duration": 0.734631591796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00072265625,
+     "end": 0.65975146484375,
+     "duration": 0.65902880859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000733642578125,
+     "end": 0.662614501953125,
+     "duration": 0.661880859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001096923828125,
+     "end": 0.687185791015625,
+     "duration": 0.6860888671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00109521484375,
+     "end": 0.706869140625,
+     "duration": 0.70577392578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001100830078125,
+     "end": 0.748942626953125,
+     "duration": 0.747841796875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.751212158203125,
+   "startSkew": 0.001125244140625
+  },
+  {
+   "scenario": "E-p8-bs4",
+   "rep": 4,
+   "order": 13,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04873524451939293,
+   "restMsBefore": 1007.4752999999982,
+   "freeMemBefore": 7574315008,
+   "tasks": [],
+   "backgroundRounds": [
+    53,
+    64,
+    63,
+    56
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.918212890625,
+    "meanTileSeconds": 0.21504977416992188
+   },
+   "makespan": 0.918212890625,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c8",
+   "rep": 1,
+   "order": 14,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.057114477278371045,
+   "restMsBefore": 1016.0881000000008,
+   "freeMemBefore": 7579611136,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001041748046875,
+     "end": 0.7890546875,
+     "duration": 0.788012939453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001609130859375,
+     "end": 0.799992431640625,
+     "duration": 0.79838330078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001265380859375,
+     "end": 0.7515302734375,
+     "duration": 0.750264892578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00105029296875,
+     "end": 0.783765625,
+     "duration": 0.78271533203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00146337890625,
+     "end": 0.748048583984375,
+     "duration": 0.746585205078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0015654296875,
+     "end": 0.75907666015625,
+     "duration": 0.75751123046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00104052734375,
+     "end": 0.763639892578125,
+     "duration": 0.762599365234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000998291015625,
+     "end": 0.661615234375,
+     "duration": 0.660616943359375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.799992431640625,
+   "startSkew": 0.001609130859375
+  },
+  {
+   "scenario": "C-p8-b0",
+   "rep": 4,
+   "order": 15,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04650567454560972,
+   "restMsBefore": 1013.8986999999979,
+   "freeMemBefore": 7573831680,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.790423583984375,
+    "meanTileSeconds": 0.1901658706665039
+   },
+   "makespan": 0.790423583984375,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c4",
+   "rep": 2,
+   "order": 16,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.042474226804123716,
+   "restMsBefore": 1012.6301999999996,
+   "freeMemBefore": 7579029504,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0005947265625,
+     "end": 0.586614013671875,
+     "duration": 0.586019287109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0025546875,
+     "end": 0.579735107421875,
+     "duration": 0.577180419921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00189697265625,
+     "end": 0.581629150390625,
+     "duration": 0.579732177734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000581787109375,
+     "end": 0.5934775390625,
+     "duration": 0.592895751953125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.5934775390625,
+   "startSkew": 0.0025546875
+  },
+  {
+   "scenario": "B-s8",
+   "rep": 1,
+   "order": 17,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.05439191986091563,
+   "restMsBefore": 1010.9838000000018,
+   "freeMemBefore": 7581126656,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00128662109375,
+     "end": 1.68480712890625,
+     "duration": 1.6835205078125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000828857421875,
+     "end": 1.690974853515625,
+     "duration": 1.69014599609375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001525634765625,
+     "end": 1.61734716796875,
+     "duration": 1.615821533203125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001109130859375,
+     "end": 1.51336279296875,
+     "duration": 1.512253662109375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00120849609375,
+     "end": 1.83819580078125,
+     "duration": 1.8369873046875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001384033203125,
+     "end": 1.51076123046875,
+     "duration": 1.509377197265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000888671875,
+     "end": 1.665203369140625,
+     "duration": 1.664314697265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001220458984375,
+     "end": 1.81032958984375,
+     "duration": 1.809109130859375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.83819580078125,
+   "startSkew": 0.001525634765625
+  },
+  {
+   "scenario": "A-c4",
+   "rep": 0,
+   "order": 18,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03681081521296525,
+   "restMsBefore": 1015.8485000000001,
+   "freeMemBefore": 7571505152,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001178466796875,
+     "end": 0.5490126953125,
+     "duration": 0.547834228515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001083740234375,
+     "end": 0.589517333984375,
+     "duration": 0.58843359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000611572265625,
+     "end": 0.59457177734375,
+     "duration": 0.593960205078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0007314453125,
+     "end": 0.59585595703125,
+     "duration": 0.59512451171875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.59585595703125,
+   "startSkew": 0.001178466796875
+  },
+  {
+   "scenario": "A-c12",
+   "rep": 2,
+   "order": 19,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04155629139072847,
+   "restMsBefore": 1016.1713999999993,
+   "freeMemBefore": 7575445504,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0019130859375,
+     "end": 0.87200634765625,
+     "duration": 0.87009326171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000662841796875,
+     "end": 0.723911865234375,
+     "duration": 0.7232490234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000734619140625,
+     "end": 0.710460205078125,
+     "duration": 0.7097255859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002181640625,
+     "end": 0.87111669921875,
+     "duration": 0.86893505859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001742919921875,
+     "end": 0.87498583984375,
+     "duration": 0.873242919921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00180615234375,
+     "end": 0.7101318359375,
+     "duration": 0.70832568359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00176318359375,
+     "end": 0.708120849609375,
+     "duration": 0.706357666015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001302978515625,
+     "end": 0.8856435546875,
+     "duration": 0.884340576171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00200048828125,
+     "end": 0.867440185546875,
+     "duration": 0.865439697265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0021484375,
+     "end": 0.878724365234375,
+     "duration": 0.876575927734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.003301513671875,
+     "end": 0.844488525390625,
+     "duration": 0.84118701171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002290283203125,
+     "end": 0.85518017578125,
+     "duration": 0.852889892578125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.8856435546875,
+   "startSkew": 0.003301513671875
+  },
+  {
+   "scenario": "B-s2",
+   "rep": 2,
+   "order": 20,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04660872528970683,
+   "restMsBefore": 1003.2666000000027,
+   "freeMemBefore": 7597174784,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00061181640625,
+     "end": 0.6910166015625,
+     "duration": 0.69040478515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000607666015625,
+     "end": 0.7050966796875,
+     "duration": 0.704489013671875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.7050966796875,
+   "startSkew": 0.00061181640625
+  },
+  {
+   "scenario": "A-c10",
+   "rep": 2,
+   "order": 21,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.05411861614497526,
+   "restMsBefore": 1012.8683999999994,
+   "freeMemBefore": 7584038912,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00153955078125,
+     "end": 0.797979248046875,
+     "duration": 0.796439697265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001443603515625,
+     "end": 0.7885244140625,
+     "duration": 0.787080810546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00102734375,
+     "end": 0.818040771484375,
+     "duration": 0.817013427734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00092431640625,
+     "end": 0.816595947265625,
+     "duration": 0.815671630859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00155078125,
+     "end": 0.6862978515625,
+     "duration": 0.6847470703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001507568359375,
+     "end": 0.802119140625,
+     "duration": 0.800611572265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.003312255859375,
+     "end": 0.753866455078125,
+     "duration": 0.75055419921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001319580078125,
+     "end": 0.79384375,
+     "duration": 0.792524169921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001625244140625,
+     "end": 0.826125,
+     "duration": 0.824499755859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00163818359375,
+     "end": 0.8226064453125,
+     "duration": 0.82096826171875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.826125,
+   "startSkew": 0.003312255859375
+  },
+  {
+   "scenario": "C-p8-b2",
+   "rep": 1,
+   "order": 22,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03436048965808358,
+   "restMsBefore": 1001.4922000000006,
+   "freeMemBefore": 7591952384,
+   "tasks": [],
+   "backgroundRounds": [
+    96,
+    95
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.850484619140625,
+    "meanTileSeconds": 0.1982502975463867
+   },
+   "makespan": 0.850484619140625,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c8",
+   "rep": 3,
+   "order": 23,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03739197398819205,
+   "restMsBefore": 1003.0135999999911,
+   "freeMemBefore": 7589953536,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001164794921875,
+     "end": 0.733717041015625,
+     "duration": 0.73255224609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00160888671875,
+     "end": 0.753628173828125,
+     "duration": 0.752019287109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00105810546875,
+     "end": 0.74527197265625,
+     "duration": 0.7442138671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001410888671875,
+     "end": 0.76066455078125,
+     "duration": 0.759253662109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00147705078125,
+     "end": 0.798233154296875,
+     "duration": 0.796756103515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001353515625,
+     "end": 0.804950927734375,
+     "duration": 0.803597412109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0015234375,
+     "end": 0.672114501953125,
+     "duration": 0.670591064453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000980224609375,
+     "end": 0.77482470703125,
+     "duration": 0.773844482421875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.804950927734375,
+   "startSkew": 0.00160888671875
+  },
+  {
+   "scenario": "E-p8-bs4",
+   "rep": 3,
+   "order": 24,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.041865928349693715,
+   "restMsBefore": 1009.0109999999986,
+   "freeMemBefore": 7580299264,
+   "tasks": [],
+   "backgroundRounds": [
+    53,
+    58,
+    65,
+    61
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.8988955078125,
+    "meanTileSeconds": 0.21703836822509764
+   },
+   "makespan": 0.8988955078125,
+   "startSkew": null
+  },
+  {
+   "scenario": "B-s8",
+   "rep": 3,
+   "order": 25,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.039122057468375604,
+   "restMsBefore": 1013.9165999999968,
+   "freeMemBefore": 7574724608,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.001031494140625,
+     "end": 1.722041748046875,
+     "duration": 1.72101025390625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001561279296875,
+     "end": 1.475257080078125,
+     "duration": 1.47369580078125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001791748046875,
+     "end": 1.919201416015625,
+     "duration": 1.91740966796875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001560302734375,
+     "end": 1.266452392578125,
+     "duration": 1.26489208984375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001027099609375,
+     "end": 1.83213525390625,
+     "duration": 1.831108154296875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0017060546875,
+     "end": 1.70774755859375,
+     "duration": 1.70604150390625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00161181640625,
+     "end": 1.67487890625,
+     "duration": 1.67326708984375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001944091796875,
+     "end": 1.68409326171875,
+     "duration": 1.682149169921875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.919201416015625,
+   "startSkew": 0.001944091796875
+  },
+  {
+   "scenario": "C-p8-b0",
+   "rep": 0,
+   "order": 26,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03072259544486322,
+   "restMsBefore": 1014.5944000000018,
+   "freeMemBefore": 7573520384,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.793745361328125,
+    "meanTileSeconds": 0.1871175994873047
+   },
+   "makespan": 0.793745361328125,
+   "startSkew": null
+  },
+  {
+   "scenario": "P-t1",
+   "rep": 3,
+   "order": 27,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.025935162094763098,
+   "restMsBefore": 1015.3705000000045,
+   "freeMemBefore": 7572684800,
+   "tasks": [
+    {
+     "kind": "tile",
+     "start": 0.00040771484375,
+     "end": 0.10619677734375,
+     "duration": 0.1057890625,
+     "checksum": 1735417422
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.10619677734375,
+   "startSkew": 0.00040771484375
+  },
+  {
+   "scenario": "C-p4-b4",
+   "rep": 3,
+   "order": 28,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.033308781406007015,
+   "restMsBefore": 1011.9339000000036,
+   "freeMemBefore": 7574388736,
+   "tasks": [],
+   "backgroundRounds": [
+    156,
+    158,
+    144,
+    156
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.57744921875,
+    "meanTileSeconds": 0.18823184967041015
+   },
+   "makespan": 1.57744921875,
+   "startSkew": null
+  },
+  {
+   "scenario": "C-p4-b0",
+   "rep": 0,
+   "order": 29,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.025977259523611962,
+   "restMsBefore": 1009.2505000000092,
+   "freeMemBefore": 7588605952,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.20446826171875,
+    "meanTileSeconds": 0.14567566680908203
+   },
+   "makespan": 1.20446826171875,
+   "startSkew": null
+  },
+  {
+   "scenario": "P-t1",
+   "rep": 1,
+   "order": 30,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.038278688524590154,
+   "restMsBefore": 1014.8086000000039,
+   "freeMemBefore": 7611232256,
+   "tasks": [
+    {
+     "kind": "tile",
+     "start": 0.000664794921875,
+     "end": 0.11094873046875,
+     "duration": 0.110283935546875,
+     "checksum": 1735417422
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.11094873046875,
+   "startSkew": 0.000664794921875
+  },
+  {
+   "scenario": "A-c4",
+   "rep": 1,
+   "order": 31,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.027428283844992407,
+   "restMsBefore": 1004.5690999999933,
+   "freeMemBefore": 7604862976,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000671630859375,
+     "end": 0.55280517578125,
+     "duration": 0.552133544921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001209716796875,
+     "end": 0.574283935546875,
+     "duration": 0.57307421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001371826171875,
+     "end": 0.58360009765625,
+     "duration": 0.582228271484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00079833984375,
+     "end": 0.593480712890625,
+     "duration": 0.592682373046875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.593480712890625,
+   "startSkew": 0.001371826171875
+  },
+  {
+   "scenario": "A-c7",
+   "rep": 4,
+   "order": 32,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.0598515681110845,
+   "restMsBefore": 1010.4284000000043,
+   "freeMemBefore": 7603437568,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001574951171875,
+     "end": 0.70262060546875,
+     "duration": 0.701045654296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001421875,
+     "end": 0.74586474609375,
+     "duration": 0.74444287109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001573486328125,
+     "end": 0.7494619140625,
+     "duration": 0.747888427734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00084716796875,
+     "end": 0.685485595703125,
+     "duration": 0.684638427734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00133056640625,
+     "end": 0.68677783203125,
+     "duration": 0.685447265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00114013671875,
+     "end": 0.760433837890625,
+     "duration": 0.759293701171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001039794921875,
+     "end": 0.744288330078125,
+     "duration": 0.74324853515625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.760433837890625,
+   "startSkew": 0.001574951171875
+  },
+  {
+   "scenario": "D-c2-s6",
+   "rep": 0,
+   "order": 33,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.054853696307767597,
+   "restMsBefore": 1011.0765000000101,
+   "freeMemBefore": 7591514112,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001287841796875,
+     "end": 0.785419921875,
+     "duration": 0.784132080078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001479248046875,
+     "end": 0.724039794921875,
+     "duration": 0.722560546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.00182421875,
+     "end": 1.43274267578125,
+     "duration": 1.43091845703125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001552734375,
+     "end": 1.4984169921875,
+     "duration": 1.4968642578125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001108642578125,
+     "end": 1.385802978515625,
+     "duration": 1.3846943359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00100830078125,
+     "end": 1.527080078125,
+     "duration": 1.52607177734375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001664794921875,
+     "end": 1.509653076171875,
+     "duration": 1.50798828125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00167919921875,
+     "end": 1.45493017578125,
+     "duration": 1.4532509765625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.527080078125,
+   "startSkew": 0.00182421875
+  },
+  {
+   "scenario": "A-c5",
+   "rep": 4,
+   "order": 34,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03229555832295561,
+   "restMsBefore": 1005.8780000000115,
+   "freeMemBefore": 7588917248,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0006181640625,
+     "end": 0.608619384765625,
+     "duration": 0.608001220703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00078857421875,
+     "end": 0.6153193359375,
+     "duration": 0.61453076171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001034423828125,
+     "end": 0.6644267578125,
+     "duration": 0.663392333984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001047607421875,
+     "end": 0.64419189453125,
+     "duration": 0.643144287109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001062744140625,
+     "end": 0.6201708984375,
+     "duration": 0.619108154296875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.6644267578125,
+   "startSkew": 0.001062744140625
+  },
+  {
+   "scenario": "A-c16",
+   "rep": 1,
+   "order": 35,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.044228432563791054,
+   "restMsBefore": 1016.9685000000027,
+   "freeMemBefore": 7594422272,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001806396484375,
+     "end": 1.10865380859375,
+     "duration": 1.106847412109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.006648193359375,
+     "end": 1.112361083984375,
+     "duration": 1.105712890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00193798828125,
+     "end": 1.02232080078125,
+     "duration": 1.0203828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0024267578125,
+     "end": 1.12209765625,
+     "duration": 1.1196708984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001519287109375,
+     "end": 0.7051064453125,
+     "duration": 0.703587158203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00128857421875,
+     "end": 1.105825927734375,
+     "duration": 1.104537353515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0018193359375,
+     "end": 0.70524755859375,
+     "duration": 0.70342822265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00199658203125,
+     "end": 1.094972412109375,
+     "duration": 1.092975830078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001393310546875,
+     "end": 1.099476806640625,
+     "duration": 1.09808349609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001799560546875,
+     "end": 0.7084169921875,
+     "duration": 0.706617431640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001815185546875,
+     "end": 1.041393798828125,
+     "duration": 1.03957861328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001429931640625,
+     "end": 0.70655224609375,
+     "duration": 0.705122314453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00371337890625,
+     "end": 1.044370849609375,
+     "duration": 1.040657470703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.003704345703125,
+     "end": 1.091887451171875,
+     "duration": 1.08818310546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.003757080078125,
+     "end": 1.045864501953125,
+     "duration": 1.042107421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00200927734375,
+     "end": 1.11000927734375,
+     "duration": 1.108,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.12209765625,
+   "startSkew": 0.006648193359375
+  },
+  {
+   "scenario": "D-c2-s6",
+   "rep": 1,
+   "order": 36,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.0373847729600546,
+   "restMsBefore": 1011.8258999999962,
+   "freeMemBefore": 7561347072,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0013076171875,
+     "end": 0.72972998046875,
+     "duration": 0.72842236328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001548095703125,
+     "end": 0.737830322265625,
+     "duration": 0.7362822265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.001543701171875,
+     "end": 1.496236328125,
+     "duration": 1.494692626953125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00183251953125,
+     "end": 1.4253056640625,
+     "duration": 1.42347314453125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0010703125,
+     "end": 1.453481201171875,
+     "duration": 1.452410888671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00106298828125,
+     "end": 1.53962939453125,
+     "duration": 1.53856640625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0018154296875,
+     "end": 1.42353271484375,
+     "duration": 1.42171728515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001810791015625,
+     "end": 1.55970849609375,
+     "duration": 1.557897705078125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.55970849609375,
+   "startSkew": 0.00183251953125
+  },
+  {
+   "scenario": "A-c16",
+   "rep": 0,
+   "order": 37,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.040383813099707955,
+   "restMsBefore": 1012.5200999999943,
+   "freeMemBefore": 7558205440,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000812744140625,
+     "end": 0.702775390625,
+     "duration": 0.701962646484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000883544921875,
+     "end": 1.040939208984375,
+     "duration": 1.0400556640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0020478515625,
+     "end": 0.710029541015625,
+     "duration": 0.707981689453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0076044921875,
+     "end": 1.096595947265625,
+     "duration": 1.088991455078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00182177734375,
+     "end": 1.108149169921875,
+     "duration": 1.106327392578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001603515625,
+     "end": 1.09972705078125,
+     "duration": 1.09812353515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0016337890625,
+     "end": 0.70353076171875,
+     "duration": 0.70189697265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002007080078125,
+     "end": 1.03599462890625,
+     "duration": 1.033987548828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00137890625,
+     "end": 1.100843017578125,
+     "duration": 1.099464111328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001924560546875,
+     "end": 1.035746826171875,
+     "duration": 1.033822265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002087646484375,
+     "end": 1.0394853515625,
+     "duration": 1.037397705078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00326806640625,
+     "end": 1.109079345703125,
+     "duration": 1.105811279296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00204443359375,
+     "end": 0.706912353515625,
+     "duration": 0.704867919921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0022900390625,
+     "end": 1.118234375,
+     "duration": 1.1159443359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.007329345703125,
+     "end": 1.115878662109375,
+     "duration": 1.10854931640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00681884765625,
+     "end": 1.10393310546875,
+     "duration": 1.0971142578125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.118234375,
+   "startSkew": 0.0076044921875
+  },
+  {
+   "scenario": "A-c2",
+   "rep": 0,
+   "order": 38,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.05748663101604279,
+   "restMsBefore": 1008.9046999999991,
+   "freeMemBefore": 7554625536,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000489501953125,
+     "end": 0.575666259765625,
+     "duration": 0.5751767578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002007568359375,
+     "end": 0.51533935546875,
+     "duration": 0.513331787109375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.575666259765625,
+   "startSkew": 0.002007568359375
+  },
+  {
+   "scenario": "B-s1",
+   "rep": 4,
+   "order": 39,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.16633584755855502,
+   "restMsBefore": 1006.9878000000026,
+   "freeMemBefore": 7535902720,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000897705078125,
+     "end": 0.598013427734375,
+     "duration": 0.59711572265625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.598013427734375,
+   "startSkew": 0.000897705078125
+  },
+  {
+   "scenario": "A-c10",
+   "rep": 4,
+   "order": 40,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.07485436118426303,
+   "restMsBefore": 1012.8280999999988,
+   "freeMemBefore": 7550717952,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001151611328125,
+     "end": 0.83141943359375,
+     "duration": 0.830267822265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0013505859375,
+     "end": 0.76903857421875,
+     "duration": 0.76768798828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00113037109375,
+     "end": 0.827763916015625,
+     "duration": 0.826633544921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001127197265625,
+     "end": 0.777994384765625,
+     "duration": 0.7768671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00173828125,
+     "end": 0.815968505859375,
+     "duration": 0.814230224609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0014140625,
+     "end": 0.75417919921875,
+     "duration": 0.75276513671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00178759765625,
+     "end": 0.83685302734375,
+     "duration": 0.8350654296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000974609375,
+     "end": 0.788146484375,
+     "duration": 0.787171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000982421875,
+     "end": 0.831199462890625,
+     "duration": 0.830217041015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001660400390625,
+     "end": 0.84059375,
+     "duration": 0.838933349609375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.84059375,
+   "startSkew": 0.00178759765625
+  },
+  {
+   "scenario": "A-c8",
+   "rep": 0,
+   "order": 41,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.059589214774744326,
+   "restMsBefore": 1015.2142000000022,
+   "freeMemBefore": 7549718528,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001231201171875,
+     "end": 0.80678369140625,
+     "duration": 0.805552490234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00134033203125,
+     "end": 0.805280517578125,
+     "duration": 0.803940185546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00082080078125,
+     "end": 0.669430908203125,
+     "duration": 0.668610107421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00082470703125,
+     "end": 0.799120849609375,
+     "duration": 0.798296142578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0011025390625,
+     "end": 0.7860400390625,
+     "duration": 0.7849375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001470947265625,
+     "end": 0.755784423828125,
+     "duration": 0.7543134765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00150390625,
+     "end": 0.7755595703125,
+     "duration": 0.7740556640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00124658203125,
+     "end": 0.74267919921875,
+     "duration": 0.7414326171875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.80678369140625,
+   "startSkew": 0.00150390625
+  },
+  {
+   "scenario": "C-p8-b0",
+   "rep": 2,
+   "order": 42,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.0454319350024871,
+   "restMsBefore": 1011.624800000005,
+   "freeMemBefore": 7552888832,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.78700341796875,
+    "meanTileSeconds": 0.18895165252685547
+   },
+   "makespan": 0.78700341796875,
+   "startSkew": null
+  },
+  {
+   "scenario": "B-s4",
+   "rep": 2,
+   "order": 43,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.06233743714236173,
+   "restMsBefore": 1001.0864999999903,
+   "freeMemBefore": 7597854720,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.001021484375,
+     "end": 0.8790224609375,
+     "duration": 0.8780009765625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000834716796875,
+     "end": 1.090304443359375,
+     "duration": 1.0894697265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001176025390625,
+     "end": 1.015683837890625,
+     "duration": 1.0145078125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000832763671875,
+     "end": 1.082384765625,
+     "duration": 1.081552001953125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.090304443359375,
+   "startSkew": 0.001176025390625
+  },
+  {
+   "scenario": "B-s3",
+   "rep": 3,
+   "order": 44,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04508353039896251,
+   "restMsBefore": 1006.0211999999883,
+   "freeMemBefore": 7591317504,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.001238037109375,
+     "end": 0.95273046875,
+     "duration": 0.951492431640625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001161865234375,
+     "end": 0.94771044921875,
+     "duration": 0.946548583984375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00076318359375,
+     "end": 0.860857421875,
+     "duration": 0.86009423828125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.95273046875,
+   "startSkew": 0.001238037109375
+  },
+  {
+   "scenario": "A-c1",
+   "rep": 2,
+   "order": 45,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.11005490453167255,
+   "restMsBefore": 1014.3698000000004,
+   "freeMemBefore": 7573901312,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00099267578125,
+     "end": 0.45853125,
+     "duration": 0.45753857421875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.45853125,
+   "startSkew": 0.00099267578125
+  },
+  {
+   "scenario": "B-s8",
+   "rep": 0,
+   "order": 46,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03701272055806315,
+   "restMsBefore": 1011.5954999999958,
+   "freeMemBefore": 7587831808,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.001390380859375,
+     "end": 1.96157763671875,
+     "duration": 1.960187255859375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001471923828125,
+     "end": 2.218540771484375,
+     "duration": 2.21706884765625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001236572265625,
+     "end": 2.19586474609375,
+     "duration": 2.194628173828125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00126318359375,
+     "end": 1.5885703125,
+     "duration": 1.58730712890625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0012783203125,
+     "end": 2.1040751953125,
+     "duration": 2.102796875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00124267578125,
+     "end": 2.071546630859375,
+     "duration": 2.070303955078125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001776123046875,
+     "end": 1.733835693359375,
+     "duration": 1.7320595703125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001300048828125,
+     "end": 1.93363623046875,
+     "duration": 1.932336181640625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 2.218540771484375,
+   "startSkew": 0.001776123046875
+  },
+  {
+   "scenario": "B-s1",
+   "rep": 2,
+   "order": 47,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.07066469233300432,
+   "restMsBefore": 1009.5369999999966,
+   "freeMemBefore": 7571144704,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000679931640625,
+     "end": 0.673472412109375,
+     "duration": 0.67279248046875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.673472412109375,
+   "startSkew": 0.000679931640625
+  },
+  {
+   "scenario": "B-s8",
+   "rep": 4,
+   "order": 48,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.037881840896268226,
+   "restMsBefore": 1016.8985000000102,
+   "freeMemBefore": 7571324928,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.001161376953125,
+     "end": 2.171227294921875,
+     "duration": 2.17006591796875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00133642578125,
+     "end": 1.974000244140625,
+     "duration": 1.972663818359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001277587890625,
+     "end": 2.112230712890625,
+     "duration": 2.110953125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001185302734375,
+     "end": 1.831129150390625,
+     "duration": 1.82994384765625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00110009765625,
+     "end": 2.13346728515625,
+     "duration": 2.1323671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00147216796875,
+     "end": 2.143333984375,
+     "duration": 2.14186181640625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001578125,
+     "end": 1.73566259765625,
+     "duration": 1.73408447265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00110009765625,
+     "end": 1.554292724609375,
+     "duration": 1.553192626953125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 2.171227294921875,
+   "startSkew": 0.001578125
+  },
+  {
+   "scenario": "C-p8-b2",
+   "rep": 2,
+   "order": 49,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.0552967563837129,
+   "restMsBefore": 1015.6206000000093,
+   "freeMemBefore": 7590285312,
+   "tasks": [],
+   "backgroundRounds": [
+    90,
+    89
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.838333984375,
+    "meanTileSeconds": 0.1956875991821289
+   },
+   "makespan": 0.838333984375,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c3",
+   "rep": 0,
+   "order": 50,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.06537550053117591,
+   "restMsBefore": 1010.7194000000018,
+   "freeMemBefore": 7590477824,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0012783203125,
+     "end": 0.48729345703125,
+     "duration": 0.48601513671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0006572265625,
+     "end": 0.466678466796875,
+     "duration": 0.466021240234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000638427734375,
+     "end": 0.557203125,
+     "duration": 0.556564697265625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.557203125,
+   "startSkew": 0.0012783203125
+  },
+  {
+   "scenario": "C-p4-b0",
+   "rep": 2,
+   "order": 51,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03986874487284664,
+   "restMsBefore": 1011.9625000000087,
+   "freeMemBefore": 7605854208,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.321836669921875,
+    "meanTileSeconds": 0.1581787796020508
+   },
+   "makespan": 1.321836669921875,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c1",
+   "rep": 1,
+   "order": 52,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.030242272347535515,
+   "restMsBefore": 1009.6297999999952,
+   "freeMemBefore": 7585275904,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0004619140625,
+     "end": 0.417704345703125,
+     "duration": 0.417242431640625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.417704345703125,
+   "startSkew": 0.0004619140625
+  },
+  {
+   "scenario": "B-s4",
+   "rep": 3,
+   "order": 53,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.05526770293609673,
+   "restMsBefore": 1005.3015999999916,
+   "freeMemBefore": 7596134400,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00071533203125,
+     "end": 0.9437275390625,
+     "duration": 0.94301220703125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001138916015625,
+     "end": 1.074091552734375,
+     "duration": 1.07295263671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00096728515625,
+     "end": 1.01426513671875,
+     "duration": 1.0132978515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000715576171875,
+     "end": 0.91548388671875,
+     "duration": 0.914768310546875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.074091552734375,
+   "startSkew": 0.001138916015625
+  },
+  {
+   "scenario": "C-p8-b4",
+   "rep": 3,
+   "order": 54,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04244468207617014,
+   "restMsBefore": 1017.889599999995,
+   "freeMemBefore": 7587147776,
+   "tasks": [],
+   "backgroundRounds": [
+    94,
+    82,
+    93,
+    88
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.8854775390625,
+    "meanTileSeconds": 0.20873148345947265
+   },
+   "makespan": 0.8854775390625,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c4",
+   "rep": 3,
+   "order": 55,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03790160642570284,
+   "restMsBefore": 1013.8430999999982,
+   "freeMemBefore": 7583748096,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000647216796875,
+     "end": 0.514112060546875,
+     "duration": 0.51346484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001042724609375,
+     "end": 0.605908447265625,
+     "duration": 0.60486572265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000683349609375,
+     "end": 0.554962890625,
+     "duration": 0.554279541015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.004777587890625,
+     "end": 0.568425048828125,
+     "duration": 0.5636474609375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.605908447265625,
+   "startSkew": 0.004777587890625
+  },
+  {
+   "scenario": "C-p4-b0",
+   "rep": 4,
+   "order": 56,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02344304996448021,
+   "restMsBefore": 1015.1038000000117,
+   "freeMemBefore": 7587397632,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.18248095703125,
+    "meanTileSeconds": 0.14317621612548828
+   },
+   "makespan": 1.18248095703125,
+   "startSkew": null
+  },
+  {
+   "scenario": "D-c4-s4",
+   "rep": 1,
+   "order": 57,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.027382438618393623,
+   "restMsBefore": 1011.2821000000113,
+   "freeMemBefore": 7591981056,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001241943359375,
+     "end": 0.7140576171875,
+     "duration": 0.712815673828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00135546875,
+     "end": 0.8142275390625,
+     "duration": 0.8128720703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0013203125,
+     "end": 0.819634033203125,
+     "duration": 0.818313720703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00133642578125,
+     "end": 0.697289794921875,
+     "duration": 0.695953369140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.0012275390625,
+     "end": 1.2688935546875,
+     "duration": 1.267666015625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00106103515625,
+     "end": 1.099592041015625,
+     "duration": 1.098531005859375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00146044921875,
+     "end": 1.234395751953125,
+     "duration": 1.232935302734375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00158740234375,
+     "end": 1.2220703125,
+     "duration": 1.22048291015625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.2688935546875,
+   "startSkew": 0.00158740234375
+  },
+  {
+   "scenario": "D-c4-s2",
+   "rep": 0,
+   "order": 58,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02827721477607059,
+   "restMsBefore": 1012.2496000000101,
+   "freeMemBefore": 7588315136,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0011796875,
+     "end": 0.701715087890625,
+     "duration": 0.700535400390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000767822265625,
+     "end": 0.706792724609375,
+     "duration": 0.70602490234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001161376953125,
+     "end": 0.751302490234375,
+     "duration": 0.75014111328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0012861328125,
+     "end": 0.741742919921875,
+     "duration": 0.740456787109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.000956787109375,
+     "end": 0.8425078125,
+     "duration": 0.841551025390625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00137548828125,
+     "end": 0.93893408203125,
+     "duration": 0.93755859375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.93893408203125,
+   "startSkew": 0.00137548828125
+  },
+  {
+   "scenario": "C-p4-b4",
+   "rep": 2,
+   "order": 59,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.036190965092402494,
+   "restMsBefore": 1001.2143999999971,
+   "freeMemBefore": 7593893888,
+   "tasks": [],
+   "backgroundRounds": [
+    155,
+    166,
+    178,
+    156
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.614487548828125,
+    "meanTileSeconds": 0.1923479232788086
+   },
+   "makespan": 1.614487548828125,
+   "startSkew": null
+  },
+  {
+   "scenario": "E-p8-bs4",
+   "rep": 1,
+   "order": 60,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.033915992695016994,
+   "restMsBefore": 1001.8549000000057,
+   "freeMemBefore": 7605452800,
+   "tasks": [],
+   "backgroundRounds": [
+    66,
+    65,
+    66,
+    64
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.9089970703125,
+    "meanTileSeconds": 0.2079759979248047
+   },
+   "makespan": 0.9089970703125,
+   "startSkew": null
+  },
+  {
+   "scenario": "C-p8-b0",
+   "rep": 1,
+   "order": 61,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.025010526315789483,
+   "restMsBefore": 1004.3267000000051,
+   "freeMemBefore": 7590457344,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.775053955078125,
+    "meanTileSeconds": 0.18000274658203125
+   },
+   "makespan": 0.775053955078125,
+   "startSkew": null
+  },
+  {
+   "scenario": "P-t1",
+   "rep": 4,
+   "order": 62,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02724652868745092,
+   "restMsBefore": 1012.1514999999781,
+   "freeMemBefore": 7595622400,
+   "tasks": [
+    {
+     "kind": "tile",
+     "start": 0.000491943359375,
+     "end": 0.10653662109375,
+     "duration": 0.106044677734375,
+     "checksum": 1735417422
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.10653662109375,
+   "startSkew": 0.000491943359375
+  },
+  {
+   "scenario": "A-c2",
+   "rep": 3,
+   "order": 63,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03885107089490292,
+   "restMsBefore": 1017.0914000000048,
+   "freeMemBefore": 7597330432,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00107373046875,
+     "end": 0.452792724609375,
+     "duration": 0.451718994140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000601318359375,
+     "end": 0.4482451171875,
+     "duration": 0.447643798828125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.452792724609375,
+   "startSkew": 0.00107373046875
+  },
+  {
+   "scenario": "A-c16",
+   "rep": 3,
+   "order": 64,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02926271047899298,
+   "restMsBefore": 1015.8482000000076,
+   "freeMemBefore": 7593627648,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001857177734375,
+     "end": 0.86005517578125,
+     "duration": 0.858197998046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00162255859375,
+     "end": 1.098778564453125,
+     "duration": 1.097156005859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0032958984375,
+     "end": 0.900368408203125,
+     "duration": 0.897072509765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00191162109375,
+     "end": 1.076143798828125,
+     "duration": 1.074232177734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0014912109375,
+     "end": 0.866198486328125,
+     "duration": 0.864707275390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001810302734375,
+     "end": 1.0964873046875,
+     "duration": 1.094677001953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001712646484375,
+     "end": 1.09900830078125,
+     "duration": 1.097295654296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001566650390625,
+     "end": 1.07418017578125,
+     "duration": 1.072613525390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001671142578125,
+     "end": 0.860713623046875,
+     "duration": 0.85904248046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00169677734375,
+     "end": 1.11101416015625,
+     "duration": 1.1093173828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.005215576171875,
+     "end": 1.112041015625,
+     "duration": 1.106825439453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0017470703125,
+     "end": 0.87425,
+     "duration": 0.8725029296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0019384765625,
+     "end": 1.07147705078125,
+     "duration": 1.06953857421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0048818359375,
+     "end": 1.103513427734375,
+     "duration": 1.098631591796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002495361328125,
+     "end": 1.076150390625,
+     "duration": 1.073655029296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00512158203125,
+     "end": 1.113943115234375,
+     "duration": 1.108821533203125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.113943115234375,
+   "startSkew": 0.005215576171875
+  },
+  {
+   "scenario": "A-c4",
+   "rep": 4,
+   "order": 65,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.06452157756946209,
+   "restMsBefore": 1002.9490000000224,
+   "freeMemBefore": 7580135424,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000728271484375,
+     "end": 0.517192138671875,
+     "duration": 0.5164638671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00070263671875,
+     "end": 0.626336669921875,
+     "duration": 0.625634033203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001305908203125,
+     "end": 0.5994033203125,
+     "duration": 0.598097412109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001138671875,
+     "end": 0.52827099609375,
+     "duration": 0.52713232421875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.626336669921875,
+   "startSkew": 0.001305908203125
+  },
+  {
+   "scenario": "C-p8-b4",
+   "rep": 2,
+   "order": 66,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03468603161042294,
+   "restMsBefore": 1010.7609999999986,
+   "freeMemBefore": 7572078592,
+   "tasks": [],
+   "backgroundRounds": [
+    97,
+    85,
+    98,
+    86
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.867196533203125,
+    "meanTileSeconds": 0.204973388671875
+   },
+   "makespan": 0.867196533203125,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c6",
+   "rep": 2,
+   "order": 67,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.045499999999999985,
+   "restMsBefore": 1010.2197999999917,
+   "freeMemBefore": 7574757376,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000737060546875,
+     "end": 0.666552490234375,
+     "duration": 0.6658154296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001111572265625,
+     "end": 0.67564501953125,
+     "duration": 0.674533447265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00139892578125,
+     "end": 0.7192998046875,
+     "duration": 0.71790087890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001461181640625,
+     "end": 0.57299560546875,
+     "duration": 0.571534423828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00121240234375,
+     "end": 0.6867392578125,
+     "duration": 0.68552685546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000959716796875,
+     "end": 0.682115966796875,
+     "duration": 0.68115625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.7192998046875,
+   "startSkew": 0.001461181640625
+  },
+  {
+   "scenario": "D-c4-s4",
+   "rep": 3,
+   "order": 68,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.033355892874407767,
+   "restMsBefore": 1017.5764999999956,
+   "freeMemBefore": 7564677120,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001537353515625,
+     "end": 0.7603583984375,
+     "duration": 0.758821044921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001320068359375,
+     "end": 0.815513916015625,
+     "duration": 0.81419384765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001280029296875,
+     "end": 0.8178056640625,
+     "duration": 0.816525634765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001001953125,
+     "end": 0.75529833984375,
+     "duration": 0.75429638671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.001630126953125,
+     "end": 0.927495361328125,
+     "duration": 0.925865234375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001736083984375,
+     "end": 1.0548720703125,
+     "duration": 1.053135986328125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001322509765625,
+     "end": 1.13269921875,
+     "duration": 1.131376708984375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001864501953125,
+     "end": 1.15221533203125,
+     "duration": 1.150350830078125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.15221533203125,
+   "startSkew": 0.001864501953125
+  },
+  {
+   "scenario": "A-c6",
+   "rep": 1,
+   "order": 69,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.0539279869067103,
+   "restMsBefore": 1004.1678000000247,
+   "freeMemBefore": 7599255552,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001306640625,
+     "end": 0.578028564453125,
+     "duration": 0.576721923828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000601806640625,
+     "end": 0.588797607421875,
+     "duration": 0.58819580078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000639404296875,
+     "end": 0.703642822265625,
+     "duration": 0.70300341796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001318603515625,
+     "end": 0.6849228515625,
+     "duration": 0.683604248046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00555126953125,
+     "end": 0.72798046875,
+     "duration": 0.72242919921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0055654296875,
+     "end": 0.731205810546875,
+     "duration": 0.725640380859375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.731205810546875,
+   "startSkew": 0.0055654296875
+  },
+  {
+   "scenario": "A-c3",
+   "rep": 4,
+   "order": 70,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04404338107459227,
+   "restMsBefore": 1015.939000000013,
+   "freeMemBefore": 7608737792,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000531005859375,
+     "end": 0.488587890625,
+     "duration": 0.488056884765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000850341796875,
+     "end": 0.57674169921875,
+     "duration": 0.575891357421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00053271484375,
+     "end": 0.4793037109375,
+     "duration": 0.47877099609375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.57674169921875,
+   "startSkew": 0.000850341796875
+  },
+  {
+   "scenario": "C-p8-b8",
+   "rep": 3,
+   "order": 71,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03085001640958318,
+   "restMsBefore": 1003.8086000000185,
+   "freeMemBefore": 7601291264,
+   "tasks": [],
+   "backgroundRounds": [
+    75,
+    99,
+    76,
+    75,
+    80,
+    80,
+    74,
+    76
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.085441162109375,
+    "meanTileSeconds": 0.24475505828857422
+   },
+   "makespan": 1.085441162109375,
+   "startSkew": null
+  },
+  {
+   "scenario": "C-p4-b0",
+   "rep": 3,
+   "order": 72,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.032045804136045075,
+   "restMsBefore": 1012.300499999983,
+   "freeMemBefore": 7609053184,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.205530029296875,
+    "meanTileSeconds": 0.1437035140991211
+   },
+   "makespan": 1.205530029296875,
+   "startSkew": null
+  },
+  {
+   "scenario": "C-p4-b4",
+   "rep": 4,
+   "order": 73,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.041742738589211625,
+   "restMsBefore": 1013.9100999999791,
+   "freeMemBefore": 7617445888,
+   "tasks": [],
+   "backgroundRounds": [
+    137,
+    142,
+    142,
+    155
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.468162841796875,
+    "meanTileSeconds": 0.17450380706787108
+   },
+   "makespan": 1.468162841796875,
+   "startSkew": null
+  },
+  {
+   "scenario": "C-p8-b8",
+   "rep": 4,
+   "order": 74,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.032453017633910064,
+   "restMsBefore": 1018.6100999999908,
+   "freeMemBefore": 7604654080,
+   "tasks": [],
+   "backgroundRounds": [
+    77,
+    79,
+    78,
+    78,
+    77,
+    79,
+    78,
+    95
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.107442138671875,
+    "meanTileSeconds": 0.24867668914794921
+   },
+   "makespan": 1.107442138671875,
+   "startSkew": null
+  },
+  {
+   "scenario": "C-p4-b0",
+   "rep": 1,
+   "order": 75,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03141229686714697,
+   "restMsBefore": 1005.265699999989,
+   "freeMemBefore": 7596384256,
+   "tasks": [],
+   "backgroundRounds": [],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.21665673828125,
+    "meanTileSeconds": 0.14607325744628907
+   },
+   "makespan": 1.21665673828125,
+   "startSkew": null
+  },
+  {
+   "scenario": "D-c4-s2",
+   "rep": 1,
+   "order": 76,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03257355988396182,
+   "restMsBefore": 1007.4831999999878,
+   "freeMemBefore": 7591579648,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000760009765625,
+     "end": 0.74849169921875,
+     "duration": 0.747731689453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00076220703125,
+     "end": 0.694984130859375,
+     "duration": 0.694221923828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001096923828125,
+     "end": 0.631466064453125,
+     "duration": 0.630369140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001129638671875,
+     "end": 0.754809814453125,
+     "duration": 0.75368017578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.001221923828125,
+     "end": 0.8589501953125,
+     "duration": 0.857728271484375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0012861328125,
+     "end": 0.936276611328125,
+     "duration": 0.934990478515625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.936276611328125,
+   "startSkew": 0.0012861328125
+  },
+  {
+   "scenario": "B-s3",
+   "rep": 0,
+   "order": 77,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02811112937695215,
+   "restMsBefore": 1012.3032999999996,
+   "freeMemBefore": 7602393088,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00111083984375,
+     "end": 0.889516845703125,
+     "duration": 0.888406005859375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00063720703125,
+     "end": 0.84295458984375,
+     "duration": 0.8423173828125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000638427734375,
+     "end": 0.8676171875,
+     "duration": 0.866978759765625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.889516845703125,
+   "startSkew": 0.00111083984375
+  },
+  {
+   "scenario": "D-c2-s6",
+   "rep": 2,
+   "order": 78,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02960879993383514,
+   "restMsBefore": 1006.4856999999902,
+   "freeMemBefore": 7596576768,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001169189453125,
+     "end": 0.791451171875,
+     "duration": 0.790281982421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001169189453125,
+     "end": 0.81072119140625,
+     "duration": 0.809552001953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.001298828125,
+     "end": 1.4228125,
+     "duration": 1.421513671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000841552734375,
+     "end": 1.316754638671875,
+     "duration": 1.3159130859375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001306640625,
+     "end": 1.434824462890625,
+     "duration": 1.433517822265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001432861328125,
+     "end": 1.4386611328125,
+     "duration": 1.437228271484375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001528076171875,
+     "end": 1.57355126953125,
+     "duration": 1.572023193359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0008583984375,
+     "end": 1.075032958984375,
+     "duration": 1.074174560546875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.57355126953125,
+   "startSkew": 0.001528076171875
+  },
+  {
+   "scenario": "A-c1",
+   "rep": 3,
+   "order": 79,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.025619902792651805,
+   "restMsBefore": 1015.1607000000076,
+   "freeMemBefore": 7669239808,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00045751953125,
+     "end": 0.425790283203125,
+     "duration": 0.425332763671875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.425790283203125,
+   "startSkew": 0.00045751953125
+  },
+  {
+   "scenario": "B-s8",
+   "rep": 2,
+   "order": 80,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.033947543160690596,
+   "restMsBefore": 1016.0576000000001,
+   "freeMemBefore": 7699644416,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00137744140625,
+     "end": 1.450482666015625,
+     "duration": 1.449105224609375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00155126953125,
+     "end": 1.488207763671875,
+     "duration": 1.486656494140625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000911376953125,
+     "end": 1.742560791015625,
+     "duration": 1.7416494140625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001378662109375,
+     "end": 1.78392529296875,
+     "duration": 1.782546630859375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0011357421875,
+     "end": 1.668626708984375,
+     "duration": 1.667490966796875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00139013671875,
+     "end": 1.829684814453125,
+     "duration": 1.828294677734375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001583740234375,
+     "end": 1.557032958984375,
+     "duration": 1.55544921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001463623046875,
+     "end": 1.77182373046875,
+     "duration": 1.770360107421875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.829684814453125,
+   "startSkew": 0.001583740234375
+  },
+  {
+   "scenario": "C-p8-b4",
+   "rep": 1,
+   "order": 81,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03149407911312674,
+   "restMsBefore": 1014.0374000000011,
+   "freeMemBefore": 7683465216,
+   "tasks": [],
+   "backgroundRounds": [
+    103,
+    101,
+    97,
+    85
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.902826416015625,
+    "meanTileSeconds": 0.2117288055419922
+   },
+   "makespan": 0.902826416015625,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c5",
+   "rep": 0,
+   "order": 82,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03910427807486627,
+   "restMsBefore": 1016.4139999999898,
+   "freeMemBefore": 7689539584,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001016845703125,
+     "end": 0.653903564453125,
+     "duration": 0.65288671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000656982421875,
+     "end": 0.64398828125,
+     "duration": 0.643331298828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0011220703125,
+     "end": 0.570856689453125,
+     "duration": 0.569734619140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000787353515625,
+     "end": 0.66012548828125,
+     "duration": 0.659338134765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001056884765625,
+     "end": 0.6307880859375,
+     "duration": 0.629731201171875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.66012548828125,
+   "startSkew": 0.0011220703125
+  },
+  {
+   "scenario": "B-s6",
+   "rep": 1,
+   "order": 83,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03137254901960784,
+   "restMsBefore": 1008.139199999976,
+   "freeMemBefore": 7686791168,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000955810546875,
+     "end": 1.432471435546875,
+     "duration": 1.431515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001244873046875,
+     "end": 1.00278125,
+     "duration": 1.001536376953125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001442626953125,
+     "end": 1.37042626953125,
+     "duration": 1.368983642578125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001906982421875,
+     "end": 1.4289208984375,
+     "duration": 1.427013916015625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001443359375,
+     "end": 1.32177783203125,
+     "duration": 1.32033447265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000760986328125,
+     "end": 1.352869873046875,
+     "duration": 1.35210888671875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.432471435546875,
+   "startSkew": 0.001906982421875
+  },
+  {
+   "scenario": "A-c1",
+   "rep": 4,
+   "order": 84,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.035315829208958927,
+   "restMsBefore": 1000.4408000000112,
+   "freeMemBefore": 7687155712,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000470458984375,
+     "end": 0.418857421875,
+     "duration": 0.418386962890625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.418857421875,
+   "startSkew": 0.000470458984375
+  },
+  {
+   "scenario": "A-c6",
+   "rep": 0,
+   "order": 85,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03565454705519855,
+   "restMsBefore": 1012.3882999999914,
+   "freeMemBefore": 7694090240,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000613525390625,
+     "end": 0.68156884765625,
+     "duration": 0.680955322265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001264892578125,
+     "end": 0.7119853515625,
+     "duration": 0.710720458984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0028056640625,
+     "end": 0.700503173828125,
+     "duration": 0.697697509765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001121826171875,
+     "end": 0.683082275390625,
+     "duration": 0.68196044921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001282470703125,
+     "end": 0.67622607421875,
+     "duration": 0.674943603515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000695068359375,
+     "end": 0.711445556640625,
+     "duration": 0.71075048828125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.7119853515625,
+   "startSkew": 0.0028056640625
+  },
+  {
+   "scenario": "C-p8-b8",
+   "rep": 0,
+   "order": 86,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03728616508885563,
+   "restMsBefore": 1013.7142000000167,
+   "freeMemBefore": 7684644864,
+   "tasks": [],
+   "backgroundRounds": [
+    93,
+    90,
+    87,
+    76,
+    78,
+    75,
+    80,
+    90
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.135098388671875,
+    "meanTileSeconds": 0.2544982757568359
+   },
+   "makespan": 1.135098388671875,
+   "startSkew": null
+  },
+  {
+   "scenario": "D-c4-s2",
+   "rep": 3,
+   "order": 87,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03734404375320455,
+   "restMsBefore": 1009.502999999997,
+   "freeMemBefore": 7682437120,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001064453125,
+     "end": 0.65616552734375,
+     "duration": 0.65510107421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000910400390625,
+     "end": 0.746545166015625,
+     "duration": 0.745634765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000808349609375,
+     "end": 0.711718017578125,
+     "duration": 0.71090966796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000999755859375,
+     "end": 0.7306591796875,
+     "duration": 0.729659423828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.00126513671875,
+     "end": 0.8350419921875,
+     "duration": 0.83377685546875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00119140625,
+     "end": 0.9192314453125,
+     "duration": 0.9180400390625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.9192314453125,
+   "startSkew": 0.00126513671875
+  },
+  {
+   "scenario": "P-t1",
+   "rep": 0,
+   "order": 88,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.0330335241210139,
+   "restMsBefore": 1009.3023000000103,
+   "freeMemBefore": 7673413632,
+   "tasks": [
+    {
+     "kind": "tile",
+     "start": 0.000489013671875,
+     "end": 0.108682861328125,
+     "duration": 0.10819384765625,
+     "checksum": 1735417422
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.108682861328125,
+   "startSkew": 0.000489013671875
+  },
+  {
+   "scenario": "A-c10",
+   "rep": 1,
+   "order": 89,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.06007313250914159,
+   "restMsBefore": 1008.9408999999869,
+   "freeMemBefore": 7679766528,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001607177734375,
+     "end": 0.8120322265625,
+     "duration": 0.810425048828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00085009765625,
+     "end": 0.82217138671875,
+     "duration": 0.8213212890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001711669921875,
+     "end": 0.78056640625,
+     "duration": 0.778854736328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00201513671875,
+     "end": 0.7839794921875,
+     "duration": 0.78196435546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001348876953125,
+     "end": 0.82485595703125,
+     "duration": 0.823507080078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00133447265625,
+     "end": 0.8324521484375,
+     "duration": 0.83111767578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00149072265625,
+     "end": 0.820339111328125,
+     "duration": 0.818848388671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001876708984375,
+     "end": 0.81162353515625,
+     "duration": 0.809746826171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0020029296875,
+     "end": 0.79610595703125,
+     "duration": 0.79410302734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0008837890625,
+     "end": 0.804277099609375,
+     "duration": 0.803393310546875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.8324521484375,
+   "startSkew": 0.00201513671875
+  },
+  {
+   "scenario": "B-s6",
+   "rep": 2,
+   "order": 90,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.040761777480788464,
+   "restMsBefore": 1015.0426000000152,
+   "freeMemBefore": 7666925568,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00121044921875,
+     "end": 1.501067626953125,
+     "duration": 1.499857177734375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001203369140625,
+     "end": 1.37405126953125,
+     "duration": 1.372847900390625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000755615234375,
+     "end": 1.42721630859375,
+     "duration": 1.426460693359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00130615234375,
+     "end": 1.4155087890625,
+     "duration": 1.41420263671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000759033203125,
+     "end": 1.413067138671875,
+     "duration": 1.41230810546875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00136181640625,
+     "end": 1.042012451171875,
+     "duration": 1.040650634765625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.501067626953125,
+   "startSkew": 0.00136181640625
+  },
+  {
+   "scenario": "A-c2",
+   "rep": 4,
+   "order": 91,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03629298941798942,
+   "restMsBefore": 1001.9655999999959,
+   "freeMemBefore": 7675826176,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00046875,
+     "end": 0.447377685546875,
+     "duration": 0.446908935546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000528076171875,
+     "end": 0.44553076171875,
+     "duration": 0.445002685546875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.447377685546875,
+   "startSkew": 0.000528076171875
+  },
+  {
+   "scenario": "D-c4-s4",
+   "rep": 4,
+   "order": 92,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.06737109044801348,
+   "restMsBefore": 1009.8011000000115,
+   "freeMemBefore": 7699570688,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001773193359375,
+     "end": 0.807717529296875,
+     "duration": 0.8059443359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001161376953125,
+     "end": 0.821181396484375,
+     "duration": 0.82002001953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001763916015625,
+     "end": 0.748186767578125,
+     "duration": 0.7464228515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00162158203125,
+     "end": 0.73838916015625,
+     "duration": 0.736767578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.00186767578125,
+     "end": 1.207922607421875,
+     "duration": 1.206054931640625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001466064453125,
+     "end": 1.026615478515625,
+     "duration": 1.0251494140625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001923095703125,
+     "end": 1.201723876953125,
+     "duration": 1.19980078125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001980224609375,
+     "end": 1.10376220703125,
+     "duration": 1.101781982421875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.207922607421875,
+   "startSkew": 0.001980224609375
+  },
+  {
+   "scenario": "A-c5",
+   "rep": 2,
+   "order": 93,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.047633970542149795,
+   "restMsBefore": 1012.5987000000023,
+   "freeMemBefore": 7688507392,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001143310546875,
+     "end": 0.6713623046875,
+     "duration": 0.670218994140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00070068359375,
+     "end": 0.65494189453125,
+     "duration": 0.6542412109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001143798828125,
+     "end": 0.62819580078125,
+     "duration": 0.627052001953125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000658447265625,
+     "end": 0.636922607421875,
+     "duration": 0.63626416015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00121337890625,
+     "end": 0.6417392578125,
+     "duration": 0.64052587890625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.6713623046875,
+   "startSkew": 0.00121337890625
+  },
+  {
+   "scenario": "B-s4",
+   "rep": 1,
+   "order": 94,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.05651332940879661,
+   "restMsBefore": 1002.7127000000037,
+   "freeMemBefore": 7692050432,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.001183349609375,
+     "end": 1.055201171875,
+     "duration": 1.054017822265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000717529296875,
+     "end": 1.0458330078125,
+     "duration": 1.045115478515625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00113525390625,
+     "end": 0.792261474609375,
+     "duration": 0.791126220703125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000716796875,
+     "end": 0.986684814453125,
+     "duration": 0.985968017578125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.055201171875,
+   "startSkew": 0.001183349609375
+  },
+  {
+   "scenario": "D-c2-s6",
+   "rep": 3,
+   "order": 95,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.0582829704445732,
+   "restMsBefore": 1010.5187999999907,
+   "freeMemBefore": 7692779520,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00106396484375,
+     "end": 0.76311328125,
+     "duration": 0.76204931640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00138330078125,
+     "end": 0.757008544921875,
+     "duration": 0.755625244140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.001572998046875,
+     "end": 1.31142529296875,
+     "duration": 1.309852294921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001493408203125,
+     "end": 1.41856787109375,
+     "duration": 1.417074462890625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000970703125,
+     "end": 1.0446767578125,
+     "duration": 1.0437060546875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001674072265625,
+     "end": 1.570275634765625,
+     "duration": 1.5686015625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0013916015625,
+     "end": 1.49028466796875,
+     "duration": 1.48889306640625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001476806640625,
+     "end": 1.6391884765625,
+     "duration": 1.637711669921875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.6391884765625,
+   "startSkew": 0.001674072265625
+  },
+  {
+   "scenario": "A-c3",
+   "rep": 3,
+   "order": 96,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03856568474604083,
+   "restMsBefore": 1013.4559000000008,
+   "freeMemBefore": 7699615744,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000876953125,
+     "end": 0.4932880859375,
+     "duration": 0.4924111328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00053759765625,
+     "end": 0.52565283203125,
+     "duration": 0.525115234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000538330078125,
+     "end": 0.50551318359375,
+     "duration": 0.504974853515625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.52565283203125,
+   "startSkew": 0.000876953125
+  },
+  {
+   "scenario": "B-s2",
+   "rep": 1,
+   "order": 97,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04503999999999997,
+   "restMsBefore": 1016.5652999999875,
+   "freeMemBefore": 7699288064,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000752197265625,
+     "end": 0.712922607421875,
+     "duration": 0.71217041015625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00112255859375,
+     "end": 0.64482177734375,
+     "duration": 0.64369921875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.712922607421875,
+   "startSkew": 0.00112255859375
+  },
+  {
+   "scenario": "B-s3",
+   "rep": 1,
+   "order": 98,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.11906143769173372,
+   "restMsBefore": 1011.5421999999962,
+   "freeMemBefore": 7698829312,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00123681640625,
+     "end": 0.79270947265625,
+     "duration": 0.79147265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0013408203125,
+     "end": 0.8921455078125,
+     "duration": 0.8908046875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000960205078125,
+     "end": 0.839174560546875,
+     "duration": 0.83821435546875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.8921455078125,
+   "startSkew": 0.0013408203125
+  },
+  {
+   "scenario": "A-c2",
+   "rep": 1,
+   "order": 99,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02543333873319298,
+   "restMsBefore": 1008.8597000000009,
+   "freeMemBefore": 7707492352,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00055712890625,
+     "end": 0.44402392578125,
+     "duration": 0.443466796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000548583984375,
+     "end": 0.4446572265625,
+     "duration": 0.444108642578125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.4446572265625,
+   "startSkew": 0.00055712890625
+  },
+  {
+   "scenario": "C-p8-b4",
+   "rep": 4,
+   "order": 100,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.047396856581532365,
+   "restMsBefore": 1013.5123000000021,
+   "freeMemBefore": 7703851008,
+   "tasks": [],
+   "backgroundRounds": [
+    102,
+    100,
+    103,
+    99
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.878724609375,
+    "meanTileSeconds": 0.2171150588989258
+   },
+   "makespan": 0.878724609375,
+   "startSkew": null
+  },
+  {
+   "scenario": "C-p8-b4",
+   "rep": 0,
+   "order": 101,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03936080740117742,
+   "restMsBefore": 1010.9891000000061,
+   "freeMemBefore": 7719768064,
+   "tasks": [],
+   "backgroundRounds": [
+    101,
+    100,
+    100,
+    84
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.893767822265625,
+    "meanTileSeconds": 0.21419493865966796
+   },
+   "makespan": 0.893767822265625,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c16",
+   "rep": 4,
+   "order": 102,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03170566293658872,
+   "restMsBefore": 1006.1232000000018,
+   "freeMemBefore": 7715307520,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0010341796875,
+     "end": 0.99520849609375,
+     "duration": 0.99417431640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00124560546875,
+     "end": 0.94169482421875,
+     "duration": 0.94044921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001416015625,
+     "end": 0.97419091796875,
+     "duration": 0.97277490234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000804443359375,
+     "end": 1.109278564453125,
+     "duration": 1.10847412109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00126904296875,
+     "end": 0.975224853515625,
+     "duration": 0.973955810546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001208251953125,
+     "end": 1.13696435546875,
+     "duration": 1.135756103515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001588134765625,
+     "end": 1.006531494140625,
+     "duration": 1.004943359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001480224609375,
+     "end": 0.98402734375,
+     "duration": 0.982547119140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001372802734375,
+     "end": 0.99943505859375,
+     "duration": 0.998062255859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001679443359375,
+     "end": 0.998427978515625,
+     "duration": 0.99674853515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001501220703125,
+     "end": 1.118058349609375,
+     "duration": 1.11655712890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0014736328125,
+     "end": 1.13661962890625,
+     "duration": 1.13514599609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00710986328125,
+     "end": 1.153529052734375,
+     "duration": 1.146419189453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00256005859375,
+     "end": 1.143240234375,
+     "duration": 1.14068017578125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00855712890625,
+     "end": 1.150146728515625,
+     "duration": 1.141589599609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.006662109375,
+     "end": 0.97222802734375,
+     "duration": 0.96556591796875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.153529052734375,
+   "startSkew": 0.00855712890625
+  },
+  {
+   "scenario": "A-c12",
+   "rep": 3,
+   "order": 103,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03353481824956528,
+   "restMsBefore": 1011.6162999999942,
+   "freeMemBefore": 7694274560,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00168212890625,
+     "end": 0.86759521484375,
+     "duration": 0.8659130859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.003090576171875,
+     "end": 0.8689130859375,
+     "duration": 0.865822509765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0010068359375,
+     "end": 0.85736279296875,
+     "duration": 0.85635595703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001261474609375,
+     "end": 0.708887939453125,
+     "duration": 0.70762646484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001580078125,
+     "end": 0.854943115234375,
+     "duration": 0.853363037109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00136767578125,
+     "end": 0.87157275390625,
+     "duration": 0.870205078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00126513671875,
+     "end": 0.711822509765625,
+     "duration": 0.710557373046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001154296875,
+     "end": 0.8606630859375,
+     "duration": 0.8595087890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001665283203125,
+     "end": 0.707197998046875,
+     "duration": 0.70553271484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0017880859375,
+     "end": 0.87056640625,
+     "duration": 0.8687783203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002909423828125,
+     "end": 0.70912646484375,
+     "duration": 0.706217041015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.003186767578125,
+     "end": 0.8581376953125,
+     "duration": 0.854950927734375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.87157275390625,
+   "startSkew": 0.003186767578125
+  },
+  {
+   "scenario": "D-c2-s6",
+   "rep": 4,
+   "order": 104,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03562684677078931,
+   "restMsBefore": 1016.5252000000037,
+   "freeMemBefore": 7692279808,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0012041015625,
+     "end": 0.803127197265625,
+     "duration": 0.801923095703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00123486328125,
+     "end": 0.787828369140625,
+     "duration": 0.786593505859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.000968017578125,
+     "end": 1.477870361328125,
+     "duration": 1.47690234375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00092333984375,
+     "end": 1.466757080078125,
+     "duration": 1.465833740234375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00146337890625,
+     "end": 1.4919140625,
+     "duration": 1.49045068359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001528564453125,
+     "end": 1.53485595703125,
+     "duration": 1.533327392578125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001654541015625,
+     "end": 0.950884033203125,
+     "duration": 0.9492294921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001355224609375,
+     "end": 1.393181640625,
+     "duration": 1.391826416015625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.53485595703125,
+   "startSkew": 0.001654541015625
+  },
+  {
+   "scenario": "A-c8",
+   "rep": 4,
+   "order": 105,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.049745304043298355,
+   "restMsBefore": 1004.0889000000025,
+   "freeMemBefore": 7688478720,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001240966796875,
+     "end": 0.752782958984375,
+     "duration": 0.7515419921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00074462890625,
+     "end": 0.767227783203125,
+     "duration": 0.766483154296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001073974609375,
+     "end": 0.710352783203125,
+     "duration": 0.70927880859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001738037109375,
+     "end": 0.763891357421875,
+     "duration": 0.7621533203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0013525390625,
+     "end": 0.63378662109375,
+     "duration": 0.63243408203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0015849609375,
+     "end": 0.75800390625,
+     "duration": 0.7564189453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00152392578125,
+     "end": 0.710508544921875,
+     "duration": 0.708984619140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001421142578125,
+     "end": 0.7727236328125,
+     "duration": 0.771302490234375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.7727236328125,
+   "startSkew": 0.001738037109375
+  },
+  {
+   "scenario": "E-p8-bs4",
+   "rep": 0,
+   "order": 106,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.022157916494419228,
+   "restMsBefore": 1014.9559000000008,
+   "freeMemBefore": 7693393920,
+   "tasks": [],
+   "backgroundRounds": [
+    64,
+    55,
+    61,
+    59
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.924292236328125,
+    "meanTileSeconds": 0.22138282775878906
+   },
+   "makespan": 0.924292236328125,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c6",
+   "rep": 4,
+   "order": 107,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03272207267833105,
+   "restMsBefore": 1009.7991999999795,
+   "freeMemBefore": 7696166912,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00115771484375,
+     "end": 0.69755078125,
+     "duration": 0.69639306640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00126171875,
+     "end": 0.689031005859375,
+     "duration": 0.687769287109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000770751953125,
+     "end": 0.71233447265625,
+     "duration": 0.711563720703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000663330078125,
+     "end": 0.569044921875,
+     "duration": 0.568381591796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00131884765625,
+     "end": 0.712202880859375,
+     "duration": 0.710884033203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00108544921875,
+     "end": 0.653234619140625,
+     "duration": 0.652149169921875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.71233447265625,
+   "startSkew": 0.00131884765625
+  },
+  {
+   "scenario": "A-c3",
+   "rep": 1,
+   "order": 108,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.021080809770787967,
+   "restMsBefore": 1005.7874000000011,
+   "freeMemBefore": 7699021824,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00061474609375,
+     "end": 0.534037109375,
+     "duration": 0.53342236328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00104345703125,
+     "end": 0.513688232421875,
+     "duration": 0.512644775390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000620361328125,
+     "end": 0.461484375,
+     "duration": 0.460864013671875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.534037109375,
+   "startSkew": 0.00104345703125
+  },
+  {
+   "scenario": "A-c2",
+   "rep": 2,
+   "order": 109,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.028337639965546946,
+   "restMsBefore": 1009.2868000000017,
+   "freeMemBefore": 7698903040,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000476318359375,
+     "end": 0.446623291015625,
+     "duration": 0.44614697265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00053564453125,
+     "end": 0.44521337890625,
+     "duration": 0.444677734375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.446623291015625,
+   "startSkew": 0.00053564453125
+  },
+  {
+   "scenario": "D-c4-s4",
+   "rep": 2,
+   "order": 110,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.15553491513974504,
+   "restMsBefore": 1011.0999000000011,
+   "freeMemBefore": 7696838656,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001020751953125,
+     "end": 0.8081533203125,
+     "duration": 0.807132568359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001315185546875,
+     "end": 0.764170654296875,
+     "duration": 0.76285546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0013828125,
+     "end": 0.74353564453125,
+     "duration": 0.74215283203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0012216796875,
+     "end": 0.798634521484375,
+     "duration": 0.797412841796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.001626708984375,
+     "end": 1.169259765625,
+     "duration": 1.167633056640625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001210205078125,
+     "end": 1.15923046875,
+     "duration": 1.158020263671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00169287109375,
+     "end": 1.10238623046875,
+     "duration": 1.100693359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0017041015625,
+     "end": 1.008274658203125,
+     "duration": 1.006570556640625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.169259765625,
+   "startSkew": 0.0017041015625
+  },
+  {
+   "scenario": "A-c12",
+   "rep": 1,
+   "order": 111,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.09561434659090906,
+   "restMsBefore": 1007.5703000000212,
+   "freeMemBefore": 7682650112,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001489501953125,
+     "end": 0.905576416015625,
+     "duration": 0.9040869140625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001564697265625,
+     "end": 0.72080078125,
+     "duration": 0.719236083984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001630615234375,
+     "end": 0.929986083984375,
+     "duration": 0.92835546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0015283203125,
+     "end": 0.93004345703125,
+     "duration": 0.92851513671875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00088525390625,
+     "end": 0.70994482421875,
+     "duration": 0.7090595703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0018642578125,
+     "end": 0.931030029296875,
+     "duration": 0.929165771484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00278662109375,
+     "end": 0.94177294921875,
+     "duration": 0.938986328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.003014892578125,
+     "end": 0.9346875,
+     "duration": 0.931672607421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001740966796875,
+     "end": 0.91023583984375,
+     "duration": 0.908494873046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00160205078125,
+     "end": 0.716209716796875,
+     "duration": 0.714607666015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000865234375,
+     "end": 0.718472900390625,
+     "duration": 0.717607666015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00177392578125,
+     "end": 0.89689306640625,
+     "duration": 0.895119140625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.94177294921875,
+   "startSkew": 0.003014892578125
+  },
+  {
+   "scenario": "C-p4-b4",
+   "rep": 1,
+   "order": 112,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.024358345594245545,
+   "restMsBefore": 1009.4021999999823,
+   "freeMemBefore": 7689052160,
+   "tasks": [],
+   "backgroundRounds": [
+    160,
+    154,
+    151,
+    158
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.61261279296875,
+    "meanTileSeconds": 0.19418238067626953
+   },
+   "makespan": 1.61261279296875,
+   "startSkew": null
+  },
+  {
+   "scenario": "D-c4-s4",
+   "rep": 0,
+   "order": 113,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04235353791529295,
+   "restMsBefore": 1006.342799999984,
+   "freeMemBefore": 7681236992,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001213134765625,
+     "end": 0.79862744140625,
+     "duration": 0.797414306640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00133056640625,
+     "end": 0.75041796875,
+     "duration": 0.74908740234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000982421875,
+     "end": 0.689171875,
+     "duration": 0.688189453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001427734375,
+     "end": 0.810431640625,
+     "duration": 0.80900390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.00169775390625,
+     "end": 1.2784296875,
+     "duration": 1.27673193359375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001597412109375,
+     "end": 1.071164306640625,
+     "duration": 1.06956689453125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0011455078125,
+     "end": 1.284978271484375,
+     "duration": 1.283832763671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0017734375,
+     "end": 1.3172412109375,
+     "duration": 1.3154677734375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.3172412109375,
+   "startSkew": 0.0017734375
+  },
+  {
+   "scenario": "A-c12",
+   "rep": 0,
+   "order": 114,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.0317100792751982,
+   "restMsBefore": 1003.4039000000048,
+   "freeMemBefore": 7692832768,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001803466796875,
+     "end": 0.872264404296875,
+     "duration": 0.8704609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0017353515625,
+     "end": 0.85095947265625,
+     "duration": 0.84922412109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001962890625,
+     "end": 0.84056787109375,
+     "duration": 0.83860498046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001866943359375,
+     "end": 0.877881103515625,
+     "duration": 0.87601416015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0018984375,
+     "end": 0.711489501953125,
+     "duration": 0.709591064453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000814697265625,
+     "end": 0.704977294921875,
+     "duration": 0.70416259765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000804931640625,
+     "end": 0.709645263671875,
+     "duration": 0.70884033203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00204052734375,
+     "end": 0.86636376953125,
+     "duration": 0.8643232421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001501708984375,
+     "end": 0.865993408203125,
+     "duration": 0.86449169921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001913330078125,
+     "end": 0.705188232421875,
+     "duration": 0.70327490234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002127685546875,
+     "end": 0.877198486328125,
+     "duration": 0.87507080078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002101318359375,
+     "end": 0.884832275390625,
+     "duration": 0.88273095703125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.884832275390625,
+   "startSkew": 0.002127685546875
+  },
+  {
+   "scenario": "C-p8-b2",
+   "rep": 4,
+   "order": 115,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03285073236813141,
+   "restMsBefore": 1001.3931000000157,
+   "freeMemBefore": 7696359424,
+   "tasks": [],
+   "backgroundRounds": [
+    93,
+    96
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.840391357421875,
+    "meanTileSeconds": 0.19572919464111327
+   },
+   "makespan": 0.840391357421875,
+   "startSkew": null
+  },
+  {
+   "scenario": "B-s2",
+   "rep": 4,
+   "order": 116,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.031208053691275217,
+   "restMsBefore": 1014.228300000017,
+   "freeMemBefore": 7696297984,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000771240234375,
+     "end": 0.73402587890625,
+     "duration": 0.733254638671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000814697265625,
+     "end": 0.73874267578125,
+     "duration": 0.737927978515625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.73874267578125,
+   "startSkew": 0.000814697265625
+  },
+  {
+   "scenario": "A-c7",
+   "rep": 2,
+   "order": 117,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.025800049615479992,
+   "restMsBefore": 1001.3924000000115,
+   "freeMemBefore": 7706288128,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00143798828125,
+     "end": 0.7343251953125,
+     "duration": 0.73288720703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00154150390625,
+     "end": 0.718728759765625,
+     "duration": 0.717187255859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001194091796875,
+     "end": 0.722041259765625,
+     "duration": 0.72084716796875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0014931640625,
+     "end": 0.678299560546875,
+     "duration": 0.676806396484375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000896484375,
+     "end": 0.6452373046875,
+     "duration": 0.6443408203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00108984375,
+     "end": 0.733398681640625,
+     "duration": 0.732308837890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00060498046875,
+     "end": 0.728367431640625,
+     "duration": 0.727762451171875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.7343251953125,
+   "startSkew": 0.00154150390625
+  },
+  {
+   "scenario": "B-s1",
+   "rep": 3,
+   "order": 118,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03991718426501034,
+   "restMsBefore": 1011.2920000000158,
+   "freeMemBefore": 7697743872,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00050244140625,
+     "end": 0.5447060546875,
+     "duration": 0.54420361328125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.5447060546875,
+   "startSkew": 0.00050244140625
+  },
+  {
+   "scenario": "A-c8",
+   "rep": 2,
+   "order": 119,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02783194469065764,
+   "restMsBefore": 1001.9647000000114,
+   "freeMemBefore": 7696359424,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00150830078125,
+     "end": 0.78104736328125,
+     "duration": 0.7795390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001251953125,
+     "end": 0.707994873046875,
+     "duration": 0.706742919921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0016796875,
+     "end": 0.76583251953125,
+     "duration": 0.76415283203125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000867919921875,
+     "end": 0.736233154296875,
+     "duration": 0.735365234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000843994140625,
+     "end": 0.6208525390625,
+     "duration": 0.620008544921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001573974609375,
+     "end": 0.7741474609375,
+     "duration": 0.772573486328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.003843017578125,
+     "end": 0.732703125,
+     "duration": 0.728860107421875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00159228515625,
+     "end": 0.732934326171875,
+     "duration": 0.731342041015625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.78104736328125,
+   "startSkew": 0.003843017578125
+  },
+  {
+   "scenario": "D-c4-s2",
+   "rep": 2,
+   "order": 120,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04358213873784811,
+   "restMsBefore": 1011.7802000000083,
+   "freeMemBefore": 7699959808,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001131103515625,
+     "end": 0.65602294921875,
+     "duration": 0.654891845703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00088818359375,
+     "end": 0.718484130859375,
+     "duration": 0.717595947265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001253173828125,
+     "end": 0.6412646484375,
+     "duration": 0.640011474609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001409423828125,
+     "end": 0.72223291015625,
+     "duration": 0.720823486328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.00115380859375,
+     "end": 0.892193359375,
+     "duration": 0.89103955078125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00148486328125,
+     "end": 0.93185009765625,
+     "duration": 0.930365234375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.93185009765625,
+   "startSkew": 0.00148486328125
+  },
+  {
+   "scenario": "D-c4-s2",
+   "rep": 4,
+   "order": 121,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02331349206349209,
+   "restMsBefore": 1010.3868000000366,
+   "freeMemBefore": 7703216128,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0011650390625,
+     "end": 0.701319580078125,
+     "duration": 0.700154541015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001126708984375,
+     "end": 0.731501220703125,
+     "duration": 0.73037451171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00124365234375,
+     "end": 0.742770263671875,
+     "duration": 0.741526611328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001122314453125,
+     "end": 0.739166015625,
+     "duration": 0.738043701171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "stream",
+     "start": 0.0009384765625,
+     "end": 0.767376708984375,
+     "duration": 0.766438232421875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000939453125,
+     "end": 0.76232275390625,
+     "duration": 0.76138330078125,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.767376708984375,
+   "startSkew": 0.00124365234375
+  },
+  {
+   "scenario": "A-c7",
+   "rep": 0,
+   "order": 122,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.026557297165597293,
+   "restMsBefore": 1003.3430999999982,
+   "freeMemBefore": 7697252352,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001347900390625,
+     "end": 0.597332763671875,
+     "duration": 0.59598486328125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0014228515625,
+     "end": 0.758158935546875,
+     "duration": 0.756736083984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0012431640625,
+     "end": 0.724376220703125,
+     "duration": 0.723133056640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00172265625,
+     "end": 0.66534130859375,
+     "duration": 0.66361865234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001421142578125,
+     "end": 0.747478271484375,
+     "duration": 0.74605712890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00172705078125,
+     "end": 0.68116943359375,
+     "duration": 0.6794423828125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001422607421875,
+     "end": 0.7501923828125,
+     "duration": 0.748769775390625,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.758158935546875,
+   "startSkew": 0.00172705078125
+  },
+  {
+   "scenario": "B-s6",
+   "rep": 4,
+   "order": 123,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03233275448606632,
+   "restMsBefore": 1007.4110000000219,
+   "freeMemBefore": 7716634624,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000820068359375,
+     "end": 1.422489990234375,
+     "duration": 1.421669921875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0008251953125,
+     "end": 1.007202392578125,
+     "duration": 1.006377197265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0015673828125,
+     "end": 1.43130126953125,
+     "duration": 1.42973388671875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001358154296875,
+     "end": 0.9964560546875,
+     "duration": 0.995097900390625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001536376953125,
+     "end": 1.52321630859375,
+     "duration": 1.521679931640625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001485107421875,
+     "end": 0.90208544921875,
+     "duration": 0.900600341796875,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.52321630859375,
+   "startSkew": 0.0015673828125
+  },
+  {
+   "scenario": "B-s2",
+   "rep": 0,
+   "order": 124,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.027877697841726667,
+   "restMsBefore": 1014.5076000000117,
+   "freeMemBefore": 7734751232,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000646240234375,
+     "end": 0.659018798828125,
+     "duration": 0.65837255859375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000646728515625,
+     "end": 0.705302001953125,
+     "duration": 0.7046552734375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.705302001953125,
+   "startSkew": 0.000646728515625
+  },
+  {
+   "scenario": "C-p8-b8",
+   "rep": 1,
+   "order": 125,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.026794493608652936,
+   "restMsBefore": 1015.2621999999974,
+   "freeMemBefore": 7734378496,
+   "tasks": [],
+   "backgroundRounds": [
+    102,
+    81,
+    79,
+    76,
+    76,
+    79,
+    81,
+    79
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.1372626953125,
+    "meanTileSeconds": 0.2474858169555664
+   },
+   "makespan": 1.1372626953125,
+   "startSkew": null
+  },
+  {
+   "scenario": "B-s3",
+   "rep": 2,
+   "order": 126,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.18906433730891992,
+   "restMsBefore": 1017.0699000000022,
+   "freeMemBefore": 7679782912,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000637451171875,
+     "end": 0.894168212890625,
+     "duration": 0.89353076171875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.0010751953125,
+     "end": 0.977842529296875,
+     "duration": 0.976767333984375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00076025390625,
+     "end": 0.843576904296875,
+     "duration": 0.842816650390625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.977842529296875,
+   "startSkew": 0.0010751953125
+  },
+  {
+   "scenario": "B-s6",
+   "rep": 3,
+   "order": 127,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03253994673768312,
+   "restMsBefore": 1000.7135999999591,
+   "freeMemBefore": 7674789888,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00121875,
+     "end": 1.623948486328125,
+     "duration": 1.622729736328125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001544677734375,
+     "end": 1.499534912109375,
+     "duration": 1.497990234375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00096337890625,
+     "end": 0.92859423828125,
+     "duration": 0.927630859375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001722412109375,
+     "end": 1.1947431640625,
+     "duration": 1.193020751953125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000972412109375,
+     "end": 1.182798828125,
+     "duration": 1.181826416015625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00160888671875,
+     "end": 1.376201171875,
+     "duration": 1.37459228515625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.623948486328125,
+   "startSkew": 0.001722412109375
+  },
+  {
+   "scenario": "E-p8-bs4",
+   "rep": 2,
+   "order": 128,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04239585900912002,
+   "restMsBefore": 1012.2566000000224,
+   "freeMemBefore": 7676477440,
+   "tasks": [],
+   "backgroundRounds": [
+    68,
+    69,
+    63,
+    59
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 1.13183740234375,
+    "meanTileSeconds": 0.2615485076904297
+   },
+   "makespan": 1.13183740234375,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c12",
+   "rep": 4,
+   "order": 129,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.045195335773257295,
+   "restMsBefore": 1014.8963000000222,
+   "freeMemBefore": 7670341632,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000993896484375,
+     "end": 0.857445556640625,
+     "duration": 0.85645166015625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001736083984375,
+     "end": 0.87509423828125,
+     "duration": 0.873358154296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001564697265625,
+     "end": 0.857912841796875,
+     "duration": 0.85634814453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001162841796875,
+     "end": 0.883391357421875,
+     "duration": 0.882228515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0015419921875,
+     "end": 0.704389892578125,
+     "duration": 0.702847900390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001341796875,
+     "end": 0.7070625,
+     "duration": 0.705720703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000939208984375,
+     "end": 0.861457763671875,
+     "duration": 0.8605185546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001427490234375,
+     "end": 0.705851806640625,
+     "duration": 0.70442431640625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001342041015625,
+     "end": 0.70546337890625,
+     "duration": 0.704121337890625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0013583984375,
+     "end": 0.8641533203125,
+     "duration": 0.862794921875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001609619140625,
+     "end": 0.898935302734375,
+     "duration": 0.89732568359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001506591796875,
+     "end": 0.87627001953125,
+     "duration": 0.874763427734375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.898935302734375,
+   "startSkew": 0.001736083984375
+  },
+  {
+   "scenario": "B-s1",
+   "rep": 0,
+   "order": 130,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.05128421052631582,
+   "restMsBefore": 1008.1460000000079,
+   "freeMemBefore": 7679557632,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.000544677734375,
+     "end": 0.55228857421875,
+     "duration": 0.551743896484375,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.55228857421875,
+   "startSkew": 0.000544677734375
+  },
+  {
+   "scenario": "A-c1",
+   "rep": 0,
+   "order": 131,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.038270421061808,
+   "restMsBefore": 1004.4647000000114,
+   "freeMemBefore": 7710367744,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.000957275390625,
+     "end": 0.452807861328125,
+     "duration": 0.4518505859375,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.452807861328125,
+   "startSkew": 0.000957275390625
+  },
+  {
+   "scenario": "A-c6",
+   "rep": 3,
+   "order": 132,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02893809763462507,
+   "restMsBefore": 1003.7838000000338,
+   "freeMemBefore": 7690461184,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.0006611328125,
+     "end": 0.69187841796875,
+     "duration": 0.69121728515625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00062646484375,
+     "end": 0.574030517578125,
+     "duration": 0.573404052734375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001183349609375,
+     "end": 0.643613037109375,
+     "duration": 0.6424296875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00139111328125,
+     "end": 0.63673046875,
+     "duration": 0.63533935546875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0012998046875,
+     "end": 0.720103759765625,
+     "duration": 0.718803955078125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001439208984375,
+     "end": 0.720059326171875,
+     "duration": 0.7186201171875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.720103759765625,
+   "startSkew": 0.001439208984375
+  },
+  {
+   "scenario": "B-s4",
+   "rep": 4,
+   "order": 133,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02409016605007308,
+   "restMsBefore": 1003.639599999995,
+   "freeMemBefore": 7689994240,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.0015009765625,
+     "end": 0.984903076171875,
+     "duration": 0.983402099609375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001529296875,
+     "end": 0.882634765625,
+     "duration": 0.88110546875,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00190087890625,
+     "end": 1.07084228515625,
+     "duration": 1.06894140625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001420654296875,
+     "end": 1.0814931640625,
+     "duration": 1.080072509765625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.0814931640625,
+   "startSkew": 0.00190087890625
+  },
+  {
+   "scenario": "C-p8-b2",
+   "rep": 0,
+   "order": 134,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03366221706326178,
+   "restMsBefore": 1009.6982000000426,
+   "freeMemBefore": 7685238784,
+   "tasks": [],
+   "backgroundRounds": [
+    90,
+    90
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.8332587890625,
+    "meanTileSeconds": 0.20161146545410155
+   },
+   "makespan": 0.8332587890625,
+   "startSkew": null
+  },
+  {
+   "scenario": "A-c16",
+   "rep": 2,
+   "order": 135,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.04723154362416104,
+   "restMsBefore": 1009.0591000000131,
+   "freeMemBefore": 7697031168,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.001887939453125,
+     "end": 1.02507275390625,
+     "duration": 1.023184814453125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001036376953125,
+     "end": 1.0216220703125,
+     "duration": 1.020585693359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00178564453125,
+     "end": 1.02572021484375,
+     "duration": 1.0239345703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0019404296875,
+     "end": 1.094242919921875,
+     "duration": 1.092302490234375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0013828125,
+     "end": 1.113660888671875,
+     "duration": 1.112278076171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00158447265625,
+     "end": 1.02038671875,
+     "duration": 1.01880224609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.021393798828125,
+     "end": 1.12088818359375,
+     "duration": 1.099494384765625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.02184619140625,
+     "end": 1.099348388671875,
+     "duration": 1.077502197265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001532958984375,
+     "end": 0.708322998046875,
+     "duration": 0.7067900390625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.022755126953125,
+     "end": 1.123949462890625,
+     "duration": 1.1011943359375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001908203125,
+     "end": 1.09875732421875,
+     "duration": 1.09684912109375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0008330078125,
+     "end": 0.701553466796875,
+     "duration": 0.700720458984375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.001830810546875,
+     "end": 0.70384130859375,
+     "duration": 0.702010498046875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002001708984375,
+     "end": 1.114684326171875,
+     "duration": 1.1126826171875,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.023077392578125,
+     "end": 1.1224208984375,
+     "duration": 1.099343505859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.00179296875,
+     "end": 0.704274169921875,
+     "duration": 0.702481201171875,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.123949462890625,
+   "startSkew": 0.023077392578125
+  },
+  {
+   "scenario": "C-p8-b2",
+   "rep": 3,
+   "order": 136,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.03676409010970605,
+   "restMsBefore": 1002.9383999999845,
+   "freeMemBefore": 7679967232,
+   "tasks": [],
+   "backgroundRounds": [
+    91,
+    98
+   ],
+   "pool": {
+    "tiles": 32,
+    "jobSeconds": 0.830851806640625,
+    "meanTileSeconds": 0.19959874725341797
+   },
+   "makespan": 0.830851806640625,
+   "startSkew": null
+  },
+  {
+   "scenario": "B-s4",
+   "rep": 0,
+   "order": 137,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02147317991273845,
+   "restMsBefore": 1002.282600000035,
+   "freeMemBefore": 7677456384,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.001181396484375,
+     "end": 0.934583740234375,
+     "duration": 0.93340234375,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.00083544921875,
+     "end": 1.018900146484375,
+     "duration": 1.018064697265625,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.000923095703125,
+     "end": 1.007115478515625,
+     "duration": 1.0061923828125,
+     "checksum": 274609471488
+    },
+    {
+     "kind": "stream",
+     "start": 0.001210205078125,
+     "end": 0.784719970703125,
+     "duration": 0.783509765625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 1.018900146484375,
+   "startSkew": 0.001210205078125
+  },
+  {
+   "scenario": "A-c5",
+   "rep": 1,
+   "order": 138,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.02734375,
+   "restMsBefore": 1004.187799999956,
+   "freeMemBefore": 7677214720,
+   "tasks": [
+    {
+     "kind": "compute",
+     "start": 0.00054248046875,
+     "end": 0.649132080078125,
+     "duration": 0.648589599609375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.000992919921875,
+     "end": 0.592431640625,
+     "duration": 0.591438720703125,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002935791015625,
+     "end": 0.635841796875,
+     "duration": 0.632906005859375,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.002597900390625,
+     "end": 0.66430322265625,
+     "duration": 0.661705322265625,
+     "checksum": 2935881088
+    },
+    {
+     "kind": "compute",
+     "start": 0.0006015625,
+     "end": 0.609915283203125,
+     "duration": 0.609313720703125,
+     "checksum": 2935881088
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.66430322265625,
+   "startSkew": 0.002935791015625
+  },
+  {
+   "scenario": "B-s1",
+   "rep": 1,
+   "order": 139,
+   "loadBefore": 0,
+   "cpuBusyBefore": 0.042389525368248804,
+   "restMsBefore": 1009.7789000000339,
+   "freeMemBefore": 7677935616,
+   "tasks": [
+    {
+     "kind": "stream",
+     "start": 0.00078515625,
+     "end": 0.5382578125,
+     "duration": 0.53747265625,
+     "checksum": 274609471488
+    }
+   ],
+   "backgroundRounds": [],
+   "makespan": 0.5382578125,
+   "startSkew": 0.00078515625
+  }
+ ],
+ "telemetry": [
+  {
+   "afterOrder": 4,
+   "t": "2026-11-29T14:45:31.3128987Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 80,
+    "perf": "1149383134772",
+    "perfBase": "2503623645",
+    "sys100ns": "134404371313517554"
+   },
+   "sampleMs": 51.2683
+  },
+  {
+   "afterOrder": 9,
+   "t": "2026-11-29T14:45:42.5700593Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 69,
+    "perf": "1149789332644",
+    "perfBase": "2505949021",
+    "sys100ns": "134404371426109963"
+   },
+   "sampleMs": 60.890600000000006,
+   "effectivePerformancePctSincePrev": 174.68051274288544
+  },
+  {
+   "afterOrder": 14,
+   "t": "2026-11-29T14:45:52.1865327Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 77,
+    "perf": "1150162979931",
+    "perfBase": "2508257869",
+    "sys100ns": "134404371522380718"
+   },
+   "sampleMs": 63.5683,
+   "effectivePerformancePctSincePrev": 161.83277851118825
+  },
+  {
+   "afterOrder": 19,
+   "t": "2026-11-29T14:46:02.2078175Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 71,
+    "perf": "1150512146948",
+    "perfBase": "2510337246",
+    "sys100ns": "134404371622532865"
+   },
+   "sampleMs": 59.6443,
+   "effectivePerformancePctSincePrev": 167.9190531587105
+  },
+  {
+   "afterOrder": 24,
+   "t": "2026-11-29T14:46:11.9306129Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 80,
+    "perf": "1150863034976",
+    "perfBase": "2512443999",
+    "sys100ns": "134404371719697496"
+   },
+   "sampleMs": 67.4786,
+   "effectivePerformancePctSincePrev": 166.55394723539018
+  },
+  {
+   "afterOrder": 29,
+   "t": "2026-11-29T14:46:22.9529085Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 69,
+    "perf": "1151239690402",
+    "perfBase": "2514646085",
+    "sys100ns": "134404371830006141"
+   },
+   "sampleMs": 62.462500000000006,
+   "effectivePerformancePctSincePrev": 171.04483022007315
+  },
+  {
+   "afterOrder": 34,
+   "t": "2026-11-29T14:46:31.8513376Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1346,
+    "percentOfMaximumFrequency": 79,
+    "perf": "1151476206761",
+    "perfBase": "2515993624",
+    "sys100ns": "134404371918926674"
+   },
+   "sampleMs": 58.912200000000006,
+   "effectivePerformancePctSincePrev": 175.51726443538925
+  },
+  {
+   "afterOrder": 39,
+   "t": "2026-11-29T14:46:42.1486957Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 73,
+    "perf": "1151883973539",
+    "perfBase": "2518372200",
+    "sys100ns": "134404372021878422"
+   },
+   "sampleMs": 62.6113,
+   "effectivePerformancePctSincePrev": 171.43315075910965
+  },
+  {
+   "afterOrder": 44,
+   "t": "2026-11-29T14:46:51.9110162Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 80,
+    "perf": "1152195040420",
+    "perfBase": "2520147823",
+    "sys100ns": "134404372119799588"
+   },
+   "sampleMs": 85.75540000000001,
+   "effectivePerformancePctSincePrev": 175.1874587116747
+  },
+  {
+   "afterOrder": 49,
+   "t": "2026-11-29T14:47:03.7903198Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1346,
+    "percentOfMaximumFrequency": 65,
+    "perf": "1152590053646",
+    "perfBase": "2522714054",
+    "sys100ns": "134404372238545826"
+   },
+   "sampleMs": 93.4625,
+   "effectivePerformancePctSincePrev": 153.92738455735278
+  },
+  {
+   "afterOrder": 54,
+   "t": "2026-11-29T14:47:13.4540238Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 80,
+    "perf": "1152847588336",
+    "perfBase": "2524149046",
+    "sys100ns": "134404372334926983"
+   },
+   "sampleMs": 60.4866,
+   "effectivePerformancePctSincePrev": 179.4676834435314
+  },
+  {
+   "afterOrder": 59,
+   "t": "2026-11-29T14:47:24.4972507Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 71,
+    "perf": "1153192945143",
+    "perfBase": "2526072291",
+    "sys100ns": "134404372445453709"
+   },
+   "sampleMs": 67.4445,
+   "effectivePerformancePctSincePrev": 179.5698452355264
+  },
+  {
+   "afterOrder": 64,
+   "t": "2026-11-29T14:47:33.3078064Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 75,
+    "perf": "1153493451131",
+    "perfBase": "2527886811",
+    "sys100ns": "134404372533496734"
+   },
+   "sampleMs": 62.300200000000004,
+   "effectivePerformancePctSincePrev": 165.61183563697287
+  },
+  {
+   "afterOrder": 69,
+   "t": "2026-11-29T14:47:42.8270234Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1326,
+    "percentOfMaximumFrequency": 74,
+    "perf": "1153797700266",
+    "perfBase": "2529625368",
+    "sys100ns": "134404372628614373"
+   },
+   "sampleMs": 51.377700000000004,
+   "effectivePerformancePctSincePrev": 175.00095481482631
+  },
+  {
+   "afterOrder": 74,
+   "t": "2026-11-29T14:47:54.0427987Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1346,
+    "percentOfMaximumFrequency": 80,
+    "perf": "1154260769287",
+    "perfBase": "2532312164",
+    "sys100ns": "134404372740748168"
+   },
+   "sampleMs": 59.2027,
+   "effectivePerformancePctSincePrev": 172.34989965743586
+  },
+  {
+   "afterOrder": 79,
+   "t": "2026-11-29T14:48:04.3729396Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1326,
+    "percentOfMaximumFrequency": 68,
+    "perf": "1154519955733",
+    "perfBase": "2533730078",
+    "sys100ns": "134404372844110426"
+   },
+   "sampleMs": 46.5734,
+   "effectivePerformancePctSincePrev": 182.79419344191538
+  },
+  {
+   "afterOrder": 84,
+   "t": "2026-11-29T14:48:15.0953325Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1346,
+    "percentOfMaximumFrequency": 72,
+    "perf": "1154884421831",
+    "perfBase": "2535918820",
+    "sys100ns": "134404372951279559"
+   },
+   "sampleMs": 55.3864,
+   "effectivePerformancePctSincePrev": 166.51852890838666
+  },
+  {
+   "afterOrder": 89,
+   "t": "2026-11-29T14:48:24.2283585Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 80,
+    "perf": "1155202253492",
+    "perfBase": "2537842242",
+    "sys100ns": "134404373042707883"
+   },
+   "sampleMs": 63.2931,
+   "effectivePerformancePctSincePrev": 165.2428125497161
+  },
+  {
+   "afterOrder": 94,
+   "t": "2026-11-29T14:48:34.4003303Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1346,
+    "percentOfMaximumFrequency": 74,
+    "perf": "1155483128671",
+    "perfBase": "2539377147",
+    "sys100ns": "134404373144587345"
+   },
+   "sampleMs": 61.9654,
+   "effectivePerformancePctSincePrev": 182.99189786990075
+  },
+  {
+   "afterOrder": 99,
+   "t": "2026-11-29T14:48:43.9156371Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 70,
+    "perf": "1155696359244",
+    "perfBase": "2540554566",
+    "sys100ns": "134404373239610633"
+   },
+   "sampleMs": 61.8181,
+   "effectivePerformancePctSincePrev": 181.09999329040895
+  },
+  {
+   "afterOrder": 104,
+   "t": "2026-11-29T14:48:54.9230878Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1326,
+    "percentOfMaximumFrequency": 63,
+    "perf": "1156216094889",
+    "perfBase": "2543703529",
+    "sys100ns": "134404373349906367"
+   },
+   "sampleMs": 89.7748,
+   "effectivePerformancePctSincePrev": 165.0497782920917
+  },
+  {
+   "afterOrder": 109,
+   "t": "2026-11-29T14:49:03.7269875Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 68,
+    "perf": "1156463985763",
+    "perfBase": "2545149443",
+    "sys100ns": "134404373437728671"
+   },
+   "sampleMs": 56.0966,
+   "effectivePerformancePctSincePrev": 171.44233612787482
+  },
+  {
+   "afterOrder": 114,
+   "t": "2026-11-29T14:49:15.1262168Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 74,
+    "perf": "1156950384839",
+    "perfBase": "2548120956",
+    "sys100ns": "134404373551740094"
+   },
+   "sampleMs": 61.940400000000004,
+   "effectivePerformancePctSincePrev": 163.6873458066648
+  },
+  {
+   "afterOrder": 119,
+   "t": "2026-11-29T14:49:24.1563740Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 75,
+    "perf": "1157176743819",
+    "perfBase": "2549411461",
+    "sys100ns": "134404373642045486"
+   },
+   "sampleMs": 57.7149,
+   "effectivePerformancePctSincePrev": 175.40341184265074
+  },
+  {
+   "afterOrder": 124,
+   "t": "2026-11-29T14:49:34.1684465Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 66,
+    "perf": "1157438106419",
+    "perfBase": "2550824712",
+    "sys100ns": "134404373741999482"
+   },
+   "sampleMs": 58.159600000000005,
+   "effectivePerformancePctSincePrev": 184.937141385359
+  },
+  {
+   "afterOrder": 129,
+   "t": "2026-11-29T14:49:45.6656261Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 57,
+    "perf": "1157897140691",
+    "perfBase": "2553806852",
+    "sys100ns": "134404373857449450"
+   },
+   "sampleMs": 100.1374,
+   "effectivePerformancePctSincePrev": 153.92780754760005
+  },
+  {
+   "afterOrder": 134,
+   "t": "2026-11-29T14:49:54.7249637Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1366,
+    "percentOfMaximumFrequency": 79,
+    "perf": "1158107996389",
+    "perfBase": "2555024097",
+    "sys100ns": "134404373947683829"
+   },
+   "sampleMs": 63.6013,
+   "effectivePerformancePctSincePrev": 173.22371256402778
+  },
+  {
+   "afterOrder": 139,
+   "t": "2026-11-29T14:50:04.3618677Z",
+   "powerSource": "AC",
+   "batteryPercent": 51,
+   "temperatureC": null,
+   "zones": [],
+   "passiveLimited": false,
+   "cpu": {
+    "processorFrequencyMHz": 1346,
+    "percentOfMaximumFrequency": 71,
+    "perf": "1158406328964",
+    "perfBase": "2556756202",
+    "sys100ns": "134404374043992906"
+   },
+   "sampleMs": 61.068000000000005,
+   "effectivePerformancePctSincePrev": 172.23700353038643
+  }
+ ],
+ "sessionSeconds": 296.157928
+}

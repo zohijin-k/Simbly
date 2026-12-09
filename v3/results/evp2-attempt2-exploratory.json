@@ -1,0 +1,76 @@
+{
+ "schema": "simbly-v3-exploratory-summary-1",
+ "judged": false,
+ "about": "EVP-2 attempt 2 (non-conforming, stopped by the registered external-CPU precondition at 33/40 runs). Descriptive only; never used for any verdict.",
+ "file": "v3/data/measurements/r1-evp2-a2.json",
+ "externalCpuBefore": {
+  "min": 18.6,
+  "max": 92
+ },
+ "rows": [
+  {
+   "id": "A-c1",
+   "n": 4,
+   "median": 0.6044,
+   "cv": 0.0047,
+   "v2run2Median": null,
+   "deltaVsV2": null
+  },
+  {
+   "id": "P-t1",
+   "n": 3,
+   "median": 0.1541,
+   "cv": 0.0268,
+   "v2run2Median": null,
+   "deltaVsV2": null
+  },
+  {
+   "id": "C-p8-b0",
+   "n": 5,
+   "median": 0.7942,
+   "cv": 0.0286,
+   "v2run2Median": 0.8238,
+   "deltaVsV2": -0.036
+  },
+  {
+   "id": "C-p8-b2",
+   "n": 5,
+   "median": 0.9885,
+   "cv": 0.1427,
+   "v2run2Median": 0.9894,
+   "deltaVsV2": -0.0009
+  },
+  {
+   "id": "C-p8-b4",
+   "n": 4,
+   "median": 1.303,
+   "cv": 0.1333,
+   "v2run2Median": 1.168,
+   "deltaVsV2": 0.1156
+  },
+  {
+   "id": "C-p8-b8",
+   "n": 4,
+   "median": 1.5814,
+   "cv": 0.0218,
+   "v2run2Median": 1.5868,
+   "deltaVsV2": -0.0034
+  },
+  {
+   "id": "C-p4-b0",
+   "n": 4,
+   "median": 1.31,
+   "cv": 0.0077,
+   "v2run2Median": 1.3202,
+   "deltaVsV2": -0.0077
+  },
+  {
+   "id": "C-p4-b4",
+   "n": 4,
+   "median": 1.603,
+   "cv": 0.0368,
+   "v2run2Median": 1.5682,
+   "deltaVsV2": 0.0222
+  }
+ ]
+}

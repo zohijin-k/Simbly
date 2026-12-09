@@ -1,0 +1,12 @@
+{
+  "schema": "simbly-v3-registration-1",
+  "id": "simbly-v3-bld-1",
+  "file": "v3/validation/BLD-1.protocol.json",
+  "sha256": "e1e63bb0370a4e2c8140e1cedaafeab7a02d7a9bf0800fcd73e0b7233ef65dda",
+  "registeredAt": "2026-11-30T03:31:10.131Z",
+  "rule": "Registered before the first measurement. Only the first conforming attempt after this time is judged.",
+  "windowsExecutableSha256": "069aa91b6ecd38a3ff3c817ffb342f75dace53c757634c659e05b0349469c2d1",
+  "macExecutableSha256": "82ecf779534270660aeddcc22afdc51f1acc21637f3af3b2b29217929db103c7",
+  "windowsArchiveSha256": "282b9bfc14065d6341c0d70d83992f80bde09d99e0099bff260c94bbec93803d",
+  "macArchiveSha256": "42e93c32d8c7a2eff057139de332fbab029ba21d08163b14269e7c342163e406"
+}

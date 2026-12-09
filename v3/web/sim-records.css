@@ -1,0 +1,478 @@
+/* 작업과 기준 (records page) · layout on the shared design rules: work summary → configuration records → experience criteria.
+   Cards that sit side by side share one two-column grid, so their start and end lines meet across sections. */
+.page.records-page {
+  gap: var(--ui-space-12, 48px);
+}
+
+/* Work summary: two cards on the same grid as the criteria cards below (no outer panel). */
+.records-page .records-overview {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--ui-space-4);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.records-page .records-overview > :is(.purchase-profile-record, .personal-specification) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ui-space-2);
+  min-width: 0;
+  padding: var(--ui-space-6);
+  border-radius: 20px;
+  background: var(--soft);
+}
+.records-page .records-overview > * > h2 {
+  margin: 0 0 var(--ui-space-2);
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.records-page .records-work-name {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+.records-page .records-profile-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-2) var(--ui-space-4);
+  margin-top: auto;
+  padding-top: var(--ui-space-6);
+}
+.records-page .records-profile-actions > .btn.text {
+  min-height: 44px;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.records-page .records-local-note {
+  padding-top: 0;
+  font-size: 12px;
+  line-height: 16px;
+}
+.records-page .personal-capacity-goals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ui-space-4);
+  margin: 0;
+}
+.records-page .personal-capacity-goals > div {
+  min-width: 0;
+}
+.records-page .personal-capacity-goals h3 {
+  margin: 0 0 var(--ui-space-1);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.records-page .personal-capacity-goals strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+}
+.records-page .personal-capacity-goals p {
+  margin: var(--ui-space-1) 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.records-page .personal-specification-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-2) var(--ui-space-4);
+  margin-top: auto;
+  padding-top: var(--ui-space-6);
+}
+.records-page .personal-specification-footer > .btn.text {
+  min-height: 44px;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Experience criteria: a 2 × 2 grid; each card reads title → value with its evidence tag → detail → link. */
+.records-page .svc-summary > h2 {
+  margin: 0 0 var(--ui-space-4);
+}
+.records-page .svc-sum-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-4);
+}
+.records-page .svc-sum-list > li {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ui-space-2);
+  min-width: 0;
+  padding: var(--ui-space-6);
+  border-radius: 20px;
+  background: var(--soft);
+}
+.records-page .svc-sum-list .saved-entry-name strong {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.records-page .svc-sum-list .saved-entry-name .small {
+  margin: var(--ui-space-1) 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.records-page .svc-sum-list .svc-sum-cond {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-1) var(--ui-space-2);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+  font-variant-numeric: tabular-nums;
+}
+.records-page .svc-sum-list .svc-sum-cond .ev {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.records-page .svc-sum-list .svc-sum-cond .saved-condition-detail {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.records-page .svc-sum-list .svc-sum-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ui-space-2);
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+.records-page .svc-sum-list .svc-sum-text br {
+  display: none;
+}
+.records-page .svc-sum-list .svc-sum-text a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .records-page :is(.svc-sum-text a, .records-profile-actions > .btn.text, .personal-specification-footer > .btn.text):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Empty criteria: the same card as the others, with a card-sized title rather than a page-sized one. */
+.records-page .svc-summary.summary-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-6);
+  border-radius: 20px;
+  background: var(--soft);
+}
+.records-page .svc-summary.summary-empty > h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+}
+.records-page .svc-summary.summary-empty > p {
+  margin: 0 0 var(--ui-space-2);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (max-width: 900px) {
+  .records-page .records-overview,
+  .records-page .svc-sum-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .page.records-page {
+    gap: var(--ui-space-10, 40px);
+  }
+  .records-page .records-overview > :is(.purchase-profile-record, .personal-specification),
+  .records-page .svc-sum-list > li {
+    padding: var(--ui-space-4) 20px;
+    border-radius: 16px;
+  }
+  .records-page .svc-sum-list {
+    gap: var(--ui-space-3);
+  }
+  .records-page .personal-capacity-goals strong,
+  .records-page .svc-sum-list .svc-sum-cond {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  /* Three narrow columns wrap every note; on a phone each goal is one row: name and value, note beneath. */
+  .records-page .personal-capacity-goals {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-3);
+  }
+  .records-page .personal-capacity-goals > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: var(--ui-space-3);
+  }
+  .records-page .personal-capacity-goals > div > h3 {
+    margin: 0;
+  }
+  .records-page .personal-capacity-goals > div > strong {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .records-page .personal-capacity-goals > div > p {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Fold menus: one summary pattern — 15px title, accent chevron, 44px target — matching 공식 조건 대조 on the MacBook page.
+   Section folds (보관함, 연구 시뮬레이션 기록) run the full width under a 1px rule with the chevron at the end;
+   the fold inside the criteria card sits beside its link with the chevron right after the words. */
+.records-page :is(.personal-scope, .configuration-archive, .research-goals),
+.foot .footer-research {
+  margin: 0;
+  padding: 0;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary,
+.foot .footer-research > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary::-webkit-details-marker,
+.foot .footer-research > summary::-webkit-details-marker {
+  display: none;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary::after,
+.foot .footer-research > summary::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 3px 0;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals)[open] > summary::after,
+.foot .footer-research[open] > summary::after {
+  margin-bottom: -3px;
+  transform: rotate(-135deg);
+}
+.records-page :is(.configuration-archive, .research-goals) > summary::after {
+  margin-left: auto;
+}
+@media (hover: hover) {
+  .records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary:hover,
+  .foot .footer-research > summary:hover {
+    color: var(--accent);
+  }
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary:focus-visible,
+.foot .footer-research > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary::after,
+  .foot .footer-research > summary::after {
+    transition: none;
+  }
+}
+
+/* Section folds: the rule above, a quiet count or note beside the title. */
+.records-page .configuration-archive,
+.records-page > .research-goals {
+  padding-top: var(--ui-space-2);
+  border-top: 1px solid var(--border);
+}
+.records-page .configuration-archive {
+  margin-top: var(--ui-space-6);
+}
+.records-page :is(.configuration-archive, .research-goals)[open] > summary {
+  margin-bottom: var(--ui-space-2);
+}
+.records-page > .research-goals > p {
+  margin: 0 0 var(--ui-space-4);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+.records-page .configuration-archived-row {
+  gap: var(--ui-space-4);
+  min-height: 56px;
+  padding: var(--ui-space-1) 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.records-page .configuration-archived-row:last-child {
+  border-bottom: 0;
+}
+.records-page .configuration-archived-row > .btn.text {
+  min-height: 44px;
+  padding: 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* The fold inside the criteria card: the summary lines up with its link; opened, the facts read as rows. */
+.records-page .personal-specification-footer .personal-scope > summary {
+  font-size: 14px;
+  line-height: 20px;
+  min-height: 44px;
+  padding: 0;
+}
+.records-page .personal-specification-footer:has(details[open]) {
+  display: flex;
+}
+.records-page .personal-specification-footer .personal-scope[open] {
+  flex-basis: 100%;
+}
+.records-page .personal-scope > p {
+  margin: 0 0 var(--ui-space-2);
+  font-size: 13px;
+  line-height: 20px;
+}
+.records-page .personal-scope dl {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+.records-page .personal-scope dl > div {
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--ui-space-4);
+  padding: var(--ui-space-3) 0;
+  border-top: 1px solid var(--border);
+}
+.records-page .personal-scope dt {
+  font-weight: 600;
+}
+
+/* Site footer fold: the same summary, smaller since it closes every page. */
+.foot .footer-research {
+  margin-top: var(--ui-space-2);
+}
+.foot .footer-research > summary {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+.foot .footer-research[open] > summary {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .records-page .personal-scope dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-1);
+  }
+}
+
+/* Opening the facts in the criteria card must not stretch the work card beside it into an empty panel. */
+.records-page .records-overview:has(.personal-scope[open]) {
+  align-items: start;
+}
+/* Research fold, nothing saved: a short note and its action, at the fold's text size. */
+.records-page > .research-goals .spec-doc-wrap > .empty {
+  margin: 0 0 var(--ui-space-3);
+  padding: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* Header entry to 작업과 기준: a person icon in a 44px square like the theme button; the name stays as its label. */
+.top-inner .nav a.nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.top-inner .nav a.nav-icon > svg {
+  flex: none;
+  display: block;
+}
+
+/* A goal that is not set reads "없음" in the muted value style, never a bold 0GB. */
+.records-page .personal-capacity-goals strong[data-empty="true"] {
+  color: var(--muted);
+  font-size: 20px;
+  font-weight: 600;
+}
+/* The work card's choose-work button sits in the action row like the links beside it. */
+.records-page .records-profile-actions > .work-profile-button.text {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+}
+.records-page .records-profile-actions > a.btn.text {
+  min-height: 44px;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+.records-page .svc-sum-missing {
+  margin: var(--ui-space-3) 0 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.records-page .svc-sum-missing a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Criteria not chosen yet keep their place in the 2 × 2 grid: same card, a muted state, one link. */
+.records-page .svc-sum-list > li[data-pending="true"] .svc-sum-cond {
+  color: var(--muted);
+  font-size: 20px;
+  font-weight: 600;
+}

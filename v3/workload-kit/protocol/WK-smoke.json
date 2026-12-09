@@ -1,0 +1,148 @@
+{
+  "id": "simbly-v3-wk-smoke-1",
+  "purpose": "Kit self-test only (about 1 minute). NOT evidence. Verifies runtime, metadata, telemetry, the three runners and the validator on the device.",
+  "evidence": false,
+  "runtime": {
+    "node": "v26.13.1",
+    "windowsZip": "node-v26.13.1-win-x64.zip",
+    "windowsZipSha256": "e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f1f7",
+    "windowsZipSource": "https://nodejs.org/dist/v26.13.1/",
+    "rule": "Same Node/V8 version as the Mac (R1) DEV-1 / EVP runs. A different version is a recorded deviation and requires -AllowNodeVersionMismatch."
+  },
+  "cooldownMs": 300,
+  "restBetweenWorkloadsSeconds": 0,
+  "quietRule": {
+    "maxSystemCpuPercent": 100,
+    "sampleSeconds": 0.5,
+    "waitStepSeconds": 1,
+    "maxWaitSeconds": 0,
+    "enforce": false,
+    "note": "recorded only"
+  },
+  "workloads": [
+    {
+      "id": "tsc",
+      "label": "TypeScript build (same fixture, compiler, tsconfig and command as DEV-1)",
+      "fixtureSha256": "0d9ceea4542c9c55720c6a581fcaecf1ddd1dae6e776367f2a576ca6334b9780",
+      "typescript": "5.9.3",
+      "typesNode": "26.0.0",
+      "command": "node tools/node_modules/typescript/bin/tsc -p tsconfig.json --extendedDiagnostics --pretty false",
+      "scenarios": [
+        "full"
+      ],
+      "profile": "default",
+      "background": [
+        0
+      ],
+      "backgroundWorker": "node/worker.mjs role=background, compute (byte-identical to lab/v2/measure/worker.mjs)",
+      "repetitions": 1,
+      "orderSeed": 20261211,
+      "warmup": [],
+      "perRunTimeoutSeconds": 120,
+      "perWorkloadSeconds": 300,
+      "notComparable": {
+        "ecore-clamp": "macOS QoS background clamp (taskpolicy -c background) has no Windows equivalent; R1 ecore-clamp cells are not comparable with any R2 cell."
+      }
+    },
+    {
+      "id": "tiles",
+      "label": "Self-made 32-tile CPU render job (render-tile-32; byte-identical v2 worker/kernels/harness-lib)",
+      "units": {
+        "compute": {
+          "iterations": 20000000
+        },
+        "tile": {
+          "iterations": 5000000
+        }
+      },
+      "expectedChecksums": {
+        "compute": 2422094202,
+        "tile": 554302543
+      },
+      "scenarios": [
+        {
+          "id": "C-p4-b0",
+          "pool": {
+            "kind": "tile",
+            "workers": 4,
+            "tiles": 8
+          }
+        },
+        {
+          "id": "C-p4-b4",
+          "pool": {
+            "kind": "tile",
+            "workers": 4,
+            "tiles": 8
+          },
+          "background": [
+            {
+              "kind": "compute",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "warmupScenarios": [
+        {
+          "id": "P-t1",
+          "tasks": [
+            {
+              "kind": "tile",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "repetitions": 1,
+      "orderSeed": 20261212,
+      "perRunTimeoutSeconds": 60,
+      "perWorkloadSeconds": 300,
+      "note": "Completion time only (harness-lib runScenario); per-tile timelines are not recorded on R2."
+    },
+    {
+      "id": "blender",
+      "label": "Blender Cycles CPU render (optional; BLD-1 scene and adapter)",
+      "optional": true,
+      "requires": "a user-provided portable Blender (blender-portable\\ folder or -BlenderPath) AND the -Blender switch. Never downloaded by the kit. Absent → recorded 'not-installed' and skipped; never a failure.",
+      "sceneSha256": "6905b9234d45c190dd324e864c2cbd20c1ddc7d7d2e050361f4a3940e5b698f1",
+      "presets": [
+        "res360-s32"
+      ],
+      "device": "CPU",
+      "background": [
+        0
+      ],
+      "repetitions": 1,
+      "orderSeed": 20261213,
+      "warmup": [],
+      "perRunTimeoutSeconds": 900,
+      "perWorkloadSeconds": 900,
+      "gpu": "not run, not supported, never inferred from CPU"
+    }
+  ],
+  "safety": {
+    "minFreeMemoryBytes": 2147483648,
+    "preWorkloadIdle": {
+      "sampleSeconds": 1,
+      "warnBusyFraction": 0.1,
+      "abortBusyFraction": 1.01,
+      "maxWaitSeconds": 0
+    },
+    "telemetryEveryRuns": 2,
+    "thermal": {
+      "sensor": "Windows ACPI thermal zones (not CPU junction temperature)",
+      "pauseAtC": 95,
+      "resumeBelowC": 85,
+      "maxPauseSeconds": 120,
+      "ifUnavailable": "Temperature recorded as Unknown; run count, per-run timeouts and per-workload caps bound the total load."
+    },
+    "power": {
+      "requireAc": true,
+      "abortBelowBatteryPercent": 30,
+      "abortOnSwitchToBattery": true
+    },
+    "stop": "Ctrl+C, or create a file named STOP in the kit folder. Partial results are written with status 'aborted'."
+  },
+  "scope": "Self-test. Never imported as evidence."
+}

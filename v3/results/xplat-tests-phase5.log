@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: generalised code reproduces the published protocol-2 numbers exactly (Mac run 2)
+ok 1 - generalised code reproduces the published protocol-2 numbers exactly (Mac run 2)
+  ---
+  duration_ms: 52.961625
+  type: 'test'
+  ...
+# Subtest: Model B recovers a known synthetic 2P+8E device from the 6 registered conditions
+ok 2 - Model B recovers a known synthetic 2P+8E device from the 6 registered conditions
+  ---
+  duration_ms: 51.919209
+  type: 'test'
+  ...
+# Subtest: metrics: error summary, concurrency buckets, Spearman
+ok 3 - metrics: error summary, concurrency buckets, Spearman
+  ---
+  duration_ms: 0.168292
+  type: 'test'
+  ...
+# Subtest: device evaluation on a synthetic result: acceptance, G5 mapping, report
+ok 4 - device evaluation on a synthetic result: acceptance, G5 mapping, report
+  ---
+  duration_ms: 187.1575
+  type: 'test'
+  ...
+# Subtest: topology fallback and contradiction rules follow the protocol
+ok 5 - topology fallback and contradiction rules follow the protocol
+  ---
+  duration_ms: 441.742041
+  type: 'test'
+  ...
+# Subtest: Model B failure is reported, not hidden (non-positive E speed)
+ok 6 - Model B failure is reported, not hidden (non-positive E speed)
+  ---
+  duration_ms: 36.106916
+  type: 'test'
+  ...
+# Subtest: timed workload sources in the kit are byte-identical to the Mac harness
+ok 7 - timed workload sources in the kit are byte-identical to the Mac harness
+  ---
+  duration_ms: 2.19725
+  type: 'test'
+  ...
+# Subtest: kit protocols are byte-identical to the registered protocols
+ok 8 - kit protocols are byte-identical to the registered protocols
+  ---
+  duration_ms: 0.550209
+  type: 'test'
+  ...
+# Subtest: registered protocol reuses the 28 Mac conditions, units, repetitions and cooldown unchanged
+ok 9 - registered protocol reuses the 28 Mac conditions, units, repetitions and cooldown unchanged
+  ---
+  duration_ms: 0.477167
+  type: 'test'
+  ...
+# Subtest: expected checksums equal every checksum recorded in the Mac measurements
+ok 10 - expected checksums equal every checksum recorded in the Mac measurements
+  ---
+  duration_ms: 1.385334
+  type: 'test'
+  ...
+# Subtest: kernel checksums recomputed here equal the registered values (integer/IEEE-exact work)
+ok 11 - kernel checksums recomputed here equal the registered values (integer/IEEE-exact work)
+  ---
+  duration_ms: 1269.746167
+  type: 'test'
+  ...
+# Subtest: the kit's seeded order reproduces the recorded Mac run orders
+ok 12 - the kit's seeded order reproduces the recorded Mac run orders
+  ---
+  duration_ms: 1.788958
+  type: 'test'
+  ...
+# Subtest: calibration rule reproduces the Mac training set and gives the registered Windows set
+ok 13 - calibration rule reproduces the Mac training set and gives the registered Windows set
+  ---
+  duration_ms: 0.0895
+  type: 'test'
+  ...
+# Subtest: Mac ratios used by the B-ratio-transfer secondary model come from validation-run2
+ok 14 - Mac ratios used by the B-ratio-transfer secondary model come from validation-run2
+  ---
+  duration_ms: 0.475625
+  type: 'test'
+  ...
+# Subtest: timed path has no platform-specific imports
+ok 15 - timed path has no platform-specific imports
+  ---
+  duration_ms: 0.261209
+  type: 'test'
+  ...
+# Subtest: PowerShell scripts are ASCII-only (Windows PowerShell 5.1 reads BOM-less files as ANSI)
+ok 16 - PowerShell scripts are ASCII-only (Windows PowerShell 5.1 reads BOM-less files as ANSI)
+  ---
+  duration_ms: 1.384375
+  type: 'test'
+  ...
+# Subtest: runner smoke run on this machine produces a valid, private result package
+ok 17 - runner smoke run on this machine produces a valid, private result package
+  ---
+  duration_ms: 11546.300625
+  type: 'test'
+  ...
+# Subtest: validator rejects tampering, reordering, wrong checksums, incomplete sessions and personal paths
+ok 18 - validator rejects tampering, reordering, wrong checksums, incomplete sessions and personal paths
+  ---
+  duration_ms: 127.252917
+  type: 'test'
+  ...
+# Subtest: importer verifies a zipped package and its sidecar, copies it, and never overwrites
+ok 19 - importer verifies a zipped package and its sidecar, copies it, and never overwrites
+  ---
+  duration_ms: 222.234959
+  type: 'test'
+  ...
+# Subtest: smoke-run and synthetic files conform to the published JSON Schemas
+ok 20 - smoke-run and synthetic files conform to the published JSON Schemas
+  ---
+  duration_ms: 11573.435625
+  type: 'test'
+  ...
+# Subtest: Windows telemetry samples are normalised (ACPI Kelvin, 64-bit counters as strings)
+ok 21 - Windows telemetry samples are normalised (ACPI Kelvin, 64-bit counters as strings)
+  ---
+  duration_ms: 0.875375
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23559.613084

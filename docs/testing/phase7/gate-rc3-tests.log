@@ -1,0 +1,15 @@
+✔ gate requires current source/archive, complete local checks and deployed evidence (0.8ms)
+✔ stale candidate approvals, local summary and CI SHA cannot open gate (0.144166ms)
+✔ missing Git commit, invalid staging protocol and unverified catalog stay blocked (0.080584ms)
+✔ packaging refuses rc.1 reuse before touching existing archive (63.796125ms)
+✔ public publisher rejects development data and downstream-only clearance (18.157708ms)
+✔ archive verification rejects changed bytes, unlisted entries and unsafe paths (53.517917ms)
+✔ public publisher rejects duplicate observations and incomplete non-reference field evidence (3.049ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 273.396583

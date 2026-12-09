@@ -1,0 +1,14 @@
+# Server-only; provision distinct values per environment. Never commit real credentials.
+SIMBLY_PROFILE=staging
+SIMBLY_ROOT=/opt/simbly/current
+SIMBLY_PUBLIC_URL=https://staging.example.invalid
+SIMBLY_API_URL=http://127.0.0.1:8080
+SIMBLY_OIDC_ENABLED=true
+SIMBLY_OIDC_ISSUER=https://issuer.example.invalid
+SIMBLY_OIDC_CLIENT_ID=replace
+SIMBLY_OIDC_CLIENT_SECRET=replace
+SIMBLY_OPS_TOKEN=replace-with-separate-random-token
+DATABASE_URL=jdbc:postgresql://127.0.0.1:5432/simbly_staging
+DATABASE_USER=simbly_staging
+DATABASE_PASSWORD=replace
+SIMBLY_INTERNAL_DATA=false

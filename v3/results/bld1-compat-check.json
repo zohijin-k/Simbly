@@ -1,0 +1,353 @@
+{
+ "schema": "simbly-v3-bld1-compat-check-1",
+ "purpose": "BLD-1 adapter compatibility check before registration. NOT evidence; times are never judged or shown.",
+ "ranAt": "2026-11-30T03:30:57.063Z",
+ "adapter": "simbly-blender-adapter-0.1.0",
+ "blender": {
+  "version": "4.5.17",
+  "versionLine": "Blender 4.5.17 LTS",
+  "buildHash": "2f5ec98689b8",
+  "buildDate": "2026-11-24",
+  "buildBranch": "blender-v4.5-release",
+  "buildPlatform": "Darwin",
+  "executableSha256": "82ecf779534270660aeddcc22afdc51f1acc21637f3af3b2b29217929db103c7",
+  "bytes": 175734992,
+  "source": "~/Applications"
+ },
+ "compatible": true,
+ "problems": [],
+ "runs": [
+  {
+   "preset": "res360-s32",
+   "exitCode": 0,
+   "timedOut": false,
+   "wallSecondsNotEvidence": 20.0516535,
+   "sceneSettingsApplied": {
+    "applied": {
+     "dither_intensity": 0,
+     "tile_size": 2048,
+     "use_adaptive_sampling": false,
+     "use_animated_seed": false,
+     "use_auto_tile": false,
+     "use_compositing": false,
+     "use_denoising": false,
+     "use_motion_blur": false,
+     "use_preview_denoising": false,
+     "use_sequencer": false,
+     "use_stamp": false
+    },
+    "blender": "4.5.17 LTS",
+    "bounces": [
+     8,
+     4,
+     4,
+     8,
+     0,
+     8
+    ],
+    "buildHash": "2f5ec98689b8",
+    "device": "CPU",
+    "displayDevice": "sRGB",
+    "engine": "CYCLES",
+    "fileFormat": [
+     "PNG",
+     "RGB",
+     "8"
+    ],
+    "height": 360,
+    "lightTree": true,
+    "objects": [
+     "Area",
+     "Camera",
+     "Cone",
+     "Cube",
+     "Glass",
+     "Ground",
+     "Sphere",
+     "Sun"
+    ],
+    "preset": "res360-s32",
+    "samples": 32,
+    "scene": "simbly-blender-scene-0.1.0",
+    "seed": 0,
+    "threads": 8,
+    "threadsMode": "AUTO",
+    "viewTransform": "Standard",
+    "width": 640
+   },
+   "parsed": {
+    "lines": 51,
+    "renderStatusLines": 44,
+    "withSampleFraction": 4,
+    "finishedLine": true,
+    "totalTimeLine": true
+   },
+   "progress": {
+    "mode": "completion-only",
+    "events": 4,
+    "finalFraction": 1,
+    "maxTimingDeviation": 0.005366000000001342,
+    "reasons": [
+     "progress events 4 < 8"
+    ]
+   },
+   "output": {
+    "decoded": true,
+    "width": 640,
+    "height": 360,
+    "sizeMatchesPreset": true,
+    "sha256": "8cd2287ae3d82ba58affe7385d6b50aa119d37a7911081064d7c45783e540993"
+   },
+   "sampleStatusLines": []
+  },
+  {
+   "preset": "res360-s128",
+   "exitCode": 0,
+   "timedOut": false,
+   "wallSecondsNotEvidence": 35.573201499999996,
+   "sceneSettingsApplied": {
+    "applied": {
+     "dither_intensity": 0,
+     "tile_size": 2048,
+     "use_adaptive_sampling": false,
+     "use_animated_seed": false,
+     "use_auto_tile": false,
+     "use_compositing": false,
+     "use_denoising": false,
+     "use_motion_blur": false,
+     "use_preview_denoising": false,
+     "use_sequencer": false,
+     "use_stamp": false
+    },
+    "blender": "4.5.17 LTS",
+    "bounces": [
+     8,
+     4,
+     4,
+     8,
+     0,
+     8
+    ],
+    "buildHash": "2f5ec98689b8",
+    "device": "CPU",
+    "displayDevice": "sRGB",
+    "engine": "CYCLES",
+    "fileFormat": [
+     "PNG",
+     "RGB",
+     "8"
+    ],
+    "height": 360,
+    "lightTree": true,
+    "objects": [
+     "Area",
+     "Camera",
+     "Cone",
+     "Cube",
+     "Glass",
+     "Ground",
+     "Sphere",
+     "Sun"
+    ],
+    "preset": "res360-s128",
+    "samples": 128,
+    "scene": "simbly-blender-scene-0.1.0",
+    "seed": 0,
+    "threads": 8,
+    "threadsMode": "AUTO",
+    "viewTransform": "Standard",
+    "width": 640
+   },
+   "parsed": {
+    "lines": 52,
+    "renderStatusLines": 45,
+    "withSampleFraction": 4,
+    "finishedLine": true,
+    "totalTimeLine": true
+   },
+   "progress": {
+    "mode": "completion-only",
+    "events": 4,
+    "finalFraction": 1,
+    "maxTimingDeviation": 0.0017727499999983798,
+    "reasons": [
+     "progress events 4 < 8"
+    ]
+   },
+   "output": {
+    "decoded": true,
+    "width": 640,
+    "height": 360,
+    "sizeMatchesPreset": true,
+    "sha256": "32fca56462483146d7db5ffc22c8b89943f65bb0ee5ed89429bbc86d0ad1f4fb"
+   },
+   "sampleStatusLines": []
+  },
+  {
+   "preset": "res720-s32",
+   "exitCode": 0,
+   "timedOut": false,
+   "wallSecondsNotEvidence": 63.536294625,
+   "sceneSettingsApplied": {
+    "applied": {
+     "dither_intensity": 0,
+     "tile_size": 2048,
+     "use_adaptive_sampling": false,
+     "use_animated_seed": false,
+     "use_auto_tile": false,
+     "use_compositing": false,
+     "use_denoising": false,
+     "use_motion_blur": false,
+     "use_preview_denoising": false,
+     "use_sequencer": false,
+     "use_stamp": false
+    },
+    "blender": "4.5.17 LTS",
+    "bounces": [
+     8,
+     4,
+     4,
+     8,
+     0,
+     8
+    ],
+    "buildHash": "2f5ec98689b8",
+    "device": "CPU",
+    "displayDevice": "sRGB",
+    "engine": "CYCLES",
+    "fileFormat": [
+     "PNG",
+     "RGB",
+     "8"
+    ],
+    "height": 720,
+    "lightTree": true,
+    "objects": [
+     "Area",
+     "Camera",
+     "Cone",
+     "Cube",
+     "Glass",
+     "Ground",
+     "Sphere",
+     "Sun"
+    ],
+    "preset": "res720-s32",
+    "samples": 32,
+    "scene": "simbly-blender-scene-0.1.0",
+    "seed": 0,
+    "threads": 8,
+    "threadsMode": "AUTO",
+    "viewTransform": "Standard",
+    "width": 1280
+   },
+   "parsed": {
+    "lines": 53,
+    "renderStatusLines": 46,
+    "withSampleFraction": 4,
+    "finishedLine": true,
+    "totalTimeLine": true
+   },
+   "progress": {
+    "mode": "completion-only",
+    "events": 4,
+    "finalFraction": 1,
+    "maxTimingDeviation": 0.0023872920000007902,
+    "reasons": [
+     "progress events 4 < 8"
+    ]
+   },
+   "output": {
+    "decoded": true,
+    "width": 1280,
+    "height": 720,
+    "sizeMatchesPreset": true,
+    "sha256": "fd364b7aa410cd6f1df7cb07bd88ed263b5f78b40e81bb441e1644f0d1d409bf"
+   },
+   "sampleStatusLines": []
+  },
+  {
+   "preset": "res720-s128",
+   "exitCode": 0,
+   "timedOut": false,
+   "wallSecondsNotEvidence": 68.63120500000001,
+   "sceneSettingsApplied": {
+    "applied": {
+     "dither_intensity": 0,
+     "tile_size": 2048,
+     "use_adaptive_sampling": false,
+     "use_animated_seed": false,
+     "use_auto_tile": false,
+     "use_compositing": false,
+     "use_denoising": false,
+     "use_motion_blur": false,
+     "use_preview_denoising": false,
+     "use_sequencer": false,
+     "use_stamp": false
+    },
+    "blender": "4.5.17 LTS",
+    "bounces": [
+     8,
+     4,
+     4,
+     8,
+     0,
+     8
+    ],
+    "buildHash": "2f5ec98689b8",
+    "device": "CPU",
+    "displayDevice": "sRGB",
+    "engine": "CYCLES",
+    "fileFormat": [
+     "PNG",
+     "RGB",
+     "8"
+    ],
+    "height": 720,
+    "lightTree": true,
+    "objects": [
+     "Area",
+     "Camera",
+     "Cone",
+     "Cube",
+     "Glass",
+     "Ground",
+     "Sphere",
+     "Sun"
+    ],
+    "preset": "res720-s128",
+    "samples": 128,
+    "scene": "simbly-blender-scene-0.1.0",
+    "seed": 0,
+    "threads": 8,
+    "threadsMode": "AUTO",
+    "viewTransform": "Standard",
+    "width": 1280
+   },
+   "parsed": {
+    "lines": 52,
+    "renderStatusLines": 45,
+    "withSampleFraction": 4,
+    "finishedLine": true,
+    "totalTimeLine": true
+   },
+   "progress": {
+    "mode": "completion-only",
+    "events": 4,
+    "finalFraction": 1,
+    "maxTimingDeviation": 0.001897124999985067,
+    "reasons": [
+     "progress events 4 < 8"
+    ]
+   },
+   "output": {
+    "decoded": true,
+    "width": 1280,
+    "height": 720,
+    "sizeMatchesPreset": true,
+    "sha256": "d68940c1334a3adc230ca14103083cbf7d6838befa6f8e7df7c7e1e1746d8ae0"
+   },
+   "sampleStatusLines": []
+  }
+ ]
+}

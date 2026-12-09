@@ -1,0 +1,41 @@
+{
+  "environment": "Local production Next.js + actual Chromium; WCAG 2.1 A/AA automated subset",
+  "scans": [
+    {
+      "screen": "landing",
+      "passes": 21,
+      "incomplete": 0
+    },
+    {
+      "screen": "account-dialog",
+      "passes": 13,
+      "incomplete": 0
+    },
+    {
+      "screen": "studio-mobile-dark",
+      "passes": 24,
+      "incomplete": 2
+    }
+  ],
+  "violations": [],
+  "layouts": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "width": 900,
+      "scrollWidth": 900
+    },
+    {
+      "width": 390,
+      "scrollWidth": 390
+    }
+  ],
+  "keyboard": {
+    "dialogOpen": true,
+    "escape": true,
+    "focusRestored": true
+  },
+  "manualScreenReader": "Not performed"
+}

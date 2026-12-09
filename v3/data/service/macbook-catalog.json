@@ -1,0 +1,663 @@
+{
+  "schema": "simbly-macbook-catalog-1",
+  "checkedAt": "2026-12-02",
+  "scope": "2024–2026 MacBook Air / Liquid Retina XDR MacBook Pro",
+  "models": [
+    {
+      "id": "air13-m5",
+      "family": "Air",
+      "size": 13,
+      "year": 2026,
+      "chip": "M5",
+      "memoryGb": [16, 24, 32],
+      "storageGb": [512, 1000, 2000, 4000],
+      "cpuCores": 10,
+      "gpuCores": 8,
+      "weightKg": 1.23,
+      "displayInches": 13.6,
+      "display": "Liquid Retina",
+      "chipOptions": [
+        {
+          "id": "m5-10c-8g",
+          "label": "10코어 CPU · 8코어 GPU",
+          "cpuCores": 10,
+          "gpuCores": 8
+        },
+        {
+          "id": "m5-10c-10g",
+          "label": "10코어 CPU · 10코어 GPU",
+          "cpuCores": 10,
+          "gpuCores": 10
+        }
+      ],
+      "memoryRequirements": {
+        "24": "m5-10c-10g",
+        "32": "m5-10c-10g"
+      },
+      "source": {
+        "url": "https://support.apple.com/en-us/126320",
+        "publisher": "Apple",
+        "checkedAt": "2026-12-02"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/air13-m5.png",
+        "alt": "MacBook Air 13 · M5 (2026)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-air-13-inch-m5.png"
+      },
+      "storageRequirements": {
+        "1000": "m5-10c-10g",
+        "2000": "m5-10c-10g",
+        "4000": "m5-10c-10g"
+      },
+      "configurationSource": {
+        "url": "https://www.apple.com/kr-edu/shop/buy-mac/macbook-air/13-%EB%AA%A8%EB%8D%B8-silver-m5-%EC%B9%A9-10%EC%BD%94%EC%96%B4-cpu-10%EC%BD%94%EC%96%B4-gpu-24gb-%EB%A9%94%EB%AA%A8%EB%A6%AC-1tb-%EC%A0%80%EC%9E%A5-%EC%9E%A5%EC%B9%98",
+        "checkedAt": "2026-12-02",
+        "note": "24GB 이상 메모리 또는 1TB 이상 SSD 선택 시 10코어 GPU로 변경."
+      }
+    },
+    {
+      "id": "air15-m5",
+      "family": "Air",
+      "size": 15,
+      "year": 2026,
+      "chip": "M5",
+      "memoryGb": [16, 24, 32],
+      "storageGb": [512, 1000, 2000, 4000],
+      "cpuCores": 10,
+      "gpuCores": 10,
+      "weightKg": 1.51,
+      "displayInches": 15.3,
+      "display": "Liquid Retina",
+      "chipOptions": [
+        {
+          "id": "m5-10-10",
+          "label": "10코어 CPU · 10코어 GPU",
+          "cpuCores": 10,
+          "gpuCores": 10
+        }
+      ],
+      "memoryRequirements": {},
+      "source": {
+        "url": "https://support.apple.com/en-us/126321",
+        "publisher": "Apple",
+        "checkedAt": "2026-11-30"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/air15-m5.png",
+        "alt": "MacBook Air 15 · M5 (2026)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-air-15-inch-m5.png"
+      }
+    },
+    {
+      "id": "air13-m4",
+      "family": "Air",
+      "size": 13,
+      "year": 2025,
+      "chip": "M4",
+      "memoryGb": [16, 24, 32],
+      "storageGb": [256, 512, 1000, 2000],
+      "cpuCores": 10,
+      "gpuCores": 10,
+      "weightKg": 1.24,
+      "displayInches": 13.6,
+      "display": "Liquid Retina",
+      "chipOptions": [
+        {
+          "id": "m4-10-8",
+          "label": "10코어 CPU · 8코어 GPU",
+          "cpuCores": 10,
+          "gpuCores": 8,
+          "allowedMemoryGb": [16],
+          "allowedStorageGb": [256]
+        },
+        {
+          "id": "m4-10-10",
+          "label": "10코어 CPU · 10코어 GPU",
+          "cpuCores": 10,
+          "gpuCores": 10
+        }
+      ],
+      "memoryRequirements": {},
+      "source": {
+        "url": "https://support.apple.com/en-us/122209",
+        "publisher": "Apple",
+        "checkedAt": "2026-12-02"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/air13-m4.png",
+        "alt": "MacBook Air 13 · M4 (2025)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/122209-122210-macbook-air-en-portimage-1.png"
+      }
+    },
+    {
+      "id": "air15-m4",
+      "family": "Air",
+      "size": 15,
+      "year": 2025,
+      "chip": "M4",
+      "memoryGb": [16, 24, 32],
+      "storageGb": [256, 512, 1000, 2000],
+      "cpuCores": 10,
+      "gpuCores": 10,
+      "weightKg": 1.51,
+      "displayInches": 15.3,
+      "display": "Liquid Retina",
+      "chipOptions": [
+        {
+          "id": "m4-10-10",
+          "label": "10코어 CPU · 10코어 GPU",
+          "cpuCores": 10,
+          "gpuCores": 10
+        }
+      ],
+      "memoryRequirements": {},
+      "source": {
+        "url": "https://support.apple.com/en-us/122210",
+        "publisher": "Apple",
+        "checkedAt": "2026-11-30"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/air15-m4.png",
+        "alt": "MacBook Air 15 · M4 (2025)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/122209-122210-macbook-air-en-portimage-1.png"
+      }
+    },
+    {
+      "id": "air13-m3",
+      "family": "Air",
+      "size": 13,
+      "year": 2024,
+      "chip": "M3",
+      "memoryGb": [8, 16, 24],
+      "storageGb": [256, 512, 1000, 2000],
+      "cpuCores": 8,
+      "gpuCores": 10,
+      "weightKg": 1.24,
+      "displayInches": 13.6,
+      "display": "Liquid Retina",
+      "chipOptions": [
+        {
+          "id": "m3-8-8",
+          "label": "8코어 CPU · 8코어 GPU",
+          "cpuCores": 8,
+          "gpuCores": 8,
+          "allowedMemoryGb": [8, 16],
+          "allowedStorageGb": [256]
+        },
+        {
+          "id": "m3-8-10",
+          "label": "8코어 CPU · 10코어 GPU",
+          "cpuCores": 8,
+          "gpuCores": 10
+        }
+      ],
+      "memoryRequirements": {},
+      "source": {
+        "url": "https://support.apple.com/en-us/118551",
+        "publisher": "Apple",
+        "checkedAt": "2026-12-02"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/air13-m3.png",
+        "alt": "MacBook Air 13 · M3 (2024)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mba_13_m3_2024_hero.png"
+      }
+    },
+    {
+      "id": "air15-m3",
+      "family": "Air",
+      "size": 15,
+      "year": 2024,
+      "chip": "M3",
+      "memoryGb": [8, 16, 24],
+      "storageGb": [256, 512, 1000, 2000],
+      "cpuCores": 8,
+      "gpuCores": 10,
+      "weightKg": 1.51,
+      "displayInches": 15.3,
+      "display": "Liquid Retina",
+      "chipOptions": [
+        {
+          "id": "m3-8-10",
+          "label": "8코어 CPU · 10코어 GPU",
+          "cpuCores": 8,
+          "gpuCores": 10
+        }
+      ],
+      "memoryRequirements": {},
+      "source": {
+        "url": "https://support.apple.com/en-us/118552",
+        "publisher": "Apple",
+        "checkedAt": "2026-11-30"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/air15-m3.png",
+        "alt": "MacBook Air 15 · M3 (2024)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mba_15_m3_2024_hero.png"
+      }
+    },
+    {
+      "id": "pro14-m5max",
+      "family": "Pro",
+      "size": 14,
+      "year": 2026,
+      "chip": "M5 Max",
+      "memoryGb": [36, 48, 64, 128],
+      "storageGb": [2000, 4000, 8000],
+      "cpuCores": 18,
+      "gpuCores": 32,
+      "weightKg": 1.62,
+      "displayInches": 14.2,
+      "display": "Liquid Retina XDR",
+      "chipOptions": [
+        {
+          "id": "m5-max-18-32",
+          "label": "18코어 CPU · 32코어 GPU",
+          "cpuCores": 18,
+          "gpuCores": 32
+        },
+        {
+          "id": "m5-max-18-40",
+          "label": "18코어 CPU · 40코어 GPU",
+          "cpuCores": 18,
+          "gpuCores": 40
+        }
+      ],
+      "memoryRequirements": {
+        "48": "m5-max-18-40",
+        "64": "m5-max-18-40",
+        "128": "m5-max-18-40",
+        "36": "m5-max-18-32"
+      },
+      "source": {
+        "url": "https://support.apple.com/en-us/126318",
+        "publisher": "Apple",
+        "checkedAt": "2026-12-02"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/pro14-m5pro.png",
+        "alt": "MacBook Pro 14 · M5 Max (2026)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m5-pro-m5-max.png"
+      }
+    },
+    {
+      "id": "pro14-m5pro",
+      "family": "Pro",
+      "size": 14,
+      "year": 2026,
+      "chip": "M5 Pro",
+      "memoryGb": [24, 48, 64],
+      "storageGb": [1000, 2000, 4000],
+      "cpuCores": 15,
+      "gpuCores": 16,
+      "weightKg": 1.6,
+      "displayInches": 14.2,
+      "display": "Liquid Retina XDR",
+      "chipOptions": [
+        {
+          "id": "m5-pro-15-16",
+          "label": "15코어 CPU · 16코어 GPU",
+          "cpuCores": 15,
+          "gpuCores": 16
+        },
+        {
+          "id": "m5-pro-18-20",
+          "label": "18코어 CPU · 20코어 GPU",
+          "cpuCores": 18,
+          "gpuCores": 20
+        }
+      ],
+      "memoryRequirements": {
+        "64": "m5-pro-18-20"
+      },
+      "source": {
+        "url": "https://support.apple.com/en-us/126318",
+        "publisher": "Apple",
+        "checkedAt": "2026-11-30"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/pro14-m5pro.png",
+        "alt": "MacBook Pro 14 · M5 Pro (2026)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m5-pro-m5-max.png"
+      }
+    },
+    {
+      "id": "pro14-m6",
+      "family": "Pro",
+      "size": 14,
+      "year": 2026,
+      "chip": "M6",
+      "memoryGb": [16, 24, 32],
+      "storageGb": [1000, 2000, 4000],
+      "cpuCores": 12,
+      "gpuCores": 12,
+      "weightKg": 1.55,
+      "displayInches": 14.2,
+      "display": "Liquid Retina XDR",
+      "chipOptions": [
+        {
+          "id": "m6-12-12",
+          "label": "12코어 CPU · 12코어 GPU",
+          "cpuCores": 12,
+          "gpuCores": 12
+        }
+      ],
+      "memoryRequirements": {},
+      "source": {
+        "url": "https://support.apple.com/en-euro/148300",
+        "publisher": "Apple",
+        "checkedAt": "2026-11-30"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/pro14-m6.png",
+        "alt": "MacBook Pro 14 · M6 (2026)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m6.png"
+      }
+    },
+    {
+      "id": "pro16-m5max",
+      "family": "Pro",
+      "size": 16,
+      "year": 2026,
+      "chip": "M5 Max",
+      "memoryGb": [36, 48, 64, 128],
+      "storageGb": [2000, 4000, 8000],
+      "cpuCores": 18,
+      "gpuCores": 32,
+      "weightKg": 2.15,
+      "displayInches": 16.2,
+      "display": "Liquid Retina XDR",
+      "chipOptions": [
+        {
+          "id": "m5-max-18-32",
+          "label": "18코어 CPU · 32코어 GPU",
+          "cpuCores": 18,
+          "gpuCores": 32
+        },
+        {
+          "id": "m5-max-18-40",
+          "label": "18코어 CPU · 40코어 GPU",
+          "cpuCores": 18,
+          "gpuCores": 40
+        }
+      ],
+      "memoryRequirements": {
+        "48": "m5-max-18-40",
+        "64": "m5-max-18-40",
+        "128": "m5-max-18-40",
+        "36": "m5-max-18-32"
+      },
+      "source": {
+        "url": "https://support.apple.com/en-us/126319",
+        "publisher": "Apple",
+        "checkedAt": "2026-12-02"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/pro16-m5pro.png",
+        "alt": "MacBook Pro 16 · M5 Max (2026)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-16-inch-m5-pro-m5-max.png"
+      }
+    },
+    {
+      "id": "pro16-m5pro",
+      "family": "Pro",
+      "size": 16,
+      "year": 2026,
+      "chip": "M5 Pro",
+      "memoryGb": [24, 48, 64],
+      "storageGb": [1000, 2000, 4000],
+      "cpuCores": 18,
+      "gpuCores": 20,
+      "weightKg": 2.14,
+      "displayInches": 16.2,
+      "display": "Liquid Retina XDR",
+      "chipOptions": [
+        {
+          "id": "m5-pro-18-20",
+          "label": "18코어 CPU · 20코어 GPU",
+          "cpuCores": 18,
+          "gpuCores": 20
+        }
+      ],
+      "memoryRequirements": {
+        "64": "m5-pro-18-20"
+      },
+      "source": {
+        "url": "https://support.apple.com/en-us/126319",
+        "publisher": "Apple",
+        "checkedAt": "2026-11-30"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/pro16-m5pro.png",
+        "alt": "MacBook Pro 16 · M5 Pro (2026)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-16-inch-m5-pro-m5-max.png"
+      }
+    },
+    {
+      "id": "pro14-m5",
+      "family": "Pro",
+      "size": 14,
+      "year": 2025,
+      "chip": "M5",
+      "memoryGb": [16, 24, 32],
+      "storageGb": [512, 1000, 2000, 4000],
+      "cpuCores": 10,
+      "gpuCores": 10,
+      "weightKg": 1.55,
+      "displayInches": 14.2,
+      "display": "Liquid Retina XDR",
+      "chipOptions": [
+        {
+          "id": "m5-10-10",
+          "label": "10코어 CPU · 10코어 GPU",
+          "cpuCores": 10,
+          "gpuCores": 10
+        }
+      ],
+      "memoryRequirements": {},
+      "source": {
+        "url": "https://support.apple.com/en-us/125405",
+        "publisher": "Apple",
+        "checkedAt": "2026-11-30"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/pro14-m5.png",
+        "alt": "MacBook Pro 14 · M5 (2025)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/macbook-pro-14-inch-m5.png"
+      }
+    },
+    {
+      "id": "pro14-m4",
+      "family": "Pro",
+      "size": 14,
+      "year": 2024,
+      "chip": "M4",
+      "memoryGb": [16, 24, 32],
+      "storageGb": [512, 1000, 2000],
+      "cpuCores": 10,
+      "gpuCores": 10,
+      "weightKg": 1.55,
+      "displayInches": 14.2,
+      "display": "Liquid Retina XDR",
+      "chipOptions": [
+        {
+          "id": "m4-10-10",
+          "label": "10코어 CPU · 10코어 GPU",
+          "cpuCores": 10,
+          "gpuCores": 10
+        }
+      ],
+      "memoryRequirements": {},
+      "source": {
+        "url": "https://support.apple.com/en-mide/121552",
+        "publisher": "Apple",
+        "checkedAt": "2026-11-30"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/pro14-m4.png",
+        "alt": "MacBook Pro 14 · M4 (2024)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp14-m4-2024.png"
+      }
+    },
+    {
+      "id": "pro14-m4max",
+      "family": "Pro",
+      "size": 14,
+      "year": 2024,
+      "chip": "M4 Max",
+      "memoryGb": [36, 48, 64, 128],
+      "storageGb": [1000, 2000, 4000, 8000],
+      "cpuCores": 14,
+      "gpuCores": 32,
+      "weightKg": 1.62,
+      "displayInches": 14.2,
+      "display": "Liquid Retina XDR",
+      "chipOptions": [
+        {
+          "id": "m4-max-14-32",
+          "label": "14코어 CPU · 32코어 GPU",
+          "cpuCores": 14,
+          "gpuCores": 32
+        },
+        {
+          "id": "m4-max-16-40",
+          "label": "16코어 CPU · 40코어 GPU",
+          "cpuCores": 16,
+          "gpuCores": 40
+        }
+      ],
+      "memoryRequirements": {
+        "48": "m4-max-16-40",
+        "64": "m4-max-16-40",
+        "128": "m4-max-16-40",
+        "36": "m4-max-14-32"
+      },
+      "source": {
+        "url": "https://support.apple.com/en-us/121553",
+        "publisher": "Apple",
+        "checkedAt": "2026-12-02"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/pro14-m4pro.png",
+        "alt": "MacBook Pro 14 · M4 Max (2024)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp14-m4-2024.png"
+      }
+    },
+    {
+      "id": "pro14-m4pro",
+      "family": "Pro",
+      "size": 14,
+      "year": 2024,
+      "chip": "M4 Pro",
+      "memoryGb": [24, 48],
+      "storageGb": [512, 1000, 2000, 4000],
+      "cpuCores": 12,
+      "gpuCores": 16,
+      "weightKg": 1.6,
+      "displayInches": 14.2,
+      "display": "Liquid Retina XDR",
+      "chipOptions": [
+        {
+          "id": "m4-pro-12-16",
+          "label": "12코어 CPU · 16코어 GPU",
+          "cpuCores": 12,
+          "gpuCores": 16
+        },
+        {
+          "id": "m4-pro-14-20",
+          "label": "14코어 CPU · 20코어 GPU",
+          "cpuCores": 14,
+          "gpuCores": 20
+        }
+      ],
+      "memoryRequirements": {},
+      "source": {
+        "url": "https://support.apple.com/en-us/121553",
+        "publisher": "Apple",
+        "checkedAt": "2026-12-02"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/pro14-m4pro.png",
+        "alt": "MacBook Pro 14 · M4 Pro (2024)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp14-m4-2024.png"
+      }
+    },
+    {
+      "id": "pro16-m4max",
+      "family": "Pro",
+      "size": 16,
+      "year": 2024,
+      "chip": "M4 Max",
+      "memoryGb": [36, 48, 64, 128],
+      "storageGb": [1000, 2000, 4000, 8000],
+      "cpuCores": 14,
+      "gpuCores": 32,
+      "weightKg": 2.15,
+      "displayInches": 16.2,
+      "display": "Liquid Retina XDR",
+      "chipOptions": [
+        {
+          "id": "m4-max-14-32",
+          "label": "14코어 CPU · 32코어 GPU",
+          "cpuCores": 14,
+          "gpuCores": 32
+        },
+        {
+          "id": "m4-max-16-40",
+          "label": "16코어 CPU · 40코어 GPU",
+          "cpuCores": 16,
+          "gpuCores": 40
+        }
+      ],
+      "memoryRequirements": {
+        "48": "m4-max-16-40",
+        "64": "m4-max-16-40",
+        "128": "m4-max-16-40",
+        "36": "m4-max-14-32"
+      },
+      "source": {
+        "url": "https://support.apple.com/en-us/121554",
+        "publisher": "Apple",
+        "checkedAt": "2026-12-02"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/pro16-m4pro.png",
+        "alt": "MacBook Pro 16 · M4 Max (2024)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp16-2024.png"
+      }
+    },
+    {
+      "id": "pro16-m4pro",
+      "family": "Pro",
+      "size": 16,
+      "year": 2024,
+      "chip": "M4 Pro",
+      "memoryGb": [24, 48],
+      "storageGb": [512, 1000, 2000, 4000],
+      "cpuCores": 14,
+      "gpuCores": 20,
+      "weightKg": 2.14,
+      "displayInches": 16.2,
+      "display": "Liquid Retina XDR",
+      "chipOptions": [
+        {
+          "id": "m4-pro-14-20",
+          "label": "14코어 CPU · 20코어 GPU",
+          "cpuCores": 14,
+          "gpuCores": 20
+        }
+      ],
+      "memoryRequirements": {},
+      "source": {
+        "url": "https://support.apple.com/en-us/121554",
+        "publisher": "Apple",
+        "checkedAt": "2026-11-30"
+      },
+      "image": {
+        "src": "assets/macbook-catalog/pro16-m4pro.png",
+        "alt": "MacBook Pro 16 · M4 Pro (2024)",
+        "source": "https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/mbp16-2024.png"
+      }
+    }
+  ]
+}

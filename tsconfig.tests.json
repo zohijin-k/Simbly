@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "skipLibCheck": true,
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "esModuleInterop": true
+  },
+  "include": [
+    "playwright.config.ts",
+    "playwright.secure.config.ts",
+    "tests/e2e/**/*.ts",
+    "tests/secure-e2e/**/*.ts"
+  ]
+}

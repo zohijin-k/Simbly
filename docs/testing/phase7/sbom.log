@@ -1,0 +1,28 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 24631 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] -----------------------< dev.simbly:simbly-api >------------------------
+[INFO] Building simbly-api 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- cyclonedx:2.9.3:makeAggregateBom (default-cli) @ simbly-api ---
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] Loaded 24631 auto-discovered prefixes for remote repository maven-central (prefixes-maven-central.txt)
+[INFO] CycloneDX: Resolving Dependencies
+[WARNING] Could not transfer metadata /.meta/prefixes.txt from/to flyway-community-db-support (https://maven.pkg.github.com/flyway/flyway-community-db-support): HTTP Status: 401
+[INFO] Loaded 7 auto-discovered prefixes for remote repository shibboleth-repo (prefixes-shibboleth-repo.txt)
+[INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[INFO] CycloneDX: Creating BOM version 1.6 with 70 component(s)
+[INFO] CycloneDX: Writing and validating BOM (XML): /Users/zohijin/Desktop/Simbly/apps/api/target/bom.xml
+[INFO]            attaching as simbly-api-0.1.0-cyclonedx.xml
+[INFO] CycloneDX: Writing and validating BOM (JSON): /Users/zohijin/Desktop/Simbly/apps/api/target/bom.json
+[WARNING] Unknown keyword meta:enum - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[WARNING] Unknown keyword deprecated - you should define your own Meta Schema. If the keyword is irrelevant for validation, just use a NonValidationKeyword or if it should generate annotations AnnotationKeyword
+[INFO]            attaching as simbly-api-0.1.0-cyclonedx.json
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.067 s
+[INFO] Finished at: 2026-11-26T17:06:42+09:00
+[INFO] ------------------------------------------------------------------------

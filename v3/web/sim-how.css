@@ -1,0 +1,88 @@
+/* "작동 원리" — the engines' own timelines shown in place of part of the CPU and GPU scenes.
+   Nothing is added around the scenes: the toggle swaps content inside boxes that keep their size. */
+
+/* Toggle: same label and size on and off; on is shown by an accent tint behind the label. */
+.service-experience .tool-content .btn.text.how-toggle {
+  padding-inline: var(--ui-space-3);
+  border-radius: 999px;
+}
+.service-experience .how-toggle[aria-pressed="true"] {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* GPU: the condition text under each scene gives way to the refresh timeline (the lane name stays). */
+.lane-timing {
+  display: none;
+}
+.lanes[data-timing="true"] .lane-cap .gpu-lane-description {
+  display: none;
+}
+.lanes[data-timing="true"] .lane-timing {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--ui-space-1);
+  min-width: 0;
+}
+.lane-timeline {
+  display: block;
+  width: 100%;
+  height: 24px;
+}
+.lane-timeline-note {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* GPU legend: takes the drag hint's place in the row under the scenes. */
+.gpu-scene-row > [hidden] {
+  display: none !important;
+}
+.how-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-1) var(--ui-space-2);
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+.how-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 12px;
+  margin-left: var(--ui-space-2);
+  border-radius: 2px;
+}
+.how-swatch:first-child {
+  margin-left: 0;
+}
+.how-swatch[data-kind="new"] {
+  background: var(--accent);
+}
+.how-swatch[data-kind="repeat"] {
+  border: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+}
+.how-swatch[data-kind="input"] {
+  width: 10px;
+  height: 6px;
+  border-radius: 0;
+  background: var(--text);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+@media (max-width: 600px) {
+  .lane-timeline-note {
+    font-size: 11px;
+  }
+  .how-legend {
+    justify-content: center;
+    font-size: 12px;
+  }
+}

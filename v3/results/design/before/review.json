@@ -1,0 +1,1392 @@
+{
+  "phase": "before",
+  "run": "2026-11-30T07:14:41.206Z",
+  "chromium": "159.0.8154.6",
+  "preservation": {
+    "unchanged": true,
+    "files": 76
+  },
+  "screens": [
+    {
+      "name": "starter",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "file": "starter-light-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 386,
+        "y": 231,
+        "width": 554,
+        "height": 235.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "explore",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "file": "explore-light-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 650,
+        "y": 344,
+        "width": 884,
+        "height": 380
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "cpu",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "file": "cpu-light-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 386,
+        "y": 461.25,
+        "width": 1148,
+        "height": 810.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "gpu",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "file": "gpu-light-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 386,
+        "y": 461.25,
+        "width": 1148,
+        "height": 429.25
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "memory",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "file": "memory-light-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 386,
+        "y": 361.75,
+        "width": 1148,
+        "height": 291
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "storage",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "file": "storage-light-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 386,
+        "y": 396.75,
+        "width": 1148,
+        "height": 380.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "compare",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "file": "compare-light-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "mac",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "file": "mac-light-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "my-specs",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "file": "my-specs-light-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "starter",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "file": "starter-light-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 146,
+        "y": 231,
+        "width": 554,
+        "height": 235.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "explore",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "file": "explore-light-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 410,
+        "y": 344,
+        "width": 884,
+        "height": 380
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "cpu",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "file": "cpu-light-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 146,
+        "y": 461.25,
+        "width": 1148,
+        "height": 810.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "gpu",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "file": "gpu-light-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 146,
+        "y": 461.25,
+        "width": 1148,
+        "height": 429.25
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "memory",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "file": "memory-light-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 146,
+        "y": 361.75,
+        "width": 1148,
+        "height": 291
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "storage",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "file": "storage-light-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 146,
+        "y": 396.75,
+        "width": 1148,
+        "height": 380.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "compare",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "file": "compare-light-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "mac",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "file": "mac-light-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "my-specs",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "file": "my-specs-light-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "starter",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "file": "starter-light-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 66,
+        "y": 231,
+        "width": 554,
+        "height": 235.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "explore",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "file": "explore-light-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 330,
+        "y": 344,
+        "width": 884,
+        "height": 380
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "cpu",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "file": "cpu-light-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 66,
+        "y": 461.25,
+        "width": 1148,
+        "height": 810.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "gpu",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "file": "gpu-light-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 66,
+        "y": 461.25,
+        "width": 1148,
+        "height": 429.25
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "memory",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "file": "memory-light-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 66,
+        "y": 361.75,
+        "width": 1148,
+        "height": 291
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "storage",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "file": "storage-light-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 66,
+        "y": 396.75,
+        "width": 1148,
+        "height": 380.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "compare",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "file": "compare-light-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "mac",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "file": "mac-light-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "my-specs",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "file": "my-specs-light-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "starter",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "file": "starter-light-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 231,
+        "width": 736,
+        "height": 650.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "explore",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "file": "explore-light-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 478,
+        "width": 736,
+        "height": 713.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "cpu",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "file": "cpu-light-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 461.25,
+        "width": 736,
+        "height": 1097.0625
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "gpu",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "file": "gpu-light-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 461.25,
+        "width": 736,
+        "height": 300.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "memory",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "file": "memory-light-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 386.75,
+        "width": 736,
+        "height": 291
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "storage",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "file": "storage-light-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 469.75,
+        "width": 736,
+        "height": 380.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "compare",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "file": "compare-light-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "mac",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "file": "mac-light-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "my-specs",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "file": "my-specs-light-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "starter",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "starter-light-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 266.5,
+        "width": 358,
+        "height": 461.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "explore",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "explore-light-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 613.5,
+        "width": 358,
+        "height": 574.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "cpu",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "cpu-light-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 683.75,
+        "width": 358,
+        "height": 742.6875
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "gpu",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "gpu-light-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 649.75,
+        "width": 358,
+        "height": 574.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "memory",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "memory-light-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 566.75,
+        "width": 358,
+        "height": 314.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "storage",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "storage-light-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 649.75,
+        "width": 358,
+        "height": 462.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "compare",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "compare-light-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "mac",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "mac-light-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "my-specs",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "file": "my-specs-light-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "starter",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "file": "starter-dark-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 386,
+        "y": 231,
+        "width": 554,
+        "height": 235.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "explore",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "file": "explore-dark-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 650,
+        "y": 344,
+        "width": 884,
+        "height": 380
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "cpu",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "file": "cpu-dark-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 386,
+        "y": 461.25,
+        "width": 1148,
+        "height": 810.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "gpu",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "file": "gpu-dark-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 386,
+        "y": 461.25,
+        "width": 1148,
+        "height": 429.25
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "memory",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "file": "memory-dark-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 386,
+        "y": 361.75,
+        "width": 1148,
+        "height": 291
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "storage",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "file": "storage-dark-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 386,
+        "y": 396.75,
+        "width": 1148,
+        "height": 380.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "compare",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "file": "compare-dark-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "mac",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "file": "mac-dark-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "my-specs",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "file": "my-specs-dark-1920.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "starter",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "file": "starter-dark-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 146,
+        "y": 231,
+        "width": 554,
+        "height": 235.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "explore",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "file": "explore-dark-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 410,
+        "y": 344,
+        "width": 884,
+        "height": 380
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "cpu",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "file": "cpu-dark-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 146,
+        "y": 461.25,
+        "width": 1148,
+        "height": 810.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "gpu",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "file": "gpu-dark-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 146,
+        "y": 461.25,
+        "width": 1148,
+        "height": 429.25
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "memory",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "file": "memory-dark-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 146,
+        "y": 361.75,
+        "width": 1148,
+        "height": 291
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "storage",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "file": "storage-dark-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 146,
+        "y": 396.75,
+        "width": 1148,
+        "height": 380.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "compare",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "file": "compare-dark-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "mac",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "file": "mac-dark-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "my-specs",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "file": "my-specs-dark-1440.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "starter",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "file": "starter-dark-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 66,
+        "y": 231,
+        "width": 554,
+        "height": 235.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "explore",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "file": "explore-dark-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 330,
+        "y": 344,
+        "width": 884,
+        "height": 380
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "cpu",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "file": "cpu-dark-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 66,
+        "y": 461.25,
+        "width": 1148,
+        "height": 810.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "gpu",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "file": "gpu-dark-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 66,
+        "y": 461.25,
+        "width": 1148,
+        "height": 429.25
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "memory",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "file": "memory-dark-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 66,
+        "y": 361.75,
+        "width": 1148,
+        "height": 291
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "storage",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "file": "storage-dark-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 66,
+        "y": 396.75,
+        "width": 1148,
+        "height": 380.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "compare",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "file": "compare-dark-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "mac",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "file": "mac-dark-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "my-specs",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "file": "my-specs-dark-1280.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "starter",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "file": "starter-dark-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 231,
+        "width": 736,
+        "height": 650.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "explore",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "file": "explore-dark-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 478,
+        "width": 736,
+        "height": 713.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "cpu",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "file": "cpu-dark-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 461.25,
+        "width": 736,
+        "height": 1097.0625
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "gpu",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "file": "gpu-dark-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 461.25,
+        "width": 736,
+        "height": 300.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "memory",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "file": "memory-dark-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 386.75,
+        "width": 736,
+        "height": 291
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "storage",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "file": "storage-dark-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 469.75,
+        "width": 736,
+        "height": 380.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "compare",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "file": "compare-dark-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "mac",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "file": "mac-dark-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "my-specs",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "file": "my-specs-dark-768.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "starter",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "starter-dark-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 266.5,
+        "width": 358,
+        "height": 461.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "explore",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "explore-dark-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 613.5,
+        "width": 358,
+        "height": 574.375
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "cpu",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "cpu-dark-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 683.75,
+        "width": 358,
+        "height": 742.6875
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "gpu",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "gpu-dark-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 649.75,
+        "width": 358,
+        "height": 574.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "memory",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "memory-dark-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 566.75,
+        "width": 358,
+        "height": 314.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "storage",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "storage-dark-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": {
+        "x": 16,
+        "y": 649.75,
+        "width": 358,
+        "height": 462.5
+      },
+      "bodyFont": "16px"
+    },
+    {
+      "name": "compare",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "compare-dark-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "mac",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "mac-dark-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    },
+    {
+      "name": "my-specs",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "file": "my-specs-dark-390.png",
+      "overflow": 0,
+      "clipped": [],
+      "h1": 1,
+      "stage": null,
+      "bodyFont": "16px"
+    }
+  ],
+  "errors": []
+}

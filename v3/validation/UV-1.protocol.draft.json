@@ -1,0 +1,55 @@
+{
+  "id": "simbly-v3-uv-1",
+  "status": "DRAFT — not registered, not run. Registration requires owner approval of recruitment, consent, compensation and data handling.",
+  "draftedAt": "2026-11-30T02:20:00+09:00",
+  "question": "Compared with seeing numbers only (A), does experiencing the performance difference first and then seeing the same numbers (B) improve: understanding of the differences, finding a personal 'sufficient' level, explaining the choice with evidence, calibrated confidence, avoiding over- and under-specification, decision time, and understanding of the simulation's limits?",
+  "environment": "v3/web #/study (rehearsal mode only until approval). Answer keys are computed by the engine at session time (buildTasks in v3/web/views/study.js).",
+  "design": {
+    "type": "between-subjects on condition (a person who has experienced the simulation cannot un-experience it). Primary analysis uses each participant's only exposure.",
+    "conditions": {
+      "A": "numbers table only",
+      "B": "frame + build experience, then the same numbers table"
+    },
+    "assignment": "randomized permuted blocks of 4 (2 A, 2 B), allocation list generated from a seed fixed at registration (allocateConditions in v3/web/views/study.js), concealed from the facilitator",
+    "orderAndLearningControl": [
+      "Question order and answer-option order are shuffled per session from a recorded seed (orderTasks); the 'explain' item always directly follows the choice it asks about.",
+      "Both arms see the identical numbers table, with the same layout and time allowed; B adds only the experience step before it.",
+      "Both arms start with the same neutral practice item on an unrelated table to equalize familiarity with the interface (to be built before registration).",
+      "Each person takes part once; no repeated sessions, so no carry-over between conditions.",
+      "Optional within-subject replication (AB/BA with two disjoint task sets, counterbalanced set×order) is NOT the primary analysis; if used, period and carry-over effects are reported and only period 1 enters the primary comparison."
+    ],
+    "participants": "adults planning a PC purchase with little computer knowledge (screening questionnaire), target n >= 40 (20 per arm) pending a power analysis at registration"
+  },
+  "measures": {
+    "primary": "comprehension score: share of correct answers on engine-keyed items (answer keys computed from the evidence registry at session time)",
+    "secondary": {
+      "foundSufficientLevel": "self-report yes/no — reported as a proportion, never scored as correct/incorrect",
+      "explanation": "structured choice of the main reason for the configuration chosen; 'evidence-based' only when it cites the measured time meeting the target",
+      "confidence": "1–7, analysed as calibration against correctness of the engine-keyed items",
+      "overSpecification": "chose a configuration above the lowest measured one that meets the stated target",
+      "underSpecification": "chose a configuration whose measured time misses the stated target",
+      "unverifiedChoice": "chose a configuration without measured evidence",
+      "decisionTime": "seconds on the question step; total session time also recorded",
+      "limitsUnderstanding": "multi-select items on what the results can and cannot tell"
+    },
+    "notScored": [
+      "Whether a level is truly 'sufficient' for the participant (no objective answer).",
+      "Whether a later real purchase was correct (unknowable within the study; out of scope).",
+      "Performance on devices, programs or conditions that were not measured."
+    ]
+  },
+  "analysis": "pre-register at approval: B−A difference in the primary measure with a 95% CI (two-sample); secondary measures reported as exploratory with effect sizes; no outcome switching; the task order seed is a recorded covariate.",
+  "failureCriteria": "B not better than A on the primary measure, or evidence-class identification < 70% in B → redesign the experience-first flow before any claim",
+  "privacy": "no names, contacts, free text or recordings; random session IDs; data stays local until an approved storage plan exists",
+  "notClaimed": "Self-review and rehearsal sessions run by the development team are not evidence of user value.",
+  "revisedAt": "2026-11-30T11:45:00+09:00",
+  "revisionNote": "Phase 4: measures aligned to the Phase 4 spec §11; order and learning-effect control; explicit list of unscored items. Still DRAFT.",
+  "approvalsRequired": [
+    "recruitment and screening",
+    "consent text",
+    "compensation (external cost)",
+    "data storage and retention plan",
+    "registration (hash) of this protocol"
+  ],
+  "currentState": "Rehearsal only (#/study). Real-session button disabled (STUDY.approved=false). No participant has been recruited and no participant data exists. Rehearsals are procedure checks, not evidence of user value."
+}

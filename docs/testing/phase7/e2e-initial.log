@@ -1,0 +1,161 @@
+
+> simbly@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:92965) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:92967) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 24 tests using 1 worker
+
+(node:93022) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/assembly.spec.ts:94:1 › saved real revision spatial analysis, interactions, responsiveness and immutable snapshot (7.8s)
+  ✓   2 tests/e2e/assembly.spec.ts:230:1 › WebGL unavailable and context loss recover to accessible 2D specifications (4.7s)
+  ✓   3 tests/e2e/assembly.spec.ts:274:1 › geometry API rejects malformed parameters and version mismatch; repeat is deterministic (1.4s)
+  ✓   4 tests/e2e/optimizer.spec.ts:6:1 › real optimizer: partial build, GPU lock, requirements, inspect, compare, atomic branch and immutable origin (5.4s)
+  ✓   5 tests/e2e/optimizer.spec.ts:90:1 › strict missing data, infeasible budget, actual deadline and new build action (3.7s)
+  ✓   6 tests/e2e/optimizer.spec.ts:126:1 › optimizer responsive layouts and dark mode retain actual results (2.7s)
+  ✓   7 tests/e2e/product-experience.spec.ts:35:1 › landing, navigation, command menu and draft recovery (3.2s)
+  ✓   8 tests/e2e/product-experience.spec.ts:64:1 › search, domain filter, sort, product detail and normalized comparison (2.0s)
+  ✓   9 tests/e2e/product-experience.spec.ts:95:1 › lock guards replace, remove and quantity; Inspector budget and reset (5.3s)
+  ✓  10 tests/e2e/product-experience.spec.ts:134:1 › branch drafts, rename, history restore and archival preserve original (4.0s)
+  ✓  11 tests/e2e/product-experience.spec.ts:203:1 › My Builds rename, duplicate, cross-build compare, export, safe delete (5.0s)
+  ✓  12 tests/e2e/product-experience.spec.ts:249:1 › save conflict preserves draft and offers independent recovery (3.0s)
+  ✓  13 tests/e2e/product-experience.spec.ts:278:1 › compatibility preview separates Unknown and incompatible candidates (3.4s)
+  ✓  14 tests/e2e/product-experience.spec.ts:298:1 › API timeout and offline errors preserve selections (14.3s)
+  ✓  15 tests/e2e/product-experience.spec.ts:332:1 › desktop, tablet, mobile screenshots, focus, dark theme and response measurements (3.8s)
+  ✓  16 tests/e2e/product-experience.spec.ts:418:1 › measured API search, repeated engine changes and comparison latency (4.8s)
+  ✓  17 tests/e2e/real-data.spec.ts:48:1 › real catalog browser build, prices, measured summary, branch comparison, optimization and immutable original (7.8s)
+  ✓  18 tests/e2e/real-data.spec.ts:269:1 › real data API rejects mixed catalogs, unknown prices, false capability and unsupported FPS (346ms)
+  ✘  19 tests/e2e/release-review.spec.ts:5:1 › release screen review captures actual fixture flows at desktop and mobile widths (8.1s)
+(node:94780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+  ✓  20 tests/e2e/vertical-slice.spec.ts:47:1 › A — browser selection → evaluation → DB save → fresh context reload (11.9s)
+  ✓  21 tests/e2e/vertical-slice.spec.ts:95:1 › B/C — incompatibility, resolution, Unknown and removal are visible (6.2s)
+  ✓  22 tests/e2e/vertical-slice.spec.ts:118:1 › D — real branch revision → GPU replacement → historical cost/compatibility diff (5.7s)
+  ✓  23 tests/e2e/vertical-slice.spec.ts:163:1 › E — actual DB failure rolls back, preserves UI draft, rejects invalid refs, retries (5.7s)
+  ✓  24 tests/e2e/vertical-slice.spec.ts:224:1 › stale evaluation cannot overwrite latest input; catalog empty/error states (3.1s)
+
+
+  1) tests/e2e/release-review.spec.ts:5:1 › release screen review captures actual fixture flows at desktop and mobile widths 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('spatial-results')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('spatial-results') with timeout 5000ms
+      - waiting for getByTestId('spatial-results')
+
+
+      39 |     await page.getByRole("button", { name: label, exact: true }).click();
+      40 |     if (file === "assembly")
+    > 41 |       await expect(page.getByTestId("spatial-results")).toBeVisible();
+         |                                                         ^
+      42 |     await page.screenshot({ path: `${root}/${file}.png`, fullPage: true });
+      43 |     for (const width of [1440, 390]) {
+      44 |       await page.setViewportSize({ width, height: 1000 });
+        at /Users/zohijin/Desktop/Simbly/tests/e2e/release-review.spec.ts:41:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/release-review-release-scr-6bf20-t-desktop-and-mobile-widths/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/release-review-release-scr-6bf20-t-desktop-and-mobile-widths/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/release-review-release-scr-6bf20-t-desktop-and-mobile-widths/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/release-review-release-scr-6bf20-t-desktop-and-mobile-widths/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/release-review.spec.ts:5:1 › release screen review captures actual fixture flows at desktop and mobile widths 
+  23 passed (2.2m)

@@ -1,0 +1,125 @@
+// Small DOM helpers. No inline style attributes (CSP style-src 'self').
+
+export function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs ?? {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "dataset") Object.assign(el.dataset, v);
+    else if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
+    else if (k === "text") el.textContent = v;
+    else if (v === true) el.setAttribute(k, "");
+    else el.setAttribute(k, v);
+  }
+  for (const c of children.flat(Infinity)) {
+    if (c === null || c === undefined || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+
+export const CLASS_INFO = {
+  Measured: { sym: "●", ko: "실측", tip: "직접 측정한 값" },
+  Modeled: { sym: "◐", ko: "모델 추정", tip: "사전 등록 검증을 통과한 모델의 추정값" },
+  Illustrative: { sym: "◇", ko: "예시", tip: "원리를 보여주기 위한 가상 설정. 예측이 아님" },
+  Unknown: { sym: "?", ko: "미확인", tip: "근거가 부족해 값을 표시하지 않음" },
+};
+
+export function evTag(cls, extra = "") {
+  const i = CLASS_INFO[cls] ?? CLASS_INFO.Unknown;
+  return h("span", { class: `ev ev-${cls.toLowerCase()}`, title: i.tip, "data-class": cls }, `${i.sym} ${i.ko}${extra ? " · " + extra : ""}`);
+}
+
+export const fmtS = (s, d = 2) => (s === null || s === undefined ? "—" : `${s.toFixed(d)} s`);
+export const fmtMs = (ms, d = 1) => (ms === null || ms === undefined ? "—" : `${ms.toFixed(d)} ms`);
+export const fmtPct = (x, d = 1) => (x === null || x === undefined ? "—" : `${(x * 100).toFixed(d)}%`);
+export const signedPct = (x) => (x === null || x === undefined ? "—" : `${x >= 0 ? "+" : ""}${(x * 100).toFixed(1)}%`);
+
+export function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+export function segmented({ label, options, value, onChange, name }) {
+  const wrap = h("div", { class: "seg", role: "radiogroup", "aria-label": label });
+  for (const o of options) {
+    const b = h("button", { type: "button", role: "radio", "aria-checked": String(o.value === value), "data-value": String(o.value), class: o.value === value ? "on" : "", name }, o.label);
+    b.addEventListener("click", () => {
+      for (const x of wrap.children) {
+        x.classList.toggle("on", x === b);
+        x.setAttribute("aria-checked", String(x === b));
+      }
+      onChange(o.value);
+    });
+    wrap.append(b);
+  }
+  return wrap;
+}
+
+export function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+export function download(filename, text) {
+  const a = h("a", { href: URL.createObjectURL(new Blob([text], { type: "application/json" })), download: filename });
+  document.body.append(a);
+  a.click();
+  setTimeout(() => (URL.revokeObjectURL(a.href), a.remove()), 0);
+}
+
+const SESSION_LABELS = {
+  v2run2: "2026-11-29 · v2 확증 측정",
+  v2run1: "2026-11-29 · v2 탐색 측정",
+  xs1: "2026-11-29 · 교차 측정 세션 1",
+  xs2: "2026-11-29 · 교차 측정 세션 2 (텔레메트리 일부 누락)",
+};
+export function sessionLabel(session) {
+  if (SESSION_LABELS[session]) return SESSION_LABELS[session];
+  const m = /^evp(\d+)-a(\d+)$/.exec(session ?? "");
+  if (m) return `2026-11-30 · EVP-${m[1]} 시도 ${m[2]} (타일 기록)`;
+  const d = /^dev(\d+)-a(\d+)$/.exec(session ?? "");
+  return d ? `2026-11-30 · DEV-${d[1]} 시도 ${d[2]} (tsc 실행 기록)` : session ?? "";
+}
+export function qualityText(q) {
+  if (!q) return "";
+  if (q.cellRepeatability === "fail") return `반복성 기준 미달 (이 조건 CV ${(q.cellCv * 100).toFixed(1)}%)`;
+  if (q.cellRepeatability === "pass" && q.repeatability === "fail") return `이 조건 CV ${(q.cellCv * 100).toFixed(1)}% · 전체 반복성 판정은 실패 (${q.protocol})`;
+  if (q.cellRepeatability === "pass") return "반복성 기준 통과";
+  if (q.repeatability === "fail") return `반복성 기준 실패 (${q.protocol})`;
+  if (q.repeatability === "pass") return `반복성 기준 통과 (${q.protocol})`;
+  return "";
+}
+
+/** Transport controls shared by task studios. Buttons carry data-action for tests. */
+export function transport({ onRun, onPause, onReset, extra = [] }) {
+  const pauseBtn = h("button", { type: "button", class: "btn", "data-action": "pause", disabled: true }, "일시정지");
+  const runBtn = h("button", { type: "button", class: "btn primary", "data-action": "run" }, "실행");
+  const bar = h(
+    "div",
+    { class: "transport", role: "toolbar", "aria-label": "실행 제어" },
+    runBtn,
+    pauseBtn,
+    h("button", { type: "button", class: "btn", "data-action": "reset", onclick: () => (onReset(), sync("idle")) }, "초기화"),
+    ...extra,
+  );
+  function sync(st) {
+    pauseBtn.disabled = st === "idle" || st === "done";
+    pauseBtn.textContent = st === "paused" ? "계속" : "일시정지";
+    runBtn.textContent = st === "done" || st === "paused" ? "처음부터 다시 실행" : "실행";
+  }
+  runBtn.addEventListener("click", () => (onRun(), sync("running")));
+  pauseBtn.addEventListener("click", () => sync(onPause() ? "paused" : "running"));
+  return { el: bar, sync };
+}
+
+export function viewToggle({ value, onChange, options }) {
+  return segmented({ label: "보기 방식", value, options: options ?? [{ value: "side", label: "나란히 비교" }, { value: "focus", label: "하나씩 집중" }], onChange });
+}
+
+const keep = (kids) => kids.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
+/** append / replaceChildren that skip null, undefined and false (the DOM would print them as text). */
+export const add = (el, ...kids) => el.append(...keep(kids));
+export const fill = (el, ...kids) => el.replaceChildren(...keep(kids));

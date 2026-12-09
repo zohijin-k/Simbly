@@ -1,0 +1,433 @@
+/* Apple-style cards with every chip, memory and SSD option visible. */
+.mac-config.mac-purchase {
+  --mac-line: #86868b;
+}
+.mac-purchase [hidden] {
+  display: none !important;
+}
+.mac-config.mac-purchase .mac-localnav {
+  display: none;
+}
+.mac-config.mac-purchase .mac-config-heading {
+  align-items: center;
+  padding: 24px 0 22px;
+  gap: 24px;
+}
+.mac-config.mac-purchase .mac-config-heading h1 {
+  font-size: 32px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.mac-config.mac-purchase .mac-heading-copy p {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.mac-config.mac-purchase .mac-model-switch > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.mac-config.mac-purchase .mac-model-switch .mac-model-select {
+  min-width: 230px;
+}
+.mac-config.mac-purchase .mac-model-switch select {
+  border-color: var(--border);
+  border-radius: 10px;
+}
+.mac-config.mac-purchase .mac-product-gallery {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f5f5f7;
+}
+.mac-config.mac-purchase .mac-product-gallery .mac-product-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 190%;
+  min-height: 0;
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+.mac-config.mac-purchase .mac-live-preview {
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  --sim-ink: var(--text);
+  --sim-muted: var(--muted);
+  --sim-track: var(--border);
+}
+.mac-config.mac-purchase .mac-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+}
+.mac-config.mac-purchase .mac-sim-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.mac-purchase .mac-preview-label {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.mac-config.mac-purchase .mac-workload-edit {
+  min-height: 32px;
+  margin: 0;
+  padding: 4px 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--accent);
+}
+.mac-config.mac-purchase .mac-sim-columns {
+  gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mac-config.mac-purchase .mac-sim-section h3 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.mac-config.mac-purchase .mac-sim-result {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 40px;
+  min-height: 40px;
+  margin: 12px 0 10px;
+}
+.mac-config.mac-purchase .mac-sim-track {
+  height: 6px;
+}
+.mac-config.mac-purchase .mac-sim-numbers {
+  font-size: 11px;
+  line-height: 18px;
+  margin-top: 8px;
+}
+.mac-config.mac-purchase .mac-sim-context {
+  margin-top: 10px;
+  font-size: 12px;
+}
+.mac-config.mac-purchase .mac-sim-context > summary {
+  min-height: 22px;
+  font-size: 12px;
+  line-height: 22px;
+}
+.mac-config.mac-purchase .mac-sim-context-body {
+  background: var(--bg);
+  color: var(--text);
+}
+.mac-config.mac-purchase .mac-product-caption {
+  margin: 0;
+  gap: 4px 12px;
+}
+.mac-config.mac-purchase .mac-product-caption p {
+  font-size: 11px;
+  line-height: 18px;
+  margin: 0;
+}
+.mac-config.mac-purchase .mac-config-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+.mac-config.mac-purchase .mac-config-options .mac-config-step h2 {
+  margin: 0;
+  padding: 0;
+}
+.mac-config.mac-purchase .mac-config-compatibility {
+  flex: none;
+  min-height: 36px;
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 18px;
+}
+@media (min-width: 901px) {
+  body main:has(> .mac-purchase) {
+    max-width: 1440px;
+    padding: 0 40px 20px;
+  }
+  .page.mac-config.mac-purchase {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .mac-config.mac-purchase .mac-config-layout {
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 34vw, 440px);
+    gap: 48px;
+  }
+  .mac-config.mac-purchase .mac-product {
+    display: grid;
+    grid-template-rows: minmax(150px, 1fr) auto auto;
+    gap: 18px;
+  }
+  .mac-config.mac-purchase .mac-config-options {
+    overflow: visible;
+  }
+}
+@media (min-width: 901px) and (max-height: 740px) {
+  .mac-config.mac-purchase .mac-config-heading {
+    padding: 16px 0 14px;
+  }
+  .mac-config.mac-purchase .mac-config-heading h1 {
+    font-size: 28px;
+  }
+  .mac-config.mac-purchase .mac-heading-copy p {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .mac-config.mac-purchase .mac-product {
+    gap: 12px;
+  }
+  .mac-config.mac-purchase .mac-sim-result {
+    font-size: 28px;
+    line-height: 36px;
+    min-height: 36px;
+    margin-top: 8px;
+  }
+  .mac-config.mac-purchase .mac-preview-toolbar {
+    margin-bottom: 8px;
+  }
+  .mac-config.mac-purchase .mac-config-compatibility {
+    min-height: 30px;
+    line-height: 15px;
+    margin-top: 6px;
+  }
+}
+@media (max-width: 900px) {
+  .mac-config.mac-purchase .mac-product {
+    display: grid;
+    grid-template-rows: minmax(200px, 42vw) auto auto;
+    gap: 20px;
+    position: static;
+  }
+  .mac-config.mac-purchase .mac-config-options {
+    margin-top: 28px;
+    padding: 0;
+  }
+  .mac-config.mac-purchase .mac-config-heading {
+    padding: 24px 0;
+  }
+  .mac-config.mac-purchase .mac-config-heading h1 {
+    font-size: 30px;
+  }
+  .mac-config.mac-purchase .mac-model-switch {
+    margin-top: 20px;
+  }
+  .mac-config.mac-purchase .mac-sim-columns {
+    gap: 18px;
+  }
+  .mac-config.mac-purchase .mac-sim-result {
+    font-size: 24px;
+  }
+}
+@media (min-width: 901px) {
+  body main:has(> .mac-purchase) {
+    overflow: clip;
+    overflow-anchor: none;
+  }
+  .mac-config.mac-purchase .mac-config-options {
+    overflow-anchor: none;
+  }
+}
+
+.mac-config.mac-purchase .mac-config-options > .mac-config-step {
+  flex: none;
+  margin: 0;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+}
+.mac-config.mac-purchase .mac-config-options > .mac-config-step:first-child {
+  padding-top: 0;
+}
+.mac-config.mac-purchase .mac-config-options .mac-option-title {
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.mac-config.mac-purchase
+  .mac-config-options
+  [data-group="chip"]
+  .mac-choice-list,
+.mac-config.mac-purchase .mac-config-options .mac-choice-list[data-count="1"] {
+  grid-template-columns: 1fr;
+}
+.mac-config.mac-purchase
+  .mac-config-options
+  [data-group="memory"]
+  .mac-choice-list[data-count="3"],
+.mac-config.mac-purchase
+  .mac-config-options
+  [data-group="storage"]
+  .mac-choice-list[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  height: 64px;
+  min-height: 64px;
+  padding: 12px;
+  border: 1px solid var(--mac-line);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: none;
+  transition: border-color 120ms ease;
+}
+.mac-config.mac-purchase .mac-config-options [data-group="chip"] .mac-choice {
+  height: 80px;
+  min-height: 80px;
+  padding: 16px;
+  justify-content: flex-start;
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice.is-selected {
+  border-width: 2px;
+  border-color: var(--selection-border);
+  padding: 11px;
+  box-shadow: none;
+}
+.mac-config.mac-purchase
+  .mac-config-options
+  [data-group="chip"]
+  .mac-choice.is-selected {
+  padding: 15px;
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice-copy {
+  gap: 4px;
+  min-width: 0;
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice-copy strong {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+  white-space: nowrap;
+}
+.mac-config.mac-purchase .mac-config-options .mac-chip-model {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--muted);
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice-base {
+  display: none;
+}
+.mac-config.mac-purchase .mac-choice:hover {
+  border-color: var(--text);
+}
+.mac-config.mac-purchase .mac-choice.is-selected:hover {
+  border-color: var(--selection-border);
+}
+.mac-config.mac-purchase .mac-choice:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (min-width: 901px) and (max-height: 899px) {
+  .mac-config.mac-purchase .mac-config-options > .mac-config-step {
+    padding-block: 12px;
+  }
+  .mac-config.mac-purchase .mac-config-options > .mac-config-step:first-child {
+    padding-top: 0;
+  }
+  .mac-config.mac-purchase .mac-config-options .mac-option-title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+  .mac-config.mac-purchase .mac-config-options .mac-choice-list {
+    gap: 8px;
+  }
+  .mac-config.mac-purchase
+    .mac-config-options
+    [data-group="memory"]
+    .mac-choice-list[data-count="4"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .mac-config.mac-purchase .mac-config-options .mac-choice {
+    height: 56px;
+    min-height: 56px;
+    padding: 10px;
+  }
+  .mac-config.mac-purchase .mac-config-options [data-group="chip"] .mac-choice {
+    height: 64px;
+    min-height: 64px;
+    padding: 12px;
+  }
+  .mac-config.mac-purchase .mac-config-options .mac-choice.is-selected {
+    padding: 9px;
+  }
+  .mac-config.mac-purchase
+    .mac-config-options
+    [data-group="chip"]
+    .mac-choice.is-selected {
+    padding: 11px;
+  }
+  .mac-config.mac-purchase .mac-config-options .mac-choice-copy {
+    gap: 0;
+  }
+  .mac-config.mac-purchase .mac-config-options .mac-choice-copy strong {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}
+@media (min-width: 901px) and (max-height: 700px) {
+  .mac-config.mac-purchase .mac-config-options > .mac-config-step {
+    padding-block: 10px;
+  }
+  .mac-config.mac-purchase .mac-config-options > .mac-config-step:first-child {
+    padding-top: 0;
+  }
+  .mac-config.mac-purchase .mac-config-options .mac-option-title {
+    font-size: 18px;
+    line-height: 22px;
+  }
+  .mac-config.mac-purchase .mac-config-options .mac-choice-list {
+    margin-top: 8px;
+  }
+  .mac-config.mac-purchase .mac-config-options .mac-choice {
+    height: 48px;
+    min-height: 48px;
+    padding-block: 8px;
+  }
+  .mac-config.mac-purchase .mac-config-options [data-group="chip"] .mac-choice {
+    height: 56px;
+    min-height: 56px;
+    padding-block: 8px;
+  }
+  .mac-config.mac-purchase .mac-config-options .mac-choice.is-selected {
+    padding-block: 7px;
+  }
+  .mac-config.mac-purchase .mac-config-options .mac-chip-model {
+    font-size: 11px;
+    line-height: 16px;
+  }
+}

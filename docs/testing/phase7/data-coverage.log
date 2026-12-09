@@ -1,0 +1,584 @@
+
+> simbly@0.1.0 release:data
+> npm run build:core && node scripts/release-data.mjs
+
+
+> simbly@0.1.0 build:core
+> tsc -p packages/engine-reference/tsconfig.json
+
+{
+  "generatedAt": "2026-11-26T08:19:04.777Z",
+  "catalogVersion": "real-pc-2.1.1-n2-f07f8282ff17",
+  "componentCount": 97,
+  "categories": {
+    "CPU": 24,
+    "GPU": 19,
+    "Motherboard": 11,
+    "Memory": 11,
+    "Storage": 12,
+    "PSU": 9,
+    "Case": 11,
+    "Cooler": 0
+  },
+  "catalogSpecificationFields": 408,
+  "officialCatalogSpecFields": 10,
+  "unverifiedCatalogSpecFields": 332,
+  "unknownCatalogSpecFields": 66,
+  "newOfficialReviewFields": 15,
+  "fullyVerifiedComponents": 0,
+  "verifiedManufacturerSkus": 2,
+  "fullyVerifiedConfigurations": 0,
+  "benchmarkProfiles": 23,
+  "performanceSupportedComponents": 18,
+  "publicPriceComponents": 0,
+  "allEngineRuleCoverage": [
+    {
+      "id": "COMP-01",
+      "fields": [
+        {
+          "field": "CPU.socket",
+          "parts": 24,
+          "known": 24,
+          "verified": 1,
+          "knownRatio": 1,
+          "verifiedRatio": 0.041666666666666664
+        },
+        {
+          "field": "Motherboard.socket",
+          "parts": 11,
+          "known": 11,
+          "verified": 1,
+          "knownRatio": 1,
+          "verifiedRatio": 0.09090909090909091
+        }
+      ]
+    },
+    {
+      "id": "COMP-04",
+      "fields": [
+        {
+          "field": "CPU.supportedMemoryGenerations",
+          "parts": 24,
+          "known": 24,
+          "verified": 1,
+          "knownRatio": 1,
+          "verifiedRatio": 0.041666666666666664
+        },
+        {
+          "field": "Motherboard.memoryGeneration",
+          "parts": 11,
+          "known": 11,
+          "verified": 1,
+          "knownRatio": 1,
+          "verifiedRatio": 0.09090909090909091
+        },
+        {
+          "field": "Memory.generation",
+          "parts": 11,
+          "known": 11,
+          "verified": 1,
+          "knownRatio": 1,
+          "verifiedRatio": 0.09090909090909091
+        }
+      ]
+    },
+    {
+      "id": "COMP-05",
+      "fields": [
+        {
+          "field": "CPU.memoryMaxBytes",
+          "parts": 24,
+          "known": 0,
+          "verified": 1,
+          "knownRatio": 0,
+          "verifiedRatio": 0.041666666666666664
+        },
+        {
+          "field": "Motherboard.maxCapacityBytes",
+          "parts": 11,
+          "known": 11,
+          "verified": 1,
+          "knownRatio": 1,
+          "verifiedRatio": 0.09090909090909091
+        },
+        {
+          "field": "Motherboard.dimmSlots",
+          "parts": 11,
+          "known": 11,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Memory.moduleCount",
+          "parts": 11,
+          "known": 11,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Memory.totalCapacityBytes",
+          "parts": 11,
+          "known": 11,
+          "verified": 1,
+          "knownRatio": 1,
+          "verifiedRatio": 0.09090909090909091
+        }
+      ]
+    },
+    {
+      "id": "COMP-07",
+      "fields": [
+        {
+          "field": "Motherboard.formFactor",
+          "parts": 11,
+          "known": 11,
+          "verified": 1,
+          "knownRatio": 1,
+          "verifiedRatio": 0.09090909090909091
+        },
+        {
+          "field": "Case.supportedBoardForms",
+          "parts": 11,
+          "known": 11,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "COMP-08",
+      "fields": [
+        {
+          "field": "GPU.lengthUm",
+          "parts": 19,
+          "known": 19,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Case.maxGpuLengthUm",
+          "parts": 11,
+          "known": 11,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "COMP-09",
+      "fields": [
+        {
+          "field": "Cooler.heightUm",
+          "parts": 0,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Case.maxCoolerHeightUm",
+          "parts": 11,
+          "known": 11,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "COMP-10",
+      "fields": [
+        {
+          "field": "CPU.socket",
+          "parts": 24,
+          "known": 24,
+          "verified": 1,
+          "knownRatio": 1,
+          "verifiedRatio": 0.041666666666666664
+        },
+        {
+          "field": "Cooler.supportedSockets",
+          "parts": 0,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "COMP-PSU",
+      "fields": [
+        {
+          "field": "GPU.recommendedPsuMw",
+          "parts": 19,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "PSU.ratedDcPowerMw",
+          "parts": 9,
+          "known": 9,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-BIOS",
+      "fields": [
+        {
+          "field": "CPU.supportId",
+          "parts": 24,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Motherboard.supportedCpuIds",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Motherboard.biosSupportedCpuIds",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-BUDGET",
+      "fields": []
+    },
+    {
+      "id": "V1-CONNECTORS",
+      "fields": [
+        {
+          "field": "Motherboard.eps8Required",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "GPU.pcie8Required",
+          "parts": 19,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "PSU.eps8Available",
+          "parts": 9,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "PSU.pcie8Available",
+          "parts": 9,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-EPS",
+      "fields": [
+        {
+          "field": "Motherboard.eps8Required",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "PSU.eps8Available",
+          "parts": 9,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-GPU-THICKNESS",
+      "fields": [
+        {
+          "field": "GPU.thicknessSlots",
+          "parts": 19,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Case.gpuSlots",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-INTEGRATED",
+      "fields": [
+        {
+          "field": "CPU.integratedGraphics",
+          "parts": 24,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Motherboard.integratedDisplayOutput",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-LANE-SHARING",
+      "fields": [
+        {
+          "field": "Motherboard.storageSlotsWithGpu",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Storage.bus",
+          "parts": 12,
+          "known": 12,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Storage.protocol",
+          "parts": 12,
+          "known": 12,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Motherboard.storageInterface",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "GPU.pciePlacement",
+          "parts": 19,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-LOCKS",
+      "fields": []
+    },
+    {
+      "id": "V1-MIN-MEMORY",
+      "fields": [
+        {
+          "field": "Memory.totalCapacityBytes",
+          "parts": 11,
+          "known": 11,
+          "verified": 1,
+          "knownRatio": 1,
+          "verifiedRatio": 0.09090909090909091
+        }
+      ]
+    },
+    {
+      "id": "V1-MIN-STORAGE",
+      "fields": [
+        {
+          "field": "Storage.capacityBytes",
+          "parts": 12,
+          "known": 12,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-PSU-FORM",
+      "fields": [
+        {
+          "field": "PSU.formFactor",
+          "parts": 9,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Case.supportedPsuForms",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-RADIATOR",
+      "fields": [
+        {
+          "field": "Cooler.coolerType",
+          "parts": 0,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Cooler.radiatorProfile",
+          "parts": 0,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Case.supportedRadiatorProfiles",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Case.maxGpuWithRadiatorUm",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "GPU.lengthUm",
+          "parts": 19,
+          "known": 19,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-REQUIRED",
+      "fields": []
+    },
+    {
+      "id": "V1-STORAGE-INTERFACE",
+      "fields": [
+        {
+          "field": "Storage.bus",
+          "parts": 12,
+          "known": 12,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Storage.protocol",
+          "parts": 12,
+          "known": 12,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Motherboard.supportedStorageInterfaces",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        }
+      ]
+    },
+    {
+      "id": "V1-STORAGE-SLOTS",
+      "fields": [
+        {
+          "field": "Storage.bus",
+          "parts": 12,
+          "known": 12,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Storage.protocol",
+          "parts": 12,
+          "known": 12,
+          "verified": 0,
+          "knownRatio": 1,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Motherboard.storageInterface",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        },
+        {
+          "field": "Motherboard.storageSlots",
+          "parts": 11,
+          "known": 0,
+          "verified": 0,
+          "knownRatio": 0,
+          "verifiedRatio": 0
+        }
+      ]
+    }
+  ],
+  "completeConfiguration": {
+    "status": "Blocked",
+    "reason": "No catalog cooler; exact SKU, installed BIOS, connector topology and storage mapping remain incomplete. User assertions do not complete independent verification."
+  }
+}

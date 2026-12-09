@@ -1,0 +1,514 @@
+{
+  "id": "simbly-v2-xplat-protocol-1",
+  "registeredAt": "2026-11-29",
+  "registrationStatement": "Registered before any measurement on the device under test. No Galaxy Book3 / i7-1355U measurement exists in the repository at registration time.",
+  "derivedFrom": {
+    "protocol": "simbly-v2-feasibility-protocol-2",
+    "sha256": "8a0d5ffd3b31dddc1f314fda7562de6d8a8220b85ff5ee08e1a84420bb63f0b2",
+    "reusedUnchanged": [
+      "units",
+      "repetitions",
+      "cooldownMs",
+      "scenarios (all 28, identical ids and definitions)"
+    ]
+  },
+  "purpose": "Test whether the Model B structure confirmed on Apple M2 / macOS (protocol-2, M4) predicts wall time of concurrent controlled CPU/memory workloads on a second, architecturally different device (Intel hybrid x86-64 / Windows) when only hardware-dependent parameters are calibrated from a small pre-designated set of conditions on that device.",
+  "deviceUnderTest": {
+    "label": "Samsung Galaxy Book3 (user-provided, Intel Core i7-1355U)",
+    "vendorSpec": {
+      "status": "VendorSpec - NOT measured. Used only for the registered calibration set and the topology fallback rule.",
+      "source": "https://www.intel.com/content/www/us/en/products/sku/232160/intel-core-i71355u-processor-12m-cache-up-to-5-00-ghz/specifications.html",
+      "cpu": "Intel Core i7-1355U",
+      "totalCores": 10,
+      "performanceCores": 2,
+      "efficiencyCores": 8,
+      "totalThreads": 12,
+      "maxTurboGHz": 5,
+      "l3CacheMB": 12
+    },
+    "measuredByKit": "OS version, memory configuration, power plan/source, CPU topology (GetLogicalProcessorInformationEx EfficiencyClass), runtime and sensors are collected on the device. Unavailable values are recorded as Unknown."
+  },
+  "runtime": {
+    "node": "v26.13.1",
+    "windowsZip": "node-v26.13.1-win-x64.zip",
+    "windowsZipSha256": "e2edda75bfb089654705cf65a13b58933bfd5f57148e8ebda916f58a2474f1f7",
+    "windowsZipSource": "https://nodejs.org/dist/v26.13.1/",
+    "rule": "Same Node/V8 version as the Mac runs. A different version is a recorded deviation (JIT differences) and requires an explicit override flag."
+  },
+  "repetitions": 5,
+  "cooldownMs": 1000,
+  "units": {
+    "compute": {
+      "iterations": 330000000
+    },
+    "tile": {
+      "iterations": 82500000
+    },
+    "stream": {
+      "bytes": 67108864,
+      "passes": 128
+    }
+  },
+  "expectedChecksums": {
+    "compute": 2935881088,
+    "tile": 1735417422,
+    "stream": 274609471488
+  },
+  "sessions": [
+    {
+      "index": 1,
+      "orderSeed": 20261201,
+      "role": "confirmatory"
+    },
+    {
+      "index": 2,
+      "orderSeed": 20261202,
+      "role": "replication"
+    }
+  ],
+  "restBetweenSessionsSeconds": 300,
+  "warmup": {
+    "scenarios": [
+      "A-c1",
+      "B-s1",
+      "P-t1"
+    ],
+    "scored": false,
+    "rule": "Before each session the warm-up scenarios run once each, in this order, with the normal cooldown. They are recorded under 'warmup', verified for checksums, and never used for calibration or validation. Difference from the Mac runs (which had only per-worker JIT warm-up): Windows power plans ramp from idle; the per-worker JIT warm-up inside worker.mjs is unchanged."
+  },
+  "ordering": "Per session: plan = repetitions x scenarios (rep-major, protocol order), shuffled with the same mulberry32 Fisher-Yates as lab/v2/measure/harness-lib.mjs using the session orderSeed.",
+  "concurrencyControl": "Unchanged harness-lib.mjs runScenario: all workers finish JIT warm-up and report ready; background workers start 150 ms before the shared foreground go signal (Atomics.notify); task end = worker-reported end; pool job end = last tile end; background stops after the foreground ends. Start skew (max task start after go) is recorded for diagnosis.",
+  "timeouts": {
+    "perRunSeconds": 60,
+    "perSessionSeconds": 1800
+  },
+  "safety": {
+    "minFreeMemoryBytes": 2147483648,
+    "peakWorkloadMemoryNote": "Largest scenario allocates 8 x 64 MiB stream buffers (512 MiB) plus worker isolates.",
+    "preSessionIdle": {
+      "sampleSeconds": 10,
+      "warnBusyFraction": 0.1,
+      "abortBusyFraction": 0.3,
+      "maxWaitSeconds": 60
+    },
+    "telemetryEveryRuns": 5,
+    "thermal": {
+      "sensor": "Windows ACPI thermal zones (Win32_PerfRawData_Counters_ThermalZoneInformation). Not the CPU package/junction temperature.",
+      "pauseAtC": 95,
+      "resumeBelowC": 85,
+      "maxPauseSeconds": 120,
+      "ifUnavailable": "Temperature recorded as Unknown. Run count, per-run timeout, per-session cap and the mandatory rest between sessions bound the total load; no unbounded long high-load run is executed."
+    },
+    "power": {
+      "requireAc": true,
+      "abortBelowBatteryPercent": 30,
+      "abortOnSwitchToBattery": true
+    },
+    "stop": "Ctrl+C, or create a file named STOP in the kit folder. Partial results are written with status 'aborted'."
+  },
+  "failureHandling": "Any worker error, checksum mismatch, wrong tile count, timeout, power or thermal abort ends the session immediately (no silent retries). The partial session is preserved with status 'aborted' or 'failed'. A session may be re-run only as a new labelled attempt; every attempt is preserved and reported. Confirmatory analysis uses the first complete conforming session-1; all attempts are listed in the evaluation report.",
+  "split": {
+    "rule": "Calibration conditions = A-c1, A-c{P}, A-c{P+E}, B-s1, B-s8, P-t1, where P and E are the performance/efficiency physical core counts. On Apple M2 (P=4, E=4) this reproduces the protocol-2 training set exactly.",
+    "registeredCalibrationSet": [
+      "A-c1",
+      "A-c2",
+      "A-c10",
+      "B-s1",
+      "B-s8",
+      "P-t1"
+    ],
+    "registeredFor": {
+      "performanceCores": 2,
+      "efficiencyCores": 8
+    },
+    "heldOut": "Every other scenario (22).",
+    "topologySource": "Measured topology (EfficiencyClass) is primary. If it is Unknown, the vendor spec (2P+8E) may be used only if measured physical cores = 10 and logical processors = 12; this is flagged 'VendorSpec topology'. If the measured topology contradicts 2P+8E, the registered set is invalid: Model B is NOT EVALUABLE under this protocol and a new protocol must be registered before any model is evaluated."
+  },
+  "models": {
+    "primary": "B-structure-M4",
+    "A-independent": {
+      "role": "Model A baseline (primary comparison)",
+      "definition": "M0 spec sheet: each task takes its single-thread time on the device (A-c1, P-t1, B-s1 medians); pools take ceil(tiles/workers) x tile time. Ignores contention."
+    },
+    "B-structure-M4": {
+      "role": "Model B (primary, judged)",
+      "definition": "Unchanged engine simbly-sim-0.1.0 fairShare policy and the protocol-2 M4 calibration recipe, generalised by core counts: pCores=P, eCores=E (physical cores; SMT not modelled, logical processors are NOT treated as cores); pSpeed linear from 1/median(A-c1) to rateSum(A-c{P})/P across 1..P active P cores; eSpeed=(rateSum(A-c{P+E}) - P*pSpeed[P-1])/E; streamRatePerSpeed=STREAM_BYTES/median(B-s1)/pSpeed[0]; memoryBandwidth=rateSum(B-s8) x STREAM_BYTES. A non-positive eSpeed is a Model B calibration failure (= FAIL)."
+    },
+    "secondary": {
+      "note": "Reported for diagnosis only. Not judged. If one of them performs better it is a Model C candidate and must be re-validated under a new protocol on new measurements.",
+      "M1-logical-homogeneous": "All logical processors as identical cores at single-thread speed, no bandwidth cap (the naive 'logical = physical' model).",
+      "M2-static-placement": "Static P-then-E pinning (engine staticPolicy) with the protocol-2 M2 recipe generalised: pSpeed linear 1/median(A-c1) to 1/median(A-c{P}); eSpeed=1/median(A-c{P+E}).",
+      "B-ratio-transfer": {
+        "definition": "Model B structure with Mac-derived ratios and ONLY single-thread device conditions (A-c1, P-t1, B-s1): pSpeed linear p1 to p1 x pAllCoreToSingleRatio; eSpeed=p1 x eToPSingleRatio; memoryBandwidth = single-thread stream rate x bandwidthToSingleStreamRatio.",
+        "macRatios": {
+          "source": "lab/v2/results/validation-run2.json results[0].calibration.derived (protocol-2, M4)",
+          "eToPSingleRatio": 0.6449337114925432,
+          "pAllCoreToSingleRatio": 0.9222580047320093,
+          "bandwidthToSingleStreamRatio": 3.0685749324665728
+        }
+      }
+    },
+    "C-improved": "Not defined. Considered only if Model B fails or a structural limit is shown. Requires protocol xplat-2 registered before new measurements. Model B results of this protocol are preserved unchanged."
+  },
+  "metrics": {
+    "perScenario": "Task scenarios: median over repetitions of makespan. Pool scenarios: median of job completion seconds (same as protocol-2).",
+    "error": "APE = |pred - measured| / measured; signed PE = (pred - measured) / measured (positive = model predicts slower).",
+    "reported": [
+      "held-out median APE",
+      "held-out max APE",
+      "held-out mean APE",
+      "MAE (seconds)",
+      "RMSE (seconds)",
+      "signed bias (mean and median signed PE)",
+      "repeatability (per-scenario CV, fraction CV<=5%)",
+      "error by workload family",
+      "error by concurrency level (<=P, <=P+E, <=logical, >logical threads)",
+      "baseline comparison (Model A / Model B median APE)",
+      "calibration cost (conditions, runs, measured seconds)",
+      "session-to-session transfer",
+      "drift (Spearman rho of normalised run value vs run order)"
+    ]
+  },
+  "acceptance": {
+    "measurementValidity": "Session complete (28 x 5 runs), all checksums equal expectedChecksums, every pool ran its tiles, no timeout, AC power (measured, or user-confirmed if unmeasurable).",
+    "repeatability": "Per-scenario CV <= 5% for >= 90% of scenarios in session 1. Windows G3 evidence requires the same in session 2.",
+    "crossDeviceModelValid": "Model B, session 1, held-out median APE <= 10% AND max APE <= 20% (unchanged protocol-2 thresholds).",
+    "contentionMatters": "Model A held-out median APE >= 2 x Model B held-out median APE.",
+    "sessionTransfer": "Reported (calibrate on one session, predict the other). Not gating."
+  },
+  "gateMapping": {
+    "unchangedGates": "G1-G7 definitions and thresholds of lab/v2/results/feasibility-gate.json are not changed by this protocol. That file is not modified.",
+    "G5": {
+      "all acceptance criteria pass": "G5 PARTIAL EVIDENCE: the model structure transferred to a second architecture/OS with per-device calibration from 6 conditions. G5 stays NOT PASSED: no parameter prediction without device measurement (E2), no third device, no desktop CPUs, no discrete GPU, no real programs.",
+      "Model B fails (measurement valid)": "G5 FAIL on this device for Model B. Preserved as is. Model C only via protocol xplat-2 with new measurements.",
+      "repeatability fails, Model B passes": "G5 PARTIAL EVIDENCE (noise-limited).",
+      "measurement invalid or topology contradicts registration": "G5 NOT EVALUABLE."
+    },
+    "neverConcluded": [
+      "generalisation to the desktop PC market",
+      "AMD Ryzen desktop",
+      "Intel desktop",
+      "discrete GPUs",
+      "real games",
+      "unsupported real programs",
+      "purchase-grade accuracy (G7, DATA-01/02/03 remain Blocked)"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "A-c1",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "A-c2",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "A-c3",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "A-c4",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "A-c5",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "id": "A-c6",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "A-c7",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "id": "A-c8",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "A-c10",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "id": "A-c12",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "id": "A-c16",
+      "family": "A compute scaling",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "id": "B-s1",
+      "family": "B memory-stream scaling",
+      "tasks": [
+        {
+          "kind": "stream",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "B-s2",
+      "family": "B memory-stream scaling",
+      "tasks": [
+        {
+          "kind": "stream",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "B-s3",
+      "family": "B memory-stream scaling",
+      "tasks": [
+        {
+          "kind": "stream",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "B-s4",
+      "family": "B memory-stream scaling",
+      "tasks": [
+        {
+          "kind": "stream",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "B-s6",
+      "family": "B memory-stream scaling",
+      "tasks": [
+        {
+          "kind": "stream",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "B-s8",
+      "family": "B memory-stream scaling",
+      "tasks": [
+        {
+          "kind": "stream",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "P-t1",
+      "family": "P tile calibration",
+      "tasks": [
+        {
+          "kind": "tile",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "C-p8-b0",
+      "family": "C render-like job + background compute",
+      "pool": {
+        "kind": "tile",
+        "workers": 8,
+        "tiles": 32
+      }
+    },
+    {
+      "id": "C-p8-b2",
+      "family": "C render-like job + background compute",
+      "pool": {
+        "kind": "tile",
+        "workers": 8,
+        "tiles": 32
+      },
+      "background": [
+        {
+          "kind": "compute",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "C-p8-b4",
+      "family": "C render-like job + background compute",
+      "pool": {
+        "kind": "tile",
+        "workers": 8,
+        "tiles": 32
+      },
+      "background": [
+        {
+          "kind": "compute",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "C-p8-b8",
+      "family": "C render-like job + background compute",
+      "pool": {
+        "kind": "tile",
+        "workers": 8,
+        "tiles": 32
+      },
+      "background": [
+        {
+          "kind": "compute",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "C-p4-b0",
+      "family": "C render-like job + background compute",
+      "pool": {
+        "kind": "tile",
+        "workers": 4,
+        "tiles": 32
+      }
+    },
+    {
+      "id": "C-p4-b4",
+      "family": "C render-like job + background compute",
+      "pool": {
+        "kind": "tile",
+        "workers": 4,
+        "tiles": 32
+      },
+      "background": [
+        {
+          "kind": "compute",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "D-c4-s2",
+      "family": "D mixed compute + stream",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 4
+        },
+        {
+          "kind": "stream",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "D-c4-s4",
+      "family": "D mixed compute + stream",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 4
+        },
+        {
+          "kind": "stream",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "D-c2-s6",
+      "family": "D mixed compute + stream",
+      "tasks": [
+        {
+          "kind": "compute",
+          "count": 2
+        },
+        {
+          "kind": "stream",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "E-p8-bs4",
+      "family": "E render-like job + background memory stream",
+      "pool": {
+        "kind": "tile",
+        "workers": 8,
+        "tiles": 32
+      },
+      "background": [
+        {
+          "kind": "stream",
+          "count": 4
+        }
+      ]
+    }
+  ]
+}

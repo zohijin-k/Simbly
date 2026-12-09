@@ -1,0 +1,39 @@
+{
+  "valid": true,
+  "version": "0.2.0-rc.1",
+  "archive": ".runtime/releases/simbly-0.2.0-rc.1.tar.gz",
+  "archiveBytes": 46234062,
+  "archiveSha256": "550c0b09a20f9aefb9c315882ff2e353ecda71b69cdd5e07096904b2559734a8",
+  "filesChecked": 2691,
+  "sourceSha256": null,
+  "release": {
+    "productVersion": "0.2.0-rc.1",
+    "sourceCommit": null,
+    "apiVersion": "0.1.0",
+    "status": "Internal release candidate; public deployment blocked",
+    "coreEngineVersion": "simbly-1.1.0",
+    "constraintRuleVersion": "constraints-1.0.0",
+    "dataset": {
+      "schemaVersion": "1.0.0",
+      "status": "Blocked",
+      "version": null,
+      "file": null,
+      "sha256": null,
+      "publicRedistributionApproved": false,
+      "coreConfigurationVerified": false,
+      "catalogComponents": 0,
+      "reason": "Upstream redistribution clearance and a fully verified core configuration remain incomplete. Development and internal-review data are not production data."
+    },
+    "benchmarkVersion": "blender-2026-11-25-cpu-v3",
+    "geometryVersion": "geometry-1-2041d4be22f00269",
+    "platform": "darwin-arm64",
+    "notIncluded": [
+      "internal real catalogs",
+      "manufacturer evidence",
+      "fixtures",
+      "synthetic datasets",
+      "OIDC test provider",
+      "secrets"
+    ]
+  }
+}

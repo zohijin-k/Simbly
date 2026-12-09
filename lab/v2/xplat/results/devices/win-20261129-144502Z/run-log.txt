@@ -1,0 +1,41 @@
+Simbly cross-platform measurement - simbly-xplat-kit-1.0.0
+protocol simbly-v2-xplat-protocol-1  sha256 a453c2b273d25e63890baab39225e569f63bd2039304aacce4d5c1e2c3e7a724
+result folder results\win-20261129-144502Z
+kit integrity: verified
+telemetry: windows-powershell available, sleep prevented while running
+collecting hardware metadata (about 10-30 s)...
+  CPU 13th Gen Intel(R) Core(TM) i7-1355U | 10 cores / 12 logical
+  topology 2P (4 logical) + 8E (8 logical)
+  OS Microsoft Windows 11 Home 10.0.26200 25H2 build 26200.9711 | Node v26.13.1 | V8 14.6.202.34-node.40
+  power AC | plan Balanced | mode Balanced (default overlay)
+  temperature Unknown
+
+== session 1 (confirmatory, seed 20261201)
+  checking background CPU load (10 s)...
+  background busy 3.2% -> ok
+  warm-up A-c1       0.534 s
+  warm-up B-s1       0.669 s
+  warm-up P-t1       0.137 s
+session 1: complete (140 runs)
+
+resting 300 s before session 2 (mandatory cooldown; create STOP to end)
+  270 s left
+  240 s left
+  210 s left
+  150 s left
+  120 s left
+  90 s left
+  60 s left
+  30 s left
+
+== session 2 (replication, seed 20261202)
+  checking background CPU load (10 s)...
+  background busy 0.9% -> ok
+  warm-up A-c1       0.539 s
+  warm-up B-s1       0.677 s
+  warm-up P-t1       0.134 s
+
+  WARNING: telemetry sample missing after run 4; battery/thermal checks are blind for this interval
+session 2: complete (140 runs)
+
+sealing result folder (manifest.json, SHA256SUMS)

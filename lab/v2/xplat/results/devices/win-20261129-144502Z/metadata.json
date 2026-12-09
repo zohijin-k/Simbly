@@ -1,0 +1,559 @@
+{
+ "schema": "simbly-xplat-hardware-metadata-1",
+ "kitVersion": "simbly-xplat-kit-1.0.0",
+ "collectedAt": "2026-11-29T14:45:09.202Z",
+ "platform": "win32",
+ "fields": {
+  "cpuModel": {
+   "value": "13th Gen Intel(R) Core(TM) i7-1355U",
+   "source": "collect-metadata.ps1: Win32_Processor.Name",
+   "status": "Measured"
+  },
+  "cpuArchitecture": {
+   "value": "x64",
+   "source": "collect-metadata.ps1: Win32_Processor.Architecture",
+   "status": "Measured"
+  },
+  "logicalProcessors": {
+   "value": 12,
+   "source": "collect-metadata.ps1: Win32_Processor.NumberOfLogicalProcessors",
+   "status": "Measured"
+  },
+  "topology": {
+   "value": {
+    "performanceCores": 2,
+    "efficiencyCores": 8,
+    "performanceLogical": 4,
+    "efficiencyLogical": 8,
+    "physicalCores": 10,
+    "logicalProcessors": 12,
+    "smtPerformanceCores": 2,
+    "smtEfficiencyCores": 0,
+    "classes": [
+     {
+      "efficiencyClass": 1,
+      "cores": 2,
+      "logicalProcessors": 4,
+      "smtCores": 2
+     },
+     {
+      "efficiencyClass": 0,
+      "cores": 8,
+      "logicalProcessors": 8,
+      "smtCores": 0
+     }
+    ],
+    "hybrid": true,
+    "multiClass": false
+   },
+   "source": "collect-metadata.ps1: GetLogicalProcessorInformationEx(RelationProcessorCore).EfficiencyClass / LTP_PC_SMT",
+   "status": "Measured"
+  },
+  "memoryCapacityBytes": {
+   "value": 17179869184,
+   "source": "collect-metadata.ps1: sum Win32_PhysicalMemory.Capacity",
+   "status": "Measured"
+  },
+  "availableMemoryBytes": {
+   "value": 7544860672,
+   "source": "collect-metadata.ps1: Win32_OperatingSystem.FreePhysicalMemory",
+   "status": "Measured"
+  },
+  "osName": {
+   "value": "Microsoft Windows 11 Home",
+   "source": "collect-metadata.ps1: Win32_OperatingSystem.Caption",
+   "status": "Measured"
+  },
+  "osVersion": {
+   "value": "10.0.26200 25H2",
+   "source": "collect-metadata.ps1: Win32_OperatingSystem.Version + registry DisplayVersion",
+   "status": "Measured"
+  },
+  "cpuIdentifier": {
+   "value": "Intel64 Family 6 Model 186 Stepping 3",
+   "source": "collect-metadata.ps1: Win32_Processor.Caption (family/model/stepping)",
+   "status": "Measured"
+  },
+  "physicalCores": {
+   "value": 10,
+   "source": "collect-metadata.ps1: Win32_Processor.NumberOfCores",
+   "status": "Measured"
+  },
+  "l2CacheKB": {
+   "value": 6656,
+   "source": "collect-metadata.ps1: Win32_Processor.L2CacheSize",
+   "status": "Measured"
+  },
+  "l3CacheKB": {
+   "value": 12288,
+   "source": "collect-metadata.ps1: Win32_Processor.L3CacheSize",
+   "status": "Measured"
+  },
+  "reportedMaxClockMHz": {
+   "value": 1700,
+   "source": "collect-metadata.ps1: Win32_Processor.MaxClockSpeed",
+   "status": "Measured",
+   "note": "Firmware-reported value; on Intel mobile CPUs this is usually the base clock, not the turbo clock."
+  },
+  "smt": {
+   "value": true,
+   "source": "collect-metadata.ps1: LTP_PC_SMT flag per core",
+   "status": "Derived"
+  },
+  "visibleMemoryBytes": {
+   "value": 16847892480,
+   "source": "collect-metadata.ps1: Win32_OperatingSystem.TotalVisibleMemorySize",
+   "status": "Measured"
+  },
+  "memoryModules": {
+   "value": [
+    {
+     "capacityBytes": 2147483648,
+     "speedMTs": 4267,
+     "configuredSpeedMTs": 4267,
+     "type": "LPDDR4",
+     "manufacturer": "Samsung",
+     "partNumber": "K4UBE3D4AB-MGCL",
+     "dataWidth": 16,
+     "locator": "Controller0-ChannelA"
+    },
+    {
+     "capacityBytes": 2147483648,
+     "speedMTs": 4267,
+     "configuredSpeedMTs": 4267,
+     "type": "LPDDR4",
+     "manufacturer": "Samsung",
+     "partNumber": "K4UBE3D4AB-MGCL",
+     "dataWidth": 16,
+     "locator": "Controller0-ChannelB"
+    },
+    {
+     "capacityBytes": 2147483648,
+     "speedMTs": 4267,
+     "configuredSpeedMTs": 4267,
+     "type": "LPDDR4",
+     "manufacturer": "Samsung",
+     "partNumber": "K4UBE3D4AB-MGCL",
+     "dataWidth": 16,
+     "locator": "Controller0-ChannelC"
+    },
+    {
+     "capacityBytes": 2147483648,
+     "speedMTs": 4267,
+     "configuredSpeedMTs": 4267,
+     "type": "LPDDR4",
+     "manufacturer": "Samsung",
+     "partNumber": "K4UBE3D4AB-MGCL",
+     "dataWidth": 16,
+     "locator": "Controller0-ChannelD"
+    },
+    {
+     "capacityBytes": 2147483648,
+     "speedMTs": 4267,
+     "configuredSpeedMTs": 4267,
+     "type": "LPDDR4",
+     "manufacturer": "Samsung",
+     "partNumber": "K4UBE3D4AB-MGCL",
+     "dataWidth": 16,
+     "locator": "Controller1-ChannelA"
+    },
+    {
+     "capacityBytes": 2147483648,
+     "speedMTs": 4267,
+     "configuredSpeedMTs": 4267,
+     "type": "LPDDR4",
+     "manufacturer": "Samsung",
+     "partNumber": "K4UBE3D4AB-MGCL",
+     "dataWidth": 16,
+     "locator": "Controller1-ChannelB"
+    },
+    {
+     "capacityBytes": 2147483648,
+     "speedMTs": 4267,
+     "configuredSpeedMTs": 4267,
+     "type": "LPDDR4",
+     "manufacturer": "Samsung",
+     "partNumber": "K4UBE3D4AB-MGCL",
+     "dataWidth": 16,
+     "locator": "Controller1-ChannelC"
+    },
+    {
+     "capacityBytes": 2147483648,
+     "speedMTs": 4267,
+     "configuredSpeedMTs": 4267,
+     "type": "LPDDR4",
+     "manufacturer": "Samsung",
+     "partNumber": "K4UBE3D4AB-MGCL",
+     "dataWidth": 16,
+     "locator": "Controller1-ChannelD"
+    }
+   ],
+   "source": "collect-metadata.ps1: Win32_PhysicalMemory (serial numbers excluded)",
+   "status": "Measured"
+  },
+  "osBuild": {
+   "value": "26200.9711",
+   "source": "collect-metadata.ps1: BuildNumber + registry UBR",
+   "status": "Measured"
+  },
+  "osEdition": {
+   "value": "Core",
+   "source": "collect-metadata.ps1: registry EditionID",
+   "status": "Measured"
+  },
+  "deviceManufacturer": {
+   "value": "SAMSUNG ELECTRONICS CO., LTD.",
+   "source": "collect-metadata.ps1: Win32_ComputerSystem.Manufacturer",
+   "status": "Measured"
+  },
+  "deviceModel": {
+   "value": "750XFG / Galaxy Book3",
+   "source": "collect-metadata.ps1: Win32_ComputerSystem.Model / SystemFamily",
+   "status": "Measured"
+  },
+  "powershellLanguageMode": {
+   "value": "FullLanguage",
+   "source": "collect-metadata.ps1: $ExecutionContext.SessionState.LanguageMode",
+   "status": "Measured",
+   "note": "ConstrainedLanguage (WDAC / Smart App Control) disables Add-Type: topology and keep-awake become unavailable."
+  },
+  "hypervisorPresent": {
+   "value": true,
+   "source": "collect-metadata.ps1: Win32_ComputerSystem.HypervisorPresent",
+   "status": "Measured"
+  },
+  "virtualizationBasedSecurity": {
+   "value": {
+    "VirtualizationBasedSecurityStatus": 2,
+    "SecurityServicesRunning": [
+     2
+    ]
+   },
+   "source": "collect-metadata.ps1: Win32_DeviceGuard",
+   "status": "Measured"
+  },
+  "gpu": {
+   "value": [
+    {
+     "Name": "Intel(R) Iris(R) Xe Graphics",
+     "DriverVersion": "31.0.101.4502"
+    }
+   ],
+   "source": "collect-metadata.ps1: Win32_VideoController (not used by the workloads)",
+   "status": "Measured"
+  },
+  "powerSource": {
+   "value": "AC",
+   "source": "collect-metadata.ps1: SystemInformation.PowerStatus.PowerLineStatus",
+   "status": "Measured"
+  },
+  "batteryPercent": {
+   "value": 51,
+   "source": "collect-metadata.ps1: SystemInformation.PowerStatus.BatteryLifePercent",
+   "status": "Measured"
+  },
+  "powerPlan": {
+   "value": {
+    "guid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "name": "Balanced"
+   },
+   "source": "collect-metadata.ps1: powercfg /getactivescheme",
+   "status": "Measured"
+  },
+  "powerMode": {
+   "value": {
+    "ac": {
+     "guid": "00000000-0000-0000-0000-000000000000",
+     "name": "Balanced (default overlay)"
+    },
+    "dc": null
+   },
+   "source": "collect-metadata.ps1: registry PowerSchemes ActiveOverlayAc/DcPowerScheme",
+   "status": "Measured",
+   "note": "Windows power mode slider. OEM utilities (e.g. Samsung Settings performance mode) are not readable and must be reported by the user."
+  },
+  "runtime": {
+   "value": "v26.13.1",
+   "source": "node: process.version",
+   "status": "Measured"
+  },
+  "runtimeArch": {
+   "value": "x64",
+   "source": "node: process.arch",
+   "status": "Measured"
+  },
+  "jitCompiler": {
+   "value": "V8 14.6.202.34-node.40",
+   "source": "node: process.versions.v8",
+   "status": "Measured",
+   "note": "Workloads are JavaScript compiled by the V8 JIT bundled with Node. No ahead-of-time compiler is used."
+  },
+  "compiler": {
+   "value": null,
+   "source": "n/a",
+   "status": "Unknown",
+   "note": "No native compiler is used by the kit; see jitCompiler."
+  },
+  "nodeLogicalProcessors": {
+   "value": 12,
+   "source": "node: os.availableParallelism()",
+   "status": "Measured"
+  },
+  "timerResolutionMs": {
+   "value": 0.00009999999974752427,
+   "source": "node: min positive performance.now() step",
+   "status": "Measured"
+  },
+  "backgroundCpuBusy": {
+   "value": 0.09119583863648939,
+   "source": "node: os.cpus() idle/total delta over 3 s before measurement",
+   "status": "Measured",
+   "note": "Aggregate only; no process names are recorded."
+  },
+  "cpuFrequency": {
+   "value": {
+    "percentOfMaximumFrequency": 69,
+    "processorFrequencyMHz": 1366
+   },
+   "source": "telemetry: Win32_PerfRawData_Counters_ProcessorInformation(_Total)",
+   "status": "Measured",
+   "note": "Instantaneous idle sample. Load-time values are in the per-session telemetry."
+  },
+  "temperature": {
+   "value": null,
+   "source": "telemetry",
+   "status": "Unknown",
+   "note": "No temperature sensor accessible without elevation"
+  },
+  "workloadVersion": {
+   "value": {
+    "kernels.mjs": "19d1c01c9cedae55fa3c126d74f8e12f6b98d0cf9fa665e133578be78f6f27bb",
+    "worker.mjs": "606741b1cfcac4cbbd4902cac02828b14432ef1390c6e38a90443de1c97b6585",
+    "harness-lib.mjs": "00187c52c5e28c8dcae52db55e6db298ef84737d59dff64841149739094fe59c"
+   },
+   "source": "sha256 of the workload sources in this kit",
+   "status": "Derived"
+  }
+ },
+ "collectionErrors": [],
+ "privacy": {
+  "excluded": [
+   "serial numbers",
+   "host/computer name",
+   "user and account names",
+   "domain",
+   "absolute file paths",
+   "process names",
+   "network identifiers",
+   "Windows product id / registered owner"
+  ]
+ },
+ "raw": {
+  "windows": {
+   "schema": "simbly-xplat-windows-raw-1",
+   "collector": "collect-metadata.ps1",
+   "languageMode": "FullLanguage",
+   "errors": [],
+   "processor": {
+    "Name": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "Manufacturer": "GenuineIntel",
+    "Caption": "Intel64 Family 6 Model 186 Stepping 3",
+    "Architecture": 9,
+    "NumberOfCores": 10,
+    "NumberOfLogicalProcessors": 12,
+    "MaxClockSpeed": 1700,
+    "CurrentClockSpeed": 1700,
+    "L2CacheSize": 6656,
+    "L3CacheSize": 12288,
+    "AddressWidth": 64
+   },
+   "processorSockets": 1,
+   "computerSystem": {
+    "Manufacturer": "SAMSUNG ELECTRONICS CO., LTD.",
+    "Model": "750XFG",
+    "SystemFamily": "Galaxy Book3",
+    "TotalPhysicalMemory": 16847892480,
+    "HypervisorPresent": true,
+    "NumberOfLogicalProcessors": 12,
+    "NumberOfProcessors": 1
+   },
+   "memoryModules": [
+    {
+     "Capacity": 2147483648,
+     "Speed": 4267,
+     "ConfiguredClockSpeed": 4267,
+     "SMBIOSMemoryType": 30,
+     "FormFactor": 0,
+     "Manufacturer": "Samsung",
+     "PartNumber": "K4UBE3D4AB-MGCL     ",
+     "DataWidth": 16,
+     "DeviceLocator": "Controller0-ChannelA"
+    },
+    {
+     "Capacity": 2147483648,
+     "Speed": 4267,
+     "ConfiguredClockSpeed": 4267,
+     "SMBIOSMemoryType": 30,
+     "FormFactor": 0,
+     "Manufacturer": "Samsung",
+     "PartNumber": "K4UBE3D4AB-MGCL     ",
+     "DataWidth": 16,
+     "DeviceLocator": "Controller0-ChannelB"
+    },
+    {
+     "Capacity": 2147483648,
+     "Speed": 4267,
+     "ConfiguredClockSpeed": 4267,
+     "SMBIOSMemoryType": 30,
+     "FormFactor": 0,
+     "Manufacturer": "Samsung",
+     "PartNumber": "K4UBE3D4AB-MGCL     ",
+     "DataWidth": 16,
+     "DeviceLocator": "Controller0-ChannelC"
+    },
+    {
+     "Capacity": 2147483648,
+     "Speed": 4267,
+     "ConfiguredClockSpeed": 4267,
+     "SMBIOSMemoryType": 30,
+     "FormFactor": 0,
+     "Manufacturer": "Samsung",
+     "PartNumber": "K4UBE3D4AB-MGCL     ",
+     "DataWidth": 16,
+     "DeviceLocator": "Controller0-ChannelD"
+    },
+    {
+     "Capacity": 2147483648,
+     "Speed": 4267,
+     "ConfiguredClockSpeed": 4267,
+     "SMBIOSMemoryType": 30,
+     "FormFactor": 0,
+     "Manufacturer": "Samsung",
+     "PartNumber": "K4UBE3D4AB-MGCL     ",
+     "DataWidth": 16,
+     "DeviceLocator": "Controller1-ChannelA"
+    },
+    {
+     "Capacity": 2147483648,
+     "Speed": 4267,
+     "ConfiguredClockSpeed": 4267,
+     "SMBIOSMemoryType": 30,
+     "FormFactor": 0,
+     "Manufacturer": "Samsung",
+     "PartNumber": "K4UBE3D4AB-MGCL     ",
+     "DataWidth": 16,
+     "DeviceLocator": "Controller1-ChannelB"
+    },
+    {
+     "Capacity": 2147483648,
+     "Speed": 4267,
+     "ConfiguredClockSpeed": 4267,
+     "SMBIOSMemoryType": 30,
+     "FormFactor": 0,
+     "Manufacturer": "Samsung",
+     "PartNumber": "K4UBE3D4AB-MGCL     ",
+     "DataWidth": 16,
+     "DeviceLocator": "Controller1-ChannelC"
+    },
+    {
+     "Capacity": 2147483648,
+     "Speed": 4267,
+     "ConfiguredClockSpeed": 4267,
+     "SMBIOSMemoryType": 30,
+     "FormFactor": 0,
+     "Manufacturer": "Samsung",
+     "PartNumber": "K4UBE3D4AB-MGCL     ",
+     "DataWidth": 16,
+     "DeviceLocator": "Controller1-ChannelD"
+    }
+   ],
+   "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.26200",
+    "BuildNumber": "26200",
+    "OSArchitecture": "64비트",
+    "TotalVisibleMemorySizeKB": 16453020,
+    "FreePhysicalMemoryKB": 7368028,
+    "DisplayVersion": "25H2",
+    "UBR": 9711,
+    "EditionID": "Core",
+    "CurrentBuild": "26200"
+   },
+   "topology": {
+    "source": "GetLogicalProcessorInformationEx",
+    "cores": [
+     {
+      "efficiencyClass": 1,
+      "smt": true,
+      "logical": 2
+     },
+     {
+      "efficiencyClass": 1,
+      "smt": true,
+      "logical": 2
+     },
+     {
+      "efficiencyClass": 0,
+      "smt": false,
+      "logical": 1
+     },
+     {
+      "efficiencyClass": 0,
+      "smt": false,
+      "logical": 1
+     },
+     {
+      "efficiencyClass": 0,
+      "smt": false,
+      "logical": 1
+     },
+     {
+      "efficiencyClass": 0,
+      "smt": false,
+      "logical": 1
+     },
+     {
+      "efficiencyClass": 0,
+      "smt": false,
+      "logical": 1
+     },
+     {
+      "efficiencyClass": 0,
+      "smt": false,
+      "logical": 1
+     },
+     {
+      "efficiencyClass": 0,
+      "smt": false,
+      "logical": 1
+     },
+     {
+      "efficiencyClass": 0,
+      "smt": false,
+      "logical": 1
+     }
+    ]
+   },
+   "power": {
+    "powerLineStatus": "Online",
+    "batteryChargeStatus": "Charging",
+    "batteryLifePercent": 0.5099999904632568,
+    "batteryPresent": true,
+    "activeSchemeGuid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+    "overlayAc": "00000000-0000-0000-0000-000000000000"
+   },
+   "gpu": [
+    {
+     "Name": "Intel(R) Iris(R) Xe Graphics",
+     "DriverVersion": "31.0.101.4502"
+    }
+   ],
+   "deviceGuard": {
+    "VirtualizationBasedSecurityStatus": 2,
+    "SecurityServicesRunning": [
+     2
+    ]
+   }
+  }
+ }
+}

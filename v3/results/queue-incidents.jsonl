@@ -1,0 +1,2 @@
+{"schema":"simbly-v3-queue-incident-1","at":"2026-11-30T03:38:00.788Z","kind":"interrupted","step":"xplat-tests","cause":"user interrupt (SIGINT)"}
+{"schema":"simbly-v3-queue-incident-1","at":"2026-11-30T04:52:01.863Z","kind":"interrupted","step":"bld1-measure","cause":"user interrupt (SIGINT)"}

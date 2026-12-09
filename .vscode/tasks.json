@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Simbly: 현재 서비스 실행",
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Simbly: 핵심 회귀 테스트",
+      "type": "shell",
+      "command": "npm run test:v3",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

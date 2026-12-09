@@ -1,0 +1,35 @@
+{
+  "method": "Current immutable bytes revalidated against retained Phase 4 manifests; CPU raw reparsing and aggregation rerun by data:verify",
+  "artifacts": [
+    {
+      "path": "datasets/real/current.json",
+      "sha256": "a5284ddc272df71dce4ef94101260eb1cbda3c47acb35909e68b57dd4493fc95"
+    },
+    {
+      "path": "datasets/real/real-pc-2.1.1-n2-f07f8282ff17.json",
+      "sha256": "d00036ac3be52c8a9b2b52ee30e2e06f01c31e4712bf607a6f46b37d5597d5a9"
+    },
+    {
+      "path": "datasets/real/real-pc-2.1.1-n2-f07f8282ff17.manifest.json",
+      "sha256": "cf6098a4bb94da5f908f8f63262a59e9cfe2b70169878d54c43620b05f8ed99b"
+    },
+    {
+      "path": "datasets/benchmarks/current.json",
+      "sha256": "3a5c55c66d38139c9e8ea9d58344ae0d2a1f1dc93ea6d90408d9a26e7ba59062"
+    },
+    {
+      "path": "datasets/benchmarks/blender-2026-11-25-cpu-v3.profiles.json",
+      "sha256": "9fbfd58fafa8106a12eb5e093848721c16731fc233843130eaa3771d669b8990"
+    },
+    {
+      "path": "datasets/benchmarks/blender-2026-11-25-cpu-v3.measurements.json",
+      "sha256": "c44b5d6701cf380dba141ee027d723a8e953f8097a882e824647fc46b5a627f8"
+    },
+    {
+      "path": "datasets/benchmarks/blender-2026-11-25-cpu-v3.manifest.json",
+      "sha256": "6a0d21f71d94077d52d7a9489f90b4ab5d844947b324cdad7365bc724ec2ac27"
+    }
+  ],
+  "catalogVersion": "real-pc-2.1.1-n2-f07f8282ff17",
+  "benchmarkVersion": "blender-2026-11-25-cpu-v3"
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "simbly-dev-fixture-1",
+ "id": "dev-tsc-engine-reference",
+ "origin": "Copied from this repository (packages/engine-reference/src, packages/contracts/src) on 2026-11-30. Self-authored code; internal use permitted.",
+ "fixtureSha256": "0d9ceea4542c9c55720c6a581fcaecf1ddd1dae6e776367f2a576ca6334b9780",
+ "files": [
+  {
+   "path": "packages/contracts/src/generated.ts",
+   "sha256": "f956c61c9cb66979f96234bfbf6db91495734f3d1789dbf315079786687c33bd",
+   "lines": 502,
+   "bytes": 12096
+  },
+  {
+   "path": "packages/engine-reference/src/cli.ts",
+   "sha256": "58af38c570ab99367cbf127a2a36d139bc6ce42e607e9288a3208e982d2240e4",
+   "lines": 205,
+   "bytes": 7266
+  },
+  {
+   "path": "packages/engine-reference/src/constraints.ts",
+   "sha256": "801c61b7f7810cf8df118bb4e4005be8027b01fb14e46833a9446f5be48c9fa4",
+   "lines": 563,
+   "bytes": 17282
+  },
+  {
+   "path": "packages/engine-reference/src/domain.ts",
+   "sha256": "b4c8863bb91f4b5192b63ded205f036a88a968d69a2485b4070d42a64d903e44",
+   "lines": 219,
+   "bytes": 5899
+  },
+  {
+   "path": "packages/engine-reference/src/engine.ts",
+   "sha256": "a17ad51dfdba3adc96494ba9689fca48decab7240300f8a1cf8b3b37115fb038",
+   "lines": 20,
+   "bytes": 499
+  },
+  {
+   "path": "packages/engine-reference/src/geometry.ts",
+   "sha256": "84da897c0fa24b4325c53e71ae8fa57e46d507abcc83cd7db5838cf8c11e6750",
+   "lines": 609,
+   "bytes": 19116
+  },
+  {
+   "path": "packages/engine-reference/src/index.ts",
+   "sha256": "29ba4da629f86de3e97e1b6899971a64940e7f65582876d8212b5591940f1345",
+   "lines": 579,
+   "bytes": 17872
+  },
+  {
+   "path": "packages/engine-reference/src/performance.ts",
+   "sha256": "206dc42269e330ff677e84a2c89468674818a3b905226d16c5195a463f1af54d",
+   "lines": 279,
+   "bytes": 8426
+  },
+  {
+   "path": "packages/engine-reference/src/power.ts",
+   "sha256": "bd6ba95a69b23ba2298b818c85a8a268e72e64ae8245f11c5fb76418d8b8dae0",
+   "lines": 112,
+   "bytes": 4269
+  },
+  {
+   "path": "packages/engine-reference/src/solver.ts",
+   "sha256": "bfce9d326241e356e8031f078aca931e9ca188faa106e51c03b37d4a21d58a37",
+   "lines": 949,
+   "bytes": 30714
+  }
+ ],
+ "totals": {
+  "files": 10,
+  "lines": 4037,
+  "bytes": 123439
+ }
+}

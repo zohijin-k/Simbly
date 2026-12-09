@@ -1,0 +1,833 @@
+/* MacBook page · experience baseline and last record.
+   Each memory and SSD option shows its result for the experience baseline (same virtual rules as the experiences). */
+/* Option results: the baseline outcome under each memory and SSD capacity. */
+.mac-config .mac-config-options .mac-choice-copy > .mac-choice-result {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.mac-config .mac-config-options .mac-choice-copy > .mac-choice-result[data-level="tight"] {
+  color: var(--amber);
+}
+.mac-config .mac-config-options .mac-choice-copy > .mac-choice-result[data-level="short"] {
+  color: var(--red);
+}
+
+
+/* Left card: my last record from the experiences. The verdict word is the first thing read; text stays short. */
+.mac-purchase .work-card.mac-record {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+  gap: var(--ui-space-4);
+  min-height: 0;
+  margin: 0 0 var(--ui-space-4);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.mac-record-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-4);
+  min-height: 32px;
+}
+.mac-record-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-width: 0;
+}
+.mac-config.mac-purchase .mac-record-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.mac-record-unsaved {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.mac-record-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mac-record-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-2);
+  min-width: 0;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--bg);
+}
+.mac-record-chip {
+  grid-column: 1 / -1;
+}
+.mac-record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-2);
+  min-height: 24px;
+}
+.mac-config.mac-purchase .mac-record-head h3 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.mac-record-link {
+  flex: none;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+/* Verdict: one big word in the state colour, the amount beside it. */
+.mac-record-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--ui-space-2);
+  margin: 0;
+}
+.mac-record-verdict {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 40px;
+}
+.mac-record-amount {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.mac-record-card[data-level="fit"] .mac-record-verdict,
+.mac-record-card[data-level="fit"] .mac-record-amount {
+  color: var(--accent);
+}
+.mac-record-card[data-level="tight"] .mac-record-verdict,
+.mac-record-card[data-level="tight"] .mac-record-amount {
+  color: var(--amber);
+}
+.mac-record-card[data-level="tight"] .mac-record-used {
+  background: var(--amber);
+}
+.mac-record-card[data-level="over"] .mac-record-verdict,
+.mac-record-card[data-level="over"] .mac-record-amount {
+  color: var(--red);
+}
+
+/* Bar: the track is the selected capacity; what does not fit spills to the right in red. */
+.mac-record-track {
+  position: relative;
+  height: 12px;
+  margin-top: var(--ui-space-1);
+  border-radius: 6px;
+  background: linear-gradient(to right, var(--soft) 0 var(--cap, 100%), transparent var(--cap, 100%));
+}
+.mac-record-track > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+.mac-record-reserve {
+  border-radius: 6px 0 0 6px;
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+.mac-record-used {
+  background: var(--accent);
+}
+.mac-record-used:first-of-type,
+.mac-record-reserve[style*="width: 0%"] + .mac-record-used {
+  border-radius: 6px 0 0 6px;
+}
+.mac-record-card[data-level="over"] .mac-record-used {
+  background: color-mix(in srgb, var(--red) 70%, var(--bg));
+}
+.mac-record-over {
+  right: 0;
+  border-radius: 0 6px 6px 0;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--red) 0 4px,
+    color-mix(in srgb, var(--red) 35%, transparent) 4px 8px
+  );
+}
+.mac-record-scale {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.mac-record-detail {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.mac-record-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--ui-space-1);
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+/* Chip: the two records as kept, with one muted "not judged" mark. */
+.mac-record-unknown {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.mac-record-chip-heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ui-space-2);
+  min-width: 0;
+}
+.mac-record-chip-name {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mac-record-chip-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-3);
+}
+.mac-record-chip-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border-radius: 12px;
+  background: var(--soft);
+}
+.mac-record-chip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-2);
+  min-height: 20px;
+}
+.mac-record-chip-label {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.mac-record-chip-label b {
+  color: var(--text);
+  font-weight: 700;
+}
+.mac-record-chip-tile .mac-record-link {
+  font-size: 12px;
+  line-height: 16px;
+}
+.mac-record-chip-value {
+  margin-top: var(--ui-space-1);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.mac-record-chip-sub {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mac-record-chip-tile[data-empty="true"] {
+  gap: var(--ui-space-1);
+}
+.mac-record-chip-tile[data-empty="true"] .mac-record-chip-sub {
+  margin-top: var(--ui-space-1);
+}
+.mac-record-chip-tile[data-empty="true"] > .mac-record-link {
+  align-self: flex-start;
+  font-size: 13px;
+  line-height: 20px;
+}
+@media (max-width: 640px) {
+  .mac-record-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-3);
+  }
+  .mac-record-card {
+    padding: var(--ui-space-4);
+  }
+  .mac-record-verdict {
+    font-size: 28px;
+    line-height: 36px;
+  }
+  .mac-record-chip-tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-2);
+  }
+}
+
+/* Mobile verdict strip: shown at the bottom only after the record cards scroll away. */
+.mac-record-dock {
+  display: none;
+}
+@media (max-width: 900px) {
+  .mac-config.mac-purchase {
+    padding-bottom: 72px;
+  }
+  .mac-record-dock {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-2) var(--ui-space-4) calc(var(--ui-space-2) + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .mac-record-dock[data-visible="true"] {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.2s ease;
+  }
+  .mac-record-dock-item {
+    display: grid;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .mac-record-dock-item[hidden] {
+    display: none;
+  }
+  .mac-record-dock-title {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mac-record-dock-title strong {
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .mac-record-dock-result {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .mac-record-dock-item[data-level="fit"] :is(.mac-record-dock-result, strong) {
+    color: var(--accent);
+  }
+  .mac-record-dock-item[data-level="tight"] :is(.mac-record-dock-result, strong) {
+    color: var(--amber);
+  }
+  .mac-record-dock-item[data-level="over"] :is(.mac-record-dock-result, strong) {
+    color: var(--red);
+  }
+  .mac-record-dock-top {
+    flex: none;
+    min-height: 44px;
+    padding: 0 var(--ui-space-2);
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mac-record-dock-top:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .mac-record-dock {
+    transition: none;
+  }
+}
+.mac-config.mac-purchase .mac-record-title:focus {
+  outline: none;
+}
+.mac-config.mac-purchase .mac-record-title:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 구성과 근거: a compact menu under the record title row. */
+.mac-config.mac-purchase .purchase-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-1);
+  min-height: 32px;
+  padding: 4px 8px 4px 12px;
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 24px;
+  list-style: none;
+}
+.mac-config.mac-purchase .purchase-more > summary::-webkit-details-marker {
+  display: none;
+}
+.mac-config.mac-purchase .purchase-more > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+.mac-config.mac-purchase .purchase-more[open] > summary::after {
+  margin-bottom: -3px;
+  transform: rotate(-135deg);
+}
+.mac-config.mac-purchase .purchase-more[open] > summary,
+.mac-config.mac-purchase .purchase-more > summary:hover {
+  background: var(--soft);
+}
+.mac-config.mac-purchase .purchase-more-content {
+  top: calc(100% + 8px);
+  width: 264px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.12);
+  gap: 0;
+}
+.mac-config.mac-purchase .purchase-more-content > .purchase-more-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  justify-items: start;
+  gap: 2px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mac-config.mac-purchase .purchase-more-content > .purchase-more-item + .purchase-more-item {
+  position: relative;
+}
+.mac-config.mac-purchase .purchase-more-content > .purchase-more-item + .purchase-more-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 12px;
+  left: 12px;
+  border-top: 1px solid var(--border);
+}
+.mac-config.mac-purchase .purchase-more-content > .purchase-more-item:hover {
+  background: var(--soft);
+}
+.mac-config.mac-purchase .purchase-more-content > .purchase-more-item:hover::before,
+.mac-config.mac-purchase .purchase-more-content > .purchase-more-item:hover + .purchase-more-item::before {
+  border-color: transparent;
+}
+.mac-config.mac-purchase .purchase-more-content > .purchase-more-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.purchase-more-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.purchase-more-item-detail {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mac-config.mac-purchase .purchase-more > summary::after {
+    transition: none;
+  }
+}
+
+/* Official conditions: closed by default under the record; opened, two cards in the record cards' style. */
+.mac-purchase .mac-official {
+  border-top: 1px solid var(--border);
+}
+.mac-config.mac-purchase .mac-official > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-height: 48px;
+  padding: var(--ui-space-3) 0 0;
+  list-style: none;
+  cursor: pointer;
+}
+.mac-config.mac-purchase .mac-official > summary::-webkit-details-marker {
+  display: none;
+}
+.mac-config.mac-purchase .mac-official > summary::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 3px auto;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+.mac-config.mac-purchase .mac-official[open] > summary::after {
+  margin-bottom: -3px;
+  transform: rotate(-135deg);
+}
+.mac-official-title {
+  flex: none;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.mac-config.mac-purchase .mac-official > summary > .mac-official-note {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .mac-config.mac-purchase .mac-official > summary:hover .mac-official-title {
+    color: var(--accent);
+  }
+}
+.mac-config.mac-purchase .mac-official > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.mac-purchase .mac-official-body {
+  display: grid;
+  gap: var(--ui-space-3);
+  padding-top: var(--ui-space-3);
+}
+.mac-official-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-space-4);
+}
+.mac-config.mac-purchase .mac-official-head > .purchase-preview-scope {
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.mac-config.mac-purchase .mac-official-head > .work-profile-button {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+@media (hover: hover) {
+  .mac-config.mac-purchase .mac-official-head > .work-profile-button:hover {
+    border-color: var(--accent);
+  }
+}
+
+/* The two cards: what is compared, the verdict first and large, then the selected capacity and the basis. */
+.mac-config.mac-purchase .mac-official .impact-capacities {
+  gap: var(--ui-space-4);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.mac-config.mac-purchase .mac-official .impact-capacities .impact-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ui-space-1);
+  min-width: 0;
+  padding: var(--ui-space-4) 20px var(--ui-space-2);
+  border: 0;
+  border-radius: 16px;
+  background: var(--bg);
+}
+.mac-config.mac-purchase .mac-official .impact-capacities .impact-panel + .impact-panel {
+  padding-left: 20px;
+  border-left: 0;
+}
+.mac-config.mac-purchase .mac-official .impact-capacities h3 {
+  order: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.mac-config.mac-purchase .mac-official .impact-capacities .impact-result {
+  order: 1;
+  margin: var(--ui-space-1) 0 0;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+.mac-config.mac-purchase .mac-official .impact-result[data-state="at-recommended"] {
+  color: var(--accent);
+}
+.mac-config.mac-purchase .mac-official .impact-result:is([data-state="below-minimum"], [data-state="below-recommended"], [data-state="unsupported"]) {
+  color: var(--amber);
+}
+/* No official figure: not a verdict, so it reads quieter than one. */
+.mac-config.mac-purchase .mac-official .impact-capacities .impact-result[data-state="unknown"] {
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 28px;
+}
+.mac-config.mac-purchase .mac-official .impact-capacities .impact-value-row {
+  order: 2;
+  min-height: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--ui-space-2);
+}
+.mac-config.mac-purchase .mac-official .impact-capacities .impact-value {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.mac-config.mac-purchase .mac-official .impact-capacities .impact-delta {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.mac-config.mac-purchase .mac-official .impact-capacities .impact-context {
+  order: 3;
+  margin-bottom: var(--ui-space-2);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.mac-config.mac-purchase .mac-official .impact-capacities .impact-context-button {
+  align-self: flex-start;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mac-config.mac-purchase .mac-official .impact-capacities .impact-capacity-basis {
+  order: 4;
+  margin-top: auto;
+  padding-top: 0;
+  border-top: 1px solid var(--border);
+}
+.mac-config.mac-purchase .mac-official .impact-capacity-basis > summary {
+  min-height: 36px;
+  padding-block: var(--ui-space-2) 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+@media (max-width: 640px) {
+  .mac-config.mac-purchase .mac-official .impact-capacities {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-3);
+  }
+  .mac-config.mac-purchase .mac-official .impact-capacities .impact-panel,
+  .mac-config.mac-purchase .mac-official .impact-capacities .impact-panel + .impact-panel {
+    padding-inline: var(--ui-space-4);
+  }
+  /* mac-option-impact.css fixes this row at 32px with !important on small screens; the cards need no reserve. */
+  .mac-config.mac-purchase .mac-official .impact-capacities .impact-panel .impact-value-row {
+    min-height: 0 !important;
+  }
+  /* Keeps the 44px touch target while the text sits right under the capacity line. */
+  .mac-config.mac-purchase .mac-official .impact-capacities .impact-panel .impact-context-button {
+    min-height: 44px;
+    margin: -12px 0 -4px;
+  }
+  .mac-official-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ui-space-2);
+  }
+  .mac-config.mac-purchase .mac-official > summary {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mac-config.mac-purchase .mac-official > summary::after {
+    transition: none;
+  }
+}
+
+/* Experience pages: the way forward to the MacBook page sits at the end of the detail links. */
+.service-experience .experience-detail-actions > .experience-mac-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: auto;
+  color: var(--accent);
+  font: var(--ui-caption) var(--ui-font);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.service-experience .experience-detail-actions > .experience-mac-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Mobile order: the choices come first, each already showing its result for the experience baseline;
+   the simulation follows right below to feel the chosen configuration. The jump link is no longer needed. */
+@media (max-width: 640px) {
+  .mac-config.mac-purchase .mac-config-options .mac-choice-list[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Saving the configuration: the options column ends in one full-width main action, like the experiences' save. */
+.mac-config.mac-purchase .mac-save {
+  display: grid;
+  gap: var(--ui-space-2);
+  margin: 0;
+  padding: var(--ui-space-2) 0 0;
+  border: 0;
+}
+.mac-config.mac-purchase .mac-save-button {
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 var(--ui-space-6);
+  border: 2px solid transparent;
+  border-radius: 980px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.mac-config.mac-purchase .mac-save-button[data-saved="true"] {
+  border-color: var(--accent);
+  background: var(--bg);
+  color: var(--accent);
+}
+.mac-config.mac-purchase .mac-save-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+.mac-config.mac-purchase .mac-save-status a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .mac-config.mac-purchase .mac-save-status a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* The page title already names the family; the model menu shows its own value, so its label is read, not shown,
+   and the save action fits the first screen at 1280 × 720. */
+.mac-config.mac-purchase .mac-model-switch > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Chip guide: what the choice changes, from the Apple catalog only — the differing cores and the capacity rules. */
+.mac-record-chip-relation {
+  margin-top: var(--ui-space-1);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.mac-record-chip-relation[data-differs="true"] {
+  color: var(--accent);
+}
+.mac-record-chip-guide {
+  display: grid;
+  gap: var(--ui-space-1);
+}
+.mac-record-chip-diff {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.mac-record-chip-guide .mac-record-detail a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .mac-record-chip-guide .mac-record-detail a:hover {
+    text-decoration: underline;
+  }
+}

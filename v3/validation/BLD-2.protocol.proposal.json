@@ -1,0 +1,19 @@
+{
+  "id": "simbly-v3-bld-2",
+  "status": "PROPOSAL — not registered, not run. Needs owner approval because it is a retest after BLD-1 with prior knowledge.",
+  "draftedAt": "2026-11-30T04:16:33.940Z",
+  "relationToBld1": "BLD-1 (registered 2026-11-30 12:31:10 KST) is kept and judged as registered. BLD-2 would be a separate protocol; it never replaces or re-judges BLD-1.",
+  "whyProposed": [
+    "BLD-1 B2 compares PNG FILE SHA256. Blender 4.5 writes per-run metadata into PNG tEXt chunks (Date, Time, RenderTime, cycles.*.render_time), so file hashes differ on every run by construction. The criterion cannot distinguish a deterministic render from a non-deterministic one.",
+    "Defect found in BLD-1 attempt 1 (non-conforming, environment stop): file SHA distinct in every run; decoded pixel SHA identical for res360-s32 (8/8) and res360-s128 (7/7), but different for res720-s32 (4 distinct / 5) and res720-s128 (5 distinct / 6)."
+  ],
+  "priorKnowledgeDisclosure": "Written after seeing BLD-1 attempt 1 (v3/data/measurements/r1-bld1-a1.json). Not blind. The pixel results above are known before any BLD-2 run.",
+  "proposedChanges": {
+    "B2": "output determinism judged on DECODED PIXEL SHA256 per preset (same device, same binary). File SHA256 still recorded, not judged.",
+    "B2b": "for presets whose pixels differ between runs: report max/mean abs diff and PSNR between runs as observed same-device variation; such presets are NOT activated (no tolerance pass for same-device determinism)",
+    "scene": "no change to scene.py (metadata stamping left as Blender default) so BLD-1 and BLD-2 render the same job",
+    "everythingElse": "identical to BLD-1 (presets, repetitions, background, preconditions, B1, B3, B4, B5, conformance definition, attempt limit)"
+  },
+  "expectedConsequence": "Even under BLD-2 only the 640×360 presets are likely to pass B2; 1280×720 presets would stay unavailable. This is stated before any run.",
+  "approvalNeeded": "owner approval to register and run BLD-2 as a disclosed retest"
+}

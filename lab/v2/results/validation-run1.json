@@ -1,0 +1,973 @@
+{
+ "schema": "simbly-v2-validation-1",
+ "engine": "simbly-sim-0.1.0",
+ "protocol": "simbly-v2-feasibility-protocol-1",
+ "protocolSha256": "6e1112d8cc032cb1204aad4b0ddbb3071865013afb7af60011552aa043257d43",
+ "primaryModel": "M3-hetero-dvfs-bw",
+ "results": [
+  {
+   "measurement": "lab/v2/results/measurements-m2-run1.json",
+   "measurementSha256": "6acb293fee2883088150d453976742b0d7a2e45880cad51ccb3fdafd03f8f752",
+   "environment": {
+    "before": {
+     "model": "Mac14,2",
+     "cpu": "Apple M2",
+     "performanceCores": 4,
+     "efficiencyCores": 4,
+     "memoryBytes": 17179869184,
+     "os": "macOS 26.6.2 (25G83)",
+     "node": "v26.13.1",
+     "power": "Now drawing from 'AC Power'",
+     "loadAverage": [
+      2.37060546875,
+      2.60498046875,
+      3.3310546875
+     ],
+     "thermalNote": "Fanless MacBook Air class device if model is Mac14,2; sustained load may throttle."
+    },
+    "after": {
+     "model": "Mac14,2",
+     "cpu": "Apple M2",
+     "performanceCores": 4,
+     "efficiencyCores": 4,
+     "memoryBytes": 17179869184,
+     "os": "macOS 26.6.2 (25G83)",
+     "node": "v26.13.1",
+     "power": "Now drawing from 'AC Power'",
+     "loadAverage": [
+      10.08349609375,
+      5.65673828125,
+      4.36328125
+     ],
+     "thermalNote": "Fanless MacBook Air class device if model is Mac14,2; sustained load may throttle."
+    }
+   },
+   "calibration": {
+    "singleThreadSeconds": {
+     "compute": 0.61301953125,
+     "tile": 0.16629345703125,
+     "stream": 0.420340087890625
+    },
+    "work": {
+     "compute": 1,
+     "tile": 0.2712694270803464,
+     "stream": 8589934592
+    },
+    "hardware": {
+     "pCores": 4,
+     "eCores": 4,
+     "streamRatePerSpeed": 12527469610.336552,
+     "memoryBandwidth": 61205367309.569916,
+     "pSpeed": [
+      1.631269395219616,
+      1.5799369813104238,
+      1.5286045674012314,
+      1.4772721534920392
+     ],
+     "eSpeed": 0.8292309068760044,
+     "id": "M3-hetero-dvfs-bw",
+     "evidence": "Calibrated from training scenarios"
+    },
+    "derived": {
+     "eToPSingleRatio": 0.5083347418311407,
+     "pAllCoreToSingleRatio": 0.905596683062368,
+     "memoryBandwidthGBps": 61.205367309569915,
+     "singleThreadStreamGBps": 20.435677774885825
+    },
+    "allModels": {
+     "M1-homogeneous-ps": {
+      "pCores": 8,
+      "eCores": 0,
+      "streamRatePerSpeed": 12527469610.336552,
+      "memoryBandwidth": null,
+      "pSpeed": [
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616
+      ],
+      "eSpeed": 0,
+      "id": "M1-homogeneous-ps",
+      "evidence": "Calibrated from training scenarios"
+     },
+     "M2-hetero-static": {
+      "pCores": 4,
+      "eCores": 4,
+      "streamRatePerSpeed": 12527469610.336552,
+      "memoryBandwidth": 61205367309.569916,
+      "pSpeed": [
+       1.631269395219616,
+       1.5799369813104238,
+       1.5286045674012314,
+       1.4772721534920392
+      ],
+      "eSpeed": 1.1532515301840218,
+      "id": "M2-hetero-static",
+      "evidence": "Calibrated from training scenarios"
+     },
+     "M3-hetero-dvfs-bw": {
+      "pCores": 4,
+      "eCores": 4,
+      "streamRatePerSpeed": 12527469610.336552,
+      "memoryBandwidth": 61205367309.569916,
+      "pSpeed": [
+       1.631269395219616,
+       1.5799369813104238,
+       1.5286045674012314,
+       1.4772721534920392
+      ],
+      "eSpeed": 0.8292309068760044,
+      "id": "M3-hetero-dvfs-bw",
+      "evidence": "Calibrated from training scenarios"
+     },
+     "M4-hetero-throughput-bw": {
+      "pCores": 4,
+      "eCores": 4,
+      "streamRatePerSpeed": 12527469610.336552,
+      "memoryBandwidth": 63654256637.51051,
+      "pSpeed": [
+       1.631269395219616,
+       1.5816214956525734,
+       1.531973596085531,
+       1.4823256965184883
+      ],
+      "eSpeed": 1.039441312335349,
+      "id": "M4-hetero-throughput-bw",
+      "evidence": "Calibrated from training scenarios"
+     },
+     "ablation-M3-no-dvfs": {
+      "pCores": 4,
+      "eCores": 4,
+      "streamRatePerSpeed": 12527469610.336552,
+      "memoryBandwidth": 61205367309.569916,
+      "pSpeed": [
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616,
+       1.631269395219616
+      ],
+      "eSpeed": 0.6752336651484276,
+      "id": "ablation-M3-no-dvfs",
+      "evidence": "Calibrated from training scenarios"
+     },
+     "ablation-M3-no-bandwidth": {
+      "pCores": 4,
+      "eCores": 4,
+      "streamRatePerSpeed": 12527469610.336552,
+      "memoryBandwidth": null,
+      "pSpeed": [
+       1.631269395219616,
+       1.5799369813104238,
+       1.5286045674012314,
+       1.4772721534920392
+      ],
+      "eSpeed": 0.8292309068760044,
+      "id": "ablation-M3-no-bandwidth",
+      "evidence": "Calibrated from training scenarios"
+     }
+    }
+   },
+   "rows": [
+    {
+     "id": "A-c1",
+     "family": "A compute scaling",
+     "split": "training",
+     "measuredMedian": 0.61301953125,
+     "measuredCv": 0.011057323592633008,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.61301953125,
+      "M2-hetero-static": 0.61301953125,
+      "M3-hetero-dvfs-bw": 0.61301953125,
+      "M4-hetero-throughput-bw": 0.61301953125,
+      "ablation-M3-no-dvfs": 0.61301953125,
+      "ablation-M3-no-bandwidth": 0.61301953125
+     },
+     "ape": {
+      "M0-spec-sheet": 0,
+      "M1-homogeneous-ps": 0,
+      "M2-hetero-static": 0,
+      "M3-hetero-dvfs-bw": 0,
+      "M4-hetero-throughput-bw": 0,
+      "ablation-M3-no-dvfs": 0,
+      "ablation-M3-no-bandwidth": 0
+     }
+    },
+    {
+     "id": "A-c2",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "measuredMedian": 0.644938232421875,
+     "measuredCv": 0.03757560411051307,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.61301953125,
+      "M2-hetero-static": 0.632936637238901,
+      "M3-hetero-dvfs-bw": 0.632936637238901,
+      "M4-hetero-throughput-bw": 0.6322625247246038,
+      "ablation-M3-no-dvfs": 0.61301953125,
+      "ablation-M3-no-bandwidth": 0.632936637238901
+     },
+     "ape": {
+      "M0-spec-sheet": 0.049491097856012904,
+      "M1-homogeneous-ps": 0.049491097856012904,
+      "M2-hetero-static": 0.018608906372173814,
+      "M3-hetero-dvfs-bw": 0.018608906372173814,
+      "M4-hetero-throughput-bw": 0.01965414214888664,
+      "ablation-M3-no-dvfs": 0.049491097856012904,
+      "ablation-M3-no-bandwidth": 0.018608906372173814
+     }
+    },
+    {
+     "id": "A-c3",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "measuredMedian": 0.65932568359375,
+     "measuredCv": 0.008714255405471251,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.61301953125,
+      "M2-hetero-static": 0.6541914248628029,
+      "M3-hetero-dvfs-bw": 0.6541914248628029,
+      "M4-hetero-throughput-bw": 0.6527527645092451,
+      "ablation-M3-no-dvfs": 0.61301953125,
+      "ablation-M3-no-bandwidth": 0.6541914248628029
+     },
+     "ape": {
+      "M0-spec-sheet": 0.07023259292941789,
+      "M1-homogeneous-ps": 0.07023259292941789,
+      "M2-hetero-static": 0.007787135946171645,
+      "M3-hetero-dvfs-bw": 0.007787135946171645,
+      "M4-hetero-throughput-bw": 0.009969153709708701,
+      "ablation-M3-no-dvfs": 0.07023259292941789,
+      "ablation-M3-no-bandwidth": 0.007787135946171645
+     }
+    },
+    {
+     "id": "A-c4",
+     "family": "A compute scaling",
+     "split": "training",
+     "measuredMedian": 0.67692333984375,
+     "measuredCv": 0.05689082590044343,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.61301953125,
+      "M2-hetero-static": 0.67692333984375,
+      "M3-hetero-dvfs-bw": 0.67692333984375,
+      "M4-hetero-throughput-bw": 0.6746155735872905,
+      "ablation-M3-no-dvfs": 0.61301953125,
+      "ablation-M3-no-bandwidth": 0.67692333984375
+     },
+     "ape": {
+      "M0-spec-sheet": 0.09440331693763214,
+      "M1-homogeneous-ps": 0.09440331693763214,
+      "M2-hetero-static": 0,
+      "M3-hetero-dvfs-bw": 0,
+      "M4-hetero-throughput-bw": 0.0034091988274361188,
+      "ablation-M3-no-dvfs": 0.09440331693763214,
+      "ablation-M3-no-bandwidth": 0
+     }
+    },
+    {
+     "id": "A-c5",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "measuredMedian": 0.716517333984375,
+     "measuredCv": 0.017136050778909045,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.61301953125,
+      "M2-hetero-static": 0.867113525390625,
+      "M3-hetero-dvfs-bw": 0.7420247710921271,
+      "M4-hetero-throughput-bw": 0.7174893968543499,
+      "ablation-M3-no-dvfs": 0.6944144258706849,
+      "ablation-M3-no-bandwidth": 0.7420247710921271
+     },
+     "ape": {
+      "M0-spec-sheet": 0.14444563700762053,
+      "M1-homogeneous-ps": 0.14444563700762053,
+      "M2-hetero-static": 0.21017801560894833,
+      "M3-hetero-dvfs-bw": 0.035599190553997524,
+      "M4-hetero-throughput-bw": 0.0013566494819734023,
+      "ablation-M3-no-dvfs": 0.03084769490611107,
+      "ablation-M3-no-bandwidth": 0.035599190553997524
+     }
+    },
+    {
+     "id": "A-c6",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "measuredMedian": 0.735199462890625,
+     "measuredCv": 0.07934986505596596,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.61301953125,
+      "M2-hetero-static": 0.867113525390625,
+      "M3-hetero-dvfs-bw": 0.7928589386100182,
+      "M4-hetero-throughput-bw": 0.7492334021075171,
+      "ablation-M3-no-dvfs": 0.761852045499234,
+      "ablation-M3-no-bandwidth": 0.7928589386100182
+     },
+     "ape": {
+      "M0-spec-sheet": 0.1661861002458344,
+      "M1-homogeneous-ps": 0.1661861002458344,
+      "M2-hetero-static": 0.1794262226217442,
+      "M3-hetero-dvfs-bw": 0.07842698292064881,
+      "M4-hetero-throughput-bw": 0.019088614621281256,
+      "ablation-M3-no-dvfs": 0.03625217910771803,
+      "ablation-M3-no-bandwidth": 0.07842698292064881
+     }
+    },
+    {
+     "id": "A-c7",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "measuredMedian": 0.77930224609375,
+     "measuredCv": 0.07297999997812249,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.61301953125,
+      "M2-hetero-static": 0.867113525390625,
+      "M3-hetero-dvfs-bw": 0.8336527677764821,
+      "M4-hetero-throughput-bw": 0.7736835541792837,
+      "ablation-M3-no-dvfs": 0.8186389037581094,
+      "ablation-M3-no-bandwidth": 0.8336527677764821
+     },
+     "ape": {
+      "M0-spec-sheet": 0.21337384266148543,
+      "M1-homogeneous-ps": 0.21337384266148543,
+      "M2-hetero-static": 0.11267936123247277,
+      "M3-hetero-dvfs-bw": 0.0697425446354915,
+      "M4-hetero-throughput-bw": 0.007209900834534951,
+      "ablation-M3-no-dvfs": 0.05047676669935744,
+      "ablation-M3-no-bandwidth": 0.0697425446354915
+     }
+    },
+    {
+     "id": "A-c8",
+     "family": "A compute scaling",
+     "split": "training",
+     "measuredMedian": 0.867113525390625,
+     "measuredCv": 0.05431410580978184,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.61301953125,
+      "M2-hetero-static": 0.867113525390625,
+      "M3-hetero-dvfs-bw": 0.867113525390625,
+      "M4-hetero-throughput-bw": 0.7930946804276797,
+      "ablation-M3-no-dvfs": 0.867113525390625,
+      "ablation-M3-no-bandwidth": 0.867113525390625
+     },
+     "ape": {
+      "M0-spec-sheet": 0.29303428755324573,
+      "M1-homogeneous-ps": 0.29303428755324573,
+      "M2-hetero-static": 0,
+      "M3-hetero-dvfs-bw": 0,
+      "M4-hetero-throughput-bw": 0.08536234621597055,
+      "ablation-M3-no-dvfs": 0,
+      "ablation-M3-no-bandwidth": 0
+     }
+    },
+    {
+     "id": "A-c10",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "measuredMedian": 0.97221630859375,
+     "measuredCv": 0.026464579115509392,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.7662744140625,
+      "M2-hetero-static": 0.9503811030153285,
+      "M3-hetero-dvfs-bw": 1.0838919067382813,
+      "M4-hetero-throughput-bw": 0.9913683505345997,
+      "ablation-M3-no-dvfs": 1.0838919067382813,
+      "ablation-M3-no-bandwidth": 1.0838919067382813
+     },
+     "ape": {
+      "M0-spec-sheet": 0.3694617896950378,
+      "M1-homogeneous-ps": 0.21182723711879722,
+      "M2-hetero-static": 0.02245920520506872,
+      "M3-hetero-dvfs-bw": 0.11486702820904443,
+      "M4-hetero-throughput-bw": 0.019699362962293823,
+      "ablation-M3-no-dvfs": 0.11486702820904443,
+      "ablation-M3-no-bandwidth": 0.11486702820904443
+     }
+    },
+    {
+     "id": "A-c12",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "measuredMedian": 1.23863916015625,
+     "measuredCv": 0.044401622164401695,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.9195292968750001,
+      "M2-hetero-static": 1.1404573236183944,
+      "M3-hetero-dvfs-bw": 1.3006702880859375,
+      "M4-hetero-throughput-bw": 1.1896420206415197,
+      "ablation-M3-no-dvfs": 1.3006702880859375,
+      "ablation-M3-no-bandwidth": 1.3006702880859375
+     },
+     "ape": {
+      "M0-spec-sheet": 0.5050862664695103,
+      "M1-homogeneous-ps": 0.2576293997042653,
+      "M2-hetero-static": 0.07926589090358682,
+      "M3-hetero-dvfs-bw": 0.0500800636093747,
+      "M4-hetero-throughput-bw": 0.03955723433493704,
+      "ablation-M3-no-dvfs": 0.0500800636093747,
+      "ablation-M3-no-bandwidth": 0.0500800636093747
+     }
+    },
+    {
+     "id": "A-c16",
+     "family": "A compute scaling",
+     "split": "held-out",
+     "measuredMedian": 1.59915673828125,
+     "measuredCv": 0.019883603358652965,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 1.2260390625,
+      "M2-hetero-static": 1.5206097648245258,
+      "M3-hetero-dvfs-bw": 1.73422705078125,
+      "M4-hetero-throughput-bw": 1.5861893608553594,
+      "ablation-M3-no-dvfs": 1.73422705078125,
+      "ablation-M3-no-bandwidth": 1.73422705078125
+     },
+     "ape": {
+      "M0-spec-sheet": 0.6166607584014158,
+      "M1-homogeneous-ps": 0.23332151680283159,
+      "M2-hetero-static": 0.04911774535693434,
+      "M3-hetero-dvfs-bw": 0.08446346081446132,
+      "M4-hetero-throughput-bw": 0.008108884586152347,
+      "ablation-M3-no-dvfs": 0.08446346081446132,
+      "ablation-M3-no-bandwidth": 0.08446346081446132
+     }
+    },
+    {
+     "id": "B-s1",
+     "family": "B memory-stream scaling",
+     "split": "training",
+     "measuredMedian": 0.420340087890625,
+     "measuredCv": 0.012517641860912433,
+     "predicted": {
+      "M0-spec-sheet": 0.420340087890625,
+      "M1-homogeneous-ps": 0.420340087890625,
+      "M2-hetero-static": 0.420340087890625,
+      "M3-hetero-dvfs-bw": 0.420340087890625,
+      "M4-hetero-throughput-bw": 0.420340087890625,
+      "ablation-M3-no-dvfs": 0.420340087890625,
+      "ablation-M3-no-bandwidth": 0.420340087890625
+     },
+     "ape": {
+      "M0-spec-sheet": 0,
+      "M1-homogeneous-ps": 0,
+      "M2-hetero-static": 0,
+      "M3-hetero-dvfs-bw": 0,
+      "M4-hetero-throughput-bw": 0,
+      "ablation-M3-no-dvfs": 0,
+      "ablation-M3-no-bandwidth": 0
+     }
+    },
+    {
+     "id": "B-s2",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "measuredMedian": 0.433227294921875,
+     "measuredCv": 0.005498260893751148,
+     "predicted": {
+      "M0-spec-sheet": 0.420340087890625,
+      "M1-homogeneous-ps": 0.420340087890625,
+      "M2-hetero-static": 0.43399700688769255,
+      "M3-hetero-dvfs-bw": 0.43399700688769255,
+      "M4-hetero-throughput-bw": 0.433534776079271,
+      "ablation-M3-no-dvfs": 0.420340087890625,
+      "ablation-M3-no-bandwidth": 0.43399700688769255
+     },
+     "ape": {
+      "M0-spec-sheet": 0.029746987741328713,
+      "M1-homogeneous-ps": 0.029746987741328713,
+      "M2-hetero-static": 0.0017766931466226,
+      "M3-hetero-dvfs-bw": 0.0017766931466226,
+      "M4-hetero-throughput-bw": 0.0007097455792840392,
+      "ablation-M3-no-dvfs": 0.029746987741328713,
+      "ablation-M3-no-bandwidth": 0.0017766931466226
+     }
+    },
+    {
+     "id": "B-s3",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "measuredMedian": 0.45600341796875,
+     "measuredCv": 0.023258983054367872,
+     "predicted": {
+      "M0-spec-sheet": 0.420340087890625,
+      "M1-homogeneous-ps": 0.420340087890625,
+      "M2-hetero-static": 0.4485711580239701,
+      "M3-hetero-dvfs-bw": 0.4485711580239701,
+      "M4-hetero-throughput-bw": 0.44758468599717155,
+      "ablation-M3-no-dvfs": 0.42103829956054684,
+      "ablation-M3-no-bandwidth": 0.4485711580239701
+     },
+     "ape": {
+      "M0-spec-sheet": 0.07820847097371761,
+      "M1-homogeneous-ps": 0.07820847097371761,
+      "M2-hetero-static": 0.016298693500778217,
+      "M3-hetero-dvfs-bw": 0.016298693500778217,
+      "M4-hetero-throughput-bw": 0.018461993133909754,
+      "ablation-M3-no-dvfs": 0.07667731650774451,
+      "ablation-M3-no-bandwidth": 0.016298693500778217
+     }
+    },
+    {
+     "id": "B-s4",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "measuredMedian": 0.552200439453125,
+     "measuredCv": 0.1328614104995197,
+     "predicted": {
+      "M0-spec-sheet": 0.420340087890625,
+      "M1-homogeneous-ps": 0.420340087890625,
+      "M2-hetero-static": 0.5613843994140625,
+      "M3-hetero-dvfs-bw": 0.5613843994140625,
+      "M4-hetero-throughput-bw": 0.539786970786056,
+      "ablation-M3-no-dvfs": 0.5613843994140625,
+      "ablation-M3-no-bandwidth": 0.4641581575466928
+     },
+     "ape": {
+      "M0-spec-sheet": 0.23879073999486258,
+      "M1-homogeneous-ps": 0.23879073999486258,
+      "M2-hetero-static": 0.01663156945335438,
+      "M3-hetero-dvfs-bw": 0.01663156945335438,
+      "M4-hetero-throughput-bw": 0.022480005049186128,
+      "ablation-M3-no-dvfs": 0.01663156945335438,
+      "ablation-M3-no-bandwidth": 0.15943899282953378
+     }
+    },
+    {
+     "id": "B-s6",
+     "family": "B memory-stream scaling",
+     "split": "held-out",
+     "measuredMedian": 0.820389404296875,
+     "measuredCv": 0.05174519592932071,
+     "predicted": {
+      "M0-spec-sheet": 0.420340087890625,
+      "M1-homogeneous-ps": 0.420340087890625,
+      "M2-hetero-static": 0.8420765991210937,
+      "M3-hetero-dvfs-bw": 0.8420765991210937,
+      "M4-hetero-throughput-bw": 0.809680456179084,
+      "ablation-M3-no-dvfs": 0.8420765991210937,
+      "ablation-M3-no-bandwidth": 0.5436537972299764
+     },
+     "ape": {
+      "M0-spec-sheet": 0.48763345103063255,
+      "M1-homogeneous-ps": 0.48763345103063255,
+      "M2-hetero-static": 0.026435244910075283,
+      "M3-hetero-dvfs-bw": 0.026435244910075283,
+      "M4-hetero-throughput-bw": 0.013053493940440678,
+      "ablation-M3-no-dvfs": 0.026435244910075283,
+      "ablation-M3-no-bandwidth": 0.33732225893882467
+     }
+    },
+    {
+     "id": "B-s8",
+     "family": "B memory-stream scaling",
+     "split": "training",
+     "measuredMedian": 1.122768798828125,
+     "measuredCv": 0.07066038121954683,
+     "predicted": {
+      "M0-spec-sheet": 0.420340087890625,
+      "M1-homogeneous-ps": 0.420340087890625,
+      "M2-hetero-static": 1.1227687988281247,
+      "M3-hetero-dvfs-bw": 1.1227687988281247,
+      "M4-hetero-throughput-bw": 1.079573941572112,
+      "ablation-M3-no-dvfs": 1.1227687988281247,
+      "ablation-M3-no-bandwidth": 0.5945692704613073
+     },
+     "ape": {
+      "M0-spec-sheet": 0.625621865935935,
+      "M1-homogeneous-ps": 0.625621865935935,
+      "M2-hetero-static": 1.9776520790102773e-16,
+      "M3-hetero-dvfs-bw": 1.9776520790102773e-16,
+      "M4-hetero-throughput-bw": 0.03847172926527445,
+      "ablation-M3-no-dvfs": 1.9776520790102773e-16,
+      "ablation-M3-no-bandwidth": 0.4704437181707569
+     }
+    },
+    {
+     "id": "P-t1",
+     "family": "P tile calibration",
+     "split": "training",
+     "measuredMedian": 0.16629345703125,
+     "measuredCv": 0.017696348166137285,
+     "predicted": {
+      "M0-spec-sheet": 0.16629345703125,
+      "M1-homogeneous-ps": 0.16629345703125,
+      "M2-hetero-static": 0.16629345703125,
+      "M3-hetero-dvfs-bw": 0.16629345703125,
+      "M4-hetero-throughput-bw": 0.16629345703125,
+      "ablation-M3-no-dvfs": 0.16629345703125,
+      "ablation-M3-no-bandwidth": 0.16629345703125
+     },
+     "ape": {
+      "M0-spec-sheet": 0,
+      "M1-homogeneous-ps": 0,
+      "M2-hetero-static": 0,
+      "M3-hetero-dvfs-bw": 0,
+      "M4-hetero-throughput-bw": 0,
+      "ablation-M3-no-dvfs": 0,
+      "ablation-M3-no-bandwidth": 0
+     }
+    },
+    {
+     "id": "C-p8-b0",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "measuredMedian": 0.81660107421875,
+     "measuredCv": 0.03220197784298907,
+     "predicted": {
+      "M0-spec-sheet": 0.665173828125,
+      "M1-homogeneous-ps": 0.665173828125,
+      "M2-hetero-static": 0.9408855569853369,
+      "M3-hetero-dvfs-bw": 0.940885556985337,
+      "M4-hetero-throughput-bw": 0.8605693583203484,
+      "ablation-M3-no-dvfs": 0.940885556985337,
+      "ablation-M3-no-bandwidth": 0.940885556985337
+     },
+     "ape": {
+      "M0-spec-sheet": 0.1854360113824511,
+      "M1-homogeneous-ps": 0.1854360113824511,
+      "M2-hetero-static": 0.15219730501272136,
+      "M3-hetero-dvfs-bw": 0.1521973050127215,
+      "M4-hetero-throughput-bw": 0.05384303975311734,
+      "ablation-M3-no-dvfs": 0.1521973050127215,
+      "ablation-M3-no-bandwidth": 0.1521973050127215
+     }
+    },
+    {
+     "id": "C-p8-b2",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "measuredMedian": 0.98597265625,
+     "measuredCv": 0.013497961538712692,
+     "predicted": {
+      "M0-spec-sheet": 0.665173828125,
+      "M1-homogeneous-ps": 0.83146728515625,
+      "M2-hetero-static": 1.0312373492918234,
+      "M3-hetero-dvfs-bw": 1.1761069462316713,
+      "M4-hetero-throughput-bw": 1.0757116979004355,
+      "ablation-M3-no-dvfs": 1.1761069462316713,
+      "ablation-M3-no-bandwidth": 1.1761069462316713
+     },
+     "ape": {
+      "M0-spec-sheet": 0.3253628040204588,
+      "M1-homogeneous-ps": 0.15670350502557354,
+      "M2-hetero-static": 0.04590866973327736,
+      "M3-hetero-dvfs-bw": 0.19283931331809828,
+      "M4-hetero-throughput-bw": 0.09101575087461819,
+      "ablation-M3-no-dvfs": 0.19283931331809828,
+      "ablation-M3-no-bandwidth": 0.19283931331809828
+     }
+    },
+    {
+     "id": "C-p8-b4",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "measuredMedian": 1.252449462890625,
+     "measuredCv": 0.06758499536002663,
+     "predicted": {
+      "M0-spec-sheet": 0.665173828125,
+      "M1-homogeneous-ps": 0.9977607421875001,
+      "M2-hetero-static": 1.2374848191501882,
+      "M3-hetero-dvfs-bw": 1.4113283354780055,
+      "M4-hetero-throughput-bw": 1.2908540374805226,
+      "ablation-M3-no-dvfs": 1.4113283354780055,
+      "ablation-M3-no-bandwidth": 1.4113283354780055
+     },
+     "ape": {
+      "M0-spec-sheet": 0.4689016620360922,
+      "M1-homogeneous-ps": 0.20335249305413822,
+      "M2-hetero-static": 0.011948301455532485,
+      "M3-hetero-dvfs-bw": 0.1268545177229679,
+      "M4-hetero-throughput-bw": 0.030663572246069436,
+      "ablation-M3-no-dvfs": 0.1268545177229679,
+      "ablation-M3-no-bandwidth": 0.1268545177229679
+     }
+    },
+    {
+     "id": "C-p8-b8",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "measuredMedian": 1.6140576171875,
+     "measuredCv": 0.01971141537474523,
+     "predicted": {
+      "M0-spec-sheet": 0.665173828125,
+      "M1-homogeneous-ps": 1.33034765625,
+      "M2-hetero-static": 1.6499797588669176,
+      "M3-hetero-dvfs-bw": 1.881771113970674,
+      "M4-hetero-throughput-bw": 1.7211387166406968,
+      "ablation-M3-no-dvfs": 1.881771113970674,
+      "ablation-M3-no-bandwidth": 1.881771113970674
+     },
+     "ape": {
+      "M0-spec-sheet": 0.587887185041097,
+      "M1-homogeneous-ps": 0.1757743700821941,
+      "M2-hetero-static": 0.02225579886176057,
+      "M3-hetero-dvfs-bw": 0.1658636556293855,
+      "M4-hetero-throughput-bw": 0.06634279861693282,
+      "ablation-M3-no-dvfs": 0.1658636556293855,
+      "ablation-M3-no-bandwidth": 0.1658636556293855
+     }
+    },
+    {
+     "id": "C-p4-b0",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "measuredMedian": 1.316143310546875,
+     "measuredCv": 0.010379384630804851,
+     "predicted": {
+      "M0-spec-sheet": 1.33034765625,
+      "M1-homogeneous-ps": 1.33034765625,
+      "M2-hetero-static": 1.4690288526138295,
+      "M3-hetero-dvfs-bw": 1.4690288526138295,
+      "M4-hetero-throughput-bw": 1.4640206411720287,
+      "ablation-M3-no-dvfs": 1.33034765625,
+      "ablation-M3-no-bandwidth": 1.4690288526138295
+     },
+     "ape": {
+      "M0-spec-sheet": 0.010792400485037627,
+      "M1-homogeneous-ps": 0.010792400485037627,
+      "M2-hetero-static": 0.11616177420939718,
+      "M3-hetero-dvfs-bw": 0.11616177420939718,
+      "M4-hetero-throughput-bw": 0.11235655679753351,
+      "ablation-M3-no-dvfs": 0.010792400485037627,
+      "ablation-M3-no-bandwidth": 0.11616177420939718
+     }
+    },
+    {
+     "id": "C-p4-b4",
+     "family": "C render-like job + background compute",
+     "split": "held-out",
+     "measuredMedian": 1.58478125,
+     "measuredCv": 0.018761606879965927,
+     "predicted": {
+      "M0-spec-sheet": 1.33034765625,
+      "M1-homogeneous-ps": 1.33034765625,
+      "M2-hetero-static": 1.8817711139706739,
+      "M3-hetero-dvfs-bw": 1.8817711139706739,
+      "M4-hetero-throughput-bw": 1.7211387166406968,
+      "ablation-M3-no-dvfs": 1.8817711139706739,
+      "ablation-M3-no-bandwidth": 1.8817711139706739
+     },
+     "ape": {
+      "M0-spec-sheet": 0.16054808431763057,
+      "M1-homogeneous-ps": 0.16054808431763057,
+      "M2-hetero-static": 0.1874011722252985,
+      "M3-hetero-dvfs-bw": 0.1874011722252985,
+      "M4-hetero-throughput-bw": 0.08604182226455342,
+      "ablation-M3-no-dvfs": 0.1874011722252985,
+      "ablation-M3-no-bandwidth": 0.1874011722252985
+     }
+    },
+    {
+     "id": "D-c4-s2",
+     "family": "D mixed compute + stream",
+     "split": "held-out",
+     "measuredMedian": 0.718019775390625,
+     "measuredCv": 0.015754875941035796,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.61301953125,
+      "M2-hetero-static": 0.67692333984375,
+      "M3-hetero-dvfs-bw": 0.7564189795270336,
+      "M4-hetero-throughput-bw": 0.7257801172918671,
+      "ablation-M3-no-dvfs": 0.715072188516792,
+      "ablation-M3-no-bandwidth": 0.7564189795270336
+     },
+     "ape": {
+      "M0-spec-sheet": 0.14623586667024824,
+      "M1-homogeneous-ps": 0.14623586667024824,
+      "M2-hetero-static": 0.05723579900639547,
+      "M3-hetero-dvfs-bw": 0.0534793127605967,
+      "M4-hetero-throughput-bw": 0.010807977951610342,
+      "ablation-M3-no-dvfs": 0.004105161131849648,
+      "ablation-M3-no-bandwidth": 0.0534793127605967
+     }
+    },
+    {
+     "id": "D-c4-s4",
+     "family": "D mixed compute + stream",
+     "split": "held-out",
+     "measuredMedian": 0.770592529296875,
+     "measuredCv": 0.02603013802741455,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.61301953125,
+      "M2-hetero-static": 0.67692333984375,
+      "M3-hetero-dvfs-bw": 0.8073344527583644,
+      "M4-hetero-throughput-bw": 0.7558552660338629,
+      "ablation-M3-no-dvfs": 0.7872487138206822,
+      "ablation-M3-no-bandwidth": 0.8073344527583644
+     },
+     "ape": {
+      "M0-spec-sheet": 0.20448290381254033,
+      "M1-homogeneous-ps": 0.20448290381254033,
+      "M2-hetero-static": 0.12155475934680195,
+      "M3-hetero-dvfs-bw": 0.047680092999362926,
+      "M4-hetero-throughput-bw": 0.019124586214791288,
+      "ablation-M3-no-dvfs": 0.021614775501398925,
+      "ablation-M3-no-bandwidth": 0.047680092999362926
+     }
+    },
+    {
+     "id": "D-c2-s6",
+     "family": "D mixed compute + stream",
+     "split": "held-out",
+     "measuredMedian": 0.833366943359375,
+     "measuredCv": 0.03942069881454486,
+     "predicted": {
+      "M0-spec-sheet": 0.61301953125,
+      "M1-homogeneous-ps": 0.61301953125,
+      "M2-hetero-static": 0.8420765991210937,
+      "M3-hetero-dvfs-bw": 0.8603519315381456,
+      "M4-hetero-throughput-bw": 0.809680456179084,
+      "ablation-M3-no-dvfs": 0.8597768475387098,
+      "ablation-M3-no-bandwidth": 0.7935089008125157
+     },
+     "ape": {
+      "M0-spec-sheet": 0.2644062304908992,
+      "M1-homogeneous-ps": 0.2644062304908992,
+      "M2-hetero-static": 0.010451165397333002,
+      "M3-hetero-dvfs-bw": 0.03238067983593368,
+      "M4-hetero-throughput-bw": 0.02842263827361412,
+      "ablation-M3-no-dvfs": 0.031690606868655144,
+      "ablation-M3-no-bandwidth": 0.04782772206705016
+     }
+    },
+    {
+     "id": "E-p8-bs4",
+     "family": "E render-like job + background memory stream",
+     "split": "held-out",
+     "measuredMedian": 1.21329345703125,
+     "measuredCv": 0.039838127985796154,
+     "predicted": {
+      "M0-spec-sheet": 0.665173828125,
+      "M1-homogeneous-ps": 0.9977607421875001,
+      "M2-hetero-static": 1.2374848191501882,
+      "M3-hetero-dvfs-bw": 1.4113283354780055,
+      "M4-hetero-throughput-bw": 1.2908540374805226,
+      "ablation-M3-no-dvfs": 1.4113283354780055,
+      "ablation-M3-no-bandwidth": 1.4113283354780055
+     },
+     "ape": {
+      "M0-spec-sheet": 0.451761794090127,
+      "M1-homogeneous-ps": 0.17764269113519046,
+      "M2-hetero-static": 0.019938591095785628,
+      "M3-hetero-dvfs-bw": 0.163220923428795,
+      "M4-hetero-throughput-bw": 0.06392565623740527,
+      "ablation-M3-no-dvfs": 0.163220923428795,
+      "ablation-M3-no-bandwidth": 0.163220923428795
+     }
+    }
+   ],
+   "summary": {
+    "M0-spec-sheet": {
+     "heldOutMedianApe": 0.20892837323701288,
+     "heldOutMeanApe": 0.2625060307887936,
+     "heldOutMaxApe": 0.6166607584014158,
+     "worst": "A-c16"
+    },
+    "M1-homogeneous-ps": {
+     "heldOutMedianApe": 0.1767085306086923,
+     "heldOutMeanApe": 0.17573916502375955,
+     "heldOutMaxApe": 0.48763345103063255,
+     "worst": "B-s6"
+    },
+    "M2-hetero-static": {
+     "heldOutMedianApe": 0.03617195732167632,
+     "heldOutMeanApe": 0.06753263730010159,
+     "heldOutMaxApe": 0.21017801560894833,
+     "worst": "A-c5"
+    },
+    "M3-hetero-dvfs-bw": {
+     "heldOutMedianApe": 0.0616109286980441,
+     "heldOutMeanApe": 0.07994528460067052,
+     "heldOutMaxApe": 0.19283931331809828,
+     "worst": "C-p8-b2"
+    },
+    "M4-hetero-throughput-bw": {
+     "heldOutMedianApe": 0.019676752555590232,
+     "heldOutMeanApe": 0.03372243543694702,
+     "heldOutMaxApe": 0.11235655679753351,
+     "worst": "C-p4-b0"
+    },
+    "ablation-M3-no-dvfs": {
+     "heldOutMedianApe": 0.05027841515436607,
+     "heldOutMeanApe": 0.07694462882128222,
+     "heldOutMaxApe": 0.19283931331809828,
+     "worst": "C-p8-b2"
+    },
+    "ablation-M3-no-bandwidth": {
+     "heldOutMedianApe": 0.08144522186755507,
+     "heldOutMeanApe": 0.10126989731139986,
+     "heldOutMaxApe": 0.33732225893882467,
+     "worst": "B-s6"
+    }
+   },
+   "primaryByFamily": {
+    "A compute scaling": {
+     "n": 8,
+     "medianApe": 0.0599113041224331,
+     "maxApe": 0.11486702820904443
+    },
+    "B memory-stream scaling": {
+     "n": 4,
+     "medianApe": 0.016465131477066297,
+     "maxApe": 0.026435244910075283
+    },
+    "C render-like job + background compute": {
+     "n": 6,
+     "medianApe": 0.1590304803210535,
+     "maxApe": 0.19283931331809828
+    },
+    "D mixed compute + stream": {
+     "n": 3,
+     "medianApe": 0.047680092999362926,
+     "maxApe": 0.0534793127605967
+    },
+    "E render-like job + background memory stream": {
+     "n": 1,
+     "medianApe": 0.163220923428795,
+     "maxApe": 0.163220923428795
+    }
+   },
+   "acceptance": {
+    "repeatability": {
+     "fractionCvAtMost5pct": 0.7142857142857143,
+     "maxCv": 0.1328614104995197,
+     "pass": false
+    },
+    "singleMachineModelValid": {
+     "medianApe": 0.0616109286980441,
+     "maxApe": 0.19283931331809828,
+     "pass": true
+    },
+    "contentionMatters": {
+     "primaryMedianApe": 0.0616109286980441,
+     "specSheetMedianApe": 0.20892837323701288,
+     "improvement": 3.3910927436425014,
+     "pass": true
+    },
+    "crossHardware": {
+     "pass": false,
+     "status": "NOT EVALUABLE",
+     "reason": "Only one machine measured."
+    }
+   }
+  }
+ ],
+ "sameMachineSessionTransfer": []
+}

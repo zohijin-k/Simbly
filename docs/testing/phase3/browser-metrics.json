@@ -1,0 +1,17 @@
+[
+  {
+    "name": "desktop",
+    "viewport": 1440,
+    "document": 1440
+  },
+  {
+    "name": "tablet",
+    "viewport": 900,
+    "document": 900
+  },
+  {
+    "name": "mobile",
+    "viewport": 390,
+    "document": 390
+  }
+]

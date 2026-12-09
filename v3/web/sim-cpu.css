@@ -1,0 +1,55 @@
+/* Simulation layer for the cpu experience: what the user should feel, on top of service-surfaces.css. */
+
+/* Each lane reads as a running export: elapsed time on top, then how many photos are out. */
+.service-experience .experience-cpu .rlane .rl-foot .rl-prog {
+  display: block;
+  grid-row: 2;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.service-experience .experience-cpu .rlane.finished .rl-foot .rl-prog {
+  color: var(--text);
+  font-weight: 600;
+}
+.service-experience .experience-cpu .rlane .rl-foot .rl-result {
+  display: none;
+}
+.service-experience .experience-cpu .rlane .tiles {
+  background: transparent;
+}
+@media (max-width: 600px) {
+  .service-experience .experience-cpu .rlane .rl-foot {
+    grid-template-rows: 36px auto;
+  }
+  .service-experience .experience-cpu .rlane .rl-foot .rl-prog {
+    font-size: 12px;
+    line-height: 16px;
+    white-space: normal;
+    word-break: keep-all;
+  }
+}
+
+/* Short desktop screens (e.g. 1280×720): the CPU card matches the memory and storage cards (492px); the photo grid takes the extra height. */
+@media (min-width: 901px) and (max-height: 760px) {
+  .service-experience .tool-content > .work-card.experience-cpu {
+    --workbench-scene-height: 352px;
+  }
+  .service-experience .tool-content > .work-card.experience-cpu > :is(.experience-visual, .experience-config) {
+    min-height: 492px;
+  }
+}
+
+/* Tall desktop screens: the CPU card keeps the shared 524px height at every window height (the scene stays at its full size). */
+@media (min-width: 901px) and (min-height: 761px) {
+  .service-experience .tool-content > .work-card.experience-cpu {
+    --workbench-scene-height: 360px;
+  }
+  .service-experience .tool-content > .work-card.experience-cpu > :is(.experience-visual, .experience-config) {
+    min-height: 524px;
+  }
+}

@@ -1,0 +1,182 @@
+{
+ "schema": "simbly-v3-fx1-run-1",
+ "protocol": {
+  "id": "simbly-v3-fx-1",
+  "sha256": "a0c9f9075e458a21da42e5ba30da285fa9c82809dc2dbe52e9b25478009bb946"
+ },
+ "judged": false,
+ "priorInvocations": "judged run 1 exists; this is a regression run and never replaces it",
+ "ranAt": "2026-11-29T17:37:51.094Z",
+ "environment": {
+  "chromium": "159.0.8154.6",
+  "headless": true,
+  "loadAverageBefore": [
+   6.125,
+   5.2119140625,
+   4.97021484375
+  ],
+  "platform": "darwin 25.6.0",
+  "loadAverageAfter": [
+   8.97265625,
+   6.09619140625,
+   5.30810546875
+  ]
+ },
+ "criteria": {
+  "F1": {
+   "displayHz": 60.240963855421604,
+   "lanes": [
+    {
+     "id": "low-30",
+     "representable": true,
+     "expectedMs": 33.333333333333336,
+     "meanMs": 33.331963470319636,
+     "sdMs": 2.75924039552719,
+     "err": 0.00004109589041100036
+    },
+    {
+     "id": "paced-30",
+     "representable": true,
+     "expectedMs": 33.333333333333336,
+     "meanMs": 33.717592592592595,
+     "sdMs": 17.0026159681369,
+     "err": 0.011527777777777784
+    }
+   ],
+   "meanDiff": 0.011569349120892384,
+   "sdRatio": 6.162064021568633,
+   "pass": true
+  },
+  "F2": {
+   "displayIntervalMs": 16.60000000000002,
+   "multi": {
+    "lanes": [
+     {
+      "id": "steady-60",
+      "representable": true,
+      "expectedMs": 16.666666666666668,
+      "meanMs": 16.779006772009026,
+      "sdMs": 1.3682424862151634,
+      "err": 0.006740406320541509
+     },
+     {
+      "id": "low-30",
+      "representable": true,
+      "expectedMs": 33.333333333333336,
+      "meanMs": 33.33198198198198,
+      "sdMs": 4.736689709605316,
+      "err": 0.000040540540540590086
+     },
+     {
+      "id": "paced-30",
+      "representable": true,
+      "expectedMs": 33.333333333333336,
+      "meanMs": 33.63607305936073,
+      "sdMs": 16.921587226365652,
+      "err": 0.009082191780821916
+     }
+    ],
+    "selfLoad": {
+     "lanes": 3,
+     "drawMsP50": 0.09999999403953552,
+     "drawMsP95": 0.20000000298023224,
+     "fractionOfInterval": 0.012048192950616385
+    },
+    "slowFraction": 0,
+    "warning": null
+   },
+   "single": [
+    {
+     "id": "steady-60",
+     "lanes": [
+      {
+       "id": "steady-60",
+       "representable": true,
+       "expectedMs": 16.666666666666668,
+       "meanMs": 16.725806451612904,
+       "sdMs": 1.0017085646836605,
+       "err": 0.0035483870967741634
+      }
+     ],
+     "selfLoad": {
+      "lanes": 1,
+      "drawMsP50": 0.09999999403953552,
+      "drawMsP95": 0.20000000298023224,
+      "fractionOfInterval": 0.012048192950616425
+     },
+     "slowFraction": 0
+    },
+    {
+     "id": "low-30",
+     "lanes": [
+      {
+       "id": "low-30",
+       "representable": true,
+       "expectedMs": 33.333333333333336,
+       "meanMs": 33.332608695652176,
+       "sdMs": 4.4931374894449565,
+       "err": 0.00002173913043478137
+      }
+     ],
+     "selfLoad": {
+      "lanes": 1,
+      "drawMsP50": 0,
+      "drawMsP95": 0.10000000894069672,
+      "fractionOfInterval": 0.0060240969241383896
+     },
+     "slowFraction": 0
+    },
+    {
+     "id": "paced-30",
+     "lanes": [
+      {
+       "id": "paced-30",
+       "representable": true,
+       "expectedMs": 33.333333333333336,
+       "meanMs": 33.69208633093525,
+       "sdMs": 17.00928677677044,
+       "err": 0.010762589928057337
+      }
+     ],
+     "selfLoad": {
+      "lanes": 1,
+      "drawMsP50": 0,
+      "drawMsP95": 0.10000000894069672,
+      "fractionOfInterval": 0.0060240969241383896
+     },
+     "slowFraction": 0
+    }
+   ],
+   "drawP95Ratio": 1,
+   "pass": true
+  },
+  "F3": {
+   "a": {
+    "slowFraction": 0.48333333333333334,
+    "degraded": true,
+    "warningShown": true
+   },
+   "b": {
+    "slowFraction": 0,
+    "degraded": false,
+    "warningShown": false
+   },
+   "valid": true,
+   "pass": true
+  },
+  "F4": {
+   "view": "sequential",
+   "cur": 1,
+   "recordedFingerprint": "530d107b5fd28de8",
+   "appliedFingerprint": "530d107b5fd28de8",
+   "pass": true
+  },
+  "F5": {
+   "studioBrowserLabel": true,
+   "studioPhotonUnknown": true,
+   "compareColumns": true,
+   "comparePhotonUnknownCells": 2,
+   "pass": true
+  }
+ }
+}

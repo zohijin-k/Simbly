@@ -1,0 +1,70 @@
+{
+  "id": "simbly-v3-evp-1",
+  "title": "Experience Validation Protocol 1",
+  "registeredAt": "2026-11-30T01:40:00+09:00",
+  "registeredBeforeMeasurement": true,
+  "separateFrom": "Simbly 2.0 Feasibility Gate (lab/v2/results/feasibility-gate.json). That gate and its G5 FAIL are not re-judged here.",
+  "purpose": "Validate the Simbly 3.0 experience elements: (a) measured task-completion replay and model reproduction for the 32-tile render job on reference device R1, (b) frame-timing and input-latency presentation in a browser, (c) synchronized input, determinism and limit handling.",
+  "priorKnowledgeDisclosure": "The frozen model (model.r1.B) was calibrated on v2 run 2 of the same device. In v2 its C-family held-out errors were median 6.9% / max 8.4% with a systematic over-prediction. V1 is therefore a session-transfer test on new measurements, not an independent test of the model structure on new hardware.",
+  "device": { "id": "R1", "identity": "Apple MacBook Air Mac14,2 (Apple M2, 4P+4E, 16 GB)", "requiredPower": "AC" },
+  "frozenModel": {
+    "id": "model.r1.B",
+    "engine": "simbly-sim-0.1.0",
+    "policy": "fairShare",
+    "hardware": { "pCores": 4, "eCores": 4, "pSpeed": [1.627874813, 1.585690067, 1.543505322, 1.501320577], "eSpeed": 1.049871345 },
+    "work": { "tile": 0.268649818 },
+    "note": "No refit on EVP-1 data is permitted for V1."
+  },
+  "measurement": {
+    "runtime": "Node worker_threads, one OS thread per worker; worker code lab/v2/measure/worker.mjs and kernels lab/v2/measure/kernels.mjs reused unchanged",
+    "units": { "compute": { "iterations": 330000000 }, "tile": { "iterations": 82500000 } },
+    "expectedTileChecksum": 1735417422,
+    "repetitions": 5,
+    "orderSeed": 30112026,
+    "cooldownMs": 1000,
+    "backgroundSettleMs": 150,
+    "scenarios": [
+      { "id": "A-c1", "judged": false, "role": "session drift indicator", "tasks": [{ "kind": "compute", "count": 1 }] },
+      { "id": "P-t1", "judged": true, "tasks": [{ "kind": "tile", "count": 1 }] },
+      { "id": "C-p8-b0", "judged": true, "pool": { "kind": "tile", "workers": 8, "tiles": 32 } },
+      { "id": "C-p8-b2", "judged": true, "pool": { "kind": "tile", "workers": 8, "tiles": 32 }, "background": [{ "kind": "compute", "count": 2 }] },
+      { "id": "C-p8-b4", "judged": true, "pool": { "kind": "tile", "workers": 8, "tiles": 32 }, "background": [{ "kind": "compute", "count": 4 }] },
+      { "id": "C-p8-b8", "judged": true, "pool": { "kind": "tile", "workers": 8, "tiles": 32 }, "background": [{ "kind": "compute", "count": 8 }] },
+      { "id": "C-p4-b0", "judged": true, "pool": { "kind": "tile", "workers": 4, "tiles": 32 } },
+      { "id": "C-p4-b4", "judged": true, "pool": { "kind": "tile", "workers": 4, "tiles": 32 }, "background": [{ "kind": "compute", "count": 4 }] }
+    ],
+    "recorded": ["per-tile start, end, worker index and checksum (relative to the shared go signal)", "job seconds", "load average before each run", "power source before and after the session (pmset)"],
+    "conformance": ["AC power before and after the session", "every tile checksum equals expectedTileChecksum", "every pool completed all 32 tiles", "no worker error or timeout"],
+    "nonConformingHandling": "A non-conforming session is stored with conformance.conforming=false, is excluded from judgement and receives evidence preference 0. It may not be replaced by selecting a later session; a new session must be a new registered attempt number."
+  },
+  "criteria": {
+    "V1-task-completion-reproduction": { "metric": "APE of frozen model.r1.B prediction vs EVP-1 median, over the 6 C scenarios", "pass": "median APE <= 10% AND max APE <= 20%" },
+    "V2-repeatability": { "metric": "per-scenario CV over 5 repetitions, 7 judged scenarios", "pass": "CV <= 5% for >= 90% of judged scenarios (all 7)" },
+    "V3-measured-replay-session-stability": { "metric": "|EVP-1 median - v2 run 2 median| / v2 run 2 median for the 6 C scenarios", "pass": "<= 10% for every C scenario" },
+    "V4-replay-fidelity": { "metric": "tile states reconstructed from a stored tile timeline equal the recorded start/end ordering at sampled instants", "pass": "100% (deterministic test)" },
+    "V5-frame-presentation": {
+      "metric": "mean presented interval per lane vs expected max(mean frame interval, display interval); representability flag",
+      "pass": "for representable presets: |mean - expected| <= 10% of expected; for presets above the display refresh: flagged not representable in 100% of runs",
+      "environmentLimit": "Headless Chromium validates the browser timing pipeline only, not a physical display. A real-display run is required before any claim about what a user sees."
+    },
+    "V6-input-latency": {
+      "metric": "median time from input event timestamp to the first refresh whose presented frame reflects the input",
+      "pass": "for every lane: median within [L, L + mean frame interval + 2 * display interval + 4.2 ms], where L is the configured added latency",
+      "notMeasured": "Display scan-out and panel response latency (Unknown)."
+    },
+    "V7-synchronized-input": { "metric": "input-log fingerprint per lane", "pass": "identical for all lanes in 100% of runs" },
+    "V8-determinism": { "metric": "fingerprints of render runs and frame replays repeated 3 times", "pass": "identical in 100% of repetitions" },
+    "V9-browser-limit-handling": { "metric": "with CPU throttling (CDP 8x), the browser degradation warning", "pass": "warning shown whenever the measured slow-refresh fraction exceeds 10%" }
+  },
+  "failureActions": {
+    "V1": "Next registry version downgrades R1 model outputs for render-job to Unknown; measured replay stays.",
+    "V2": "Measurements stay Measured but carry a repeatability flag; no new accuracy claims.",
+    "V3": "Measured replay is labeled with its session date and the observed session difference; old sessions are not presented as current device behaviour.",
+    "V5": "Frame experience keeps conditions but drops numeric presentation claims for the affected environment.",
+    "V6": "Latency lanes are labeled 'configured delay only'; measured latency is not shown as validated.",
+    "V7_V8": "Release of the affected engine version is stopped until fixed.",
+    "V9": "Frame experience is disabled in environments where degradation cannot be detected."
+  },
+  "stopConditions": ["Battery power during measurement", "Any checksum mismatch", "Thermal or OS interruption reported by the harness"],
+  "outOfScope": ["Purchase-grade accuracy", "Other CPUs, GPUs or real programs", "Physical display latency", "User value (see user study plan in docs/v3/EXPERIENCE_VALIDATION_PROTOCOL.md)"]
+}

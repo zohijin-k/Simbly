@@ -1,0 +1,6 @@
+{
+  "source": ".runtime/secure-api.log",
+  "knownTestSecretsAndTokenFieldsAbsent": true,
+  "requestLogHasNoPathQueryBody": true,
+  "scope": "Actual local secure API log; not proxy/provider/host logging acceptance"
+}

@@ -1,0 +1,29 @@
+{
+  "engine": "4.14.1",
+  "completedAt": "2026-12-01T06:18:11.397Z",
+  "results": [
+    {
+      "route": "/studio/memory",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-allowed-role",
+          "count": 1
+        },
+        {
+          "id": "aria-prohibited-attr",
+          "count": 1
+        },
+        {
+          "id": "color-contrast",
+          "count": 72
+        }
+      ],
+      "passes": 43
+    }
+  ]
+}

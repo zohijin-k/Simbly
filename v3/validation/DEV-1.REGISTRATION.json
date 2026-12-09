@@ -1,0 +1,7 @@
+{
+  "protocol": "validation/DEV-1.protocol.json",
+  "sha256": "2f144bc63789eeaa730a409e04bd7805085d445afaa6cdd624e5f435a8ee258b",
+  "registeredAt": "2026-11-29T17:02:03Z",
+  "measurementsBeforeRegistration": 0,
+  "note": "Registered before any development-task measurement. Only a smoke run of the harness on 0 timed runs preceded it (none, at registration time). Repository-internal record only."
+}

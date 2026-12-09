@@ -1,0 +1,13 @@
+{
+  "environment": "Local signed test provider and real Spring OIDC filter chain; not external provider acceptance",
+  "rejected": [
+    "bad-issuer",
+    "bad-audience",
+    "expired-token",
+    "bad-nonce",
+    "bad-state",
+    "bad-signature"
+  ],
+  "invalidRedirectStatus": 400,
+  "pkce": "Confidential client_secret_basic registration; PKCE not explicitly enabled or claimed"
+}

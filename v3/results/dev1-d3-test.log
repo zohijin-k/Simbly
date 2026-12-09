@@ -1,0 +1,16 @@
+✔ D3 replay fidelity: lifecycle reconstructs every recorded phase boundary and the completion time (100%) (6.209375ms)
+✔ dev values exist only for measured (device, profile, condition); illustrative and unanchored packs stay Unknown (0.770083ms)
+✔ unsupported dev conditions are rejected (no silent substitution) (0.625167ms)
+✔ synchronized dev run: every lane runs the same job definition (0.245875ms)
+✔ observed difference requires non-overlapping ranges (0.083458ms)
+✔ live run is comparable with the recording only for an identical job (0.07575ms)
+✔ DEV-1 judged result is consistent with the catalog and validation status (0.278375ms)
+✔ real execution: the harness runs tsc on the frozen fixture and reproduces the recorded output hash (562.151625ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 648.607708

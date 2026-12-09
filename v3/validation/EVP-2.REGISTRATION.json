@@ -1,0 +1,7 @@
+{
+  "protocol": "validation/EVP-2.protocol.json",
+  "sha256": "e90f92ab32b08bc96a0e9fbd99700b2ab324569ee358ecb55e9922e011d8b8c8",
+  "registeredAt": "2026-11-29T16:08:17Z",
+  "measurementsBeforeRegistration": 0,
+  "note": "Registered after EVP-1 attempt 1 failed; before any EVP-2 measurement. Repository-internal record only."
+}

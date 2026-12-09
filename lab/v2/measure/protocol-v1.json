@@ -1,0 +1,66 @@
+{
+  "id": "simbly-v2-feasibility-protocol-1",
+  "registeredAt": "2026-11-29",
+  "purpose": "Test whether a calibrated discrete-event resource model predicts wall time of concurrent controlled CPU/memory workloads on ONE development machine.",
+  "pilotDisclosure": "Unit sizes and the candidate model set were chosen after an unrecorded 8-run pilot (compute k=1,4,5,8; stream k=1,2,4,8). Pilot timings are not used for calibration or validation.",
+  "repetitions": 5,
+  "orderSeed": 20261129,
+  "cooldownMs": 1000,
+  "units": {
+    "compute": { "iterations": 330000000 },
+    "tile": { "iterations": 82500000 },
+    "stream": { "bytes": 67108864, "passes": 128 }
+  },
+  "split": {
+    "training": ["A-c1", "A-c4", "A-c8", "B-s1", "B-s8", "P-t1"],
+    "rule": "Every scenario not listed in training is held-out. Model parameters may be fit only from training-scenario medians."
+  },
+  "primaryModel": "M3-hetero-dvfs-bw",
+  "candidateModels": {
+    "M0-spec-sheet": "Each task takes its single-thread time; ignores contention.",
+    "M1-homogeneous-ps": "8 identical cores at single-thread speed, processor sharing.",
+    "M2-hetero-static": "4 P + 4 E cores; first 4 threads on P, next 4 pinned on E; beyond 8, equal time-share; P speed degrades with active P count; memory bandwidth cap.",
+    "M3-hetero-dvfs-bw": "4 P + 4 E cores, fair share with migration; P speed degrades with active P count (interpolated); memory bandwidth cap shared max-min fair among streaming threads."
+  },
+  "metrics": {
+    "taskScenarios": "median over repetitions of makespan (seconds from go to last task end)",
+    "poolScenarios": "median over repetitions of job completion seconds",
+    "error": "absolute percentage error |pred - measured| / measured"
+  },
+  "acceptance": {
+    "repeatability": "Coefficient of variation of the per-scenario metric across repetitions <= 5% for at least 90% of scenarios; otherwise measurement noise is reported as the limiting factor.",
+    "singleMachineModelValid": "Primary model held-out median APE <= 10% AND max APE <= 20%.",
+    "contentionMatters": "Primary model must beat M0 on held-out median APE by at least 2x; otherwise a simulator adds no value over a spec sheet for these workloads.",
+    "crossHardware": "Requires the same protocol on >= 2 distinct machines with parameters predicted (not fitted) for the held-out machine. With one machine this criterion is NOT EVALUABLE and the gate cannot pass for purchase decisions."
+  },
+  "scenarios": [
+    { "id": "A-c1", "family": "A compute scaling", "tasks": [{ "kind": "compute", "count": 1 }] },
+    { "id": "A-c2", "family": "A compute scaling", "tasks": [{ "kind": "compute", "count": 2 }] },
+    { "id": "A-c3", "family": "A compute scaling", "tasks": [{ "kind": "compute", "count": 3 }] },
+    { "id": "A-c4", "family": "A compute scaling", "tasks": [{ "kind": "compute", "count": 4 }] },
+    { "id": "A-c5", "family": "A compute scaling", "tasks": [{ "kind": "compute", "count": 5 }] },
+    { "id": "A-c6", "family": "A compute scaling", "tasks": [{ "kind": "compute", "count": 6 }] },
+    { "id": "A-c7", "family": "A compute scaling", "tasks": [{ "kind": "compute", "count": 7 }] },
+    { "id": "A-c8", "family": "A compute scaling", "tasks": [{ "kind": "compute", "count": 8 }] },
+    { "id": "A-c10", "family": "A compute scaling", "tasks": [{ "kind": "compute", "count": 10 }] },
+    { "id": "A-c12", "family": "A compute scaling", "tasks": [{ "kind": "compute", "count": 12 }] },
+    { "id": "A-c16", "family": "A compute scaling", "tasks": [{ "kind": "compute", "count": 16 }] },
+    { "id": "B-s1", "family": "B memory-stream scaling", "tasks": [{ "kind": "stream", "count": 1 }] },
+    { "id": "B-s2", "family": "B memory-stream scaling", "tasks": [{ "kind": "stream", "count": 2 }] },
+    { "id": "B-s3", "family": "B memory-stream scaling", "tasks": [{ "kind": "stream", "count": 3 }] },
+    { "id": "B-s4", "family": "B memory-stream scaling", "tasks": [{ "kind": "stream", "count": 4 }] },
+    { "id": "B-s6", "family": "B memory-stream scaling", "tasks": [{ "kind": "stream", "count": 6 }] },
+    { "id": "B-s8", "family": "B memory-stream scaling", "tasks": [{ "kind": "stream", "count": 8 }] },
+    { "id": "P-t1", "family": "P tile calibration", "tasks": [{ "kind": "tile", "count": 1 }] },
+    { "id": "C-p8-b0", "family": "C render-like job + background compute", "pool": { "kind": "tile", "workers": 8, "tiles": 32 } },
+    { "id": "C-p8-b2", "family": "C render-like job + background compute", "pool": { "kind": "tile", "workers": 8, "tiles": 32 }, "background": [{ "kind": "compute", "count": 2 }] },
+    { "id": "C-p8-b4", "family": "C render-like job + background compute", "pool": { "kind": "tile", "workers": 8, "tiles": 32 }, "background": [{ "kind": "compute", "count": 4 }] },
+    { "id": "C-p8-b8", "family": "C render-like job + background compute", "pool": { "kind": "tile", "workers": 8, "tiles": 32 }, "background": [{ "kind": "compute", "count": 8 }] },
+    { "id": "C-p4-b0", "family": "C render-like job + background compute", "pool": { "kind": "tile", "workers": 4, "tiles": 32 } },
+    { "id": "C-p4-b4", "family": "C render-like job + background compute", "pool": { "kind": "tile", "workers": 4, "tiles": 32 }, "background": [{ "kind": "compute", "count": 4 }] },
+    { "id": "D-c4-s2", "family": "D mixed compute + stream", "tasks": [{ "kind": "compute", "count": 4 }, { "kind": "stream", "count": 2 }] },
+    { "id": "D-c4-s4", "family": "D mixed compute + stream", "tasks": [{ "kind": "compute", "count": 4 }, { "kind": "stream", "count": 4 }] },
+    { "id": "D-c2-s6", "family": "D mixed compute + stream", "tasks": [{ "kind": "compute", "count": 2 }, { "kind": "stream", "count": 6 }] },
+    { "id": "E-p8-bs4", "family": "E render-like job + background memory stream", "pool": { "kind": "tile", "workers": 8, "tiles": 32 }, "background": [{ "kind": "stream", "count": 4 }] }
+  ]
+}

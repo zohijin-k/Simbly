@@ -1,0 +1,322 @@
+{
+  "date": "2026-12-01",
+  "shots": [
+    {
+      "id": "home",
+      "file": "390-light-home.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "cpu",
+      "file": "390-light-cpu.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "gpu",
+      "file": "390-light-gpu.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "memory",
+      "file": "390-light-memory.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "storage",
+      "file": "390-light-storage.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "mac",
+      "file": "390-light-mac.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "records",
+      "file": "390-light-records.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "home",
+      "file": "390-dark-home.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "cpu",
+      "file": "390-dark-cpu.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "gpu",
+      "file": "390-dark-gpu.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "memory",
+      "file": "390-dark-memory.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "storage",
+      "file": "390-dark-storage.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "mac",
+      "file": "390-dark-mac.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "records",
+      "file": "390-dark-records.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "actualHeight": 844,
+      "actualWidth": 390,
+      "scroll": 0,
+      "scrollWidth": 390
+    },
+    {
+      "id": "home",
+      "file": "1440-light-home.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "cpu",
+      "file": "1440-light-cpu.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "gpu",
+      "file": "1440-light-gpu.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "memory",
+      "file": "1440-light-memory.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "storage",
+      "file": "1440-light-storage.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "mac",
+      "file": "1440-light-mac.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "records",
+      "file": "1440-light-records.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "home",
+      "file": "1440-dark-home.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "cpu",
+      "file": "1440-dark-cpu.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "gpu",
+      "file": "1440-dark-gpu.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "memory",
+      "file": "1440-dark-memory.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "storage",
+      "file": "1440-dark-storage.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "mac",
+      "file": "1440-dark-mac.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    },
+    {
+      "id": "records",
+      "file": "1440-dark-records.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "actualHeight": 900,
+      "actualWidth": 1440,
+      "scroll": 0,
+      "scrollWidth": 1440
+    }
+  ],
+  "names": {
+    "home": "홈",
+    "cpu": "기다리는 시간",
+    "gpu": "화면 움직임",
+    "memory": "앱과 메모리",
+    "storage": "파일과 저장 공간",
+    "mac": "MacBook 구성",
+    "records": "내 기록"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "simbly-service-demo1-0.1.0",
+  "notice": "Service Phase 1 · Demo 1 입력값. 모든 성능 조건과 프로그램·파일 크기는 원리를 보여주기 위한 가상(Illustrative) 값이며 특정 제품·부품·프로그램의 성능 예측이 아니다. 사용자가 화면에서 바꿀 수 있다.",
+  "records": [
+    {
+      "id": "ill.svc.cpu-throughput",
+      "kind": "illustrative",
+      "class": "Illustrative",
+      "description": "가상 처리량 배율 1.0x · 1.5x · 2.0x. 기준(1.0x)은 코어 4개 × 코어당 1.0 CU/s인 가상 프로세서. CU는 v2 DES의 가상 연산 단위이며 실제 CPU 점수·클럭이 아니다.",
+      "scope": "Demo 1 CPU 체험 전용. 어떤 CPU 모델의 성능도 아니다. 실제 CPU 실측은 연구 시뮬레이션(타일 렌더 작업, R1·R2)에만 있다."
+    },
+    {
+      "id": "ill.svc.cpu-workload",
+      "kind": "illustrative",
+      "class": "Illustrative",
+      "description": "자체 제작 풍경 이미지 렌더링 작업: 32조각, 작업 스레드 4개, 조각당 작업량(단순 0.4 · 보통 0.75 · 정교 1.25 CU).",
+      "scope": "Demo 1 CPU 체험 전용. Blender 등 상용 렌더러의 작업이 아니다."
+    },
+    {
+      "id": "ill.svc.frame-conditions",
+      "kind": "illustrative",
+      "class": "Illustrative",
+      "description": "프레임 조건 30 · 45 · 60 fps, 추가 입력 지연 0 · 60 · 150 ms, 프레임 간격 일정(흔들림 3%) · 불규칙(흔들림 35% + 1.2초마다 평균 60 ms 끊김). v3 Frame Experience Engine으로 실행.",
+      "scope": "Demo 1 GPU 체험 전용. 특정 게임·그래픽카드·칩의 프레임 예측이 아니다."
+    },
+    {
+      "id": "ill.svc.memory-demands",
+      "kind": "illustrative",
+      "class": "Illustrative",
+      "description": "가상 프로그램·작업 데이터의 메모리 수요(GB)와 운영체제 기본 사용량. 사용자가 화면에서 수정할 수 있는 입력값.",
+      "scope": "Demo 1 Memory 체험 전용. 실제 프로그램 사용량은 버전·설정·작업에 따라 크게 다르다. 용량 초과 시 운영체제의 압축·스왑·응답 지연은 예측하지 않는다."
+    },
+    {
+      "id": "ill.svc.storage-files",
+      "kind": "illustrative",
+      "class": "Illustrative",
+      "description": "가상 파일 크기(앱 묶음·게임·사진·영상)와 운영체제·시스템 데이터 예약 공간(30GB).",
+      "scope": "Demo 1 Storage 체험 전용. 실제 파일을 만들지 않고 디스크를 사용하지 않는다. 실제 시스템 데이터 크기는 OS 버전·설정에 따라 다르다."
+    },
+    {
+      "id": "ill.svc.storage-speeds",
+      "kind": "illustrative",
+      "class": "Illustrative",
+      "description": "가상 전송 속도 500 · 1,500 · 3,000 MB/s (1 MB = 10^6 bytes). 전송 시간 = 크기 ÷ 속도, 일정 속도로 가정.",
+      "scope": "Demo 1 Storage 체험 전용. 특정 SSD·노트북의 속도가 아니다. 저장 용량과 독립적으로 설정한다."
+    }
+  ],
+  "cpu": {
+    "evidence": ["ill.svc.cpu-throughput", "ill.svc.cpu-workload"],
+    "baseline": { "cores": 4, "speedPerCore": 1.0 },
+    "tiles": 32,
+    "multipliers": [1, 1.5, 2],
+    "multiplierRange": [0.5, 3],
+    "complexity": [
+      { "id": "simple", "label": "단순", "tileWork": 0.4, "note": "밑그림 수준" },
+      { "id": "normal", "label": "보통", "tileWork": 0.75, "note": "일반 품질" },
+      { "id": "detailed", "label": "정교", "tileWork": 1.25, "note": "그림자·질감까지" }
+    ],
+    "defaultComplexity": "normal"
+  },
+  "gpu": {
+    "evidence": ["ill.svc.frame-conditions"],
+    "fps": [30, 45, 60],
+    "latencyMs": [0, 60, 150],
+    "pacing": {
+      "steady": { "label": "일정", "jitter": 0.03, "spikeMs": 0, "spikeEverySec": 0 },
+      "irregular": { "label": "불규칙", "jitter": 0.35, "spikeMs": 60, "spikeEverySec": 1.2 }
+    },
+    "defaultLanes": [
+      { "fps": 60, "latencyMs": 0, "pacing": "steady" },
+      { "fps": 30, "latencyMs": 0, "pacing": "steady" }
+    ],
+    "pairs": {
+      "fps": { "label": "프레임 수", "lanes": [{ "fps": 60, "latencyMs": 0, "pacing": "steady" }, { "fps": 30, "latencyMs": 0, "pacing": "steady" }] },
+      "latency": { "label": "입력 지연", "lanes": [{ "fps": 60, "latencyMs": 0, "pacing": "steady" }, { "fps": 60, "latencyMs": 150, "pacing": "steady" }] },
+      "pacing": { "label": "일정 vs 불규칙", "lanes": [{ "fps": 45, "latencyMs": 0, "pacing": "steady" }, { "fps": 45, "latencyMs": 0, "pacing": "irregular" }] }
+    }
+  },
+  "memory": {
+    "evidence": ["ill.svc.memory-demands"],
+    "capacities": [16, 24, 32],
+    "systemGb": 4,
+    "systemLabel": "운영체제와 기본 서비스",
+    "programs": [
+      { "id": "browser", "label": "웹 브라우저 (탭 10개)", "gb": 3 },
+      { "id": "messenger", "label": "메신저", "gb": 0.8 },
+      { "id": "docs", "label": "문서·스프레드시트", "gb": 1.2 },
+      { "id": "music", "label": "음악 스트리밍", "gb": 0.4 },
+      { "id": "photo", "label": "사진 편집", "gb": 4 },
+      { "id": "code", "label": "코딩 도구", "gb": 3 },
+      { "id": "video", "label": "영상 편집", "gb": 8 },
+      { "id": "game", "label": "게임", "gb": 6 },
+      { "id": "vm", "label": "가상 머신 (다른 OS)", "gb": 8 }
+    ],
+    "data": [
+      { "id": "tabs10", "label": "브라우저 탭 10개 더", "program": "browser", "gb": 1.5 },
+      { "id": "photos50", "label": "고해상도 사진 50장 열기", "program": "photo", "gb": 3 },
+      { "id": "clip4k", "label": "4K 영상 클립 10분 불러오기", "program": "video", "gb": 6 },
+      { "id": "bigproject", "label": "대형 프로젝트 열기", "program": "code", "gb": 4 }
+    ],
+    "demandRange": [0, 64]
+  },
+  "storage": {
+    "evidence": ["ill.svc.storage-files", "ill.svc.storage-speeds"],
+    "capacitiesGb": [512, 1000, 2000],
+    "extraCapacitiesGb": [4000],
+    "systemReserveGb": 30,
+    "speedsMBps": [500, 1500, 3000],
+    "playbackSpeed": 10,
+    "files": [
+      { "id": "apps", "label": "업무·창작 앱 묶음", "gb": 20 },
+      { "id": "game", "label": "대형 게임 1개", "gb": 80 },
+      { "id": "photos", "label": "사진 1,000장", "gb": 5 },
+      { "id": "video", "label": "4K 영상 1시간", "gb": 45 }
+    ],
+    "copySizes": [
+      { "id": "photos", "label": "사진 1,000장", "gb": 5 },
+      { "id": "video", "label": "4K 영상 1시간", "gb": 45 },
+      { "id": "game", "label": "대형 게임 1개", "gb": 80 }
+    ],
+    "defaultCopy": "video"
+  }
+}

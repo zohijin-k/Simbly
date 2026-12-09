@@ -1,0 +1,51 @@
+{
+  "id": "simbly-v3-bld-2",
+  "status": "CANDIDATE — not registered, not run. Prepared in Service Phase 1 (2026-11-30). Registration and any run need explicit owner approval (disclosed retest after BLD-1).",
+  "draftedAt": "2026-11-30",
+  "derivedFrom": {
+    "proposal": "v3/validation/BLD-2.protocol.proposal.json (kept unchanged, sha256 c24f825e941a9f9dd3c6fb48a68f3a233414c8ad9487f8ee9ac44d135085a46f)",
+    "base": "v3/validation/BLD-1.protocol.json (registered, sha256 e1e63bb0370a4e2c8140e1cedaafeab7a02d7a9bf0800fcd73e0b7233ef65dda — not modified)"
+  },
+  "relationToBld1": "BLD-1 stays registered, not judged, and is never re-judged or replaced by BLD-2. BLD-2 is a separate protocol with its own registration, attempts and verdicts.",
+  "defectRecord": "docs/v3/BLD-1_PNG_HASH_DEFECT.md",
+  "priorKnowledgeDisclosure": "Written after BLD-1 attempt 1 (non-conforming). Known before any BLD-2 run: file SHA256 differs on every run (PNG tEXt metadata); decoded pixels were identical for res360-s32 (8/8) and res360-s128 (7/7) and differed for res720-s32 (4 distinct / 5) and res720-s128 (5 distinct / 6). Not blind.",
+  "principle": "File integrity (is this the file that was written, intact and well-formed?) and pixel identity (did the renderer produce the same image?) are different questions. Each gets its own criterion, and neither is used to answer the other. Every verdict depends on a verifier that is itself checked by independent conditions registered before the run.",
+  "criteria": {
+    "I1": {
+      "name": "file integrity (per output file)",
+      "checks": [
+        "PNG signature present",
+        "every chunk CRC-32 valid; IHDR first, IEND last, no data after IEND",
+        "IHDR width × height equal the preset resolution; bit depth and color type recorded",
+        "the file decodes completely (zlib stream complete, filter types valid)",
+        "file SHA256 recorded at write time and re-computed from the archived copy before evaluation; both equal"
+      ],
+      "pass": "all checks hold for every output of every run",
+      "use": "Gate only. A file failing I1 is a program failure (BLD-1 rule). File SHA256 is never compared ACROSS runs for determinism."
+    },
+    "I2": {
+      "name": "pixel identity (per preset, same device, same binary)",
+      "metric": "SHA256 of decoded 8-bit RGBA pixel rows (width × height × 4, row-major, no filter bytes), computed independently by two decoders (see V1)",
+      "pass": "all runs of a preset have the same pixel SHA256 (100%), and both decoders agree for every file",
+      "excluded": "every ancillary chunk (tEXt, zTXt, iTXt, tIME, pHYs, gAMA, cHRM, sRGB, iCCP) is excluded from I2; their keys and values are recorded for each file. Blender 4.5 writes Date, Time, RenderTime and cycles.*.render_time in tEXt.",
+      "failure": "preset not activated. Observed same-device variation is reported (max / mean absolute difference, PSNR between runs) but there is no tolerance pass for same-device determinism."
+    },
+    "I3": {
+      "name": "metadata disclosure",
+      "metric": "set of ancillary chunk keys per preset",
+      "pass": "recorded only (no verdict); a key not in the expected list is reported in the evaluation"
+    }
+  },
+  "verifierConditions": {
+    "V1": "Two pixel decoders: (a) v3/measure/blender/png.mjs decodePng + pixelSha256, (b) an independent decoder written separately (different code path: inflate via node:zlib inflateSync on concatenated IDAT, own unfilter implementation) committed with its own SHA256 in the registration. Disagreement on any file makes that file's I2 status 'unverifiable' (not PASS).",
+    "V2": "Positive control, run before the first attempt and recorded: two PNG fixtures with identical pixels and different tEXt (Date/RenderTime) → different file SHA256, identical pixel SHA256 in both decoders.",
+    "V3": "Negative control: a fixture with one pixel changed by 1 in one channel → different pixel SHA256 in both decoders. A decoder that misses it disqualifies the run set.",
+    "V4": "Integrity control: a fixture with one corrupted IDAT byte (CRC mismatch) and one truncated file → both fail I1.",
+    "V5": "Verifier sources, fixtures and expected control results are hashed into the registration before the first attempt; an evaluation that runs with different verifier hashes is invalid.",
+    "V6": "Evaluation re-reads the archived output files (not in-memory buffers) so the verdict can be reproduced from the preserved outputs alone."
+  },
+  "unchangedFromBld1": "workload (Blender 4.5.17, same scene.py, presets, repetitions, background conditions), preconditions, conformance definition, B1, B3, B4, B5, attempt limit, queue rules (v3/measure/queue.mjs, .measuring lock, never kill other processes).",
+  "expectedConsequence": "Stated before any run: the 640×360 presets are expected to pass I2; the 1280×720 presets are expected to fail I2 and stay unavailable.",
+  "notInServicePhase1": "Service Phase 1 does not register or run BLD-2 and does not add Blender or Windows measurements.",
+  "approvalNeeded": "owner approval to (1) implement and hash the independent decoder and fixtures, (2) register BLD-2, (3) schedule attempts in a quiet window through v3/measure/queue.mjs"
+}

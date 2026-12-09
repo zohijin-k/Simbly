@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0-rc.2",
+  "archive": ".runtime/releases/simbly-0.2.0-rc.2.tar.gz",
+  "sourceCommit": null,
+  "sourceSha256": "9ac664cd4d53e4d2219905722405f64a2705eae1ba8de6c5c400f69e663b78d3",
+  "fileCount": 2689,
+  "status": "Internal release candidate; public deployment blocked"
+}

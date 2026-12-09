@@ -1,0 +1,155 @@
+{
+ "schema": "simbly-v3-dev-evaluation-1",
+ "protocol": {
+  "id": "simbly-v3-dev-1",
+  "sha256": "2f144bc63789eeaa730a409e04bd7805085d445afaa6cdd624e5f435a8ee258b"
+ },
+ "evaluatedAt": "2026-11-29T19:39:14.914Z",
+ "attempts": [
+  {
+   "file": "v3/data/measurements/r1-dev1-a1.json",
+   "conforming": false,
+   "reasons": [
+    "stop: external CPU 194% > 100% before full/default/b0 rep 0",
+    "incomplete: 37/40 runs"
+   ],
+   "runs": 37
+  },
+  {
+   "file": "v3/data/measurements/r1-dev1-a2.json",
+   "conforming": true,
+   "reasons": [],
+   "runs": 40
+  }
+ ],
+ "measurement": {
+  "file": "v3/data/measurements/r1-dev1-a2.json",
+  "sha256": "e82b03c3561eaa7484dd79a1b2b80de2d449ccc48e62ca42528987f3e26319c1",
+  "session": "dev1-a2"
+ },
+ "D1": {
+  "cells": [
+   {
+    "scenario": "full",
+    "profile": "default",
+    "background": 0,
+    "n": 5,
+    "median": 0.5667960829999938,
+    "min": 0.5616398749999935,
+    "max": 0.6441396249999998,
+    "cv": 0.06039598438186303,
+    "pass": false
+   },
+   {
+    "scenario": "full",
+    "profile": "default",
+    "background": 4,
+    "n": 5,
+    "median": 0.7332782920000027,
+    "min": 0.7112444169999944,
+    "max": 0.7688005830000039,
+    "cv": 0.029105622493547118,
+    "pass": true
+   },
+   {
+    "scenario": "full",
+    "profile": "ecore-clamp",
+    "background": 0,
+    "n": 5,
+    "median": 3.3536489999999977,
+    "min": 3.189452874999999,
+    "max": 3.5116665000000067,
+    "cv": 0.035680970346815714,
+    "pass": true
+   },
+   {
+    "scenario": "full",
+    "profile": "ecore-clamp",
+    "background": 4,
+    "n": 5,
+    "median": 2.661410334,
+    "min": 2.652000500000002,
+    "max": 2.794218957999998,
+    "cv": 0.022697388870692795,
+    "pass": true
+   },
+   {
+    "scenario": "incremental",
+    "profile": "default",
+    "background": 0,
+    "n": 5,
+    "median": 0.47909079199999904,
+    "min": 0.4704222920000029,
+    "max": 0.4816033749999988,
+    "cv": 0.009433923454929556,
+    "pass": true
+   },
+   {
+    "scenario": "incremental",
+    "profile": "default",
+    "background": 4,
+    "n": 5,
+    "median": 0.6574619169999932,
+    "min": 0.653875457999995,
+    "max": 0.6761628330000095,
+    "cv": 0.014819727129188602,
+    "pass": true
+   },
+   {
+    "scenario": "incremental",
+    "profile": "ecore-clamp",
+    "background": 0,
+    "n": 5,
+    "median": 2.8534610419999953,
+    "min": 2.606773500000001,
+    "max": 2.9221875,
+    "cv": 0.04349972255873427,
+    "pass": true
+   },
+   {
+    "scenario": "incremental",
+    "profile": "ecore-clamp",
+    "background": 4,
+    "n": 5,
+    "median": 2.1338591670000024,
+    "min": 2.0431180840000014,
+    "max": 2.315942750000002,
+    "cv": 0.047839898530243175,
+    "pass": true
+   }
+  ],
+  "threshold": 0.05,
+  "passCount": 7,
+  "pass": false
+ },
+ "D2": {
+  "perScenario": {
+   "full": {
+    "runs": 20,
+    "allExit0": true,
+    "distinctOutputHashes": 1,
+    "outputSha256": "210b588ccc094c073bcebca0b8314b55c8429b70007f5ad0589104e936415e07"
+   },
+   "incremental": {
+    "runs": 20,
+    "allExit0": true,
+    "distinctOutputHashes": 1,
+    "outputSha256": "d6425ec40f7f77ba786dbbd6dcedceec98f76a659f9a80732b629bffb54b37d4"
+   }
+  },
+  "pass": true
+ },
+ "D4": {
+  "defaultMedian": 0.605074459,
+  "clampMedian": 1.8296598339999999,
+  "ratio": 3.0238589760074466,
+  "threshold": 1.25,
+  "pass": true,
+  "checksums": [
+   2935881088
+  ]
+ },
+ "D3": {
+  "note": "replay fidelity is judged by node --test v3/tests/dev-engine.test.mjs"
+ }
+}

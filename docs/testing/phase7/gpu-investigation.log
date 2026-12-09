@@ -1,0 +1,37 @@
+{
+  "status": "Unsupported",
+  "reason": "Blender compute device names identify GPU silicon; exact catalog board SKU, cooler, memory variant and revision cannot be established. No fuzzy matching or AIB assignment. CPU-only parser and workload domain remain unchanged.",
+  "sourceId": "blender-open-data",
+  "license": "CC0-1.0; retained archive LICENSE.txt checked",
+  "archiveSha256": "290ed28df94a32ec972154aad226d2489f3c71486e750540236e92af83e759cc",
+  "catalogVersion": "real-pc-2.1.1-n2-f07f8282ff17",
+  "catalogGpuCount": 19,
+  "counts": {
+    "submissionsScanned": 438671,
+    "nonCpuSceneRows": 645687,
+    "legacyShapeSkipped": 11044,
+    "conditionMatches": 11279
+  },
+  "renderBackends": {
+    "CUDA": 90666,
+    "OPTIX": 438101,
+    "OPENCL": 10484,
+    "HIP": 63061,
+    "METAL": 33507,
+    "ONEAPI": 9868
+  },
+  "conditionScriptVersions": {
+    "3.1.1": 11236,
+    "3.1.2": 43
+  },
+  "conditionMetricUnits": {
+    "samples/min": 11279
+  },
+  "exactBoardNameMatches": {},
+  "requirementsForSupport": [
+    "Explicit chip-model to board-SKU evidence with memory/backend/version/scene/OS separation",
+    "GPU device backend adapters and driver/device-count conditions",
+    "Versioned raw selection, unit checks, sample counts, deduplication and aggregation verification before publishing"
+  ],
+  "gamingFps": "Unsupported; no values generated"
+}

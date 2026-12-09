@@ -1,0 +1,51 @@
+{
+  "id": "simbly-v3-fx-1",
+  "title": "Frame Experience Validation Protocol 1 (pacing, multi-screen self-load, limit handling, sequential mode)",
+  "registeredAt": "2026-11-30T02:15:00+09:00",
+  "registeredBeforeMeasurement": true,
+  "separateFrom": "EVP-1 V5–V9 verdicts stay as judged (V6 FAIL, V9 PASS vacuous). FX-1 adds new criteria; it does not re-judge EVP-1.",
+  "environment": {
+    "browser": "Playwright Chromium (the version installed in this repository), headless",
+    "limit": "Headless Chromium validates the browser timing pipeline only (requestAnimationFrame). It does not show what a physical display emits. Input-to-photon latency is not measured (no photodiode / high-speed camera) and stays Unknown.",
+    "viewport": "1280x900, devicePixelRatio 1"
+  },
+  "engine": "simbly-frame-0.2.0 (paced-30 preset: same mean frame time as low-30, alternating ±50%)",
+  "runner": "v3/validation/run-fx1.mjs (judged run = run 1; output v3/results/fx1-browser-run1.json is never overwritten)",
+  "criteria": {
+    "F1": {
+      "name": "equal mean, different pacing is presented as such",
+      "setup": "Studio side-by-side, lanes low-30 and paced-30, scripted identical input for >= 6 s",
+      "pass": "both lanes: |mean presented interval - max(33.33 ms, display interval)| <= 10% AND |mean(low-30) - mean(paced-30)| / mean(low-30) <= 10% AND presented-interval SD(paced-30) >= 2 x SD(low-30)"
+    },
+    "F2": {
+      "name": "multi-screen self-load",
+      "setup": "same 3 conditions (steady-60, low-30, paced-30) measured in single-screen (sequential) mode one at a time and in 3-lane side-by-side mode; per-refresh draw cost recorded with performance.now() around drawing",
+      "record": "draw cost p50/p95 per refresh, slow-refresh fraction, presented-interval error per lane, for 1 lane and 3 lanes",
+      "pass": "3-lane mode: every representable lane within ±10% of expected mean presented interval AND draw-cost p95 < 50% of the display interval",
+      "failureAction": "side-by-side comparison shows a self-load warning and recommends sequential mode on this environment"
+    },
+    "F3": {
+      "name": "limit handling with the warning path executed",
+      "setup": "(a) inject main-thread load: 45 ms busy loop every 16 ms for 4 s; (b) no injected load for 5 s",
+      "validity": "(a) must reach slow-refresh fraction > 10%; if not, F3 is INVALID (not PASS) and must be re-registered with a stronger load",
+      "pass": "(a) degradation flag set AND warning text visible; (b) no degradation flag and no warning"
+    },
+    "F4": {
+      "name": "sequential mode replays the same input",
+      "setup": "sequential mode: record input on condition A, switch to condition B",
+      "pass": "the input log fingerprint applied to B equals the one recorded on A (100%)"
+    },
+    "F5": {
+      "name": "input-to-photon separation is disclosed",
+      "pass": "Studio and Compare label the measured value as browser event-to-refresh time and show input-to-photon latency as Unknown"
+    }
+  },
+  "failureActions": {
+    "F1": "the paced-30 condition is not offered as an equal-mean demonstration on that environment",
+    "F2": "see F2.failureAction",
+    "F3": "frame experience shows a permanent notice that slowdowns may go undetected",
+    "F4": "sequential mode disabled",
+    "F5": "release of the frame UI blocked until fixed"
+  },
+  "judgment": "Run 1 of run-fx1.mjs is judged. Later runs are regression runs and never replace it."
+}

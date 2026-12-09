@@ -1,0 +1,64 @@
+{
+ "schema": "simbly-xplat-result-manifest-1",
+ "label": "win-20261129-144502Z",
+ "createdAt": "2026-11-29T15:00:03.152Z",
+ "kitVersion": "simbly-xplat-kit-1.0.0",
+ "kitIntegrity": {
+  "status": "verified",
+  "kitVersion": "simbly-xplat-kit-1.0.0",
+  "manifestSha256": "1f73cf2224b08a4d6786f41eb94b1b65b33cf6b81135dfb071aa66299292a99c",
+  "files": 18
+ },
+ "platform": "win32",
+ "protocol": {
+  "id": "simbly-v2-xplat-protocol-1",
+  "sha256": "a453c2b273d25e63890baab39225e569f63bd2039304aacce4d5c1e2c3e7a724",
+  "file": "protocol.json",
+  "evidence": true
+ },
+ "sessions": [
+  {
+   "file": "session-1.measurement.json",
+   "index": 1,
+   "role": "confirmatory",
+   "status": "complete",
+   "abortReason": null,
+   "runs": 140
+  },
+  {
+   "file": "session-2.measurement.json",
+   "index": 2,
+   "role": "replication",
+   "status": "complete",
+   "abortReason": null,
+   "runs": 140
+  }
+ ],
+ "files": [
+  {
+   "path": "metadata.json",
+   "bytes": 14922,
+   "sha256": "73de665a8eae3def09675d851350354b07375bede5116468021bc9b6c143fa5d"
+  },
+  {
+   "path": "protocol.json",
+   "bytes": 16835,
+   "sha256": "a453c2b273d25e63890baab39225e569f63bd2039304aacce4d5c1e2c3e7a724"
+  },
+  {
+   "path": "run-log.txt",
+   "bytes": 1440,
+   "sha256": "ca82cf14505e5e87e1601f3b698d5c1dfbd642f79a8a09559d9aff6fb2078155"
+  },
+  {
+   "path": "session-1.measurement.json",
+   "bytes": 161481,
+   "sha256": "0b8e18097ba681db7d06ae9d06dd07b2ee445b3fb89f207ac5d0538bfc57f4e2"
+  },
+  {
+   "path": "session-2.measurement.json",
+   "bytes": 161028,
+   "sha256": "9f47d3bdf3b1f7831466815ca369a8938002f09d4dd7e27b634f42fa4a09a496"
+  }
+ ]
+}

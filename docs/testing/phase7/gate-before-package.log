@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-11-26T08:21:01.958Z",
+  "version": "0.2.0-rc.2",
+  "releaseStatus": "Release Candidate",
+  "status": "Blocked",
+  "gates": {
+    "artifactIntegrity": false,
+    "localVerification": false,
+    "publicDataRights": false,
+    "publishedVerifiedCatalog": false,
+    "productionDatasetAcceptance": false,
+    "remoteCiPassed": false,
+    "httpsStagingAccepted": false,
+    "deployedSecurityAcceptance": false,
+    "deployedRecoveryAcceptance": false,
+    "authenticationProviderReviewed": false,
+    "secretManagementReviewed": false,
+    "privacyAndRetentionReviewed": false,
+    "termsAndNoticesReviewed": false,
+    "monitoringAccepted": false,
+    "operatorCostAndDeploymentApproved": false
+  },
+  "blocked": [
+    "artifactIntegrity",
+    "localVerification",
+    "publicDataRights",
+    "publishedVerifiedCatalog",
+    "productionDatasetAcceptance",
+    "remoteCiPassed",
+    "httpsStagingAccepted",
+    "deployedSecurityAcceptance",
+    "deployedRecoveryAcceptance",
+    "authenticationProviderReviewed",
+    "secretManagementReviewed",
+    "privacyAndRetentionReviewed",
+    "termsAndNoticesReviewed",
+    "monitoringAccepted",
+    "operatorCostAndDeploymentApproved"
+  ]
+}

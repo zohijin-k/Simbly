@@ -1,0 +1,12 @@
+{
+  "environment": "Local production frontend + real Spring OIDC + real PostgreSQL + signed local test issuer; not remote HTTPS staging",
+  "version": "real-pc-2.1.1-n2-f07f8282ff17",
+  "revisionId": "0d4faa4a-95c9-415f-9077-85ca9b86b92d",
+  "performanceStatus": 200,
+  "geometryStatus": 200,
+  "optimizationStatus": "Optimal",
+  "oidcRoundTrip": true,
+  "crossAccountDenied": true,
+  "revoked": true,
+  "originalPreserved": true
+}

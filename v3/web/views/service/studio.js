@@ -1,0 +1,58 @@
+import { EXPERIENCES } from "../../../engine/index.mjs";
+import { createWorkProfile } from "../../components/service/work-profile.js";
+import { h } from "../../ui.js";
+import { markVisited } from "./common.js";
+import { taskNav } from "./task-nav.js";
+import { cpuStudio } from "./studio-cpu.js";
+import { gpuStudio } from "./studio-gpu.js";
+import { memoryStudio } from "./studio-memory.js?v=20261209-journey";
+import { storageStudio } from "./studio-storage.js";
+import { arrangeExperience } from "./experience-layout.js?v=20261208-surfaces";
+const VIEWS = {
+  cpu: cpuStudio,
+  gpu: gpuStudio,
+  memory: memoryStudio,
+  storage: storageStudio,
+};
+export function renderServiceStudio(root, ctx, [id]) {
+  const exp = EXPERIENCES.includes(id) ? id : "cpu";
+  const work = createWorkProfile(ctx);
+  const page = h("div", { class: "page tool-content" });
+  root.append(
+    h(
+      "section",
+      { class: "page studio svc-studio tool-shell service-experience", "data-exp": exp },
+      taskNav(exp),
+      page,
+      h(
+        "div",
+        { class: "journey-studio-actions" },
+        work.button,
+      ),
+    ),
+  );
+  root.querySelector(".svc-studio").append(work.dialog);
+  markVisited(ctx, exp);
+  const destroy = VIEWS[exp](page, ctx);
+  const controls = page.querySelector(":scope > .controls");
+  const transport = page.querySelector(":scope > .transport");
+  const view = controls?.querySelector(".gpu-view");
+  if (view) page.querySelector("[data-stage]")?.after(view);
+  if (controls && transport) {
+    const deck = h("div", { class: "studio-control-deck" });
+    controls.before(deck);
+    deck.append(controls, transport);
+  }
+  const layoutDestroy = arrangeExperience(page, exp);
+  // The "작동 원리" switch belongs to the scene, so it sits on the scene's own line and the
+  // right-hand action row stays one line high on a laptop screen.
+  const actions = page.querySelector(".experience-detail-actions");
+  const how = actions?.querySelector(".how-toggle");
+  const scope = page.querySelector(".work-card-scope");
+  if (how && scope) scope.after(how);
+  return () => {
+    work.destroy();
+    layoutDestroy?.();
+    destroy?.();
+  };
+}

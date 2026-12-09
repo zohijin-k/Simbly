@@ -1,0 +1,783 @@
+{
+ "schema": "simbly-xplat-diagnostics-1",
+ "status": "EXPLORATORY - NOT JUDGED. Registered acceptance is evaluation.json only.",
+ "generatedAt": "2026-11-29T15:14:20.445Z",
+ "result": "lab/v2/xplat/results/devices/win-20261129-144502Z",
+ "evaluation": "lab/v2/xplat/results/evaluations/win-20261129-144502Z/evaluation.json",
+ "sessions": {
+  "1": {
+   "leaveOneRepOut": [
+    {
+     "droppedRep": 0,
+     "runs": 112,
+     "modelB": {
+      "medianApe": 0.06138186313609505,
+      "maxApe": 0.22843895409580683,
+      "worst": "B-s4",
+      "meanSignedPe": -0.03994137314763657
+     },
+     "modelA": {
+      "medianApe": 0.4661370546396434,
+      "maxApe": 0.6352937298851972,
+      "worst": "D-c2-s6",
+      "meanSignedPe": -0.4520175643185757
+     },
+     "fractionCvAtMost5": 0.7857142857142857,
+     "passesRegisteredThresholds": false
+    },
+    {
+     "droppedRep": 1,
+     "runs": 112,
+     "modelB": {
+      "medianApe": 0.08315097544309913,
+      "maxApe": 0.23121632409679152,
+      "worst": "B-s3",
+      "meanSignedPe": -0.057295275658728724
+     },
+     "modelA": {
+      "medianApe": 0.4624412413903428,
+      "maxApe": 0.6299384481790657,
+      "worst": "D-c2-s6",
+      "meanSignedPe": -0.4428485385773767
+     },
+     "fractionCvAtMost5": 0.75,
+     "passesRegisteredThresholds": false
+    },
+    {
+     "droppedRep": 2,
+     "runs": 112,
+     "modelB": {
+      "medianApe": 0.06353267453816706,
+      "maxApe": 0.22382470592629958,
+      "worst": "D-c4-s4",
+      "meanSignedPe": -0.03517605370653985
+     },
+     "modelA": {
+      "medianApe": 0.4651477970324183,
+      "maxApe": 0.6455091999139115,
+      "worst": "D-c2-s6",
+      "meanSignedPe": -0.4575078169296281
+     },
+     "fractionCvAtMost5": 0.8214285714285714,
+     "passesRegisteredThresholds": false
+    },
+    {
+     "droppedRep": 3,
+     "runs": 112,
+     "modelB": {
+      "medianApe": 0.06390659739476495,
+      "maxApe": 0.21311863173771312,
+      "worst": "D-c4-s4",
+      "meanSignedPe": -0.04190376353498559
+     },
+     "modelA": {
+      "medianApe": 0.45794795554000367,
+      "maxApe": 0.6282830687880778,
+      "worst": "D-c2-s6",
+      "meanSignedPe": -0.4426720290389385
+     },
+     "fractionCvAtMost5": 0.75,
+     "passesRegisteredThresholds": false
+    },
+    {
+     "droppedRep": 4,
+     "runs": 112,
+     "modelB": {
+      "medianApe": 0.07654850885919698,
+      "maxApe": 0.26244476168845143,
+      "worst": "B-s3",
+      "meanSignedPe": -0.0699168168637447
+     },
+     "modelA": {
+      "medianApe": 0.45941775422612985,
+      "maxApe": 0.649887110880055,
+      "worst": "D-c2-s6",
+      "meanSignedPe": -0.4493840896519576
+     },
+     "fractionCvAtMost5": 0.7857142857142857,
+     "passesRegisteredThresholds": false
+    }
+   ],
+   "leaveOneRepOutRange": {
+    "modelBMedianApe": [
+     0.06138186313609505,
+     0.08315097544309913
+    ],
+    "modelBMaxApe": [
+     0.21311863173771312,
+     0.26244476168845143
+    ],
+    "anySubsetPasses": false
+   },
+   "streamThroughput": [
+    {
+     "id": "B-s1",
+     "streams": 1,
+     "split": "calibration",
+     "measuredAggregateGBps": 15.553344742195781,
+     "modelBAggregateGBps": 15.553344742195781,
+     "measuredScalingVsLinear": 1,
+     "medianTaskDurationSpread": 1,
+     "modelBSignedPe": 0
+    },
+    {
+     "id": "B-s2",
+     "streams": 2,
+     "split": "held-out",
+     "measuredAggregateGBps": 24.358174422340277,
+     "modelBAggregateGBps": 29.700222115124987,
+     "measuredScalingVsLinear": 0.783052611064977,
+     "medianTaskDurationSpread": 1.056086441965868,
+     "modelBSignedPe": -0.17986558053598686
+    },
+    {
+     "id": "B-s3",
+     "streams": 3,
+     "split": "held-out",
+     "measuredAggregateGBps": 28.50578883127178,
+     "modelBAggregateGBps": 36.50960270323471,
+     "measuredScalingVsLinear": 0.6109251590524746,
+     "medianTaskDurationSpread": 1.1255027959154464,
+     "modelBSignedPe": -0.21922489644769
+    },
+    {
+     "id": "B-s4",
+     "streams": 4,
+     "split": "held-out",
+     "measuredAggregateGBps": 31.989580665194218,
+     "modelBAggregateGBps": 41.45763415575423,
+     "measuredScalingVsLinear": 0.514191339474515,
+     "medianTaskDurationSpread": 1.2408525225426634,
+     "modelBSignedPe": -0.22837901108850095
+    },
+    {
+     "id": "B-s6",
+     "streams": 6,
+     "split": "held-out",
+     "measuredAggregateGBps": 33.836039741185495,
+     "modelBAggregateGBps": 41.45763415575423,
+     "measuredScalingVsLinear": 0.36258052851904454,
+     "medianTaskDurationSpread": 1.6026139687823737,
+     "modelBSignedPe": -0.18384055361033835
+    },
+    {
+     "id": "B-s8",
+     "streams": 8,
+     "split": "calibration",
+     "measuredAggregateGBps": 35.80628701216034,
+     "modelBAggregateGBps": 41.457634155754235,
+     "measuredScalingVsLinear": 0.28776999100247314,
+     "medianTaskDurationSpread": 1.3967484976798055,
+     "modelBSignedPe": -0.13631619986712393
+    }
+   ],
+   "smtRange": [
+    {
+     "id": "A-c8",
+     "threads": 8,
+     "measured": 0.799992431640625,
+     "modelB": 0.7508833383523861,
+     "signedPe": -0.06138694735839677
+    },
+    {
+     "id": "A-c10",
+     "threads": 10,
+     "measured": 0.83534033203125,
+     "modelB": 0.786746904728749,
+     "signedPe": -0.058172011381683375
+    },
+    {
+     "id": "A-c12",
+     "threads": 12,
+     "measured": 0.8856435546875,
+     "modelB": 0.9440962856744988,
+     "signedPe": 0.0660002894817248
+    },
+    {
+     "id": "A-c16",
+     "threads": 16,
+     "measured": 1.12209765625,
+     "modelB": 1.2587950475659984,
+     "signedPe": 0.12182307890458918
+    }
+   ],
+   "repeatabilityOutliers": [
+    {
+     "id": "A-c2",
+     "split": "calibration",
+     "cv": 0.12089583440168575,
+     "cvWithoutWorst": 0.007772416611677735,
+     "worst": {
+      "order": 38,
+      "rep": 0,
+      "ratioToMedian": 1.2867567569042473
+     }
+    },
+    {
+     "id": "B-s1",
+     "split": "calibration",
+     "cv": 0.09733814207693856,
+     "cvWithoutWorst": 0.04850073009918454,
+     "worst": {
+      "order": 47,
+      "rep": 2,
+      "ratioToMedian": 1.2194212293130413
+     }
+    },
+    {
+     "id": "B-s8",
+     "split": "calibration",
+     "cv": 0.09331810627982536,
+     "cvWithoutWorst": 0.08229403573070425,
+     "worst": {
+      "order": 46,
+      "rep": 0,
+      "ratioToMedian": 1.155970787104876
+     }
+    },
+    {
+     "id": "D-c4-s2",
+     "split": "held-out",
+     "cv": 0.08213680928192045,
+     "cvWithoutWorst": 0.009372506833052937,
+     "worst": {
+      "order": 121,
+      "rep": 4,
+      "ratioToMedian": 0.8234980185272808
+     }
+    },
+    {
+     "id": "D-c4-s4",
+     "split": "held-out",
+     "cv": 0.056516394556301384,
+     "cvWithoutWorst": 0.04314709209824698,
+     "worst": {
+      "order": 113,
+      "rep": 0,
+      "ratioToMedian": 1.0905013308335614
+     }
+    },
+    {
+     "id": "E-p8-bs4",
+     "split": "held-out",
+     "cv": 0.10300155536059348,
+     "cvWithoutWorst": 0.01215280600130786,
+     "worst": {
+      "order": 128,
+      "rep": 2,
+      "ratioToMedian": 1.2326524860409467
+     }
+    }
+   ]
+  },
+  "2": {
+   "telemetryGap": [
+    {
+     "missingAfterOrder": 4,
+     "previousSampleAfterOrder": "none in this session (last sample = previous session end / pre-session)",
+     "nextSample": {
+      "afterOrder": 9,
+      "t": "2026-11-29T14:55:44.6513229Z",
+      "powerSource": "AC",
+      "batteryPercent": 54,
+      "temperatureC": null
+     },
+     "strictWindowRuns": [
+      {
+       "order": 0,
+       "scenario": "C-p8-b4",
+       "rep": 0,
+       "value": 0.91654052734375
+      },
+      {
+       "order": 1,
+       "scenario": "E-p8-bs4",
+       "rep": 2,
+       "value": 0.90737744140625
+      },
+      {
+       "order": 2,
+       "scenario": "B-s8",
+       "rep": 4,
+       "value": 1.9680654296875
+      },
+      {
+       "order": 3,
+       "scenario": "B-s2",
+       "rep": 0,
+       "value": 0.627448486328125
+      },
+      {
+       "order": 4,
+       "scenario": "A-c7",
+       "rep": 2,
+       "value": 0.75728955078125
+      }
+     ],
+     "conservativeWindowOrders": [
+      0,
+      9
+     ],
+     "sensitivity": {
+      "allRuns": {
+       "runs": 140,
+       "modelB": {
+        "medianApe": 0.06984182853403609,
+        "maxApe": 0.2488494879917714,
+        "worst": "B-s4",
+        "meanSignedPe": -0.046190382617918545
+       },
+       "modelA": {
+        "medianApe": 0.47075676457644433,
+        "maxApe": 0.6422880829293589,
+        "worst": "D-c2-s6",
+        "meanSignedPe": -0.45527552515933395
+       },
+       "fractionCvAtMost5": 0.8571428571428571,
+       "passesRegisteredThresholds": false
+      },
+      "excludeStrictWindow": {
+       "runs": 135,
+       "modelB": {
+        "medianApe": 0.06984182853403609,
+        "maxApe": 0.24245010418798374,
+        "worst": "B-s4",
+        "meanSignedPe": -0.04417814175133014
+       },
+       "modelA": {
+        "medianApe": 0.47075676457644433,
+        "maxApe": 0.6422880829293589,
+        "worst": "D-c2-s6",
+        "meanSignedPe": -0.45533102556409555
+       },
+       "fractionCvAtMost5": 0.8928571428571429,
+       "passesRegisteredThresholds": false
+      },
+      "excludeConservativeWindow": {
+       "runs": 130,
+       "modelB": {
+        "medianApe": 0.06927560585336938,
+        "maxApe": 0.2261801277468438,
+        "worst": "D-c4-s4",
+        "meanSignedPe": -0.040204217678953526
+       },
+       "modelA": {
+        "medianApe": 0.47044033495228454,
+        "maxApe": 0.6422880829293589,
+        "worst": "D-c2-s6",
+        "meanSignedPe": -0.4545693075493926
+       },
+       "fractionCvAtMost5": 0.8928571428571429,
+       "passesRegisteredThresholds": false
+      }
+     },
+     "strictWindowValuesVsScenarioMedian": [
+      {
+       "order": 0,
+       "scenario": "C-p8-b4",
+       "ratioToOtherRepsMedian": 1.0518423526705545
+      },
+      {
+       "order": 1,
+       "scenario": "E-p8-bs4",
+       "ratioToOtherRepsMedian": 1.0003886762773426
+      },
+      {
+       "order": 2,
+       "scenario": "B-s8",
+       "ratioToOtherRepsMedian": 1.071202184928242
+      },
+      {
+       "order": 3,
+       "scenario": "B-s2",
+       "ratioToOtherRepsMedian": 0.8768812857732394
+      },
+      {
+       "order": 4,
+       "scenario": "A-c7",
+       "ratioToOtherRepsMedian": 1.0037381411420099
+      }
+     ]
+    }
+   ],
+   "leaveOneRepOut": [
+    {
+     "droppedRep": 0,
+     "runs": 112,
+     "modelB": {
+      "medianApe": 0.0601106676428453,
+      "maxApe": 0.24834412222587157,
+      "worst": "B-s4",
+      "meanSignedPe": -0.04479349711558202
+     },
+     "modelA": {
+      "medianApe": 0.4679282042017291,
+      "maxApe": 0.6353457249558772,
+      "worst": "D-c2-s6",
+      "meanSignedPe": -0.45118422186105267
+     },
+     "fractionCvAtMost5": 0.8571428571428571,
+     "passesRegisteredThresholds": false
+    },
+    {
+     "droppedRep": 1,
+     "runs": 112,
+     "modelB": {
+      "medianApe": 0.05769593799205452,
+      "maxApe": 0.2371923792820471,
+      "worst": "B-s4",
+      "meanSignedPe": -0.05175123476034718
+     },
+     "modelA": {
+      "medianApe": 0.4718235974826361,
+      "maxApe": 0.643003129858563,
+      "worst": "D-c2-s6",
+      "meanSignedPe": -0.4571970249850707
+     },
+     "fractionCvAtMost5": 0.8214285714285714,
+     "passesRegisteredThresholds": false
+    },
+    {
+     "droppedRep": 2,
+     "runs": 112,
+     "modelB": {
+      "medianApe": 0.05918494253701734,
+      "maxApe": 0.23441192931434474,
+      "worst": "B-s4",
+      "meanSignedPe": -0.045798528792967634
+     },
+     "modelA": {
+      "medianApe": 0.46801769568438273,
+      "maxApe": 0.6379772709955241,
+      "worst": "D-c2-s6",
+      "meanSignedPe": -0.4527329322812145
+     },
+     "fractionCvAtMost5": 0.8214285714285714,
+     "passesRegisteredThresholds": false
+    },
+    {
+     "droppedRep": 3,
+     "runs": 112,
+     "modelB": {
+      "medianApe": 0.06473291716908772,
+      "maxApe": 0.2500376322931189,
+      "worst": "B-s4",
+      "meanSignedPe": -0.04376104240922382
+     },
+     "modelA": {
+      "medianApe": 0.46738392402099393,
+      "maxApe": 0.6423234688600493,
+      "worst": "D-c2-s6",
+      "meanSignedPe": -0.4545806287110597
+     },
+     "fractionCvAtMost5": 0.8928571428571429,
+     "passesRegisteredThresholds": false
+    },
+    {
+     "droppedRep": 4,
+     "runs": 112,
+     "modelB": {
+      "medianApe": 0.06318330253797205,
+      "maxApe": 0.22488874208220327,
+      "worst": "D-c4-s4",
+      "meanSignedPe": -0.04575105537690572
+     },
+     "modelA": {
+      "medianApe": 0.4673959185609924,
+      "maxApe": 0.636998586690276,
+      "worst": "D-c2-s6",
+      "meanSignedPe": -0.45276809246477706
+     },
+     "fractionCvAtMost5": 0.8571428571428571,
+     "passesRegisteredThresholds": false
+    }
+   ],
+   "leaveOneRepOutRange": {
+    "modelBMedianApe": [
+     0.05769593799205452,
+     0.06473291716908772
+    ],
+    "modelBMaxApe": [
+     0.22488874208220327,
+     0.2500376322931189
+    ],
+    "anySubsetPasses": false
+   },
+   "streamThroughput": [
+    {
+     "id": "B-s1",
+     "streams": 1,
+     "split": "calibration",
+     "measuredAggregateGBps": 15.709048184277545,
+     "modelBAggregateGBps": 15.709048184277545,
+     "measuredScalingVsLinear": 1,
+     "medianTaskDurationSpread": 1,
+     "modelBSignedPe": 0
+    },
+    {
+     "id": "B-s2",
+     "streams": 2,
+     "split": "held-out",
+     "measuredAggregateGBps": 24.188697959225316,
+     "modelBAggregateGBps": 29.620387836575212,
+     "measuredScalingVsLinear": 0.7698969942505701,
+     "medianTaskDurationSpread": 1.0219133748492368,
+     "modelBSignedPe": -0.18337673049111297
+    },
+    {
+     "id": "B-s3",
+     "streams": 3,
+     "split": "held-out",
+     "measuredAggregateGBps": 30.603125070017185,
+     "modelBAggregateGBps": 36.38884692660987,
+     "measuredScalingVsLinear": 0.6493736329751331,
+     "medianTaskDurationSpread": 1.0861272292266957,
+     "modelBSignedPe": -0.15899711986646628
+    },
+    {
+     "id": "B-s4",
+     "streams": 4,
+     "split": "held-out",
+     "measuredAggregateGBps": 32.41763251129835,
+     "modelBAggregateGBps": 43.15730601664454,
+     "measuredScalingVsLinear": 0.5159070131273715,
+     "medianTaskDurationSpread": 1.3120918145553113,
+     "modelBSignedPe": -0.2488494879917714
+    },
+    {
+     "id": "B-s6",
+     "streams": 6,
+     "split": "held-out",
+     "measuredAggregateGBps": 35.52128556217497,
+     "modelBAggregateGBps": 43.70027623694101,
+     "measuredScalingVsLinear": 0.37686651609406613,
+     "medianTaskDurationSpread": 1.3203817741626558,
+     "modelBSignedPe": -0.18716107491906703
+    },
+    {
+     "id": "B-s8",
+     "streams": 8,
+     "split": "calibration",
+     "measuredAggregateGBps": 37.068586894998205,
+     "modelBAggregateGBps": 43.700276236941,
+     "measuredScalingVsLinear": 0.29496206947231235,
+     "medianTaskDurationSpread": 1.6218021316181752,
+     "modelBSignedPe": -0.15175394558116892
+    }
+   ],
+   "smtRange": [
+    {
+     "id": "A-c8",
+     "threads": 8,
+     "measured": 0.789857177734375,
+     "modelB": 0.7499580924487671,
+     "signedPe": -0.050514303611260955
+    },
+    {
+     "id": "A-c10",
+     "threads": 10,
+     "measured": 0.823462890625,
+     "modelB": 0.7859560854289331,
+     "signedPe": -0.04554765688056638
+    },
+    {
+     "id": "A-c12",
+     "threads": 12,
+     "measured": 0.86984912109375,
+     "modelB": 0.9431473025147198,
+     "signedPe": 0.08426539688722626
+    },
+    {
+     "id": "A-c16",
+     "threads": 16,
+     "measured": 1.115563720703125,
+     "modelB": 1.257529736686293,
+     "signedPe": 0.1272594414361993
+    }
+   ],
+   "repeatabilityOutliers": [
+    {
+     "id": "B-s2",
+     "split": "held-out",
+     "cv": 0.06966027069739925,
+     "cvWithoutWorst": 0.04449269522772873,
+     "worst": {
+      "order": 3,
+      "rep": 0,
+      "ratioToMedian": 0.8834270947126283
+     }
+    },
+    {
+     "id": "C-p8-b8",
+     "split": "held-out",
+     "cv": 0.10087807672272926,
+     "cvWithoutWorst": 0.06376638352712174,
+     "worst": {
+      "order": 117,
+      "rep": 2,
+      "ratioToMedian": 0.8581170109381873
+     }
+    },
+    {
+     "id": "D-c4-s2",
+     "split": "held-out",
+     "cv": 0.07599936711230836,
+     "cvWithoutWorst": 0.021328741851758405,
+     "worst": {
+      "order": 67,
+      "rep": 3,
+      "ratioToMedian": 1.1771972160796114
+     }
+    },
+    {
+     "id": "D-c4-s4",
+     "split": "held-out",
+     "cv": 0.05593476273131589,
+     "cvWithoutWorst": 0.035005905045145884,
+     "worst": {
+      "order": 71,
+      "rep": 3,
+      "ratioToMedian": 0.8946459776406931
+     }
+    }
+   ]
+  }
+ },
+ "familyComparison": {
+  "note": "Mac = same-device validation (protocol-2 run 2). Device = cross-device calibrated prediction. Different questions; not pooled.",
+  "macRun2ModelB": {
+   "A compute scaling": {
+    "n": 8,
+    "medianApe": 0.016524248683380094,
+    "maxApe": 0.03367418623194033,
+    "meanSignedPe": -0.006711539892091351
+   },
+   "B memory-stream scaling": {
+    "n": 4,
+    "medianApe": 0.03269704461898354,
+    "maxApe": 0.0342793972995825,
+    "meanSignedPe": -0.021955576262722896
+   },
+   "C render-like job + background compute": {
+    "n": 6,
+    "medianApe": 0.0693543423279869,
+    "maxApe": 0.08437388330541361,
+    "meanSignedPe": 0.06490671983786865
+   },
+   "D mixed compute + stream": {
+    "n": 3,
+    "medianApe": 0.018726900894279995,
+    "maxApe": 0.03476873992180995,
+    "meanSignedPe": -0.022878909895626093
+   },
+   "E render-like job + background memory stream": {
+    "n": 1,
+    "medianApe": 0.04848413872393581,
+    "maxApe": 0.04848413872393581,
+    "meanSignedPe": 0.04848413872393581
+   }
+  },
+  "deviceSession1ModelB": {
+   "A compute scaling": {
+    "n": 8,
+    "medianApe": 0.03531450051393496,
+    "maxApe": 0.12182307890458918,
+    "meanSignedPe": 0.011070324525433701
+   },
+   "B memory-stream scaling": {
+    "n": 4,
+    "medianApe": 0.20153272502901418,
+    "maxApe": 0.22837901108850095,
+    "meanSignedPe": -0.20282751042062905
+   },
+   "C render-like job + background compute": {
+    "n": 6,
+    "medianApe": 0.056550253148626675,
+    "maxApe": 0.1099021228399491,
+    "meanSignedPe": 0.00500263165160737
+   },
+   "D mixed compute + stream": {
+    "n": 3,
+    "medianApe": 0.20293607281930565,
+    "maxApe": 0.22121422946102037,
+    "meanSignedPe": -0.17769036093710952
+   },
+   "E render-like job + background memory stream": {
+    "n": 1,
+    "medianApe": 0.029049028892617963,
+    "maxApe": 0.029049028892617963,
+    "meanSignedPe": 0.029049028892617963
+   }
+  },
+  "deviceSession2ModelB": {
+   "A compute scaling": {
+    "n": 8,
+    "medianApe": 0.0365496659759997,
+    "maxApe": 0.1272594414361993,
+    "meanSignedPe": 0.01669995534585566
+   },
+   "B memory-stream scaling": {
+    "n": 4,
+    "medianApe": 0.18526890270509,
+    "maxApe": 0.2488494879917714,
+    "meanSignedPe": -0.19459610331710442
+   },
+   "C render-like job + background compute": {
+    "n": 6,
+    "medianApe": 0.05194764974798291,
+    "maxApe": 0.15062401386086022,
+    "meanSignedPe": 0.023015998231930176
+   },
+   "D mixed compute + stream": {
+    "n": 3,
+    "medianApe": 0.22847438617294052,
+    "maxApe": 0.23134483699493355,
+    "meanSignedPe": -0.18565186534919623
+   },
+   "E render-like job + background memory stream": {
+    "n": 1,
+    "medianApe": 0.0474559595633724,
+    "maxApe": 0.0474559595633724,
+    "meanSignedPe": 0.0474559595633724
+   }
+  },
+  "macStreamThroughput": [
+   {
+    "id": "B-s1",
+    "measuredAggregateGBps": 20.649269025034275,
+    "measuredScalingVsLinear": 1,
+    "modelBSignedPe": 0
+   },
+   {
+    "id": "B-s2",
+    "measuredAggregateGBps": 38.88216299507071,
+    "measuredScalingVsLinear": 0.9414900582662676,
+    "modelBSignedPe": -0.033463106192149594
+   },
+   {
+    "id": "B-s3",
+    "measuredAggregateGBps": 56.86164054403266,
+    "measuredScalingVsLinear": 0.9178959389974222,
+    "modelBSignedPe": -0.03193098304581749
+   },
+   {
+    "id": "B-s4",
+    "measuredAggregateGBps": 64.11476554474972,
+    "measuredScalingVsLinear": 0.7762352927241608,
+    "modelBSignedPe": 0.011851181486658
+   },
+   {
+    "id": "B-s6",
+    "measuredAggregateGBps": 61.19175542484463,
+    "measuredScalingVsLinear": 0.4938976722021685,
+    "modelBSignedPe": -0.0342793972995825
+   },
+   {
+    "id": "B-s8",
+    "measuredAggregateGBps": 61.88537341868396,
+    "measuredScalingVsLinear": 0.37462205891923356,
+    "modelBSignedPe": -0.02333280519082906
+   }
+  ]
+ }
+}

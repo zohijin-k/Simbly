@@ -1,0 +1,15 @@
+{
+  "schema": "simbly-v3-exploratory-diagnosis-1",
+  "judged": false,
+  "about": "EVP-1 attempt 1 (v3/data/measurements/r1-evp1-a1.json). Exploratory diagnosis recorded after evaluation; it does not change any EVP-1 verdict.",
+  "observedAfterSession": "2026-11-30T01:07+09:00",
+  "findings": [
+    "An unrelated process (Homebrew Python 3.14, a verification script of a different project outside this repository, PID 84437) was using ~550-580% CPU, i.e. 5-6 of 8 cores. Its elapsed time (02:27 at 01:07 KST) places its start inside the measurement window (~01:04-01:06 KST).",
+    "1-minute load average rose from 3.73 (before the session) to 8.54 (after).",
+    "lowpowermode = 0; no thermal or performance warning recorded by pmset.",
+    "Single-thread drift indicator A-c1: median 0.695 s vs 0.614 s in v2 run 2 (+13%).",
+    "Battery 7-10%, AC attached and charging during the session (AC conformance satisfied)."
+  ],
+  "interpretation": "Most likely cause: uncontrolled concurrent CPU load. EVP-1 conformance did not include a background-load criterion, so the session is conforming and its FAIL stands.",
+  "process": "The external process was not stopped or modified by this work."
+}

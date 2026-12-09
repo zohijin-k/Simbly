@@ -1,0 +1,1259 @@
+{
+  "baseline": 175,
+  "final": 222,
+  "axe": {
+    "desktop": 24,
+    "mobile": 24,
+    "expanded": 2,
+    "violations": 0
+  },
+  "screenshots": [
+    {
+      "id": "home",
+      "file": "1920-light-home.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "Find your performance. · Simbly"
+    },
+    {
+      "id": "cpu",
+      "file": "1920-light-cpu.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "gpu",
+      "file": "1920-light-gpu.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "memory",
+      "file": "1920-light-memory.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "storage",
+      "file": "1920-light-storage.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "explore",
+      "file": "1920-light-explore.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "사양 이해 · Simbly"
+    },
+    {
+      "id": "compare-cpu",
+      "file": "1920-light-compare-cpu.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-gpu",
+      "file": "1920-light-compare-gpu.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-memory",
+      "file": "1920-light-compare-memory.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-storage",
+      "file": "1920-light-compare-storage.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "records",
+      "file": "1920-light-records.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "내 기록 · Simbly"
+    },
+    {
+      "id": "mac",
+      "file": "1920-light-mac.jpg",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "MacBook 구성 가이드 · Simbly"
+    },
+    {
+      "id": "home",
+      "file": "1920-dark-home.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "Find your performance. · Simbly"
+    },
+    {
+      "id": "cpu",
+      "file": "1920-dark-cpu.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "gpu",
+      "file": "1920-dark-gpu.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "memory",
+      "file": "1920-dark-memory.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "storage",
+      "file": "1920-dark-storage.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "explore",
+      "file": "1920-dark-explore.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "사양 이해 · Simbly"
+    },
+    {
+      "id": "compare-cpu",
+      "file": "1920-dark-compare-cpu.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-gpu",
+      "file": "1920-dark-compare-gpu.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-memory",
+      "file": "1920-dark-compare-memory.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-storage",
+      "file": "1920-dark-compare-storage.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "records",
+      "file": "1920-dark-records.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "내 기록 · Simbly"
+    },
+    {
+      "id": "mac",
+      "file": "1920-dark-mac.jpg",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "renderedWidth": 1920,
+      "scrollWidth": 1920,
+      "title": "MacBook 구성 가이드 · Simbly"
+    },
+    {
+      "id": "home",
+      "file": "1440-light-home.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "Find your performance. · Simbly"
+    },
+    {
+      "id": "cpu",
+      "file": "1440-light-cpu.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "gpu",
+      "file": "1440-light-gpu.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "memory",
+      "file": "1440-light-memory.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "storage",
+      "file": "1440-light-storage.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "explore",
+      "file": "1440-light-explore.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "사양 이해 · Simbly"
+    },
+    {
+      "id": "compare-cpu",
+      "file": "1440-light-compare-cpu.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-gpu",
+      "file": "1440-light-compare-gpu.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-memory",
+      "file": "1440-light-compare-memory.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-storage",
+      "file": "1440-light-compare-storage.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "records",
+      "file": "1440-light-records.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "내 기록 · Simbly"
+    },
+    {
+      "id": "mac",
+      "file": "1440-light-mac.jpg",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "MacBook 구성 가이드 · Simbly"
+    },
+    {
+      "id": "home",
+      "file": "1440-dark-home.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "Find your performance. · Simbly"
+    },
+    {
+      "id": "cpu",
+      "file": "1440-dark-cpu.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "gpu",
+      "file": "1440-dark-gpu.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "memory",
+      "file": "1440-dark-memory.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "storage",
+      "file": "1440-dark-storage.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "explore",
+      "file": "1440-dark-explore.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "사양 이해 · Simbly"
+    },
+    {
+      "id": "compare-cpu",
+      "file": "1440-dark-compare-cpu.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-gpu",
+      "file": "1440-dark-compare-gpu.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-memory",
+      "file": "1440-dark-compare-memory.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-storage",
+      "file": "1440-dark-compare-storage.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "records",
+      "file": "1440-dark-records.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "내 기록 · Simbly"
+    },
+    {
+      "id": "mac",
+      "file": "1440-dark-mac.jpg",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "renderedWidth": 1440,
+      "scrollWidth": 1440,
+      "title": "MacBook 구성 가이드 · Simbly"
+    },
+    {
+      "id": "home",
+      "file": "1280-light-home.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "Find your performance. · Simbly"
+    },
+    {
+      "id": "cpu",
+      "file": "1280-light-cpu.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "gpu",
+      "file": "1280-light-gpu.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "memory",
+      "file": "1280-light-memory.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "storage",
+      "file": "1280-light-storage.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "explore",
+      "file": "1280-light-explore.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "사양 이해 · Simbly"
+    },
+    {
+      "id": "compare-cpu",
+      "file": "1280-light-compare-cpu.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-gpu",
+      "file": "1280-light-compare-gpu.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-memory",
+      "file": "1280-light-compare-memory.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-storage",
+      "file": "1280-light-compare-storage.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "records",
+      "file": "1280-light-records.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "내 기록 · Simbly"
+    },
+    {
+      "id": "mac",
+      "file": "1280-light-mac.jpg",
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "MacBook 구성 가이드 · Simbly"
+    },
+    {
+      "id": "home",
+      "file": "1280-dark-home.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "Find your performance. · Simbly"
+    },
+    {
+      "id": "cpu",
+      "file": "1280-dark-cpu.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "gpu",
+      "file": "1280-dark-gpu.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "memory",
+      "file": "1280-dark-memory.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "storage",
+      "file": "1280-dark-storage.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "explore",
+      "file": "1280-dark-explore.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "사양 이해 · Simbly"
+    },
+    {
+      "id": "compare-cpu",
+      "file": "1280-dark-compare-cpu.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-gpu",
+      "file": "1280-dark-compare-gpu.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-memory",
+      "file": "1280-dark-compare-memory.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-storage",
+      "file": "1280-dark-compare-storage.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "records",
+      "file": "1280-dark-records.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "내 기록 · Simbly"
+    },
+    {
+      "id": "mac",
+      "file": "1280-dark-mac.jpg",
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "renderedWidth": 1280,
+      "scrollWidth": 1280,
+      "title": "MacBook 구성 가이드 · Simbly"
+    },
+    {
+      "id": "home",
+      "file": "768-light-home.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "Find your performance. · Simbly"
+    },
+    {
+      "id": "cpu",
+      "file": "768-light-cpu.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "gpu",
+      "file": "768-light-gpu.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "memory",
+      "file": "768-light-memory.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "storage",
+      "file": "768-light-storage.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "explore",
+      "file": "768-light-explore.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "사양 이해 · Simbly"
+    },
+    {
+      "id": "compare-cpu",
+      "file": "768-light-compare-cpu.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-gpu",
+      "file": "768-light-compare-gpu.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-memory",
+      "file": "768-light-compare-memory.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-storage",
+      "file": "768-light-compare-storage.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "records",
+      "file": "768-light-records.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "내 기록 · Simbly"
+    },
+    {
+      "id": "mac",
+      "file": "768-light-mac.jpg",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "MacBook 구성 가이드 · Simbly"
+    },
+    {
+      "id": "home",
+      "file": "768-dark-home.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "Find your performance. · Simbly"
+    },
+    {
+      "id": "cpu",
+      "file": "768-dark-cpu.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "gpu",
+      "file": "768-dark-gpu.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "memory",
+      "file": "768-dark-memory.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "storage",
+      "file": "768-dark-storage.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "explore",
+      "file": "768-dark-explore.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "사양 이해 · Simbly"
+    },
+    {
+      "id": "compare-cpu",
+      "file": "768-dark-compare-cpu.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-gpu",
+      "file": "768-dark-compare-gpu.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-memory",
+      "file": "768-dark-compare-memory.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-storage",
+      "file": "768-dark-compare-storage.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "records",
+      "file": "768-dark-records.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "내 기록 · Simbly"
+    },
+    {
+      "id": "mac",
+      "file": "768-dark-mac.jpg",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "renderedWidth": 768,
+      "scrollWidth": 768,
+      "title": "MacBook 구성 가이드 · Simbly"
+    },
+    {
+      "id": "home",
+      "file": "390-light-home.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "Find your performance. · Simbly"
+    },
+    {
+      "id": "cpu",
+      "file": "390-light-cpu.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "gpu",
+      "file": "390-light-gpu.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "memory",
+      "file": "390-light-memory.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "storage",
+      "file": "390-light-storage.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "explore",
+      "file": "390-light-explore.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "사양 이해 · Simbly"
+    },
+    {
+      "id": "compare-cpu",
+      "file": "390-light-compare-cpu.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-gpu",
+      "file": "390-light-compare-gpu.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-memory",
+      "file": "390-light-compare-memory.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-storage",
+      "file": "390-light-compare-storage.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "records",
+      "file": "390-light-records.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "내 기록 · Simbly"
+    },
+    {
+      "id": "mac",
+      "file": "390-light-mac.jpg",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "MacBook 구성 가이드 · Simbly"
+    },
+    {
+      "id": "home",
+      "file": "390-dark-home.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "Find your performance. · Simbly"
+    },
+    {
+      "id": "cpu",
+      "file": "390-dark-cpu.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "gpu",
+      "file": "390-dark-gpu.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "memory",
+      "file": "390-dark-memory.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "storage",
+      "file": "390-dark-storage.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "비교 체험 · Simbly"
+    },
+    {
+      "id": "explore",
+      "file": "390-dark-explore.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "사양 이해 · Simbly"
+    },
+    {
+      "id": "compare-cpu",
+      "file": "390-dark-compare-cpu.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-gpu",
+      "file": "390-dark-compare-gpu.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-memory",
+      "file": "390-dark-compare-memory.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "compare-storage",
+      "file": "390-dark-compare-storage.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "상세 비교 · Simbly"
+    },
+    {
+      "id": "records",
+      "file": "390-dark-records.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "내 기록 · Simbly"
+    },
+    {
+      "id": "mac",
+      "file": "390-dark-mac.jpg",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "renderedWidth": 390,
+      "scrollWidth": 390,
+      "title": "MacBook 구성 가이드 · Simbly"
+    }
+  ],
+  "states": [
+    {
+      "id": "cpu-running",
+      "label": "CPU 실행 중",
+      "file": "state-cpu-running.jpg"
+    },
+    {
+      "id": "cpu-done",
+      "label": "CPU 완료",
+      "file": "state-cpu-done.jpg"
+    },
+    {
+      "id": "copy-running",
+      "label": "파일 복사 중",
+      "file": "state-copy-running.jpg"
+    },
+    {
+      "id": "records-empty",
+      "label": "기록 없음",
+      "file": "state-records-empty.jpg"
+    },
+    {
+      "id": "mac-editor",
+      "label": "작업·파일 편집과 용량 부족",
+      "file": "state-mac-editor.jpg"
+    },
+    {
+      "id": "mac-unknown",
+      "label": "시스템 공간 미설정",
+      "file": "state-mac-unknown.jpg"
+    },
+    {
+      "id": "mac-mobile-compare",
+      "label": "모바일 세 구성 비교",
+      "file": "state-mac-mobile-compare.jpg"
+    },
+    {
+      "id": "archive-confirm",
+      "label": "보관 확인창",
+      "file": "state-archive-confirm.jpg"
+    },
+    {
+      "id": "records-mobile",
+      "label": "모바일 구성 기록",
+      "file": "state-records-mobile.jpg"
+    }
+  ]
+}

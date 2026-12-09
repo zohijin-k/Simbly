@@ -1,0 +1,2 @@
+1/40 res360-s32   b4 3.03 s completion-only   2/40 res360-s32   b4 3.79 s completion-only   
+wrote v3/data/measurements/r1-bld1-a3.json · conforming=false · stop: external CPU 101% > 100% before res720-s32/b4 rep 2; incomplete: 2/40 runs · program failures: res360-s32: output PNG differs between runs

@@ -1,0 +1,7 @@
+{
+  "protocol": "validation/EVP-1.protocol.json",
+  "sha256": "3be40644fc152ccc79eca8e6832ea43d21d3d5f950d15a03aa7acdb6c3489999",
+  "registeredAt": "2026-11-29T16:04:04Z",
+  "measurementsBeforeRegistration": 0,
+  "note": "Recorded before the first EVP-1 measurement. The recorder refuses a protocol whose SHA256 differs from this value. Repository-internal record only (no external timestamp)."
+}

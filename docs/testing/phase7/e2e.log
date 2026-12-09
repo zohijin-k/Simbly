@@ -1,0 +1,151 @@
+
+> simbly@0.1.0 test:e2e
+> playwright test
+
+[WebServer] (node:7734) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:7760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 24 tests using 1 worker
+
+(node:7789) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/assembly.spec.ts:94:1 › saved real revision spatial analysis, interactions, responsiveness and immutable snapshot (7.2s)
+  ✓   2 tests/e2e/assembly.spec.ts:230:1 › WebGL unavailable and context loss recover to accessible 2D specifications (4.9s)
+  ✓   3 tests/e2e/assembly.spec.ts:274:1 › geometry API rejects malformed parameters and version mismatch; repeat is deterministic (1.4s)
+  ✓   4 tests/e2e/optimizer.spec.ts:6:1 › real optimizer: partial build, GPU lock, requirements, inspect, compare, atomic branch and immutable origin (3.9s)
+  ✓   5 tests/e2e/optimizer.spec.ts:90:1 › strict missing data, infeasible budget, actual deadline and new build action (2.8s)
+  ✓   6 tests/e2e/optimizer.spec.ts:126:1 › optimizer responsive layouts and dark mode retain actual results (2.9s)
+  ✓   7 tests/e2e/product-experience.spec.ts:35:1 › landing, navigation, command menu and draft recovery (2.9s)
+  ✓   8 tests/e2e/product-experience.spec.ts:64:1 › search, domain filter, sort, product detail and normalized comparison (2.0s)
+  ✓   9 tests/e2e/product-experience.spec.ts:95:1 › lock guards replace, remove and quantity; Inspector budget and reset (5.0s)
+  ✓  10 tests/e2e/product-experience.spec.ts:134:1 › branch drafts, rename, history restore and archival preserve original (3.7s)
+  ✓  11 tests/e2e/product-experience.spec.ts:203:1 › My Builds rename, duplicate, cross-build compare, export, safe delete (5.0s)
+  ✓  12 tests/e2e/product-experience.spec.ts:249:1 › save conflict preserves draft and offers independent recovery (2.9s)
+  ✓  13 tests/e2e/product-experience.spec.ts:278:1 › compatibility preview separates Unknown and incompatible candidates (2.9s)
+  ✓  14 tests/e2e/product-experience.spec.ts:298:1 › API timeout and offline errors preserve selections (14.3s)
+  ✓  15 tests/e2e/product-experience.spec.ts:332:1 › desktop, tablet, mobile screenshots, focus, dark theme and response measurements (3.7s)
+  ✓  16 tests/e2e/product-experience.spec.ts:418:1 › measured API search, repeated engine changes and comparison latency (4.8s)
+  ✓  17 tests/e2e/real-data.spec.ts:48:1 › real catalog browser build, prices, measured summary, branch comparison, optimization and immutable original (8.0s)
+  ✓  18 tests/e2e/real-data.spec.ts:269:1 › real data API rejects mixed catalogs, unknown prices, false capability and unsupported FPS (412ms)
+  ✓  19 tests/e2e/release-review.spec.ts:5:1 › release screen review captures actual fixture flows at desktop and mobile widths (9.0s)
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Failed to proxy http://127.0.0.1:18761/api/v1/health Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:18761
+[WebServer]     at ignore-listed frames {
+[WebServer]   errno: -61,
+[WebServer]   code: 'ECONNREFUSED',
+[WebServer]   syscall: 'connect',
+[WebServer]   address: '127.0.0.1',
+[WebServer]   port: 18761
+[WebServer] }
+  ✓  20 tests/e2e/vertical-slice.spec.ts:47:1 › A — browser selection → evaluation → DB save → fresh context reload (19.2s)
+  ✓  21 tests/e2e/vertical-slice.spec.ts:95:1 › B/C — incompatibility, resolution, Unknown and removal are visible (10.9s)
+  ✓  22 tests/e2e/vertical-slice.spec.ts:118:1 › D — real branch revision → GPU replacement → historical cost/compatibility diff (8.3s)
+  ✓  23 tests/e2e/vertical-slice.spec.ts:163:1 › E — actual DB failure rolls back, preserves UI draft, rejects invalid refs, retries (7.4s)
+  ✓  24 tests/e2e/vertical-slice.spec.ts:224:1 › stale evaluation cannot overwrite latest input; catalog empty/error states (3.8s)
+
+  24 passed (2.4m)

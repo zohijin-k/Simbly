@@ -1,0 +1,70 @@
+{
+  "id": "simbly-v3-bld-1",
+  "status": "draft",
+  "title": "Blender Render Validation Protocol 1 (Cycles CPU, self-authored procedural scene) — DRAFT",
+  "registration": {
+    "state": "not registered",
+    "rule": "This draft is NOT registered and no BLD-1 measurement exists. After the owner approves installing an official Blender build on R1, the final protocol is saved as v3/validation/BLD-1.protocol.json (with the approved Blender version and binary SHA256 filled in) and its SHA256 is recorded in v3/validation/BLD-1.REGISTRATION.json BEFORE the first measurement. The recorder (v3/measure/blender/record-blender.mjs) refuses to run without that registration or without a Blender binary.",
+    "toFillAtRegistration": ["blender.version", "blender.binarySha256", "blender.source", "registeredAt"]
+  },
+  "separateFrom": "EVP-1/EVP-2 (self-made tile render job), DEV-1 (tsc) and the Simbly 2.0 Feasibility Gate. Nothing here re-judges them. Tile-render results are never used as Blender evidence and Blender results are never used as tile-render evidence.",
+  "purpose": "Record and validate a real Blender Cycles CPU render of a fixed, self-authored scene as a replayable, comparable experience on reference device R1.",
+  "workload": {
+    "id": "blender-scene",
+    "program": "Blender (official release build, version pinned at registration), run headless from the command line",
+    "blender": { "version": null, "binarySha256": null, "source": null, "rights": "GPL; not redistributed by Simbly. Each measuring device uses its own official install; version and binary SHA256 are recorded." },
+    "input": "v3/workloads/blender-scene/scene.py (self-authored; builds the scene procedurally; no .blend, textures or HDRI). SHA256 manifest v3/workloads/blender-scene/manifest.json",
+    "command": "blender -b --factory-startup --disable-autoexec --python-exit-code 2 --python scene.py -o <out>/frame_#### -x 1 -t 0 -f 1 -- --simbly-preset <preset>",
+    "fixedSettings": "Cycles; device CPU; seed 0, animated seed off; fixed samples (adaptive sampling off); denoising off; auto tile off, tile size 2048 (single tile at these resolutions); threads AUTO (-t 0 = all logical CPUs, effective count recorded); dither 0; Standard view transform; PNG 8-bit RGB; frame 1",
+    "presets": {
+      "res360-s32": { "width": 640, "height": 360, "samples": 32 },
+      "res360-s128": { "width": 640, "height": 360, "samples": 128 },
+      "res720-s32": { "width": 1280, "height": 720, "samples": 32 },
+      "res720-s128": { "width": 1280, "height": 720, "samples": 128 }
+    },
+    "gpuVariant": "Defined in the adapter only so it can be refused. Not implemented in scene.py, not measured, not supported. Never inferred from CPU results. A GPU protocol would be separate.",
+    "rights": "Scene script and all outputs are self-authored / self-generated on an owned device.",
+    "notClaimed": "Render times of other scenes, other Blender versions, GPU (Cycles GPU / OptiX / Metal / HIP), Eevee or Workbench, animation, viewport performance, or 'Blender performance' in general."
+  },
+  "device": { "id": "R1", "identity": "Apple MacBook Air Mac14,2 (Apple M2, 4P+4E, 16 GB)", "requiredPower": "AC" },
+  "design": {
+    "presets": ["res360-s32", "res360-s128", "res720-s32", "res720-s128"],
+    "profiles": ["default"],
+    "background": [0, 4],
+    "backgroundWorker": "lab/v2/measure/worker.mjs role=background, compute kernel (unchanged, same as DEV-1 and the tile render job)",
+    "repetitions": 5,
+    "orderSeed": 1122026,
+    "cooldownMs": 3000,
+    "perRunTimeoutSeconds": 900,
+    "warmup": "one untimed render of res360-s32 before the first timed run (recorded, not judged)",
+    "perRunIsolation": "every run renders into a fresh temporary directory with --factory-startup (no user preferences, no add-ons, no autoexec)",
+    "metric": "wallSeconds: Blender process spawn → exit (includes startup, scene build, render and PNG save). renderFinishedSeconds (arrival of Blender's 'Finished' line) and Blender's own reported times are recorded as secondary values."
+  },
+  "preconditions": {
+    "power": "AC before and after",
+    "lowPowerMode": 0,
+    "externalCpu": "sum of %CPU of all other processes <= 100% before every run; if exceeded, wait in 5 s steps up to 60 s, then stop the session (non-conforming)",
+    "note": "Same environment rule as DEV-1 / EVP-2. Other processes are never stopped or modified."
+  },
+  "criteria": {
+    "B1": { "name": "repeatability", "metric": "CV of wallSeconds per cell (preset × background)", "pass": "CV <= 5% in every cell (8/8)" },
+    "B2": { "name": "output determinism", "metric": "exit code, decoded PNG size and PNG file SHA256 per preset (same device, same Blender binary)", "pass": "every run exits 0, the PNG decodes at the preset resolution, and all runs of a preset produce the same file SHA256 (100%)" },
+    "B3": { "name": "replay fidelity", "metric": "start, recorded progress points (if any) and completion reconstructed by v3/engine/blender-engine.mjs from the recording", "pass": "100% equal to the recorded values (tests)" },
+    "B4": { "name": "progress sufficiency (labeling gate)", "metric": "per run: number of Blender progress events with a fraction, monotone fractions, final fraction, arrival times vs Blender's own Time: field", "pass": ">= 8 events, never decreasing, final >= 0.9, arrival deviation <= 0.5 s + 10% of wall time → 'measured-progress'. Otherwise the run is 'completion-only': only start and completion are shown; intermediate progress is never interpolated." },
+    "B5": { "name": "cross-device / cross-version image comparison (exploratory, not judged)", "metric": "PSNR over RGB of decoded PNGs (v3/measure/blender/png.mjs compareImages)", "pass": "not a pass/fail criterion; reported as 'within tolerance (>= 40 dB)' or not. Never described as identical output." }
+  },
+  "displayRules": {
+    "label": "Always shown with program, version, scene and device: 'Blender <ver> · Simbly 절차 생성 장면 · <preset> · CPU · 기준 기기 R1에서 측정'.",
+    "difference": "A difference between two cells is shown as observed only when their min–max ranges do not overlap.",
+    "unknown": "Any other scene, version, device, GPU, Eevee, or unmeasured (pack, preset, background) is Unknown. No model, no illustrative number, no transfer from the tile render job."
+  },
+  "failureActions": {
+    "B1": "values stay Measured with a 'repeatability criterion failed' flag; ranges always shown",
+    "B2": "Blender simulation is not offered as available (catalog status stays pending)",
+    "B3": "replay disabled; completion values only",
+    "B4": "affected runs/cells are replayed as completion-only",
+    "stop": "battery power, low-power mode, external CPU precondition, Blender exit code != 0, timeout, missing/undecodable PNG, wrong PNG size, output hash mismatch"
+  },
+  "judgment": "Only the first conforming attempt is judged. Later attempts do not replace it.",
+  "scope": "This scene, this Blender version, Cycles on CPU only, on this device. Not other scenes, not GPU, not Eevee, not other Blender versions or devices."
+}

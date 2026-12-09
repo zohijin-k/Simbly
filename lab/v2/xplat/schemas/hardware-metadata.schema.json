@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "simbly-xplat-hardware-metadata-1",
+  "title": "Simbly cross-platform hardware metadata",
+  "description": "Collected on the measured device by kit/node/metadata.mjs (+ windows/collect-metadata.ps1). Every field records its value, its source interface and a status. Unknown means the value could not be read on the device; it is never filled from vendor specifications.",
+  "type": "object",
+  "required": ["schema", "kitVersion", "collectedAt", "platform", "fields", "collectionErrors", "privacy"],
+  "properties": {
+    "schema": { "const": "simbly-xplat-hardware-metadata-1" },
+    "kitVersion": { "type": "string" },
+    "collectedAt": { "type": "string", "format": "date-time" },
+    "platform": { "enum": ["win32", "darwin", "linux"] },
+    "collectionErrors": { "type": "array", "items": { "type": "string" } },
+    "privacy": { "type": "object", "required": ["excluded"], "properties": { "excluded": { "type": "array", "items": { "type": "string" } } } },
+    "raw": { "type": ["object", "null"] },
+    "fields": {
+      "type": "object",
+      "required": [
+        "cpuModel", "cpuArchitecture", "physicalCores", "logicalProcessors", "topology", "smt",
+        "memoryCapacityBytes", "availableMemoryBytes", "osName", "osVersion", "runtime", "jitCompiler",
+        "compiler", "powerSource", "powerPlan", "backgroundCpuBusy", "cpuFrequency", "temperature", "workloadVersion"
+      ],
+      "additionalProperties": { "$ref": "#/$defs/field" },
+      "properties": {
+        "topology": {
+          "allOf": [{ "$ref": "#/$defs/field" }],
+          "properties": { "value": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/topology" }] } }
+        },
+        "powerSource": {
+          "allOf": [{ "$ref": "#/$defs/field" }],
+          "properties": { "value": { "enum": ["AC", "Battery", null] } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "required": ["value", "source", "status"],
+      "properties": {
+        "source": { "type": "string" },
+        "status": { "enum": ["Measured", "Derived", "UserReported", "Unknown"] },
+        "note": { "type": "string" }
+      },
+      "if": { "properties": { "status": { "const": "Unknown" } } },
+      "then": { "properties": { "value": { "type": "null" } } }
+    },
+    "topology": {
+      "type": "object",
+      "required": ["performanceCores", "efficiencyCores", "performanceLogical", "efficiencyLogical", "physicalCores", "logicalProcessors", "hybrid"],
+      "properties": {
+        "performanceCores": { "type": "integer", "minimum": 1 },
+        "efficiencyCores": { "type": "integer", "minimum": 0 },
+        "performanceLogical": { "type": "integer", "minimum": 1 },
+        "efficiencyLogical": { "type": "integer", "minimum": 0 },
+        "physicalCores": { "type": "integer", "minimum": 1 },
+        "logicalProcessors": { "type": "integer", "minimum": 1 },
+        "smtPerformanceCores": { "type": "integer", "minimum": 0 },
+        "smtEfficiencyCores": { "type": "integer", "minimum": 0 },
+        "hybrid": { "type": "boolean" },
+        "multiClass": { "type": "boolean" },
+        "classes": { "type": "array" }
+      }
+    }
+  }
+}

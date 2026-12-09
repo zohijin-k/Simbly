@@ -1,0 +1,183 @@
+{
+ "schema": "simbly-v3-fx2-run",
+ "protocol": {
+  "id": "simbly-v3-fx-2",
+  "sha256": "4bab8f97ecbdb71d6a1d9275d0b3b7e1679223bbdebd76e8c4ac974e43e9eeeb"
+ },
+ "invocation": 1,
+ "ranAt": "2026-11-30T02:27:58.826Z",
+ "environment": {
+  "externalCpuBefore": 56.400000000000006,
+  "loadAverageBefore": [
+   3.0615234375,
+   3.658203125,
+   2.84375
+  ],
+  "platform": "darwin 25.6.0",
+  "headless": true,
+  "chromium": "159.0.8154.6",
+  "loadAverageAfter": [
+   2.77685546875,
+   3.55078125,
+   2.82373046875
+  ],
+  "externalCpuAfter": 150.39999999999995
+ },
+ "setupAttempts": [
+  {
+   "screen": "side:steady-60,low-30,paced-30",
+   "attempt": 1,
+   "expected": [
+    "steady-60",
+    "low-30",
+    "paced-30"
+   ],
+   "got": [
+    "steady-60",
+    "low-30",
+    "paced-30"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "sequential:steady-60,low-30",
+   "attempt": 1,
+   "expected": [
+    "steady-60"
+   ],
+   "got": [
+    "steady-60"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "sequential:low-30,steady-60",
+   "attempt": 1,
+   "expected": [
+    "low-30"
+   ],
+   "got": [
+    "low-30"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "sequential:paced-30,steady-60",
+   "attempt": 1,
+   "expected": [
+    "paced-30"
+   ],
+   "got": [
+    "paced-30"
+   ],
+   "ok": true
+  }
+ ],
+ "criteria": {
+  "F2": {
+   "displayIntervalMs": 16.600000000000005,
+   "multi": {
+    "lanes": [
+     {
+      "id": "steady-60",
+      "representable": true,
+      "expectedMs": 16.666666666666668,
+      "meanMs": 16.859164733178655,
+      "sdMs": 1.7843878887723315,
+      "err": 0.011549883990719252
+     },
+     {
+      "id": "low-30",
+      "representable": true,
+      "expectedMs": 33.333333333333336,
+      "meanMs": 33.33225806451613,
+      "sdMs": 1.5947988526478887,
+      "err": 0.00003225806451609969
+     },
+     {
+      "id": "paced-30",
+      "representable": true,
+      "expectedMs": 33.333333333333336,
+      "meanMs": 33.40925925925926,
+      "sdMs": 16.703753387459944,
+      "err": 0.0022777777777776716
+     }
+    ],
+    "selfLoad": {
+     "lanes": 3,
+     "drawMsP50": 0.09999999403953552,
+     "drawMsP95": 0.20000000298023224,
+     "fractionOfInterval": 0.012048192950616396
+    },
+    "slowFraction": 0,
+    "warning": null
+   },
+   "single": [
+    {
+     "id": "steady-60",
+     "lanes": [
+      {
+       "id": "steady-60",
+       "representable": true,
+       "expectedMs": 16.666666666666668,
+       "meanMs": 16.665942028985505,
+       "sdMs": 0.05581592003647148,
+       "err": 0.00004347826086977591
+      }
+     ],
+     "selfLoad": {
+      "lanes": 1,
+      "drawMsP50": 0,
+      "drawMsP95": 0.10000000894069672,
+      "fractionOfInterval": 0.0060240969241383896
+     },
+     "slowFraction": 0
+    },
+    {
+     "id": "low-30",
+     "lanes": [
+      {
+       "id": "low-30",
+       "representable": true,
+       "expectedMs": 33.333333333333336,
+       "meanMs": 33.33284671532847,
+       "sdMs": 0.060544354324859356,
+       "err": 0.000014598540145911443
+      }
+     ],
+     "selfLoad": {
+      "lanes": 1,
+      "drawMsP50": 0,
+      "drawMsP95": 0.20000000298023224,
+      "fractionOfInterval": 0.012048192950616467
+     },
+     "slowFraction": 0
+    },
+    {
+     "id": "paced-30",
+     "lanes": [
+      {
+       "id": "paced-30",
+       "representable": true,
+       "expectedMs": 33.333333333333336,
+       "meanMs": 33.21021897810219,
+       "sdMs": 16.653174374285786,
+       "err": 0.003693430656934353
+      }
+     ],
+     "selfLoad": {
+      "lanes": 1,
+      "drawMsP50": 0,
+      "drawMsP95": 0.20000000298023224,
+      "fractionOfInterval": 0.012048192950616467
+     },
+     "slowFraction": 0
+    }
+   ],
+   "drawP95Ratio": 1,
+   "pass": true,
+   "verdict": "PASS"
+  }
+ },
+ "judged": true
+}
