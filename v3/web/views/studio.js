@@ -246,7 +246,7 @@ function taskStudio(page, ctx, simId) {
   function finished() {
     T.sync("done");
     const known = run.rows.filter((r) => r.completion.value !== null).sort((a, b) => a.completion.value - b.completion.value);
-    summary.textContent = known.length ? `가장 빠른 레인: ${known[0].tier} ${fmtS(known[0].completion.value)}. 수치와 근거는 Compare에서 확인하세요.` : "비교 가능한 수치가 없습니다.";
+    summary.textContent = known.length ? `가장 빠른 레인: ${known[0].tier} ${fmtS(known[0].completion.value)}. 수치와 근거는 비교 화면에서 확인하세요.` : "비교 가능한 수치가 없습니다.";
   }
 
   function setCondition(patch) {

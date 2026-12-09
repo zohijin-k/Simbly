@@ -138,6 +138,6 @@ export function prosConsPanel(ctx, { simulation, condition }) {
       h("li", {}, "측정하지 않은 조건(예: 다른 스레드 수, 다른 프로젝트·장면) — 값을 만들지 않습니다."),
       ctx.excluded.map((e) => h("li", { "data-pack": e.id }, h("strong", {}, e.tier), ` — 제공하지 않음: ${e.reason}`)),
     ),
-    h("div", { class: "actions" }, h("a", { class: "btn", href: `#/studio/${simulation}`, "data-action": "replay-same" }, "같은 조건으로 Studio에서 다시 체험")),
+    h("div", { class: "actions" }, h("a", { class: "btn", href: `#/studio/${simulation}`, "data-action": "replay-same" }, "같은 조건으로 다시 실행")),
   );
 }

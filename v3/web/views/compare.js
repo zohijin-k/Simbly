@@ -34,7 +34,7 @@ export function renderCompare(root, ctx, [simId]) {
   if (id === "render-job") return compareRender(root, ctx);
   if (id === "dev-build") return compareDev(root, ctx);
   if (id === "blender-render" && SIMULATIONS["blender-render"].status === "available") return compareBlender(root, ctx);
-  root.append(h("section", { class: "page" }, h("h1", {}, "Compare"), h("p", { class: "lede" }, "먼저 Studio에서 시뮬레이션을 실행하세요."), h("a", { class: "btn primary", href: "#/studio/frame-experience" }, "Studio로 이동")));
+  root.append(h("section", { class: "page" }, h("h1", {}, "비교"), h("p", { class: "lede" }, "먼저 시뮬레이션을 실행하세요."), h("a", { class: "btn primary", href: "#/studio/frame-experience" }, "시뮬레이션으로 이동")));
 }
 
 function provenance(ctx, ev) {
@@ -97,14 +97,14 @@ function satisfyBlock({ title, help, min, max, step, value, unit, onInput, onSav
       out,
     ),
     h("div", { class: "solver-out", "aria-live": "polite" }),
-    h("div", { class: "actions" }, h("button", { type: "button", class: "btn primary", "data-action": "save-spec", onclick: onSave }, "이 기준을 My Specs에 저장"), h("a", { class: "btn text", href: "#/my-specs" }, "My Specs 보기 →")),
+    h("div", { class: "actions" }, h("button", { type: "button", class: "btn primary", "data-action": "save-spec", onclick: onSave }, "이 기준을 작업과 기준에 저장"), h("a", { class: "btn text", href: "#/my-specs" }, "작업과 기준 보기 →")),
   );
 }
 
 function saveSpec(ctx, spec) {
   ctx.state.specs.push({ id: `spec-${Date.now()}`, createdAt: new Date().toISOString(), ...spec });
   save();
-  toast("My Specs에 저장했습니다.");
+  toast("작업과 기준에 저장했습니다.");
 }
 
 // ------------------------------------------------------------------ render job
@@ -120,7 +120,7 @@ function compareRender(root, ctx) {
   const link = experienceLink({ rows: linkRows(run.rows), goal: initial, studioHref: "#/studio/render-job" });
   const block = satisfyBlock({
     title: "나에게 충분한 시간은?",
-    help: "Studio에서 본 진행을 떠올리며, 이 작업이 몇 초 안에 끝나면 충분한지 정해 보세요.",
+    help: "시뮬레이션에서 본 진행을 떠올리며, 이 작업이 몇 초 안에 끝나면 충분한지 정해 보세요.",
     min: 0.3,
     max: 3,
     step: 0.05,
@@ -139,7 +139,7 @@ function compareRender(root, ctx) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: "#/studio/render-job" }, "Studio"), " / Compare"),
+      h("p", { class: "crumb" }, h("a", { href: "#/studio/render-job" }, "시뮬레이션"), " / 비교"),
       h("h1", {}, "타일 렌더 작업 비교"),
       h("p", { class: "lede" }, `조건: 작업 스레드 ${cond.workers}개 · 동시 작업 ${cond.background}개 · 32타일. 모든 수치는 엔진이 지금 다시 계산한 값입니다.`),
       link.el,
@@ -248,7 +248,7 @@ function compareBlender(root, ctx) {
   const link = experienceLink({ rows: linkRows(run.rows), goal: initial, studioHref: "#/studio/blender-render", unitWord: "렌더" });
   const block = satisfyBlock({
     title: "나에게 충분한 렌더 시간은?",
-    help: "이 장면 한 장이 몇 초 안에 끝나면 충분한지 정해 보세요. Studio에서 본 재생을 떠올려 보세요.",
+    help: "이 장면 한 장이 몇 초 안에 끝나면 충분한지 정해 보세요. 시뮬레이션에서 본 재생을 떠올려 보세요.",
     min: Math.max(1, Math.floor(initial / 4)),
     max: Math.ceil(initial * 3),
     step: 0.5,
@@ -268,7 +268,7 @@ function compareBlender(root, ctx) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: "#/studio/blender-render" }, "Studio"), " / Compare"),
+      h("p", { class: "crumb" }, h("a", { href: "#/studio/blender-render" }, "시뮬레이션"), " / 비교"),
       h("h1", {}, "Blender 렌더 비교"),
       h("p", { class: "lede" }, `Blender 4.5.17 · Cycles CPU · Simbly 절차 생성 장면 · ${C.preset.names[cond.preset]} · 동시 작업 ${C.background.names[cond.background]}`),
       diff
@@ -313,7 +313,7 @@ function compareBlender(root, ctx) {
 function compareDev(root, ctx) {
   const sel = (ctx.state.lastDev?.packIds ?? ctx.state.packSel["dev-build"]).filter((id) => ctx.packsById.has(id));
   const cond = ctx.state.lastDev?.condition ?? ctx.state.conditions["dev-build"];
-  if (sel.length < 1) return root.append(h("section", { class: "page" }, h("h1", {}, "TypeScript 빌드 비교"), h("a", { class: "btn primary", href: "#/studio/dev-build" }, "Studio로 이동")));
+  if (sel.length < 1) return root.append(h("section", { class: "page" }, h("h1", {}, "TypeScript 빌드 비교"), h("a", { class: "btn primary", href: "#/studio/dev-build" }, "시뮬레이션으로 이동")));
   const run = synchronizedDevRun({ packs: sel.map((id) => ctx.packsById.get(id)), condition: cond, registry: ctx.registry });
   const wl = ctx.registry.doc.workloads?.["dev-tsc"];
   const live = (ctx.state.liveDev ?? []).filter((r) => r.scenario === cond.scenario && r.background === cond.background);
@@ -326,7 +326,7 @@ function compareDev(root, ctx) {
   const link = experienceLink({ rows: linkRows(run.rows), goal: initial, studioHref: "#/studio/dev-build", unitWord: "빌드" });
   const block = satisfyBlock({
     title: "나에게 충분한 빌드 시간은?",
-    help: "코드를 고치고 결과를 확인할 때까지 기다릴 수 있는 시간을 정해 보세요. Studio에서 본 진행을 떠올려 보세요.",
+    help: "코드를 고치고 결과를 확인할 때까지 기다릴 수 있는 시간을 정해 보세요. 시뮬레이션에서 본 진행을 떠올려 보세요.",
     min: 0.5,
     max: 5,
     step: 0.05,
@@ -346,7 +346,7 @@ function compareDev(root, ctx) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: "#/studio/dev-build" }, "Studio"), " / Compare"),
+      h("p", { class: "crumb" }, h("a", { href: "#/studio/dev-build" }, "시뮬레이션"), " / 비교"),
       h("h1", {}, "TypeScript 빌드 비교"),
       h("p", { class: "lede" }, `작업: ${DEV_WORKLOAD.conditions.scenario.names[cond.scenario]} · 동시 작업 ${DEV_WORKLOAD.conditions.background.names[cond.background]} · ${wl ? `TypeScript ${wl.typescript} · 코드 ${wl.fixture?.totals.lines.toLocaleString() ?? "?"}줄 (고정)` : "기록 없음"}`),
       pair ? h("p", { class: "notice" }, pair.observed ? `실측 범위가 겹치지 않아 차이가 확인되었습니다: ${pair.faster === "a" ? measured[0].tier : measured[1].tier}이(가) ${((pair.ratio - 1) * 100).toFixed(0)}% 빠름 (같은 기기 R1, 이 작업에서만).` : `차이가 확인되지 않았습니다: ${pair.reason}`) : null,
@@ -433,7 +433,7 @@ function compareDev(root, ctx) {
 function compareFrame(root, ctx) {
   const last = ctx.state.lastFrame;
   if (!last) {
-    root.append(h("section", { class: "page" }, h("h1", {}, "프레임 체험 비교"), h("p", { class: "lede" }, "Studio에서 장면을 몇 초간 움직인 뒤 다시 오세요."), h("a", { class: "btn primary", href: "#/studio/frame-experience" }, "Studio로 이동")));
+    root.append(h("section", { class: "page" }, h("h1", {}, "프레임 체험 비교"), h("p", { class: "lede" }, "시뮬레이션에서 장면을 몇 초간 움직인 뒤 다시 오세요."), h("a", { class: "btn primary", href: "#/studio/frame-experience" }, "시뮬레이션으로 이동")));
     return;
   }
   const s = last.stats;
@@ -444,7 +444,7 @@ function compareFrame(root, ctx) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: "#/studio/frame-experience" }, "Studio"), " / Compare"),
+      h("p", { class: "crumb" }, h("a", { href: "#/studio/frame-experience" }, "시뮬레이션"), " / 비교"),
       h("h1", {}, "프레임 체험 비교"),
       h("p", { class: "lede" }, `측정 화면 갱신: ${s.display ? `약 ${Math.round(s.display.hz)} Hz` : "미측정"} · 입력 ${s.inputEvents}개 · 같은 입력 로그 (${s.inputFingerprint.slice(0, 8)}) · ${last.view === "sequential" ? "하나씩 보기 (마지막 조건)" : "나란히 비교"}`),
       s.browser?.degraded ? h("p", { class: "notice warn" }, s.browser.message) : null,
@@ -512,9 +512,9 @@ function compareFrame(root, ctx) {
                 saveSpec(ctx, { simulation: "frame-experience", result: solveFrame({ chosen, packs: ctx.packs, display: s.display }), display: s.display, engine: FRAME_ENGINE_VERSION });
               },
             },
-            "이 기준을 My Specs에 저장",
+            "이 기준을 작업과 기준에 저장",
           ),
-          h("a", { class: "btn text", href: "#/my-specs" }, "My Specs 보기 →"),
+          h("a", { class: "btn text", href: "#/my-specs" }, "작업과 기준 보기 →"),
         ),
       ),
     ),

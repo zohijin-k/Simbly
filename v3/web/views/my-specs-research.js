@@ -169,9 +169,9 @@ export function renderResearchRecords(body, ctx) {
         h(
           "p",
           { class: "empty" },
-          "아직 저장한 기준이 없습니다. Studio에서 체험한 뒤 Compare에서 ‘충분하다’고 느낀 기준을 저장하세요.",
+          "아직 저장한 기준이 없습니다. 시뮬레이션을 실행한 뒤 비교 화면에서 ‘충분하다’고 느낀 기준을 저장하세요.",
         ),
-        h("a", { class: "btn primary", href: "#/" }, "Starter에서 시작하기"),
+        h("a", { class: "btn primary", href: "#/lab" }, "연구 시작 화면 열기"),
       );
       return;
     }
@@ -597,7 +597,7 @@ export function renderResearchRecords(body, ctx) {
             h(
               "p",
               { class: "small muted" },
-              "출처 파일·SHA256·측정 조건은 Compare의 ‘출처’에서 확인할 수 있습니다. 예시 값은 근거로 쓰지 않습니다.",
+              "출처 파일·SHA256·측정 조건은 비교 화면의 ‘출처’에서 확인할 수 있습니다. 예시 값은 근거로 쓰지 않습니다.",
             ),
           ),
         ),

@@ -54,9 +54,9 @@ export function experienceLink({ rows, goal = null, studioHref, unitWord = "완�
     "section",
     { class: "xlink", "data-section": "experience-link" },
     h("h2", {}, "방금 본 재생을 숫자로"),
-    h("p", { class: "muted" }, "Studio에서 각 화면이 끝난 시각이 아래 시간입니다. 막대 위 옅은 구간은 반복 측정의 최소–최대 범위입니다. 범위가 겹치면 차이를 확인하지 못한 것입니다."),
+    h("p", { class: "muted" }, "시뮬레이션에서 각 화면이 끝난 시각이 아래 시간입니다. 막대 위 옅은 구간은 반복 측정의 최소–최대 범위입니다. 범위가 겹치면 차이를 확인하지 못한 것입니다."),
     list,
-    h("p", { class: "xlink-foot" }, goalText, " ", h("a", { class: "btn text", href: studioHref }, "Studio에서 다시 보기")),
+    h("p", { class: "xlink-foot" }, goalText, " ", h("a", { class: "btn text", href: studioHref }, "시뮬레이션에서 다시 보기")),
   );
   setGoal(goal);
   return { el, setGoal };

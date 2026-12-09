@@ -167,7 +167,7 @@ export function renderStarter(root, ctx) {
       h(
         "div",
         { class: "hero" },
-        h("h1", {}, "Find your performance."),
+        h("h1", {}, "작업으로 사양 차이 보기"),
         h("p", { class: "lede" }, "하고 싶은 작업을 고르고, 서로 다른 사양에서 어떻게 달라지는지 직접 보고 움직여 보세요. 부품 이름을 몰라도 됩니다."),
       ),
       h(
@@ -185,7 +185,7 @@ export function renderStarter(root, ctx) {
         h(
           "div",
           { class: "actions" },
-          h("button", { type: "button", class: "btn primary", "data-action": "open-studio", onclick: () => openCategory(ctx, cat) }, "Studio에서 자세히 비교하기"),
+          h("button", { type: "button", class: "btn primary", "data-action": "open-studio", onclick: () => openCategory(ctx, cat) }, "시뮬레이션에서 자세히 비교하기"),
           h("a", { class: "btn text", href: "#/simulations" }, "모든 시뮬레이션과 지원 범위"),
         ),
       ),

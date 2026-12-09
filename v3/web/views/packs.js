@@ -38,7 +38,7 @@ function goalPanel(ctx, sim, cond, goal, picks, rerender) {
       "p",
       { class: "small muted" },
       picks.mode === "goal"
-        ? [goal.source === "my-specs" ? "My Specs에 저장한 목표입니다. " : "", picks.note]
+        ? [goal.source === "my-specs" ? "작업과 기준에 저장한 목표입니다. " : "", picks.note]
         : picks.note,
     ),
     picks.notJudged.length ? h("p", { class: "small muted", "data-section": "not-judged" }, `판정하지 않은 구성: ${picks.notJudged.map((n) => ctx.packsById.get(n.packId)?.tier ?? n.packId).join(" · ")} — 예시 값이거나 근거가 없습니다.`) : null,
@@ -79,7 +79,7 @@ function detailTable(ctx, packs) {
     h(
       "table",
       { class: "spec-table" },
-      h("caption", {}, "물리 사양, 모델 입력 파라미터, 직접 측정값을 구분해 표시합니다. 코어 수만으로 처리 성능을 정하지 않습니다. 작업별 실측 성능은 각 시뮬레이션의 Compare에서, 근거의 적용 범위는 각 출처에서 확인합니다."),
+      h("caption", {}, "물리 사양, 모델 입력 파라미터, 직접 측정값을 구분해 표시합니다. 코어 수만으로 처리 성능을 정하지 않습니다. 작업별 실측 성능은 각 시뮬레이션의 비교 화면에서, 근거의 적용 범위는 각 출처에서 확인합니다."),
       h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "항목"), packs.map((p) => h("th", { scope: "col" }, p.tier)))),
       h(
         "tbody",
@@ -94,7 +94,7 @@ function detailTable(ctx, packs) {
 
 function renderFrameConditions(root, ctx) {
   const sel = new Set(ctx.state.frameConditions);
-  const cont = h("button", { type: "button", class: "btn primary", onclick: go }, "Studio에서 비교하기");
+  const cont = h("button", { type: "button", class: "btn primary", onclick: go }, "시뮬레이션에서 비교하기");
   function go() {
     if (sel.size < 2) return toast("비교할 조건을 2개 이상 고르세요.");
     ctx.state.frameConditions = FRAME_PRESETS.filter((p) => sel.has(p.id)).map((p) => p.id);
@@ -106,7 +106,7 @@ function renderFrameConditions(root, ctx) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: "#/simulations" }, "Simulations"), " / 프레임 체험"),
+      h("p", { class: "crumb" }, h("a", { href: "#/simulations" }, "연구 시뮬레이션"), " / 프레임 체험"),
       h("h1", {}, "비교할 프레임 조건 고르기"),
       h("p", { class: "notice" }, SIMULATIONS["frame-experience"].packBindingNote),
       h(
@@ -229,7 +229,7 @@ export function renderPacks(root, ctx, [simId]) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: `#/studio/${sim.id}` }, "Studio"), ` / ${sim.label} 사양팩`),
+      h("p", { class: "crumb" }, h("a", { href: `#/studio/${sim.id}` }, "시뮬레이션"), ` / ${sim.label} 사양팩`),
       h("h1", {}, "비교할 사양팩 고르기"),
       h("p", { class: "lede" }, `2–3개를 고르면 같은 작업(${conditionText(sim.id, cond)})을 동시에 실행해 비교합니다.`),
       goalPanel(ctx, sim, cond, goal, picks, rerender),
@@ -295,7 +295,7 @@ export function renderPacks(root, ctx, [simId]) {
               location.hash = `#/studio/${sim.id}`;
             },
           },
-          "Studio에서 동시에 실행하기",
+          "시뮬레이션에서 동시에 실행하기",
         ),
       ),
     ),

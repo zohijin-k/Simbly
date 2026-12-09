@@ -251,9 +251,16 @@ async function route(ctx) {
         "section",
         { class: "page" },
         h("h1", {}, "페이지를 찾을 수 없습니다"),
-        h("a", { href: "#/" }, "Starter로 돌아가기"),
+        h("p", {}, "주소가 바뀌었거나 없는 화면입니다. 사양 체험이나 작업과 기준에서 이어서 보세요."),
+        h(
+          "div",
+          { class: "actions" },
+          h("a", { class: "btn primary", href: "#/studio/memory" }, "사양 체험"),
+          h("a", { class: "btn", href: "#/my-specs" }, "작업과 기준"),
+        ),
       ),
     );
+    document.title = "페이지를 찾을 수 없음 · Simbly";
     return;
   }
   cleanup = view(app, ctx, rest) ?? null;
@@ -280,7 +287,7 @@ async function route(ctx) {
     observer.disconnect();
     dispose?.();
   };
-  document.title = `${{ "": "노트북 사양 체험", lab: "연구 Starter", explore: "사양 이해", mac: "MacBook 구성하기", simulations: "Simulations", packs: "사양팩", studio: `${{ memory: "메모리", cpu: "CPU", gpu: "GPU", storage: "저장 공간" }[rest[0]] ?? "사양"} 체험`, compare: "상세 비교", "my-specs": "작업과 기준", study: "검증 실험 환경", decision: "모델과 예산 비교", usability: "사용성 점검" }[path]} · Simbly`;
+  document.title = `${{ "": "노트북 사양 체험", lab: "연구 시작", explore: "사양 이해", mac: "MacBook 구성하기", simulations: "연구 시뮬레이션", packs: "사양팩", studio: `${{ memory: "메모리", cpu: "CPU", gpu: "GPU", storage: "저장 공간" }[rest[0]] ?? "사양"} 체험`, compare: "상세 비교", "my-specs": "작업과 기준", study: "검증 실험 환경", decision: "모델과 예산 비교", usability: "사용성 점검" }[path]} · Simbly`;
   if (path && path !== "lab") app.focus({ preventScroll: true }); // both Starters keep the skip link as the first Tab stop
   window.scrollTo(0, 0);
   save();

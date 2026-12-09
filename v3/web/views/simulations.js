@@ -8,7 +8,7 @@ export function renderSimulations(root, ctx) {
     h(
       "section",
       { class: "page" },
-      h("h1", {}, "Simulations"),
+      h("h1", {}, "연구 시뮬레이션"),
       h("p", { class: "lede" }, "지금 실제로 작동하는 시뮬레이션과 지원 범위입니다. 준비되지 않은 항목은 작동하는 것처럼 보여주지 않습니다."),
       ctx.excluded.length ? h("p", { class: "small muted" }, "제공하지 않는 사양팩: ", ctx.excluded.map((x) => `${x.tier} (${x.reason})`).join(", ")) : null,
       h(
@@ -21,7 +21,7 @@ export function renderSimulations(root, ctx) {
             h("h2", {}, s.label),
             h("p", {}, s.evidenceSummary),
             h("p", { class: "muted" }, "지원하지 않음: ", s.unsupported.join(" · ")),
-            h("a", { class: "btn", href: `#/studio/${s.id}`, onclick: () => (ctx.state.simulation = s.id) }, "Studio에서 체험"),
+            h("a", { class: "btn", href: `#/studio/${s.id}`, onclick: () => (ctx.state.simulation = s.id) }, "시뮬레이션 열기"),
           ),
         ),
       ),
