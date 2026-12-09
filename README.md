@@ -123,7 +123,7 @@ AI 코딩 도구를 활용해 기획·구현한 개인 프로젝트입니다. �
 
 - **지금 화면 47개** · 네 체험의 설정과 계산 20개, GPU 프레임 엔진 12개, GPU 예시 입력 1개, 저장된 기록을 읽고 복구하는 동작 14개
 - **보관된 기능·연구 도구 248개** · MacBook 구성·결정·구매 안내·카탈로그와 연구용 실측·근거 기록·측정 도구. 이 중 4개는 연구용 TypeScript 도구나 저장소에 넣지 않은 측정 압축본이 있을 때만 실행되고, 없으면 이유를 남기고 건너뜁니다.
-- `v3/tests/e2e`의 브라우저 테스트는 `@playwright/test`·`@axe-core/playwright`가 필요해 기본 명령과 CI에 들어 있지 않습니다.
+- 기본 명령과 CI에는 브라우저 테스트가 없습니다. `@playwright/test`·`@axe-core/playwright`가 필요한 예전 브라우저 e2e 테스트(`v3/tests/e2e`)는 [`archive/pc-platform`](https://github.com/zohijin-k/Simbly/tree/archive/pc-platform/v3/tests/e2e) 브랜치에 보관했습니다.
 
 ```sh
 npm run dev       # http://127.0.0.1:4317/v3/web/

@@ -25,7 +25,6 @@
 
 ```sh
 node --test v3/tests/service.test.mjs     # 서비스 엔진 단위 테스트
-node v3/tests/e2e/service.e2e.mjs         # Demo 1 전체 흐름 (실제 Chromium) → results/service-e2e-results.json, screenshots/service/
 ```
 
 아래 표의 연구 화면은 그대로 동작합니다(이전 Starter는 `#/lab`).
@@ -55,9 +54,10 @@ node v3/server.mjs            # http://127.0.0.1:4317/  (포트 변경: --port 5
 
 ```sh
 node --test v3/tests/                     # 엔진·스키마·근거·보존 단위 테스트
-node v3/tests/e2e/starter.e2e.mjs         # 실제 Chromium으로 Starter 전체 흐름 + 브라우저 지표 (스크린샷 v3/results/screenshots)
 node v3/tools/build-evidence.mjs --check  # Evidence Registry가 보존된 원본에서 재생성되는지 확인
 ```
+
+Playwright가 필요한 예전 브라우저 e2e 테스트(`v3/tests/e2e`: Demo 1 전체 흐름, 연구 Starter 회귀, 디자인 캡처)는 `archive/pc-platform` 브랜치에 보관했습니다. `docs/`의 단계 보고서에 남은 e2e 결과는 그 스크립트로 실행한 당시 기록입니다.
 
 측정 환경 확인(기록만, 측정 시작 안 함):
 
