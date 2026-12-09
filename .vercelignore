@@ -1,0 +1,20 @@
+# Vercel에는 로컬 서버(v3/server.mjs)의 ALLOW 목록과 같은 정적 파일만 올린다.
+/*
+!/vercel.json
+!/v3
+/v3/*
+!/v3/web
+!/v3/engine
+!/v3/data
+/v3/web/*-review
+!/lab
+/lab/*
+!/lab/v2
+/lab/v2/*
+!/lab/v2/sim
+!/lab/v2/measure
+/lab/v2/sim/*
+!/lab/v2/sim/engine.mjs
+/lab/v2/measure/*
+!/lab/v2/measure/kernels.mjs
+.DS_Store

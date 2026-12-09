@@ -32,3 +32,6 @@ v3/web/workspace-review/**/*.png
 v3/web/workspace-review/**/*.jpg
 docs/testing/**/*.png
 docs/testing/**/*.jpg
+
+# Vercel CLI 연결 정보
+.vercel
