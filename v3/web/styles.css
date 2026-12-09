@@ -37,21 +37,10 @@
   --scene-ground: #f5f7fc;
   --scene-grid: #cbd5e7;
   --radius: 8px;
-  --font-display: clamp(2.4rem, 3.6vw, 3.15rem);
   --font-title: clamp(2rem, 3.2vw, 2.75rem);
   --font-section: 1.5rem;
   --font-body: 1rem;
-  --font-label: 0.875rem;
-  --font-meta: 0.75rem;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
   --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
-  --space-24: 96px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {

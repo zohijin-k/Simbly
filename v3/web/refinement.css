@@ -649,14 +649,6 @@ main:has(> .records-page) {
 .records-page .svc-summary .actions {
   margin-top: 28px;
 }
-@keyframes product-appear {
-  from {
-    opacity: 0.65;
-  }
-  to {
-    opacity: 1;
-  }
-}
 @media (min-width: 1500px) {
   .experience-visual .tiles {
     height: 230px;

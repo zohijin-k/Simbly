@@ -2866,3 +2866,38 @@ body:has(> main > .mac-purchase) > .foot,
 .svc-mac .studio-head {
   padding: 8px 0 12px;
 }
+
+/* ===== MacBook 화면만 쓰는 색 변수와 애니메이션 (service-surfaces.css·refinement.css에서 옮김, 2026-12-09 정리) */
+body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  --mac-line: #d2d2d7;
+  --work-paper: #fff;
+  --work-chrome: #ededf0;
+  --work-comment: #76767b;
+  --work-keyword: #76528b;
+}
+:root[data-theme="dark"]
+  body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  --mac-line: #515156;
+  --work-paper: #29292e;
+  --work-chrome: #323237;
+  --work-comment: #a1a1a6;
+  --work-keyword: #c5afe3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])
+    body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+    --mac-line: #515156;
+    --work-paper: #29292e;
+    --work-chrome: #323237;
+    --work-comment: #a1a1a6;
+    --work-keyword: #c5afe3;
+  }
+}
+@keyframes product-appear {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}

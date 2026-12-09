@@ -7,7 +7,6 @@ body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-p
   --ui-space-6: 24px;
   --ui-space-8: 32px;
   --ui-space-12: 48px;
-  --ui-space-16: 64px;
   --hangul-tracking: 0.03em;
   --ui-gutter: var(--ui-space-12);
   --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
@@ -25,12 +24,7 @@ body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-p
   --text: #1d1d1f;
   --muted: #6e6e73;
   --border: #e5e5e7;
-  --mac-line: #d2d2d7;
-  --work-paper: #fff;
-  --work-chrome: #ededf0;
   --work-ink: #343438;
-  --work-comment: #76767b;
-  --work-keyword: #76528b;
 }
 :root[data-theme="dark"]
   body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
@@ -40,12 +34,7 @@ body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-p
   --text: #f5f5f7;
   --muted: #a1a1a6;
   --border: #38383c;
-  --mac-line: #515156;
-  --work-paper: #29292e;
-  --work-chrome: #323237;
   --work-ink: #e2e2e7;
-  --work-comment: #a1a1a6;
-  --work-keyword: #c5afe3;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])
@@ -56,19 +45,12 @@ body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-p
     --text: #f5f5f7;
     --muted: #a1a1a6;
     --border: #38383c;
-    --mac-line: #515156;
-    --work-paper: #29292e;
-    --work-chrome: #323237;
     --work-ink: #e2e2e7;
-    --work-comment: #a1a1a6;
-    --work-keyword: #c5afe3;
   }
 }
 :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page) {
   --product-canvas: var(--soft);
   --product-line: var(--border);
-  --product-ink: var(--text);
-  --product-muted: var(--muted);
   letter-spacing: normal;
 }
 body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page))
