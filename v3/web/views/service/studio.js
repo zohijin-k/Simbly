@@ -23,12 +23,13 @@ export function renderServiceStudio(root, ctx, [id]) {
       "section",
       { class: "page studio svc-studio tool-shell service-experience", "data-exp": exp },
       taskNav(exp),
-      page,
+      // Before the work area in the DOM so keyboard users reach it right after the tabs, where it is shown.
       h(
         "div",
         { class: "journey-studio-actions" },
         work.button,
       ),
+      page,
     ),
   );
   root.querySelector(".svc-studio").append(work.dialog);

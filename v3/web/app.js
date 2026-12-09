@@ -35,7 +35,7 @@ import { renderCompare } from "./views/compare.js";
 import { renderMySpecs } from "./views/my-specs.js?v=20261209-workload";
 import { renderStudy } from "./views/study.js";
 import { renderServiceStarter } from "./views/service/starter.js?v=20261209-plain";
-import { renderServiceStudio } from "./views/service/studio.js?v=20261209-fit";
+import { renderServiceStudio } from "./views/service/studio.js?v=20261209-focus";
 import { renderServiceCompare } from "./views/service/compare.js";
 import {
   validateMacCatalog,

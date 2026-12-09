@@ -1,1 +1,0 @@
-노트북 사양(메모리·CPU·GPU·저장 공간) 차이를 직접 체험하고 내 기준을 남기는 웹앱 (HTML · CSS · JavaScript · Canvas · Node.js)

@@ -18,3 +18,9 @@
 /lab/v2/measure/*
 !/lab/v2/measure/kernels.mjs
 .DS_Store
+# Stylesheets for features taken off the screens: kept in the repository to restore them, not served.
+/v3/web/archived-features.css
+/v3/web/mac-config.css
+/v3/web/mac-purchase.css
+/v3/web/mac-option-impact.css
+/v3/web/sim-mac.css
