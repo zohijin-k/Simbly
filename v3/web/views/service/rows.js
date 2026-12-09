@@ -4,7 +4,7 @@ import {
   storageUsage,
   capacityLabel,
   runCpuLane,
-} from "../../../engine/index.mjs";
+} from "../../../engine/experience.mjs";
 import { gb, mult } from "./common.js";
 
 export function memoryRows(

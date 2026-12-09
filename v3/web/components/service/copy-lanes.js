@@ -1,6 +1,6 @@
 import { observePlayback } from "../playback-visibility.js";
 // Virtual copy lanes: one shared clock (same start signal for every speed), progress from engine copyProgress().
-import { copyProgress } from "../../../engine/index.mjs";
+import { copyProgress } from "../../../engine/experience.mjs";
 import { h, evTag } from "../../ui.js";
 import { createPlayback, IDLE } from "../playback.js";
 

@@ -1,4 +1,5 @@
-// Public surface of the Performance Experience Engine (UI imports only from here).
+// Public surface of the Performance Experience Engine for the research screens and tools. The four experiences and
+// 작업과 기준 import from ./experience.mjs, a subset of these modules, so the first page skips the research engines.
 export * from "./core.mjs";
 export * from "./evidence.mjs";
 export * from "./catalog.mjs";

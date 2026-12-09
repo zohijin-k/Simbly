@@ -10,7 +10,7 @@ import {
   setDemand,
   demandOf,
   emptyWorkspace,
-} from "../../../engine/index.mjs";
+} from "../../../engine/experience.mjs";
 import { h, toast } from "../../ui.js";
 import { save } from "../../store.js";
 import {

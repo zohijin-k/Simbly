@@ -7,7 +7,7 @@ import {
   memoryComparison,
   storageUsage,
   capacityLabel,
-} from "../../../engine/index.mjs";
+} from "../../../engine/experience.mjs";
 import { h, evTag } from "../../ui.js";
 import { acknowledge } from "../../components/service/interaction.js";
 import { save } from "../../store.js";

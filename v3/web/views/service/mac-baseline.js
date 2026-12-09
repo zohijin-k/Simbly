@@ -5,7 +5,7 @@ import {
   memoryComparison,
   storageUsage,
   fileSize,
-} from "../../../engine/index.mjs";
+} from "../../../engine/experience.mjs";
 import { sv, gb } from "./common.js";
 // Pressure levels and thresholds come from the memory experience itself.
 import { NAMES as APP_NAMES, pressureOf } from "./studio-memory.js?v=20261209-journey";

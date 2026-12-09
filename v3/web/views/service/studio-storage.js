@@ -14,7 +14,7 @@ import {
   copyComparison,
   storageUsage,
   capacityLabel,
-} from "../../../engine/index.mjs";
+} from "../../../engine/experience.mjs";
 import { h, segmented, toast, evTag } from "../../ui.js";
 import { save } from "../../store.js";
 import {

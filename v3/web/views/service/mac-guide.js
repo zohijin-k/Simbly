@@ -11,7 +11,7 @@ import {
   memoryComparison,
   storageUsage,
   capacityLabel,
-} from "../../../engine/index.mjs";
+} from "../../../engine/experience.mjs";
 import { sv, gb } from "./common.js";
 import { createPurchasePreview } from "../../components/service/purchase-preview.js";
 import { createMacLivePreview } from "../../components/service/mac-live-preview.js";

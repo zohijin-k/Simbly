@@ -12,7 +12,7 @@ import {
   storageUsage,
   experienceSummary,
   macSelections,
-} from "../../../engine/index.mjs";
+} from "../../../engine/experience.mjs";
 import { h, evTag, toast, download, fmtMs } from "../../ui.js";
 import { save } from "../../store.js";
 import { createRenderLanes } from "../../components/render-lanes.js";

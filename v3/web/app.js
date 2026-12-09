@@ -1,20 +1,14 @@
-import { renderUsability } from "./views/service/usability.js";
-import { installPilotBar } from "./components/service/pilot-store.js";
+// The first page loads only the four experiences, 작업과 기준 and their data. Research screens, the evidence
+// registry and the usability pilot load when they are opened (see RESEARCH_VIEWS and loadResearch below).
 import {
-  createRegistry,
-  loadPacks,
-  excludedPacks,
-  applyValidation,
   EXPERIENCE_ENGINE_VERSION,
   SIM_ENGINE_VERSION,
   FRAME_ENGINE_VERSION,
-  CATALOG_VERSION,
-  DEV_ENGINE_VERSION,
   SERVICE_ENGINE_VERSION,
   EXPERIENCES,
   loadServiceConfig,
   loadMacOptions,
-} from "../engine/index.mjs";
+} from "../engine/experience.mjs";
 import { validateAppRequirements } from "../engine/configuration/purchase-guidance.mjs";
 import { h, enhanceRadioGroups, download } from "./ui.js";
 import { observeKoreanTypography } from "./typography.js";
@@ -27,68 +21,109 @@ import {
   recoveryBytes,
 } from "./store.js";
 import { PREVIEW_RECORDS } from "./preview-records.js";
-import { renderStarter } from "./views/starter.js";
-import { renderSimulations } from "./views/simulations.js";
-import { renderPacks } from "./views/packs.js";
-import { renderStudio } from "./views/studio.js";
-import { renderCompare } from "./views/compare.js";
-import { renderMySpecs } from "./views/my-specs.js?v=20261209-workload";
-import { renderStudy } from "./views/study.js";
-import { renderServiceStarter } from "./views/service/starter.js?v=20261209-plain";
-import { renderServiceStudio } from "./views/service/studio.js?v=20261209-focus";
+import { renderMySpecs } from "./views/my-specs.js?v=20261209-lazy";
+import { renderServiceStarter } from "./views/service/starter.js?v=20261209-lazy";
+import { renderServiceStudio } from "./views/service/studio.js?v=20261209-lazy";
 import { renderServiceCompare } from "./views/service/compare.js";
 import {
   validateMacCatalog,
   activateMacModel,
 } from "./views/service/mac-models.js";
 
+/** Research screens: [module, export], imported on first visit. */
+const RESEARCH_VIEWS = {
+  lab: ["./views/starter.js", "renderStarter"],
+  simulations: ["./views/simulations.js", "renderSimulations"],
+  packs: ["./views/packs.js", "renderPacks"],
+  studio: ["./views/studio.js", "renderStudio"],
+  compare: ["./views/compare.js", "renderCompare"],
+  study: ["./views/study.js", "renderStudy"],
+  usability: ["./views/service/usability.js", "renderUsability"],
+};
+
 const app = document.getElementById("app");
 observeKoreanTypography(document.body);
 let cleanup = null;
 
+const getJson = (u) => fetch(u).then((r) => r.json());
+
 async function loadData() {
-  const [
-    reg,
-    packs,
-    validation,
-    traitDoc,
-    scopes,
-    svcDoc,
-    macDoc,
-    catalogDoc,
-    requirementsDoc,
-  ] = await Promise.all(
-    [
-      "../data/evidence/registry.json",
-      "../data/spec-packs.json",
-      "../data/validation-status.json",
-      "../data/pack-traits.json",
-      "../data/support-scopes.json",
-      "../data/service/demo1.json",
-      "../data/service/macbook-options.json",
-      "../data/service/macbook-catalog.json",
-      "../data/service/app-requirements.json",
-    ].map((u) => fetch(u).then((r) => r.json())),
-  );
-  const registry = createRegistry(reg);
-  const packList = loadPacks(packs, registry);
-  applyValidation(validation.elements);
+  const [validation, svcDoc, macDoc, catalogDoc, requirementsDoc] =
+    await Promise.all(
+      [
+        "../data/validation-status.json",
+        "../data/service/demo1.json",
+        "../data/service/macbook-options.json",
+        "../data/service/macbook-catalog.json",
+        "../data/service/app-requirements.json",
+      ].map(getJson),
+    );
   return {
-    registry,
-    packs: packList,
-    packsById: new Map(packList.map((p) => [p.id, p])),
-    excluded: excludedPacks(packs, registry),
-    packNotice: packs.notice,
-    packVersion: packs.version,
     validation: validation.elements,
-    traitDoc,
-    scopes,
     svc: loadServiceConfig(svcDoc),
     mac: loadMacOptions(macDoc),
     macTemplate: loadMacOptions(macDoc),
     macCatalog: validateMacCatalog(catalogDoc),
     appRequirements: validateAppRequirements(requirementsDoc),
   };
+}
+
+/** Evidence registry, spec packs and the research engines, loaded once for the research screens and records. */
+function researchLoader(ctx) {
+  let pending = null;
+  return () =>
+    (pending ??= (async () => {
+      const [engine, reg, packs, traitDoc, scopes] = await Promise.all([
+        import("../engine/index.mjs"),
+        getJson("../data/evidence/registry.json"),
+        getJson("../data/spec-packs.json"),
+        getJson("../data/pack-traits.json"),
+        getJson("../data/support-scopes.json"),
+      ]);
+      const registry = engine.createRegistry(reg);
+      const packList = engine.loadPacks(packs, registry);
+      engine.applyValidation(ctx.validation);
+      Object.assign(ctx, {
+        registry,
+        packs: packList,
+        packsById: new Map(packList.map((p) => [p.id, p])),
+        excluded: engine.excludedPacks(packs, registry),
+        packNotice: packs.notice,
+        packVersion: packs.version,
+        traitDoc,
+        scopes,
+      });
+      return engine;
+    })().catch((e) => {
+      pending = null;
+      throw e;
+    }));
+}
+
+/** The usability pilot bar follows an active session across pages; it loads only when one can be running. */
+function pilotLoader(ctx) {
+  let pending = null;
+  return () =>
+    (pending ??= import("./components/service/pilot-store.js")
+      .then((m) => m.installPilotBar(ctx))
+      .catch((e) => {
+        pending = null;
+        throw e;
+      }));
+}
+
+function pilotActive() {
+  const prefix =
+    new URLSearchParams(location.search).get("qaStore") === "isolated"
+      ? "simbly.qa."
+      : "simbly.";
+  try {
+    const raw = localStorage.getItem(prefix + "usability-pilot.1");
+    if (!raw) return false;
+    return JSON.parse(raw)?.active != null;
+  } catch {
+    return true; // unreadable: let the pilot store run its own recovery
+  }
 }
 
 function applyTheme(t) {
@@ -128,7 +163,9 @@ function initTheme() {
   });
 }
 
-function route(ctx) {
+let routeToken = 0;
+async function route(ctx) {
+  const token = ++routeToken;
   const [path, ...rest] = (location.hash.replace(/^#\/?/, "") || "").split("/");
   if (path === "explore") {
     location.replace(
@@ -143,6 +180,40 @@ function route(ctx) {
     return;
   }
   const service = (sub) => !sub || EXPERIENCES.includes(sub);
+  const research =
+    path in RESEARCH_VIEWS &&
+    !((path === "studio" || path === "compare") && service(rest[0]))
+      ? RESEARCH_VIEWS[path]
+      : null;
+  let researchView = null;
+  if (research) {
+    try {
+      const [mod] = await Promise.all([
+        import(research[0]),
+        ctx.loadResearch(),
+        path === "usability" ? ctx.loadPilot() : null,
+      ]);
+      researchView = mod[research[1]];
+    } catch (e) {
+      if (token !== routeToken) return;
+      cleanup?.();
+      cleanup = null;
+      // A failed module import stays failed until the page reloads, so the retry reloads the page.
+      app.replaceChildren(
+        h(
+          "section",
+          { class: "page" },
+          h("h1", {}, "화면을 불러오지 못했습니다"),
+          h("p", {}, "네트워크 연결을 확인한 뒤 다시 시도해 주세요."),
+          h("p", { class: "error small" }, String(e.message ?? e)),
+          h("button", { type: "button", class: "btn primary", onclick: () => location.reload() }, "다시 시도"),
+        ),
+      );
+      console.error(e);
+      return;
+    }
+    if (token !== routeToken) return;
+  }
   cleanup?.();
   cleanup = null;
   app.replaceChildren();
@@ -169,16 +240,11 @@ function route(ctx) {
   // the earlier Starter at #/lab, research studios and compares at #/studio/<simulation> and #/compare/<simulation>.
   const views = {
     "": renderServiceStarter,
-    lab: renderStarter,
-    simulations: renderSimulations,
-    packs: renderPacks,
-    studio: service(rest[0]) ? renderServiceStudio : renderStudio,
-    compare: service(rest[0]) ? renderServiceCompare : renderCompare,
+    studio: renderServiceStudio,
+    compare: renderServiceCompare,
     "my-specs": renderMySpecs,
-    study: renderStudy,
-    usability: renderUsability,
   };
-  const view = views[path];
+  const view = researchView ?? views[path];
   if (!view) {
     app.append(
       h(
@@ -224,8 +290,10 @@ initTheme();
 try {
   const ctx = await loadData();
   ctx.state = state;
+  ctx.loadResearch = researchLoader(ctx);
+  ctx.loadPilot = pilotLoader(ctx);
   prepareServiceState(ctx);
-  installPilotBar(ctx);
+  if (pilotActive()) await ctx.loadPilot();
   const storageNotice = h("aside", {
     class: "storage-notice",
     role: "status",
@@ -278,10 +346,21 @@ try {
     );
   }
   activateMacModel(ctx, state.service.mac.modelId, { syncExperience: false });
-  document.getElementById("versions").textContent =
-    `${SERVICE_ENGINE_VERSION} · ${EXPERIENCE_ENGINE_VERSION} · ${SIM_ENGINE_VERSION} · ${FRAME_ENGINE_VERSION} · ${DEV_ENGINE_VERSION} · ${CATALOG_VERSION} · ${ctx.packVersion}`;
+  // Engine and data versions sit in the footer's research section: the research-only ones fill in when it opens.
+  const versions = document.getElementById("versions");
+  versions.textContent = `${SERVICE_ENGINE_VERSION} · ${EXPERIENCE_ENGINE_VERSION} · ${SIM_ENGINE_VERSION} · ${FRAME_ENGINE_VERSION}`;
+  const footerResearch = versions.closest("details");
+  footerResearch?.addEventListener("toggle", () => {
+    if (!footerResearch.open) return;
+    ctx
+      .loadResearch()
+      .then((engine) => {
+        versions.textContent = `${SERVICE_ENGINE_VERSION} · ${EXPERIENCE_ENGINE_VERSION} · ${SIM_ENGINE_VERSION} · ${FRAME_ENGINE_VERSION} · ${engine.DEV_ENGINE_VERSION} · ${engine.CATALOG_VERSION} · ${ctx.packVersion}`;
+      })
+      .catch(() => {});
+  });
   window.addEventListener("hashchange", () => route(ctx));
-  route(ctx);
+  await route(ctx);
   document.documentElement.dataset.ready = "true";
   if (new URLSearchParams(location.search).get("a11y") === "1")
     await import("./qa/runner.js");

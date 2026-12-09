@@ -1,6 +1,6 @@
 import { observePlayback } from "./playback-visibility.js";
 // Synchronized task lanes: every lane starts on the same signal and is drawn from its own evidence.
-import { lifecycleAt } from "../../engine/index.mjs";
+import { lifecycleAt } from "../../engine/experience.mjs";
 import { h, evTag, fmtS, cssVar } from "../ui.js";
 import { createPlayback, IDLE as CLOCK_IDLE } from "./playback.js";
 

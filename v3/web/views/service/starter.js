@@ -5,7 +5,7 @@ import { cpuStudio } from "./studio-cpu.js";
 import { gpuStudio } from "./studio-gpu.js";
 import { memoryStudio } from "./studio-memory.js?v=20261209-journey";
 import { storageStudio } from "./studio-storage.js";
-import { arrangeExperience } from "./experience-layout.js";
+import { arrangeExperience } from "./experience-layout.js?v=20261209-unify";
 const EXPERIENCES = {
   memory: ["메모리", memoryStudio],
   cpu: ["CPU", cpuStudio],

@@ -5,7 +5,7 @@ import {
   memoryComparison,
   storageUsage,
   capacityLabel,
-} from "../../../engine/index.mjs";
+} from "../../../engine/experience.mjs";
 import { h } from "../../ui.js";
 import { sv, gb } from "../../views/service/common.js";
 import { PRESETS } from "./memory-presets.js";

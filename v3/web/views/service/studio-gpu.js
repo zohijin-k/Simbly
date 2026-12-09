@@ -9,7 +9,7 @@ import {
   gpuComparison,
   gpuLaneLabel,
   inputFingerprint,
-} from "../../../engine/index.mjs";
+} from "../../../engine/experience.mjs";
 import {
   h,
   segmented,

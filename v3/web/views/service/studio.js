@@ -1,4 +1,4 @@
-import { EXPERIENCES } from "../../../engine/index.mjs";
+import { EXPERIENCES } from "../../../engine/experience.mjs";
 import { createWorkProfile } from "../../components/service/work-profile.js";
 import { h } from "../../ui.js";
 import { markVisited } from "./common.js";

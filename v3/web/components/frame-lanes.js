@@ -8,7 +8,7 @@ import {
   assessBrowser,
   representability,
   inputFingerprint,
-} from "../../engine/index.mjs";
+} from "../../engine/experience.mjs";
 import { h, evTag, fmtMs, fmtPct, cssVar } from "../ui.js";
 import { quantile } from "../../engine/core.mjs";
 import { drawScene, fitCanvas, refreshPalette } from "./scene.js";

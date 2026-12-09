@@ -1,4 +1,5 @@
-# Vercel에는 로컬 서버(v3/server.mjs)의 ALLOW 목록과 같은 정적 파일만 올린다.
+# Vercel에는 로컬 서버(v3/server.mjs)의 ALLOW 목록 안의 정적 파일만 올린다. 그중 화면이 쓰지 않는
+# 측정 원본(v3/data/measurements, 연구 측정 도구용)과 보관 기능 CSS는 뺀다.
 /*
 !/vercel.json
 !/v3
@@ -24,3 +25,5 @@
 /v3/web/mac-purchase.css
 /v3/web/mac-option-impact.css
 /v3/web/sim-mac.css
+# Raw measurement records and Blender outputs: read by the measurement tools and tests, never by a screen.
+/v3/data/measurements

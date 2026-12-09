@@ -6,7 +6,7 @@ import {
   addData,
   emptyWorkspace,
   copyComparison,
-} from "../../../engine/index.mjs";
+} from "../../../engine/experience.mjs";
 import { h } from "../../ui.js";
 import { createRenderLanes } from "../../components/render-lanes.js";
 import { createFrameLanes } from "../../components/frame-lanes.js";
