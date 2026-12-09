@@ -90,19 +90,12 @@ summary {
 }
 .top {
   background: var(--bg);
-  border-bottom: 0;
 }
-.top-inner {
-  max-width: 1280px;
-  min-height: 80px;
-  padding: 16px 40px;
-  gap: 24px;
-}
+
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-size: 25px;
   font-weight: 800;
   letter-spacing: -0.055em;
   white-space: nowrap;
@@ -116,7 +109,6 @@ summary {
 }
 .nav {
   justify-content: flex-end;
-  gap: 20px;
 }
 .nav a {
   font-size: 15px;
@@ -144,10 +136,7 @@ summary {
 .icon-btn:hover {
   border-color: var(--muted);
 }
-main {
-  max-width: 1280px;
-  padding: var(--space-8) 40px 80px;
-}
+
 .page {
   gap: var(--space-8);
   min-width: 0;
@@ -157,9 +146,7 @@ main {
   line-height: 1.8;
   max-width: 62ch;
 }
-.studio-head {
-  padding: 8px 0;
-}
+
 .studio-head .lede {
   max-width: 70ch;
 }
@@ -255,11 +242,7 @@ summary {
   color: var(--text);
   font-weight: 550;
 }
-.foot {
-  max-width: 1200px;
-  padding: 32px 0 40px;
-  font-size: 13px;
-}
+
 .foot p {
   margin: 16px 0 0;
 }
@@ -288,15 +271,11 @@ summary {
 .svc-tabbar {
   gap: 16px;
 }
-.svc-tabs {
-  gap: 16px;
-}
+
 .svc-tabs a {
   gap: 4px;
-  padding: 12px 4px 16px;
 }
 .svc-tab-t {
-  font-size: 14px;
   order: -1;
   font-weight: 600;
 }
@@ -310,8 +289,6 @@ summary {
 }
 .svc-virtual {
   display: block;
-  font-size: 14px;
-  line-height: 1.8;
 }
 .svc-virtual strong {
   color: var(--text);
@@ -396,10 +373,8 @@ input[type="checkbox"] {
 .svc-enough {
   padding-top: 28px;
   gap: 12px;
-  margin-top: 16px;
 }
 .svc-enough legend {
-  font-size: 20px;
   line-height: 1.5;
   margin-bottom: 16px;
 }
@@ -467,16 +442,10 @@ input[type="checkbox"] {
 }
 .svc-table {
   border-collapse: collapse;
-  font-size: 15px;
   margin: 0;
 }
-.svc-table th,
-.svc-table td {
-  padding: 16px 20px 16px 0;
-}
+
 .svc-table thead th {
-  font-size: 14px;
-  color: var(--muted);
   padding-block: 14px;
 }
 .svc-table .mono {
@@ -488,16 +457,12 @@ input[type="checkbox"] {
 .svc-cmp-body {
   display: flex;
   flex-direction: column;
-  gap: 28px;
 }
 .svc-summary {
-  border-top: 1px solid var(--border);
   padding-top: 32px;
   gap: 20px;
 }
-.svc-summary h2 {
-  font-size: 26px;
-}
+
 .svc-summary > p {
   margin: 0;
 }
@@ -538,22 +503,11 @@ input[type="checkbox"] {
   }
 }
 @media (max-width: 900px) {
-  .top-inner {
-    padding-inline: 28px;
-    gap: 20px;
-  }
-  main {
-    padding: 40px 28px 64px;
-  }
-  .foot {
-    margin-inline: 28px;
-  }
   .svc-tabbar {
     gap: 0;
   }
   .svc-tabs {
     flex: 1;
-    gap: 16px;
   }
   .svc-research {
     width: 100%;
@@ -564,38 +518,22 @@ input[type="checkbox"] {
   }
 }
 @media (max-width: 640px) {
-  .top-inner {
-    min-height: 68px;
-    padding: 12px 20px;
-    gap: 12px;
-  }
-  .brand {
-    font-size: 22px;
-    gap: 6px;
-  }
   .brand-mark {
-    width: 20px;
     height: 24px;
   }
   .brand-period {
     margin-left: -5px;
   }
   .nav {
-    gap: 14px;
     overflow: visible;
   }
   .nav a {
-    font-size: 13px;
     padding: 4px 0;
   } /* the primary experience action remains in the main panel */
   .icon-btn {
-    min-width: 36px;
-    width: 36px;
     height: 44px;
   }
-  main {
-    padding: 32px 20px 56px;
-  }
+
   .page {
     gap: 28px;
   }
@@ -608,12 +546,9 @@ input[type="checkbox"] {
   .lede {
     font-size: 16px;
   }
-  .studio-head {
-    padding: 0;
-  }
+
   .foot {
     margin: 0 20px;
-    padding: 28px 0;
     line-height: 1.8;
   }
   .footer-line {
@@ -628,14 +563,11 @@ input[type="checkbox"] {
     width: 100%;
   }
   .svc-tabs {
-    display: grid;
     grid-template-columns: 1fr 1fr;
     width: 100%;
-    gap: 0 20px;
     overflow: visible;
   }
   .svc-tabs a {
-    padding: 12px 0;
     white-space: normal;
     gap: 2px;
   }
@@ -665,7 +597,6 @@ input[type="checkbox"] {
   }
   .svc-table {
     min-width: 580px;
-    font-size: 14px;
   }
   .svc-table thead {
     display: table-header-group;
@@ -678,7 +609,6 @@ input[type="checkbox"] {
   .svc-table td,
   .svc-table th {
     display: table-cell;
-    padding: 16px;
     border-bottom: 1px solid var(--border);
   }
   .svc-table .mono {
@@ -704,14 +634,6 @@ input[type="checkbox"] {
   }
   .controls {
     gap: 24px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition: none !important;
   }
 }
 

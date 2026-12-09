@@ -205,9 +205,7 @@
   min-width: 0;
 }
 .experience-cpu .experience-visual > .svc-stage {
-  flex: 1;
   display: flex;
-  align-items: center;
 }
 .work-card .rlanes {
   display: grid;
@@ -322,12 +320,9 @@
   min-height: 130px;
   width: 100%;
   height: auto;
-  display: flex;
   align-items: stretch;
   justify-content: stretch;
   padding: 0;
-  overflow: hidden;
-  border-radius: 12px;
 }
 .work-card .workspace-window,
 .work-card .workspace-window:first-child,
@@ -340,7 +335,6 @@
   max-height: none;
   margin: 0;
   transform: none;
-  box-shadow: 0 3px 12px #00000005;
   border: 1px solid var(--product-line);
   border-radius: 12px;
   background: var(--bg);
@@ -349,10 +343,8 @@
 .work-card .workspace-window-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
   flex-shrink: 0;
   min-height: 40px;
-  padding: 0 4px 0 12px;
   font-size: 12px;
   line-height: 1.4;
   border-bottom: 1px solid var(--border);
@@ -407,7 +399,6 @@
   white-space: nowrap;
 }
 .work-card .memory-verdict {
-  font-size: 14px;
   line-height: 1.5;
   margin: 0;
   white-space: nowrap;
@@ -497,9 +488,6 @@
 }
 .work-card .memory-capacity-option {
   min-width: 0;
-  min-height: 58px;
-  border-radius: 10px;
-  padding: 10px 12px;
 }
 .work-card .memory-capacity-option input {
   right: 8px;
@@ -514,18 +502,11 @@
   padding: 0;
 }
 .work-card .memory-capacity-option .cap-label {
-  font-size: 18px !important;
-  line-height: 1.2;
   white-space: nowrap;
 }
-.work-card .memory-capacity-option .cap-status {
-  font-size: 11px;
-  line-height: 1.4;
-  white-space: normal;
-}
+
 .memory-card-actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
 }
@@ -753,9 +734,7 @@
   .work-card > .memory-input {
     padding: 16px;
   }
-  .work-card .memory-verdict {
-    font-size: 12px;
-  }
+
   .work-card .memory-number {
     font-size: 27px;
   }
@@ -837,7 +816,6 @@
     font-size: 10px !important;
   }
   .work-card .workspace-desktop {
-    height: 160px;
     min-height: 0;
     flex: none;
   }
@@ -862,8 +840,6 @@
     font-size: 25px;
   }
   .work-card .memory-verdict {
-    font-size: 11px;
-    white-space: normal;
     text-align: right;
   }
   .work-card .workspace-caption {
@@ -900,17 +876,7 @@
   .work-card .memory-save-state {
     display: none;
   }
-  .work-card .memory-capacity-option {
-    min-height: 56px;
-    padding: 8px 10px;
-  }
-  .work-card .memory-capacity-option .cap-label {
-    font-size: 17px !important;
-  }
-  .work-card .memory-capacity-option .cap-status {
-    font-size: 10px !important;
-    line-height: 1.35;
-  }
+
   .work-card .tiles,
   .work-card .rlane:last-child:nth-child(3) .tiles {
     height: 125px;
@@ -1903,9 +1869,6 @@
   margin: 0;
 }
 @media (max-width: 900px) {
-  .work-card [data-stage="storage-fill"] {
-    gap: 8px;
-  }
   .work-card [data-stage="storage-fill"] .cap-head {
     line-height: 1.35;
   }
@@ -2034,7 +1997,6 @@
   color: var(--red);
 }
 .work-card .storage-verdict {
-  font-size: 14px;
   line-height: 1.5;
 }
 .work-card [data-stage="storage-fill"][data-status="over"] .storage-verdict {
@@ -2172,8 +2134,6 @@
   color: var(--muted);
 }
 .work-card-footer .storage-capacity-choice .svc-enough-opt {
-  display: flex;
-  align-items: center;
   gap: 9px;
 }
 .work-card .storage-capacity-detail {
@@ -2206,12 +2166,9 @@
 @media (max-width: 900px) {
   .work-card .storage-window-desktop.workspace-desktop {
     flex: none;
-    height: 210px;
     min-height: 0;
   }
   .work-card .storage-verdict {
-    font-size: 11px;
-    white-space: normal;
     text-align: right;
   }
   .work-card .storage-file-caption {
@@ -2244,7 +2201,6 @@
     font-size: 10px;
   }
   .work-card-footer .storage-capacity-choice .svc-enough-opt {
-    padding: 8px 7px;
     gap: 5px;
   }
 }
@@ -2401,26 +2357,14 @@
 /* A status always occupies the same two lines, whether it fits or exceeds capacity. */
 .work-card .memory-capacity-option,
 .work-card-footer .storage-capacity-choice .svc-enough-opt {
-  min-height: 88px;
   border-width: 1px;
-  border-radius: 10px;
-  padding: 12px;
 }
-.work-card .memory-capacity-option .cap-label,
-.work-card .storage-capacity-label strong {
-  font-size: 20px !important;
-  line-height: 1.25;
-}
+
 .work-card .memory-capacity-option .cap-status,
 .work-card .storage-capacity-label small {
   display: block;
-  min-height: 2.8em;
-  font-size: 15px !important;
-  font-weight: 600;
-  line-height: 1.4;
   font-variant-numeric: tabular-nums;
   color: var(--text);
-  white-space: normal;
 }
 .work-card .memory-capacity-option[data-status="over"],
 .work-card .svc-enough-opt:has(.storage-capacity-label[data-status="over"]) {
@@ -2429,7 +2373,6 @@
 .work-card .memory-capacity-option[data-status="over"] .cap-status,
 .work-card .storage-capacity-label[data-status="over"] small {
   color: var(--red);
-  font-weight: 700;
 }
 .work-card .memory-verdict,
 .work-card .storage-verdict {
@@ -2494,19 +2437,6 @@
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 900px) {
-  .work-card .memory-capacity-option,
-  .work-card-footer .storage-capacity-choice .svc-enough-opt {
-    min-height: 84px;
-    padding: 10px 8px;
-  }
-  .work-card .memory-capacity-option .cap-label,
-  .work-card .storage-capacity-label strong {
-    font-size: 18px !important;
-  }
-  .work-card .memory-capacity-option .cap-status,
-  .work-card .storage-capacity-label small {
-    font-size: 13px !important;
-  }
   .work-card .memory-verdict,
   .work-card .storage-verdict {
     font-size: 14px;

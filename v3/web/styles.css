@@ -1,7 +1,6 @@
 /* Simbly Demo 1 · consumer experience system. Legacy token names stay compatible with research views. */
 :root {
   color-scheme: light;
-  --bg: #fafbfc;
   --surface: #ffffff;
   --soft: #f0f2f6;
   --border: #dfe3ea;
@@ -36,7 +35,6 @@
   --scene-sky: #eaf0fa;
   --scene-ground: #f5f7fc;
   --scene-grid: #cbd5e7;
-  --radius: 8px;
   --font-title: clamp(2rem, 3.2vw, 2.75rem);
   --font-section: 1.5rem;
   --font-body: 1rem;
@@ -117,8 +115,6 @@ body {
     "Segoe UI",
     "Noto Sans KR",
     sans-serif;
-  letter-spacing: -0.02em;
-  overflow-x: hidden;
 }
 button,
 input,
@@ -129,36 +125,19 @@ select {
 a {
   color: var(--blue);
 }
-:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-h1 {
-  font-size: 28px;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
-  margin: 8px 0 8px;
-}
-h2 {
-  font-size: 18px;
-  margin: 0 0 8px;
-}
+
 h3 {
-  font-size: 15px;
   margin: 0;
 }
 .mono,
 code {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  font-size: 12px;
   letter-spacing: 0;
 }
 .muted {
   color: var(--muted);
 }
-.small {
-  font-size: 13px;
-}
+
 .skip {
   position: absolute;
   left: -999px;
@@ -176,27 +155,18 @@ code {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
 }
 .top-inner {
-  max-width: 1180px;
   margin: 0 auto;
-  padding: 10px 16px;
   display: flex;
   align-items: center;
-  gap: 16px;
 }
 .brand {
-  font-weight: 700;
-  font-size: 18px;
   color: var(--text);
   text-decoration: none;
-  letter-spacing: -0.04em;
 }
 .nav {
   display: flex;
-  gap: 4px;
   overflow-x: auto;
   flex: 1;
   scrollbar-width: none;
@@ -204,57 +174,40 @@ code {
 .nav a {
   color: var(--muted);
   text-decoration: none;
-  padding: 6px 10px;
-  border-radius: var(--radius);
   white-space: nowrap;
-  font-size: 14px;
 }
 .nav a:hover {
-  background: var(--soft);
   color: var(--text);
 }
 .nav a[aria-current="page"] {
   color: var(--accent);
-  background: var(--soft);
   font-weight: 600;
 }
 .icon-btn {
   border: 1px solid var(--border);
-  background: var(--surface);
   border-radius: var(--radius);
-  width: 36px;
-  height: 36px;
   cursor: pointer;
 }
 main:focus-visible {
   outline: none;
 }
 main {
-  max-width: 1180px;
   margin: 0 auto;
-  padding: 16px 16px 48px;
   outline: none;
 }
 .foot {
-  max-width: 1180px;
   margin: 0 auto;
-  padding: 16px;
   border-top: 1px solid var(--border);
   color: var(--muted);
-  font-size: 13px;
 }
-.foot p {
-  margin: 4px 0;
-}
+
 .page {
   display: flex;
   flex-direction: column;
-  gap: 16px;
 }
 .lede {
   color: var(--muted);
   margin: 0;
-  max-width: 72ch;
 }
 .crumb {
   margin: 0;
@@ -263,17 +216,14 @@ main {
 }
 .notice {
   margin: 0;
-  padding: 10px 12px;
   border-left: 3px solid var(--border-strong);
   background: var(--soft);
-  font-size: 14px;
 }
 .notice.warn {
   border-color: var(--amber);
   background: var(--amber-soft);
 }
 .fine {
-  font-size: 13px;
   color: var(--muted);
   margin: 0;
 }
@@ -305,24 +255,18 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 8px 14px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   text-decoration: none;
   cursor: pointer;
-  font-size: 14px;
   transition: border-color 120ms, box-shadow 120ms;
 }
 .btn:not(:disabled):hover {
   border-color: var(--muted);
 }
-.btn:disabled {
-  opacity: 0.55;
-  cursor: progress;
-}
+
 .btn.primary {
   background: var(--primary-action);
   border-color: var(--primary-action);
@@ -336,7 +280,6 @@ main {
 .btn.text {
   border-color: transparent;
   background: none;
-  color: var(--blue);
 }
 .btn.danger {
   color: var(--red);
@@ -344,43 +287,28 @@ main {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
   align-items: center;
 }
 .seg {
   display: inline-flex;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  overflow: hidden;
   flex-wrap: wrap;
 }
 .seg button {
-  border: 0;
-  background: var(--surface);
-  padding: 7px 12px;
-  min-height: 36px;
   cursor: pointer;
-  font-size: 14px;
 }
 .seg button + button {
   border-left: 1px solid var(--border);
 }
-.seg button.on {
-  background: var(--text);
-  color: var(--bg);
-}
+
 .controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 24px;
 }
 .ctl {
   display: flex;
   flex-direction: column;
-  gap: 6px;
 }
 .ctl-label {
-  font-size: 13px;
   color: var(--muted);
 }
 .toggle {
@@ -402,16 +330,13 @@ main {
 /* ---------------------------------------------------------------- evidence tags */
 .ev {
   display: inline-block;
-  font-size: 12px;
   line-height: 1.4;
-  padding: 1px 6px;
   border-radius: var(--radius);
   white-space: nowrap;
   vertical-align: middle;
   letter-spacing: 0;
 }
 .ev-measured {
-  color: var(--green);
   background: var(--green-soft);
 }
 .ev-modeled {
@@ -423,7 +348,6 @@ main {
   background: var(--amber-soft);
 }
 .ev-unknown {
-  color: var(--unknown);
   background: var(--unknown-soft);
 }
 
@@ -445,7 +369,6 @@ main {
 }
 .hint {
   margin: 0;
-  font-size: 14px;
   color: var(--muted);
 }
 .cat-list {
@@ -556,12 +479,10 @@ main {
 }
 .lane-warn {
   margin: 0;
-  font-size: 13px;
   color: var(--amber);
 }
 .lane-status {
   margin: 4px 0 0;
-  font-size: 13px;
   color: var(--muted);
   min-height: 1.5em;
 }
@@ -672,7 +593,6 @@ main {
   color: var(--muted);
 }
 .explain {
-  font-size: 14px;
   color: var(--muted);
 }
 
@@ -868,14 +788,6 @@ td.num {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "t" "s" "u" "b";
   }
-  .nav a {
-    padding: 6px 8px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
 }
 
 /* ===================================================================== Phase 2 & 3 */
@@ -976,7 +888,6 @@ td.num {
 .transport {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
   align-items: center;
   margin: 12px 0 8px;
 }
@@ -1047,10 +958,7 @@ td.num {
   columns: 2;
   padding-left: 18px;
 }
-.rl-prog {
-  color: var(--muted);
-  font-size: 12px;
-}
+
 .rlanes.compact .rlane {
   grid-template-columns: 190px minmax(0, 1fr) 120px;
   grid-template-areas: "head canvas foot";

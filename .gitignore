@@ -19,3 +19,7 @@ v3/results/design/**/*.jpg
 
 # Vercel CLI 연결 정보
 .vercel
+
+# 에이전트 작업 지침(로컬 전용)
+AGENTS.md
+CLAUDE.md

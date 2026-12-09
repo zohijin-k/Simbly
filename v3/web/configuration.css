@@ -240,8 +240,6 @@
   margin: 0 0 28px;
 }
 .configuration-confirm .btn {
-  min-height: 44px;
-  border-radius: 980px;
   padding: 10px 18px;
   font-size: 15px;
 }

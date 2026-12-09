@@ -117,9 +117,6 @@
   .service-experience .experience-storage > :is(.experience-visual, .experience-config) {
     min-height: 544px;
   }
-  .service-experience .experience-storage > .experience-config {
-    grid-template-rows: minmax(0, 1fr) auto;
-  }
 }
 
 /* Capacity and copy-time choices: three columns like the memory capacity cards (value above, outcome below),

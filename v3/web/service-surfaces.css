@@ -55,7 +55,6 @@ body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-p
 }
 body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page))
   :is(.top-inner, .foot) {
-  max-width: 1440px;
   margin-inline: auto;
   padding-inline: var(--ui-gutter);
 }
@@ -64,7 +63,6 @@ body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .
   padding-block: var(--ui-space-2);
 }
 body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
-  max-width: 1440px;
   padding: var(--ui-space-6) var(--ui-gutter) var(--ui-space-12);
   overflow: visible;
 }
@@ -85,7 +83,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 .home-experience-toolbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
   margin-bottom: var(--ui-space-6);
@@ -333,9 +330,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   inline-size: 100%;
   padding-inline: var(--ui-space-2);
 }
-.service-experience .experience-cpu .work-card-footer > .experience-criterion {
-  margin-block-start: calc(var(--ui-space-1) + 2px);
-}
+
 .service-experience .experience-cpu .work-card-footer .svc-enough legend {
   margin-block-end: var(--ui-space-2);
   font-weight: 400;
@@ -505,13 +500,11 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 .service-experience .work-card .memory-card-meter .workspace-caption {
   margin-top: 8px;
   font-size: 12px;
-  line-height: 16px;
 }
 .service-experience .work-card .memory-apps {
   gap: 8px;
 }
 .service-experience .work-card .memory-app {
-  min-height: 80px;
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -541,7 +534,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   border-color: var(--border);
   border-radius: 10px;
   background: var(--surface);
-  min-height: 60px;
   text-align: left;
 }
 .memory-settings-shortcut-copy {
@@ -620,7 +612,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 .service-experience .work-card .memory-card-actions > a {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
   color: var(--accent);
   font-size: 13px;
   line-height: 20px;
@@ -777,7 +768,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 .page.records-page {
   display: flex;
   flex-direction: column;
-  gap: var(--ui-space-12);
 }
 .records-page .records-heading {
   display: grid;
@@ -786,12 +776,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 }
 .records-page .records-overview {
   display: grid;
-  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.8fr);
-  align-items: start;
-  gap: var(--ui-space-4);
-  padding: var(--ui-space-4);
-  background: var(--soft);
-  border-radius: var(--surface-radius);
 }
 .records-page .purchase-profile-record,
 .records-page .personal-specification {
@@ -823,8 +807,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   margin: 0;
 }
 .records-page .records-work-name {
-  font-size: 20px;
-  line-height: 28px;
   color: var(--text);
 }
 .records-page .records-file-note,
@@ -835,36 +817,19 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 }
 .records-page .records-profile-actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 24px;
 }
-.records-page .records-local-note {
-  padding-top: 8px;
-}
+
 .records-page .personal-capacity-goals {
-  gap: var(--ui-space-6);
   padding: 0;
-  margin: 16px 0;
   background: transparent;
   border-radius: 0;
 }
-.records-page .personal-capacity-goals h3 {
-  margin: 0 0 8px;
-  font-size: 14px;
-  line-height: 20px;
-}
+
 .records-page .personal-capacity-goals strong {
   font: var(--ui-number) var(--ui-font);
   font-variant-numeric: tabular-nums;
 }
-.records-page .personal-capacity-goals p {
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 20px;
-}
+
 .records-page .personal-specification > .small {
   margin: 16px 0 8px;
   font-size: 12px;
@@ -884,15 +849,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   font-size: 14px;
   line-height: 24px;
 }
-.records-page .personal-scope dl > div {
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 16px;
-  padding: 12px 0;
-}
-.records-page .personal-scope dl {
-  font-size: 14px;
-  line-height: 24px;
-}
+
 .records-page .configuration-history {
   margin: 0;
   padding: 0;
@@ -937,7 +894,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   line-height: 24px;
 }
 .records-page .configuration-archive {
-  margin-top: 24px;
   padding: 16px 0 0;
 }
 .records-page .configuration-archive > summary {
@@ -953,21 +909,12 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 }
 .records-page .svc-sum-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ui-space-6);
   padding: 0;
   margin: 0;
   list-style: none;
 }
 .records-page .svc-sum-list > li {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  padding: var(--ui-space-6);
-  background: var(--soft);
   border: 0;
-  border-radius: var(--surface-radius);
 }
 .records-page .saved-entry-name strong {
   font-size: 20px;
@@ -1025,7 +972,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 .records-page > .research-goals {
   margin: 0;
   padding: 16px 0;
-  border-top: 1px solid var(--border);
 }
 .records-page > .research-goals > summary {
   min-height: 40px;
@@ -1078,9 +1024,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   .service-experience .tool-content > .work-card {
     grid-template-columns: minmax(0, 1fr) 288px;
   }
-  .records-page .records-overview {
-    grid-template-columns: 1fr;
-  }
+
   .records-page .purchase-profile-record {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1089,7 +1033,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
     grid-column: 2;
     grid-row: 1 / span 4;
     margin: 0;
-    padding-top: 0;
   }
 }
 @media (max-width: 900px) {
@@ -1139,9 +1082,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   .service-experience .work-card .workspace-desktop {
     min-height: var(--workbench-scene-height);
   }
-  .page.records-page {
-    gap: 32px;
-  }
+
   .records-page .records-overview,
   .records-page .configuration-records {
     grid-template-columns: 1fr;
@@ -1152,23 +1093,13 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
     padding: var(--ui-space-6);
     border-radius: 20px;
   }
-  .records-page .records-profile-actions {
-    padding-top: 16px;
-  }
-  .records-page .svc-sum-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
+
   .records-page .configuration-empty {
     align-items: flex-start;
     flex-direction: column;
   }
 }
 @media (max-width: 600px) {
-  .records-page .personal-capacity-goals {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
   .records-page .personal-capacity-goals > div {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1180,31 +1111,14 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   .records-page .personal-capacity-goals strong {
     grid-column: 2;
     grid-row: 1 / span 2;
-    font-size: 28px;
-    line-height: 36px;
   }
-  .records-page .personal-capacity-goals p {
-    margin: 0;
-  }
-  .records-page .personal-scope dl > div {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .records-page .svc-sum-list {
-    grid-template-columns: 1fr;
-  }
+
   .records-page .configuration-record-heading {
     align-items: flex-start;
     gap: 16px;
   }
 }
-.records-page .personal-specification-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 24px;
-  margin-top: 16px;
-}
+
 .records-page .personal-specification-footer > .btn,
 .records-page .personal-specification-footer .personal-scope > summary {
   min-height: 44px;
@@ -1217,9 +1131,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
   padding: 0;
   border: 0;
 }
-.records-page .personal-specification-footer:has(details[open]) {
-  display: block;
-}
+
 .records-page .summary-empty {
   display: grid;
   justify-items: start;
@@ -1272,23 +1184,14 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 }
 .service-experience .work-card-tabs.storage-mode-switch {
   display: flex;
-  gap: 4px;
   margin: 0;
-  padding: 4px;
   border: 0;
-  border-radius: 999px;
-  background: var(--soft);
 }
 .service-experience .work-card-tabs.storage-mode-switch button {
-  min-height: 40px;
-  padding: 8px 16px;
   border: 0;
   border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
   font: inherit;
   font-size: 14px;
-  line-height: 24px;
   cursor: pointer;
 }
 .service-experience
@@ -1309,9 +1212,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
     flex: 1 1 0;
     height: auto;
     min-height: 160px;
-  }
-  .service-experience .experience-storage > .experience-config > .work-card-footer {
-    margin-top: auto;
   }
 }
 .service-experience .storage-config-pane {
@@ -1375,10 +1275,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 .service-experience .storage-capacity-choice .svc-enough-row:has(> :nth-child(4)) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.service-experience .experience-storage .storage-capacity-choice .svc-enough-opt {
-  min-height: var(--workbench-choice-min-height);
-  padding: var(--ui-space-2);
-}
+
 .service-experience .storage-capacity-choice .storage-capacity-label small {
   font-size: 12px !important;
   white-space: normal;
@@ -1394,11 +1291,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 .service-experience .svc-enough-opt {
   gap: 8px;
 }
-@media (max-width: 900px) {
-  .service-experience .work-card-tabs.storage-mode-switch button {
-    min-height: 44px;
-  }
-}
+
 .service-experience .work-card .svc-enough {
   gap: 8px;
 }
@@ -1421,7 +1314,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .re
 }
 .records-page .svc-sum-list .saved-entry-name .small {
   order: 2;
-  margin: 0;
 }
 .records-page .svc-sum-list .svc-sum-text {
   order: 3;
@@ -1927,19 +1819,13 @@ html:has(.experience-dialog[open]) {
   .page.svc-compare {
     gap: 16px;
   }
-  .page.records-page {
-    gap: var(--ui-space-8);
-  }
+
   .records-page .purchase-profile-record,
   .records-page .personal-specification,
   .records-page .configuration-empty {
     padding: 16px;
   }
-  .records-page .records-profile-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-    padding-top: 8px;
-  }
+
   .svc-compare .compare-selection .svc-enough-opt {
     min-height: 48px;
     padding: 8px 12px;
@@ -2031,33 +1917,20 @@ html:has(.experience-dialog[open]) {
     padding: 8px;
     font-size: 13px;
   }
-  .records-page .records-overview {
-    gap: 12px;
-  }
+
   .records-page .purchase-profile-record,
   .records-page .personal-specification {
     padding: 16px;
   }
-  .records-page .personal-capacity-goals {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
+
   .records-page .personal-capacity-goals > div {
-    display: flex;
     flex-direction: column;
     gap: 4px;
     padding-bottom: 0;
     border: 0;
   }
   .records-page .personal-capacity-goals strong {
-    font-size: 24px;
-    line-height: 32px;
     overflow-wrap: anywhere;
-  }
-  .records-page .records-profile-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-    padding-top: 8px;
   }
 }
 
@@ -2192,9 +2065,6 @@ html:has(.experience-dialog[open]) {
     font: var(--ui-label) var(--ui-font);
     white-space: nowrap;
   }
-  .records-page .records-overview {
-    gap: var(--ui-space-2);
-  }
 }
 @media (390px <= width <= 640px) {
   body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) .top-inner {
@@ -2268,7 +2138,6 @@ html:has(.experience-dialog[open]) {
 
 /* Copy choices use the same even three-column cards as the capacity choices. */
 .service-experience .experience-storage .storage-config-pane .seg {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--ui-space-2);
   width: 100%;
   padding: 0;
@@ -2277,12 +2146,6 @@ html:has(.experience-dialog[open]) {
 }
 .service-experience .experience-storage .storage-config-pane .seg button {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 4px;
-  min-height: var(--workbench-choice-min-height);
-  padding: var(--ui-space-2);
   border: 1px solid;
   border-color: var(--border) !important;
   border-radius: 12px;
@@ -2295,15 +2158,11 @@ html:has(.experience-dialog[open]) {
   line-height: 24px;
 }
 .service-experience .experience-storage .storage-config-pane .seg button strong {
-  font-size: 14px;
   font-weight: 600;
-  line-height: 20px;
 }
 .service-experience .experience-storage .storage-config-pane .seg button small {
   color: var(--muted);
-  font-size: 12px;
   font-weight: 450;
-  line-height: 16px;
 }
 .service-experience .experience-storage .storage-config-pane .seg button.on {
   border-color: var(--selection-border) !important;
@@ -2544,14 +2403,10 @@ html:has(.experience-dialog[open]) {
   .service-experience .experience-storage > .experience-config {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
     row-gap: var(--ui-space-4);
   }
-  .service-experience .experience-storage > .experience-config > .storage-config-pane {
-    grid-area: 1 / 1;
-  }
+
   .service-experience .experience-storage > .experience-config > .work-card-footer {
-    grid-area: 2 / 1;
     align-self: end;
     margin-top: 0;
   }

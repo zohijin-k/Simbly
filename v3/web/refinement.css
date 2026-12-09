@@ -40,9 +40,7 @@ main:has(> .records-page) {
 .studio-head {
   padding: 20px 0 28px;
 }
-.svc-compare > .studio-head {
-  padding: 56px 0 24px;
-}
+
 .records-page {
   padding-top: 56px;
 }
@@ -89,7 +87,6 @@ main:has(> .records-page) {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 28px;
   padding: 0;
   margin: 0;
 }
@@ -103,31 +100,15 @@ main:has(> .records-page) {
   min-width: 0;
 }
 .experience-config .seg {
-  display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 8px;
-  background: transparent;
-  padding: 0;
 }
 .experience-config .seg button {
-  min-height: 58px;
-  border: 1px solid var(--product-line);
-  border-radius: 10px;
-  background: var(--bg);
-  text-align: left;
-  padding: 16px;
-  font-size: 16px;
   color: var(--text);
 }
-.experience-config .seg button.on {
-  border-color: var(--selection-border);
-  box-shadow: var(--selection-inset);
-}
+
 .experience-config .ctl-label {
-  font-size: 19px;
   line-height: 1.5;
-  margin-bottom: 16px;
 }
 .experience-visual .svc-stage {
   padding: 28px;
@@ -342,7 +323,6 @@ main:has(> .records-page) {
 .memory-apps {
   display: flex;
   flex-direction: column;
-  gap: 0;
   margin-top: 12px;
 }
 .memory-app {
@@ -351,10 +331,8 @@ main:has(> .records-page) {
   align-items: center;
   gap: 10px;
   padding: 14px 8px;
-  min-height: 64px;
   border: 0;
   border-bottom: 1px solid var(--border);
-  border-radius: 0;
   text-align: left;
   background: transparent;
 }
@@ -419,7 +397,6 @@ main:has(> .records-page) {
 }
 .memory-save-state {
   font-size: 14px;
-  margin: 0;
   color: var(--muted);
 }
 .memory-verdict {
@@ -525,9 +502,7 @@ main:has(> .records-page) {
   color: var(--muted);
   margin: 10px 0;
 }
-.home-experience > .studio-head {
-  display: none;
-}
+
 .home-experience > .experience-layout {
   margin-top: 0;
 }
@@ -546,7 +521,6 @@ main:has(> .records-page) {
   grid-template-columns: minmax(0, 1fr) 360px;
   gap: var(--service-gap);
   align-items: start;
-  margin-top: 24px;
 }
 .comparison-highlights {
   display: grid;
@@ -555,25 +529,19 @@ main:has(> .records-page) {
   border-radius: 18px;
   padding: 32px;
   gap: 28px;
-  margin: 28px 0;
 }
 .comparison-outcome h2 {
   font-size: 16px;
   font-weight: 500;
-  margin: 0 0 24px;
 }
 .comparison-outcome strong {
   display: block;
-  font-size: 36px;
   font-weight: 600;
-  line-height: 1.25;
   font-variant-numeric: tabular-nums;
 }
 .comparison-outcome p {
   font-size: 14px;
-  line-height: 1.7;
   color: var(--muted);
-  margin: 14px 0 0;
 }
 .comparison-evidence {
   font-size: 13px;
@@ -621,34 +589,19 @@ main:has(> .records-page) {
   gap: 0;
 }
 .records-page .svc-sum-list > li {
-  display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px 40px;
-  padding: 32px 0;
 }
-.records-page .saved-entry-name strong {
-  font-size: 22px;
-}
-.records-page .svc-sum-cond {
-  font-size: 30px;
-  font-weight: 600;
-}
+
 .records-page .svc-sum-text {
-  font-size: 17px;
-  line-height: 1.8;
   grid-column: 1/-1;
 }
 .records-page .svc-sum-text a {
-  font-size: 15px;
   display: inline-block;
-  margin-top: 16px;
 }
 .records-page .svc-summary > h2 {
   font-size: 22px;
 }
-.records-page .svc-summary .actions {
-  margin-top: 28px;
-}
+
 @media (min-width: 1500px) {
   .experience-visual .tiles {
     height: 230px;
@@ -679,9 +632,6 @@ main:has(> .records-page) {
     padding: 24px;
     gap: 20px;
   }
-  .comparison-outcome strong {
-    font-size: 30px;
-  }
 }
 @media (max-width: 900px) {
   :root {
@@ -703,7 +653,6 @@ main:has(> .records-page) {
     grid-row: auto;
   }
   .experience-config .seg {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .experience-config {
@@ -728,7 +677,6 @@ main:has(> .records-page) {
   .memory-apps {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
   }
   .memory-presets {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -761,14 +709,8 @@ main:has(> .records-page) {
   .top-inner .brand {
     font-size: 22px;
   }
-  .top-inner .nav {
-    gap: 14px;
-  }
-  .top-inner .nav a {
-    font-size: 12px;
-  }
+
   .top-inner {
-    gap: 12px;
     flex-wrap: wrap;
     padding-block: 10px;
   }
@@ -856,9 +798,7 @@ main:has(> .records-page) {
   .memory-capacity-option {
     min-height: 72px;
   }
-  .svc-compare > .studio-head {
-    padding: 40px 0 12px;
-  }
+
   .svc-tabs {
     gap: 0;
     justify-content: space-between;
@@ -886,9 +826,7 @@ main:has(> .records-page) {
   .comparison-outcome h2 {
     margin-bottom: 14px;
   }
-  .comparison-outcome strong {
-    font-size: 38px;
-  }
+
   .comparison-outcome p {
     margin-top: 10px;
   }
@@ -897,7 +835,6 @@ main:has(> .records-page) {
   }
   .records-page .svc-sum-list > li {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
   .records-page .svc-sum-text {
     grid-column: auto;
@@ -914,12 +851,7 @@ main:has(> .records-page) {
 .page.service-home {
   display: block;
 }
-.experience-config .seg button {
-  border: 1px solid var(--product-line) !important;
-}
-.experience-config .seg button.on {
-  border-color: var(--selection-border) !important;
-}
+
 .experience-config .svc-enough-row,
 .compare-selection .svc-enough-row {
   display: flex;
@@ -1044,14 +976,8 @@ main:has(> .records-page) {
     grid-row: 1;
     justify-self: end;
   }
-  .top-inner .nav {
-    grid-column: 1;
-    grid-row: 2;
-    justify-content: space-between;
-    gap: 16px;
-  }
+
   .top-inner .nav a {
-    font-size: 13px;
     min-height: 44px;
     display: flex;
     align-items: center;
@@ -1074,10 +1000,8 @@ main:has(> .records-page) {
   }
 }
 .experience-visual > .transport {
-  margin: 0;
   padding: 0;
   display: flex;
-  gap: 10px;
   flex-wrap: wrap;
 }
 .svc-compare {

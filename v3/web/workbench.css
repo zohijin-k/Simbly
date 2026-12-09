@@ -17,7 +17,6 @@
   border-bottom: 1px solid var(--border);
 }
 .top-inner {
-  max-width: 1240px;
   min-height: 72px;
   padding: 12px 40px;
   gap: 24px;
@@ -36,10 +35,7 @@ main:has(> .tool-shell) {
   padding-top: 0;
 }
 .foot {
-  max-width: 1160px;
-  font-size: 12px;
   padding: 24px 0;
-  margin-inline: auto;
 }
 .foot .footer-line {
   margin-bottom: 12px;
@@ -55,12 +51,10 @@ main:has(> .tool-shell) {
 }
 .page.tool-content {
   min-width: 0;
-  gap: 24px;
 }
 .task-nav {
   display: flex;
   flex-direction: row;
-  gap: 32px;
   border-bottom: 1px solid var(--border);
 }
 .task-nav a {
@@ -84,17 +78,9 @@ main:has(> .tool-shell) {
 .task-icon {
   flex-shrink: 0;
 }
-.tool-content .studio-head h1 {
-  font-size: 30px;
-  line-height: 1.4;
-  font-weight: 650;
-  margin: 0 0 10px;
-}
+
 .memory-workbench {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  align-items: start;
-  gap: 64px;
 }
 .memory-section-head {
   display: flex;
@@ -114,22 +100,12 @@ main:has(> .tool-shell) {
   color: var(--muted);
 }
 .memory-presets {
-  display: inline-flex;
   flex-wrap: wrap;
-  gap: 4px;
-  background: var(--work-hover);
   border-radius: 8px;
-  padding: 4px;
   margin: 16px 0 20px;
 }
 .memory-presets button {
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 5px;
   color: var(--muted);
-  font-size: 14px;
-  min-height: 36px;
-  padding: 6px 14px;
   cursor: pointer;
 }
 .memory-presets button:hover {
@@ -137,33 +113,15 @@ main:has(> .tool-shell) {
   border-color: var(--muted);
 }
 .memory-apps {
-  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px 8px;
 }
 .memory-app {
-  text-align: left;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background: transparent;
-  padding: 12px;
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  gap: 3px 10px;
-  align-items: center;
-  min-height: 80px;
   cursor: pointer;
 }
 .memory-app:hover {
   border-color: var(--muted);
 }
 .memory-app-icon {
-  color: var(--app-color, var(--accent));
-  background: color-mix(
-    in srgb,
-    var(--app-color, var(--accent)) 12%,
-    var(--bg)
-  );
   grid-row: 1 / span 2;
   display: flex;
   align-items: center;
@@ -172,9 +130,7 @@ main:has(> .tool-shell) {
   height: 36px;
   border-radius: 9px;
 }
-.memory-app[aria-pressed="true"] .memory-app-icon {
-  color: var(--app-color, var(--accent));
-}
+
 .memory-app-name {
   grid-column: 2;
   font-size: 14px;
@@ -188,9 +144,7 @@ main:has(> .tool-shell) {
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
-.memory-file-section {
-  margin-top: 28px;
-}
+
 .memory-files {
   margin-top: 14px;
   border-top: 1px solid var(--border);
@@ -215,8 +169,6 @@ main:has(> .tool-shell) {
   background: var(--bg);
 }
 .memory-step {
-  width: 36px;
-  min-height: 36px;
   border: 0;
   background: transparent;
   color: var(--text);
@@ -242,12 +194,6 @@ main:has(> .tool-shell) {
   margin: 12px 0 0;
 }
 .memory-live {
-  position: sticky;
-  top: 96px;
-  background: var(--work-panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 24px;
   scroll-margin-top: 88px;
 }
 .memory-live-head {
@@ -268,19 +214,14 @@ main:has(> .tool-shell) {
 }
 .memory-number {
   display: block;
-  font-size: 40px;
-  line-height: 1.3;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
   margin-top: 16px;
 }
 .memory-open-count {
-  font-size: 13px;
   color: var(--muted);
 }
 .memory-system-note {
-  font-size: 12px;
   color: var(--muted);
   margin: 6px 0 20px;
 }
@@ -342,20 +283,13 @@ main:has(> .tool-shell) {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 14px 12px;
   margin: 0 0 10px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--bg);
   cursor: pointer;
 }
 .memory-capacity-option:hover {
   border-color: var(--accent);
 }
-.memory-capacity-option.on {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
-}
+
 .memory-capacity-option input {
   flex-shrink: 0;
   margin: 5px 0 0;
@@ -371,23 +305,15 @@ main:has(> .tool-shell) {
   align-items: baseline;
 }
 .memory-verdict {
-  font-size: 14px;
-  font-weight: 550;
   line-height: 1.7;
-  margin: 0 0 14px;
 }
 .memory-verdict[data-status="over"] {
   color: var(--red);
 }
 .memory-save-state {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 10px 0;
   line-height: 1.7;
 }
 .memory-scope {
-  font-size: 12px;
-  line-height: 1.8;
   color: var(--muted);
   margin: 16px 0 0;
 }
@@ -440,16 +366,11 @@ main:has(> .tool-shell) {
   text-align: right;
   padding: 6px;
 }
-.tool-content .svc-stage {
-  padding: 0;
-}
+
 .tool-content .studio-head {
   padding: 0;
 }
-.tool-content .studio-head .lede {
-  font-size: 15px;
-  line-height: 1.8;
-}
+
 .tool-content .svc-virtual {
   font-size: 13px;
 }
@@ -457,10 +378,7 @@ main:has(> .tool-shell) {
   aspect-ratio: 16/10;
   max-height: 340px;
 }
-.tool-content .svc-lane-editor {
-  background: var(--work-panel);
-  border: 0;
-}
+
 .tool-content .svc-next {
   margin-top: 0;
 }
@@ -471,7 +389,6 @@ main:has(> .tool-shell) {
   margin: 0;
 }
 .summary-empty {
-  padding: 36px 0;
   gap: 16px;
   border-top: 0;
   align-items: flex-start;
@@ -496,39 +413,19 @@ main:has(> .tool-shell) {
   margin-top: 28px;
 }
 @media (max-width: 1100px) {
-  .memory-workbench {
-    grid-template-columns: minmax(0, 1fr) 330px;
-    gap: 32px;
-  }
   .memory-apps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .memory-live {
-    padding: 20px;
-  }
-  .foot {
-    margin-inline: 40px;
   }
 }
 @media (max-width: 800px) {
-  .top-inner {
-    padding-inline: 24px;
-  }
   main {
     padding-inline: 24px;
   }
-  .memory-workbench {
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 24px;
-  }
+
   .memory-apps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .memory-app {
-    padding: 12px 20px 12px 6px;
-    grid-template-columns: 28px minmax(0, 1fr);
-    gap: 2px 8px;
-  }
+
   .memory-app-icon {
     width: 28px;
     height: 28px;
@@ -541,14 +438,10 @@ main:has(> .tool-shell) {
   .memory-presets button {
     padding-inline: 8px;
   }
-  .foot {
-    margin-inline: 24px;
-  }
 }
 @media (max-width: 640px) {
   .top-inner {
     padding: 10px 16px;
-    gap: 8px;
     min-height: 64px;
   }
   .brand {
@@ -575,38 +468,19 @@ main:has(> .tool-shell) {
   .page.tool-shell {
     gap: 24px;
   }
-  .page.tool-content {
-    gap: 24px;
-  }
+
   .task-nav {
-    gap: 0;
-    justify-content: space-between;
     padding: 0;
   }
   .task-nav a {
     flex-direction: column;
     text-align: center;
-    justify-content: flex-start;
-    padding: 12px 4px;
     gap: 8px;
-    min-height: 64px;
   }
-  .task-nav .task-icon {
-    width: 22px;
-    height: 22px;
-  }
-  .tool-content .studio-head h1 {
-    font-size: 26px;
-    line-height: 1.45;
-  }
-  .tool-content .studio-head .lede {
-    font-size: 14px;
-    line-height: 1.8;
-  }
+
   .memory-workbench {
     display: flex;
     flex-direction: column;
-    gap: 24px;
   }
   .memory-input,
   .memory-live {
@@ -614,14 +488,9 @@ main:has(> .tool-shell) {
   }
   .memory-apps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
   }
   .memory-app {
-    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    min-height: 104px;
-    padding: 12px 8px;
   }
   .memory-app-name {
     font-size: 14px;
@@ -633,16 +502,10 @@ main:has(> .tool-shell) {
     margin-bottom: 8px;
   }
   .memory-presets {
-    gap: 6px;
-    padding: 4px;
-    display: flex;
     flex-wrap: nowrap;
   }
   .memory-presets button {
-    font-size: 13px;
-    padding: 8px;
     flex: 1;
-    min-height: 44px;
   }
   .memory-section-head h2,
   .memory-file-section h2 {
@@ -652,14 +515,9 @@ main:has(> .tool-shell) {
     font-size: 14px;
   }
   .memory-live {
-    position: static;
-    padding: 24px 20px;
     scroll-margin-top: 80px;
   }
-  .foot {
-    margin-inline: 20px;
-    padding-bottom: 100px;
-  }
+
   .tool-content .studio-control-deck {
     gap: 16px;
   }
@@ -669,22 +527,8 @@ main:has(> .tool-shell) {
   .tool-content .svc-check {
     padding: 10px 12px;
   }
-  .tool-content .seg {
-    gap: 4px;
-  }
-  .tool-content .seg button {
-    padding: 8px;
-    font-size: 14px;
-    min-height: 44px;
-  }
-  .tool-content .controls {
-    gap: 16px;
-  }
 }
 @media (max-width: 360px) {
-  .top-inner {
-    padding-inline: 12px;
-  }
   .nav {
     gap: 8px;
   }
@@ -699,11 +543,9 @@ main:has(> .tool-shell) {
 .memory-section-title {
   display: flex;
   align-items: baseline;
-  gap: 10px;
 }
 .memory-selected-count,
 .memory-example {
-  font-size: 12px;
   color: var(--muted);
 }
 .memory-app[data-program="browser"] {
@@ -766,15 +608,7 @@ main:has(> .tool-shell) {
   outline-offset: 3px;
 }
 @media (max-width: 640px) {
-  .task-nav .task-icon {
-    display: none;
-  }
   .task-nav a {
-    min-height: 52px;
     justify-content: center;
-  }
-  .memory-step {
-    width: 40px;
-    min-height: 44px;
   }
 }
