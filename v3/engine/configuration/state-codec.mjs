@@ -9,14 +9,13 @@ import {
 import {
   EMPTY_SELECTION_PROFILE,
   validSelectionProfile,
-} from "./purchase-guidance.mjs";
-import { preferences } from "./experience.mjs";
+} from "./app-requirements.mjs";
+import { preferences } from "./demand.mjs";
 import { validateConfigurationRecord } from "./records.mjs";
 const object = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
 const positive = (x) =>
   typeof x === "number" && Number.isFinite(x) && x > 0 && x <= 1000000;
 const ids = (x) => Array.isArray(x) && x.every((id) => typeof id === "string");
-export { validWorkspace };
 const lane = validLane;
 export function decodeState(raw, defaults) {
   const issues = [];

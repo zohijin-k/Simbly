@@ -1,4 +1,5 @@
-import { confirmArchive } from "../../components/service/configuration-history.js";
+import { confirmArchive } from "../../components/service/confirm-archive.js";
+import { ensureMacModel } from "../../legacy-records.js";
 import { configurationState } from "../../components/service/configuration-editor.js";
 // Service Compare: the same job under two or more conditions, recomputed from the engine for the current Studio settings
 // (never stored numbers), the user's "enough" choice, and the experience summary (linked to My Specs).
@@ -441,8 +442,6 @@ export function summaryBlock(
   { compact = false, currentPage = null } = {},
 ) {
   const s = experienceSummary(ctx.svc, sv(ctx).choices);
-  const picks =
-    currentPage === "my-specs" ? [] : macSelections(ctx.mac, sv(ctx).mac.picks);
   const record = sv(ctx).choices.memory;
   const memory = s.items.some((item) => item.id === "memory")
     ? memoryRows(ctx, record.workspace, [record.capacityGb]).cmp
@@ -596,7 +595,11 @@ export function summaryBlock(
               type: "button",
               class: "btn",
               "data-action": "export-summary",
-              onclick: () =>
+              // 예전 기록 파일 형식을 유지한다: MacBook 선택(macPicks)은 내보낼 때 불러와 채운다(legacy-records.js).
+              onclick: async () => {
+                if (currentPage !== "my-specs") await ensureMacModel(ctx);
+                const picks =
+                  currentPage === "my-specs" ? [] : macSelections(ctx.mac, sv(ctx).mac.picks);
                 download(
                   "simbly-demo1-summary.json",
                   JSON.stringify(
@@ -611,7 +614,8 @@ export function summaryBlock(
                     null,
                     2,
                   ),
-                ),
+                );
+              },
             },
             "기록 파일 다운로드",
           ),

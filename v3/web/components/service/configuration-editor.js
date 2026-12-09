@@ -3,7 +3,7 @@ import {
   preferences,
   configurationDemand,
   FILE_CATEGORIES,
-} from "../../../engine/configuration/experience.mjs";
+} from "../../../engine/configuration/demand.mjs";
 import { PRESETS } from "./memory-presets.js";
 export function configurationState(ctx) {
   const service = ctx.state.service;

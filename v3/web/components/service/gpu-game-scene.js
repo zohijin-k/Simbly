@@ -107,7 +107,7 @@ function jumpHeight(x) {
 }
 
 /** Runner's world position for a frame: steady run over world time plus the user's drag (camera yaw). */
-export function runnerX(st) {
+function runnerX(st) {
   return (st.sampleT / 1000) * RUN_UNITS_PER_S + st.cam.yaw * DRAG_UNITS_PER_YAW;
 }
 

@@ -1,14 +1,5 @@
 // Client for the local "run on this device" endpoint (v3/server.mjs). Reads an NDJSON event stream.
 // Only works when the prototype is served by the local server; otherwise reports unavailability.
-export async function liveDevAvailable() {
-  try {
-    const r = await fetch("/v3/api/status", { cache: "no-store" });
-    return r.ok && (await r.json()).liveDev === true;
-  } catch {
-    return false;
-  }
-}
-
 export async function runLiveDev({ scenario, background, onEvent }) {
   const res = await fetch(`/v3/api/dev/run?scenario=${encodeURIComponent(scenario)}&background=${encodeURIComponent(background)}`, { cache: "no-store" });
   if (res.status === 409) throw Error("다른 실행이 진행 중입니다.");

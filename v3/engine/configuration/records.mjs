@@ -1,6 +1,6 @@
 import { validWorkspace, validChoices } from "./validation.mjs";
 import { SERVICE_ENGINE_VERSION } from "../service/config.mjs";
-import { CONFIGURATION_VERSION, preferences } from "./experience.mjs";
+import { CONFIGURATION_VERSION, preferences } from "./demand.mjs";
 const clone = (x) => structuredClone(x);
 export function makeConfigurationRecord(
   service,

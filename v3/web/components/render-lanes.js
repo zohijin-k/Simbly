@@ -163,7 +163,7 @@ function photoCrop(i, img, aspect) {
     ch,
   ];
 }
-export function photoGrid(w, hh) {
+function photoGrid(w, hh) {
   const cols = w / hh > 1.2 ? 8 : 4;
   const rows = 32 / cols;
   const gap = w < 160 ? 2 : 4;
@@ -578,4 +578,3 @@ export function createRenderLanes(
     },
   };
 }
-export { CLOCK_IDLE as IDLE };

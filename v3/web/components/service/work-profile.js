@@ -3,7 +3,7 @@ import { save } from "../../store.js";
 import {
   EMPTY_SELECTION_PROFILE,
   validSelectionProfile,
-} from "../../../engine/configuration/purchase-guidance.mjs";
+} from "../../../engine/configuration/app-requirements.mjs";
 
 export function selectionProfile(ctx) {
   const service = ctx.state.service;

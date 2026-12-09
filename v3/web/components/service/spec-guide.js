@@ -1,5 +1,5 @@
 import { h } from "../../ui.js";
-export const TERMS = {
+const TERMS = {
   cpu: {
     name: "처리 속도",
     benefit: "작업이 끝나는 속도",

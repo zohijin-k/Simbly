@@ -148,18 +148,6 @@ export function save() {
     return false;
   }
 }
-export function resetAll() {
-  if (preview) {
-    Object.assign(state, previewState());
-    return true;
-  }
-  originalRaw = JSON.stringify(state);
-  backupPending = true;
-  if (!backupOriginal()) return false;
-  Object.assign(state, structuredClone(DEFAULT));
-  return save();
-}
-
 // A fresh task workspace for each moderated pilot; normal user state is never reset.
 export function resetPilotExperience() {
   if (new URLSearchParams(location.search).get("qaStore") !== "isolated")

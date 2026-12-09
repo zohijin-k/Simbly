@@ -12,7 +12,7 @@ import {
   BLENDER_ENGINE_VERSION,
   SPEC_INTEL_VERSION,
 } from "../../engine/index.mjs";
-import { confirmArchive } from "../components/service/configuration-history.js";
+import { confirmArchive } from "../components/service/confirm-archive.js";
 import { configurationState } from "../components/service/configuration-editor.js";
 import { h, evTag, fmtS, download, toast } from "../ui.js";
 import { save } from "../store.js";

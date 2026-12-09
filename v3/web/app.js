@@ -7,9 +7,8 @@ import {
   SERVICE_ENGINE_VERSION,
   EXPERIENCES,
   loadServiceConfig,
-  loadMacOptions,
 } from "../engine/experience.mjs";
-import { validateAppRequirements } from "../engine/configuration/purchase-guidance.mjs";
+import { validateAppRequirements } from "../engine/configuration/app-requirements.mjs";
 import { h, enhanceRadioGroups, download } from "./ui.js";
 import { observeKoreanTypography } from "./typography.js";
 import {
@@ -25,10 +24,7 @@ import { renderMySpecs } from "./views/my-specs.js?v=20261209-lazy";
 import { renderServiceStarter } from "./views/service/starter.js?v=20261209-lazy";
 import { renderServiceStudio } from "./views/service/studio.js?v=20261209-lazy";
 import { renderServiceCompare } from "./views/service/compare.js";
-import {
-  validateMacCatalog,
-  activateMacModel,
-} from "./views/service/mac-models.js";
+import { hasLegacyRecords, legacyLoader, ensureMacModel } from "./legacy-records.js";
 
 /** Research screens: [module, export], imported on first visit. */
 const RESEARCH_VIEWS = {
@@ -48,22 +44,17 @@ let cleanup = null;
 const getJson = (u) => fetch(u).then((r) => r.json());
 
 async function loadData() {
-  const [validation, svcDoc, macDoc, catalogDoc, requirementsDoc] =
-    await Promise.all(
-      [
-        "../data/validation-status.json",
-        "../data/service/demo1.json",
-        "../data/service/macbook-options.json",
-        "../data/service/macbook-catalog.json",
-        "../data/service/app-requirements.json",
-      ].map(getJson),
-    );
+  // MacBook 목록·옵션은 예전 기록이 있을 때만 불러온다(legacy-records.js).
+  const [validation, svcDoc, requirementsDoc] = await Promise.all(
+    [
+      "../data/validation-status.json",
+      "../data/service/demo1.json",
+      "../data/service/app-requirements.json",
+    ].map(getJson),
+  );
   return {
     validation: validation.elements,
     svc: loadServiceConfig(svcDoc),
-    mac: loadMacOptions(macDoc),
-    macTemplate: loadMacOptions(macDoc),
-    macCatalog: validateMacCatalog(catalogDoc),
     appRequirements: validateAppRequirements(requirementsDoc),
   };
 }
@@ -79,6 +70,7 @@ function researchLoader(ctx) {
         getJson("../data/spec-packs.json"),
         getJson("../data/pack-traits.json"),
         getJson("../data/support-scopes.json"),
+        ensureMacModel(ctx), // 연구 화면은 MacBook 목록(ctx.macCatalog)도 쓴다
       ]);
       const registry = engine.createRegistry(reg);
       const packList = engine.loadPacks(packs, registry);
@@ -299,6 +291,9 @@ try {
   ctx.state = state;
   ctx.loadResearch = researchLoader(ctx);
   ctx.loadPilot = pilotLoader(ctx);
+  ctx.loadLegacy = legacyLoader(ctx);
+  const legacy = hasLegacyRecords(state.service);
+  if (legacy) await ctx.loadLegacy();
   prepareServiceState(ctx);
   if (pilotActive()) await ctx.loadPilot();
   const storageNotice = h("aside", {
@@ -352,7 +347,10 @@ try {
       ),
     );
   }
-  activateMacModel(ctx, state.service.mac.modelId, { syncExperience: false });
+  if (legacy) {
+    ctx.activateMacModel(ctx, state.service.mac.modelId, { syncExperience: false });
+    ctx.macActive = true;
+  }
   // Engine and data versions sit in the footer's research section: the research-only ones fill in when it opens.
   const versions = document.getElementById("versions");
   versions.textContent = `${SERVICE_ENGINE_VERSION} · ${EXPERIENCE_ENGINE_VERSION} · ${SIM_ENGINE_VERSION} · ${FRAME_ENGINE_VERSION}`;

@@ -37,5 +37,6 @@
 /v3/web/components/service/work-preview-renderer.js
 /v3/web/components/service/purchase-preview.js
 /v3/web/components/service/mac-live-preview.js
+/v3/web/components/service/configuration-history.js
 # 데이터 폴더의 설명 문서: 화면은 읽지 않는다.
 /v3/data/**/*.md

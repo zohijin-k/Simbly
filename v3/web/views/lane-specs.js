@@ -1,7 +1,7 @@
 // Map engine runs to lane descriptions shared by Starter previews and Studio.
 import { sessionLabel, qualityText } from "../ui.js";
 
-export function packSubtitle(ctx, pack, measured) {
+function packSubtitle(ctx, pack, measured) {
   if (!pack.anchor) return "가상 구성 (예시)";
   const dev = ctx.registry.doc.devices[pack.anchor.device].label;
   const q = measured?.quality ? qualityText(measured.quality) : "";

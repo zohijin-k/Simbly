@@ -5,7 +5,7 @@
 export const PILOT_V1 = "simbly-usability-pilot-1";
 export const PILOT_VERSION = "simbly-usability-pilot-2";
 export const PILOT_PROTOCOLS = [PILOT_V1, PILOT_VERSION];
-export const CONCEPTS = [
+const CONCEPTS = [
   "memory-storage",
   "minimum-recommended",
   "frame-pacing",
@@ -36,7 +36,7 @@ const EXPOSURE = {
   [PILOT_VERSION]: ["memory", "cpu", "gpu", "storage", "records"],
 };
 export const REQUIRED_EXPOSURE = EXPOSURE[PILOT_VERSION];
-export const DECISION_REASONS = {
+const DECISION_REASONS = {
   [PILOT_V1]: ["requirements", "core-count", "looks", "unsure"],
   [PILOT_VERSION]: ["requirements", "experience", "bigger", "unsure"],
 };

@@ -45,7 +45,7 @@ export const NAMES = {
 // Memory pressure, a virtual illustration: the share of the chosen capacity the example usage takes.
 // When memory runs short a computer compresses memory and moves some of it to storage (swap); the
 // pauses below only show that effect. They are not a measurement or prediction of any real delay.
-export const PRESSURE = {
+const PRESSURE = {
   fine: {
     label: "여유",
     delayMs: 0,

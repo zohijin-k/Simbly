@@ -14,6 +14,8 @@ import {
   CONFIGURATION_VERSION,
 } from "../../../engine/configuration/experience.mjs";
 import { configurationState } from "./configuration-editor.js";
+import { confirmArchive } from "./confirm-archive.js";
+export { confirmArchive };
 export function saveCurrentConfiguration(ctx) {
   const state = configurationState(ctx);
   const record = makeConfigurationRecord(ctx.state.service, {
@@ -30,42 +32,6 @@ export function saveCurrentConfiguration(ctx) {
       : "현재 화면에 기록했습니다. 브라우저 저장은 사용할 수 없습니다.",
   );
   return record;
-}
-export function confirmArchive({ title, onConfirm }) {
-  const dialog = h(
-    "dialog",
-    {
-      class: "configuration-confirm",
-      "aria-labelledby": "archive-dialog-title",
-    },
-    h("h2", { id: "archive-dialog-title" }, title),
-    h("p", {}, "기록은 보관함으로 이동하며 다시 복원할 수 있습니다."),
-    h(
-      "div",
-      { class: "actions" },
-      h(
-        "button",
-        { type: "button", class: "btn", onclick: () => dialog.close() },
-        "취소",
-      ),
-      h(
-        "button",
-        {
-          type: "button",
-          class: "btn primary",
-          onclick: () => {
-            onConfirm();
-            dialog.close();
-          },
-        },
-        "보관함으로 이동",
-      ),
-    ),
-  );
-  document.body.append(dialog);
-  dialog.addEventListener("close", () => dialog.remove(), { once: true });
-  dialog.showModal();
-  dialog.querySelector("button").focus();
 }
 export function configurationHistory(ctx) {
   const state = configurationState(ctx),

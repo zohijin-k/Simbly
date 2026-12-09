@@ -19,7 +19,7 @@ export function h(tag, attrs = {}, ...children) {
   return el;
 }
 
-export const CLASS_INFO = {
+const CLASS_INFO = {
   Measured: { sym: "●", ko: "실측", tip: "직접 측정한 값" },
   Modeled: {
     sym: "◐",

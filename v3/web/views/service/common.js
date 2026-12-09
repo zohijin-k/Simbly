@@ -38,8 +38,8 @@ export const sv = (ctx) => ctx.state.service;
 // The experience journey: memory → CPU → GPU → storage → 작업과 기준. Every experience saves the moment the user
 // picks (a capacity, a time, a side), and one line then shows "저장됨" and the next unsaved step.
 const STEP_NAME = { memory: "메모리", cpu: "CPU", gpu: "GPU", storage: "저장 공간" };
-export const JOURNEY = Object.keys(STEP_NAME);
-export function nextStep(ctx, current) {
+const JOURNEY = Object.keys(STEP_NAME);
+function nextStep(ctx, current) {
   const choices = sv(ctx).choices ?? {};
   const i = JOURNEY.indexOf(current);
   const order = i < 0 ? JOURNEY : [...JOURNEY.slice(i + 1), ...JOURNEY.slice(0, i)];
