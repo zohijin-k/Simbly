@@ -31,7 +31,7 @@ node --test v3/tests/service.test.mjs     # 서비스 엔진 단위 테스트
 
 ## 실행
 
-필요한 것: Node 26.13.1 (저장소 `.node-version`). 새 패키지를 설치하지 않습니다. E2E에는 루트에 설치된 Playwright Chromium을 사용합니다.
+필요한 것: Node 26.13.1 (저장소 `.node-version`). 실행에는 새 패키지가 필요 없고, 화면 테스트(`npm run test:e2e`)만 루트의 개발용 의존성 `@playwright/test`와 Chromium을 씁니다.
 
 ```sh
 node v3/server.mjs            # http://127.0.0.1:4317/  (포트 변경: --port 5000)
@@ -57,7 +57,7 @@ node --test v3/tests/                     # 엔진·스키마·근거·보존 �
 node v3/tools/build-evidence.mjs --check  # Evidence Registry가 보존된 원본에서 재생성되는지 확인
 ```
 
-Playwright가 필요한 예전 브라우저 e2e 테스트(`v3/tests/e2e`: Demo 1 전체 흐름, 연구 Starter 회귀, 디자인 캡처)는 `archive/pc-platform` 브랜치에 보관했습니다. `docs/`의 단계 보고서에 남은 e2e 결과는 그 스크립트로 실행한 당시 기록입니다.
+지금의 화면 테스트(`v3/tests/e2e`, `npm run test:e2e`)는 네 체험 흐름·저장 기록 복구·연구 화면 불러오기를 확인합니다. Demo 1 전체 흐름·연구 Starter 회귀·디자인 캡처를 하던 예전 e2e 스크립트는 `archive/pc-platform` 브랜치에 보관했고, `docs/`의 단계 보고서에 남은 e2e 결과는 그 스크립트로 실행한 당시 기록입니다.
 
 측정 환경 확인(기록만, 측정 시작 안 함):
 
@@ -103,7 +103,7 @@ node v3/tools/build-evidence.mjs                                                
 | `web/` | Starter · Simulations · Studio · Compare · My Specs · Study |
 | `workloads/dev-tsc/` | 개발 작업 입력 고정 사본 + SHA256 매니페스트 |
 | `measure/dev-harness.mjs`, `record-dev.mjs` | 실제 tsc 실행·기록 (DEV-1) |
-| `tests/` | 단위·회귀 테스트 (예전 브라우저 e2e는 `archive/pc-platform` 브랜치에 보관) |
+| `tests/` | 엔진·회귀 테스트, `tests/e2e`는 화면 테스트(Playwright). 예전 브라우저 e2e는 `archive/pc-platform` 브랜치에 보관 |
 | `engine/spec-intelligence.mjs` | 성능 목표 / 검증된 프로파일 / 하드웨어 요구조건 3계층, 다중 목표 탐색, 추천 차단 (Phase 4) |
 | `data/support-scopes.json`, `data/pack-traits.json` | 지원 범위 승인 구조(현재 승인 0개), 가상 팩 예시 특성·다루지 않는 유형 |
 | `engine/blender-engine.mjs`, `measure/blender/`, `workloads/blender-scene/` | Blender 엔진·어댑터·자체 장면 (미설치·미측정, 카탈로그 pending) |
