@@ -1,0 +1,174 @@
+// 네 체험을 끝까지 진행하고 기준을 고른 뒤, 작업과 기준에서 다시 열어 같은 조건으로 돌아오는지 확인한다.
+// 화면에 보이는 핵심 숫자는 화면이 쓰는 엔진 함수로 다시 계산해 비교한다.
+import { test, expect } from "@playwright/test";
+import {
+  cpuComparison,
+  gpuComparison,
+  memoryComparison,
+  storageUsage,
+  copyComparison,
+  experienceSummary,
+} from "../../engine/experience.mjs";
+import { config, collectErrors, open, waitRoute, stored, pick } from "./support.mjs";
+
+const MEMORY_OPEN = ["browser", "messenger", "photo"];
+const CPU = { complexity: "normal", multipliers: [1, 1.5, 2] };
+const GPU_LANES = [
+  { fps: 60, latencyMs: 0, pacing: "steady" },
+  { fps: 30, latencyMs: 0, pacing: "steady" },
+];
+const STORAGE = { lib: ["apps", "photos"], capacityGb: 512, copyGb: 45 };
+
+test.use({ viewport: { width: 1494, height: 948 }, colorScheme: "light" });
+
+test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 다시 열기", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = collectErrors(page);
+  await open(page, "#/studio/memory");
+
+  // 메모리: 사진 편집을 더 열고 24GB를 기준으로 고른다.
+  await page.locator('.memory-app[data-program="photo"]').click();
+  await expect(page.locator('.memory-app[data-program="photo"]')).toHaveAttribute("aria-pressed", "true");
+  const memory = memoryComparison(config, { open: MEMORY_OPEN, data: [], overrides: {} });
+  await expect(page.locator(".memory-number[data-total]")).toHaveText(`${memory.totalGb} GB`);
+  await pick(page, 'input[name="memory-capacity"][data-capacity="24"]');
+  const memoryStep = page.locator(".journey-step[data-saved='true']");
+  await expect(memoryStep).toContainText("저장됨");
+  await expect(memoryStep.locator("[data-action='to-next']")).toHaveText("다음: CPU 체험 →");
+  expect((await stored(page)).service.choices.memory).toEqual({
+    capacityGb: 24,
+    workspace: expect.objectContaining({ open: MEMORY_OPEN, data: [] }),
+  });
+  await memoryStep.locator("[data-action='to-next']").click();
+  await waitRoute(page, "#/studio/cpu");
+
+  // CPU: 사진 32장을 끝까지 내보내고, 표의 완료 시간을 엔진 계산과 비교한 뒤 1.5배를 고른다.
+  const cpu = cpuComparison(config, CPU);
+  const cpuPick = page.locator('input[name="enough-cpu"]');
+  await expect(cpuPick.first()).toBeDisabled();
+  await page.locator("[data-action='run']").click();
+  await page.waitForFunction(() => window.__simbly?.cpu?.().finished === true, null, { timeout: 30_000 });
+  for (const row of cpu.rows) {
+    await expect(
+      page.locator(`[data-table="cpu"] tr[data-mult="${row.multiplier}"] td[data-seconds]`),
+    ).toHaveAttribute("data-seconds", row.seconds.toFixed(2));
+    await expect(
+      page.locator(`label:has(input[name="enough-cpu"][data-value="${row.multiplier}"])`),
+    ).toContainText(`${row.seconds.toFixed(2)}초`);
+  }
+  await expect(cpuPick.first()).toBeEnabled();
+  await pick(page, 'input[name="enough-cpu"][data-value="1.5"]');
+  expect((await stored(page)).service.choices.cpu).toEqual({
+    complexity: "normal",
+    multiplier: 1.5,
+    compared: [1, 1.5, 2],
+  });
+  await page.locator("[data-enough='cpu'] [data-action='to-next']").click();
+  await waitRoute(page, "#/studio/gpu");
+
+  // GPU: 두 화면의 평균 프레임 간격과 입력→프레임 시간을 엔진 계산과 비교하고 A 화면을 고른다.
+  const gpu = gpuComparison(config, GPU_LANES);
+  for (const [i, row] of gpu.rows.entries()) {
+    const tr = page.locator(`[data-table="gpu"] tr[data-lane="${i}"]`);
+    await expect(tr).toHaveAttribute("data-interval", row.intervalMeanMs.value.toFixed(1));
+    await expect(tr.locator("td[data-input-ms]")).toHaveAttribute(
+      "data-input-ms",
+      row.inputToFrameMedianMs.value.toFixed(0),
+    );
+  }
+  await pick(page, 'input[name="enough-gpu"]', 0);
+  expect((await stored(page)).service.choices.gpu.lane).toEqual(GPU_LANES[0]);
+  await page.locator("[data-enough='gpu'] [data-action='to-next']").click();
+  await waitRoute(page, "#/studio/storage");
+
+  // 저장 공간: 담은 파일의 사용량, 복사 시간을 엔진 계산과 비교하고 1TB · 1,500 MB/s를 고른다.
+  const usage = storageUsage(config, STORAGE.lib, STORAGE.capacityGb);
+  await expect(page.locator("[data-stage='storage-fill']").locator("xpath=..").locator(".memory-number").first())
+    .toHaveText(`${usage.usedGb.value} GB`);
+  await pick(page, 'input[name="enough-storage-cap"][data-value="1000"]');
+  await page.getByRole("tab", { name: "파일 옮기기" }).click();
+  await page.locator("[data-action='copy-run']").click();
+  await page.waitForFunction(
+    () => [...document.querySelectorAll(".copy-lane")].every((lane) => lane.dataset.state === "done"),
+    null,
+    { timeout: 60_000 },
+  );
+  const copy = copyComparison(config, { sizeGb: STORAGE.copyGb, capacityGb: 1000, lib: STORAGE.lib });
+  for (const row of copy.rows) {
+    await expect(
+      page.locator(`[data-table="storage"] tr[data-speed="${row.speedMBps}"] td[data-seconds]`),
+    ).toHaveAttribute("data-seconds", row.seconds.toFixed(1));
+    await expect(page.locator(`.copy-lane[data-speed="${row.speedMBps}"] .copy-result`)).toHaveText(
+      `완료 ${row.seconds.toFixed(1)}초`,
+    );
+  }
+  await pick(page, 'input[name="enough-storage-speed"][data-value="1500"]');
+  const choices = (await stored(page)).service.choices;
+  expect(choices.storage).toMatchObject({ capacityGb: 1000, lib: STORAGE.lib, copy: { sizeGb: 45, speedMBps: 1500 } });
+
+  // 네 기준을 모두 고르면 작업과 기준으로 이어진다. 새로고침해도 기록이 남아 있어야 한다.
+  const toRecords = page.locator("[data-action='to-next']").filter({ visible: true });
+  await expect(toRecords).toHaveText("작업과 기준 보기 →");
+  await toRecords.click();
+  await waitRoute(page, "#/my-specs");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
+
+  const summary = experienceSummary(config, choices);
+  for (const item of summary.items) {
+    const entry = page.locator(`li[data-summary="${item.id}"]`);
+    await expect(entry).toBeVisible();
+    if (item.id === "memory") {
+      const row = memoryComparison(config, choices.memory.workspace, [24]).rows[0];
+      await expect(entry).toContainText(`${memory.totalGb}GB 사용 · ${row.remainingGb.value}GB 여유`);
+    } else {
+      await expect(entry).toContainText(item.text);
+    }
+  }
+  await expect(page.locator('li[data-summary="cpu"]')).toContainText(
+    `${cpu.rows.find((r) => r.multiplier === 1.5).seconds.toFixed(2)}초`,
+  );
+
+  // 다시 열기: 각 체험이 저장한 조건과 선택을 그대로 보여 준다.
+  const reopen = async (id) => {
+    await page.locator(`li[data-summary="${id}"] a[href="#/studio/${id}"]`).click();
+    await waitRoute(page, `#/studio/${id}`);
+  };
+  const backToRecords = async () => {
+    await page.locator('a[data-nav="my-specs"]').click();
+    await waitRoute(page, "#/my-specs");
+  };
+
+  // 메모리는 저장된 작업 조합으로 되돌린다: 다시 열기 전에 앱 하나를 더 열어 지금 조합을 바꿔 둔다.
+  await page.evaluate((key) => {
+    const s = JSON.parse(localStorage.getItem(key));
+    s.service.memory.workspace.open.push("music");
+    s.service.memory.focusCap = 32;
+    localStorage.setItem(key, JSON.stringify(s));
+  }, "simbly.v3.state.2");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
+  await reopen("memory");
+  for (const id of MEMORY_OPEN)
+    await expect(page.locator(`.memory-app[data-program="${id}"]`)).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('.memory-app[data-program="music"]')).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator('input[name="memory-capacity"][data-capacity="24"]')).toBeChecked();
+  await expect(page.locator(".journey-step[data-saved='true']")).toContainText("저장됨");
+
+  await backToRecords();
+  await reopen("cpu");
+  await expect(page.locator('[name="complexity"][data-value="normal"]')).toHaveClass(/\bon\b/);
+  await expect(page.locator('input[name="enough-cpu"][data-value="1.5"]')).toBeChecked();
+
+  await backToRecords();
+  await reopen("gpu");
+  await expect(page.locator('input[name="enough-gpu"]').first()).toBeChecked();
+  expect((await page.evaluate(() => window.__simbly.gpu())).lanes).toEqual(GPU_LANES);
+
+  await backToRecords();
+  await reopen("storage");
+  await expect(page.locator('input[name="enough-storage-cap"][data-value="1000"]')).toBeChecked();
+  await expect(page.locator('input[name="enough-storage-speed"][data-value="1500"]')).toBeChecked();
+
+  expect(errors).toEqual([]);
+});

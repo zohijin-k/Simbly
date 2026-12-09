@@ -23,3 +23,7 @@ v3/results/design/**/*.jpg
 # 에이전트 작업 지침(로컬 전용)
 AGENTS.md
 CLAUDE.md
+
+# 화면 테스트(Playwright) 결과
+v3/tests/e2e/.results/
+playwright-report/

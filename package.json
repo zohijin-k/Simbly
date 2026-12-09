@@ -12,6 +12,10 @@
     "dev": "node v3/server.mjs",
     "start": "node v3/server.mjs",
     "test": "npm run test:v3",
-    "test:v3": "node --test \"v3/tests/*.test.mjs\""
+    "test:v3": "node --test \"v3/tests/*.test.mjs\"",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
   }
 }
