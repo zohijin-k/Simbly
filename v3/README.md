@@ -99,12 +99,11 @@ node v3/tools/build-evidence.mjs                                                
 | `tools/build-evidence.mjs` | 원본 SHA 검증 → v2 Model B 보정 재사용 → registry 생성 |
 | `measure/` | EVP 기록기 (v2 worker·커널 재사용) |
 | `validation/` | 보존 기준선, EVP 프로토콜·등록, 평가 스크립트 |
-| `results/` | 평가 결과, 진단, E2E 결과, 스크린샷 |
+| `results/` | 평가 결과, 진단, 당시 실행한 E2E 결과 기록 |
 | `web/` | Starter · Simulations · Studio · Compare · My Specs · Study |
 | `workloads/dev-tsc/` | 개발 작업 입력 고정 사본 + SHA256 매니페스트 |
 | `measure/dev-harness.mjs`, `record-dev.mjs` | 실제 tsc 실행·기록 (DEV-1) |
-| `archive/phase1-prototype.tar.gz` | Phase 1 웹·테스트·스크린샷·문서 보존본 (SHA256은 Phase 2·3 보고서) |
-| `tests/` | 단위 테스트, `e2e/` 브라우저 테스트 |
+| `tests/` | 단위·회귀 테스트 (예전 브라우저 e2e는 `archive/pc-platform` 브랜치에 보관) |
 | `engine/spec-intelligence.mjs` | 성능 목표 / 검증된 프로파일 / 하드웨어 요구조건 3계층, 다중 목표 탐색, 추천 차단 (Phase 4) |
 | `data/support-scopes.json`, `data/pack-traits.json` | 지원 범위 승인 구조(현재 승인 0개), 가상 팩 예시 특성·다루지 않는 유형 |
 | `engine/blender-engine.mjs`, `measure/blender/`, `workloads/blender-scene/` | Blender 엔진·어댑터·자체 장면 (미설치·미측정, 카탈로그 pending) |

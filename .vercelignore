@@ -18,11 +18,11 @@
 /lab/v2/measure/*
 !/lab/v2/measure/kernels.mjs
 .DS_Store
-# Stylesheets for features taken off the screens: kept in the repository to restore them, not served.
+# 화면에서 뺀 기능의 CSS: 되살릴 수 있게 저장소에는 두고 배포하지 않는다.
 /v3/web/archived-features.css
 /v3/web/mac-config.css
 /v3/web/mac-purchase.css
 /v3/web/mac-option-impact.css
 /v3/web/sim-mac.css
-# Raw measurement records and Blender outputs: read by the measurement tools and tests, never by a screen.
+# 측정 원본과 Blender 출력: 측정 도구와 테스트만 읽고 화면은 쓰지 않는다.
 /v3/data/measurements
