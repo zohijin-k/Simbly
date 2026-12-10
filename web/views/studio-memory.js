@@ -678,20 +678,6 @@ export function memoryStudio(page, ctx) {
       memoryStep.update(isSaved);
     }
     saved.textContent = "";
-    window.__simbly = {
-      ...(window.__simbly ?? {}),
-      memory: () => ({
-        workspace: structuredClone(ws()),
-        total: cmp.totalGb,
-        pressure,
-        rows: cmp.rows.map((r) => ({
-          cap: r.capacityGb,
-          fits: r.fits,
-          remaining: r.remainingGb.value,
-          over: r.overGb.value,
-        })),
-      }),
-    };
   }
   // Place the working scene before the settings in reading and keyboard order.
   live.prepend(workDesktop);
@@ -916,6 +902,5 @@ export function memoryStudio(page, ctx) {
   return () => {
     for (const timer of loadTimers.values()) clearTimeout(timer);
     if (settings.open) settings.close();
-    if (window.__simbly) delete window.__simbly.memory;
   };
 }

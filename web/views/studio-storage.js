@@ -632,15 +632,6 @@ export function storageStudio(page, ctx) {
       ? `공간 부족 · 남은 ${gb(u.freeGb.value)} / 파일 ${size().gb}GB`
       : `${size().gb}GB 파일 · 동일 조건`;
     drawEnough(cmp);
-    window.__simbly = {
-      ...(window.__simbly ?? {}),
-      storage: () => ({
-        lib: [...st.lib],
-        capacityGb: st.capacityGb,
-        sizeGb: size().gb,
-        rows: cmp.rows,
-      }),
-    };
   }
 
   function showResult(cmp) {
@@ -887,6 +878,5 @@ export function storageStudio(page, ctx) {
   mountCopy();
   return () => {
     copy?.destroy();
-    delete window.__simbly;
   };
 }

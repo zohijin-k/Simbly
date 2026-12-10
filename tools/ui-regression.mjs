@@ -90,7 +90,7 @@ async function capture(page, base, item) {
     await page.locator('[data-action="run"]').click();
     await page.clock.runFor(32); // start the existing playback clock
     await page.clock.fastForward(10000); // capture the actual completed state without drawing hundreds of intermediate frames
-    await page.waitForFunction(() => window.__simbly?.cpu?.().finished === true, null, { timeout: 30000 });
+    await page.locator('input[name="enough-cpu"]:enabled').first().waitFor({state:"attached",timeout:30000});
   } else if (item.state === "landscape") {
     await page.locator('[name="gpu-scene"][data-value="landscape"]').click();
     await page.locator('[data-stage="gpu"][data-scene="landscape"]').waitFor();

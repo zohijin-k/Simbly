@@ -136,7 +136,7 @@ async function extra(page,base,width,theme){
   await doState("#/studio/memory","hover",async()=>{for(const item of await page.locator(".memory-app").all()){await item.hover();await sample(page,"#/studio/memory","hover-app");}});
   await doState("#/studio/cpu","finished",async()=>{
     await page.locator('[data-action="run"]').click();
-    await page.waitForFunction(()=>window.__simbly?.cpu?.().finished===true,null,{timeout:30000});
+    await page.locator('input[name="enough-cpu"]:enabled').first().waitFor({state:"attached",timeout:30000});
     await sample(page,"#/studio/cpu","finished-unselected");
     await page.locator('label:has(input[name="enough-cpu"][data-value="1.5"])').click();
   });

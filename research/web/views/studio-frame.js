@@ -19,7 +19,19 @@ export function frameStudio(page, ctx) {
   const viewSlot = h("div", { class: "ctl" });
   let lanes = null;
 
+  function publishFrame(s) {
+    stage.dataset.frameStats = JSON.stringify(s);
+    // The applied log is complete from the start of a replay; the fingerprint
+    // is the same one used by the sequential comparison.
+    stage.dataset.sequence = JSON.stringify({
+      view, cur,
+      recordedFingerprint: seqLog ? inputFingerprint(seqLog) : null,
+      appliedFingerprint: lanes ? inputFingerprint(lanes.getLog()) : s.inputFingerprint,
+    });
+  }
+
   function onUpdate(s) {
+    publishFrame(s);
     ctx.state.lastFrame = { conditions: view === "side" ? conditions : [conditions[cur]], stats: s, view };
     selfLoadLine.textContent = s.selfLoad
       ? `화면 그리기 부하 (이 브라우저에서 측정): 갱신당 중앙 ${s.selfLoad.drawMsP50.toFixed(2)} ms · p95 ${s.selfLoad.drawMsP95.toFixed(2)} ms (화면 갱신 간격의 ${(s.selfLoad.fractionOfInterval * 100).toFixed(0)}%) · 화면 ${s.selfLoad.lanes}개`
@@ -31,10 +43,7 @@ export function frameStudio(page, ctx) {
     stage.replaceChildren();
     const conds = view === "side" ? conditions : [conditions[cur]];
     lanes = createFrameLanes(stage, { conditions: conds, seed: 11, latencyValidated: latencyOk, onUpdate, initialLog, big: view === "sequential" });
-    window.__simbly = {
-      frame: () => lanes.getStats(),
-      seq: () => ({ view, cur, recordedFingerprint: seqLog ? inputFingerprint(seqLog) : null, appliedFingerprint: inputFingerprint(lanes.getLog()) }),
-    };
+    publishFrame(lanes.getStats());
     renderSeqBar();
   }
 
@@ -212,5 +221,5 @@ export function frameStudio(page, ctx) {
   renderView();
   mount();
   renderEditors();
-  return () => (lanes?.destroy(), delete window.__simbly);
+  return () => lanes?.destroy();
 }

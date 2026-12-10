@@ -41,8 +41,8 @@ async function open(conditions, view = "side") {
   );
   await page.reload();
   await page.waitForSelector("html[data-ready=true]");
-  await page.waitForFunction(() => window.__simbly?.frame?.().display, null, { timeout: 10000 });
-  const got = await page.evaluate(() => window.__simbly.frame().lanes.map((l) => l.condition.id));
+  await page.waitForFunction(() => { const raw=document.querySelector(".frame-stage")?.dataset.frameStats; return raw&&JSON.parse(raw).display; }, null, { timeout: 10000 });
+  const got = await page.evaluate(() => JSON.parse(document.querySelector(".frame-stage").dataset.frameStats).lanes.map((l) => l.condition.id));
   const expect = view === "sequential" ? conditions.slice(0, 1) : conditions;
   if (JSON.stringify(got) !== JSON.stringify(expect)) throw Error(`setup mismatch: ${got} != ${expect}`);
 }
@@ -69,7 +69,7 @@ async function scriptedInput(ms) {
     k++;
   }
 }
-const stats = () => page.evaluate(() => window.__simbly.frame());
+const stats = () => page.evaluate(() => JSON.parse(document.querySelector(".frame-stage").dataset.frameStats));
 const laneRows = (s) =>
   s.lanes.map((l) => {
     const D = s.display.intervalMs;
@@ -152,8 +152,8 @@ try {
   await open(["steady-60", "low-30"], "sequential");
   await scriptedInput(3000);
   await page.click('.seq-tabs [data-seq="1"]');
-  await page.waitForFunction(() => window.__simbly.frame().replaying === false, null, { timeout: 15000 });
-  const seq = await page.evaluate(() => window.__simbly.seq());
+  await page.waitForFunction(() => JSON.parse(document.querySelector(".frame-stage").dataset.frameStats).replaying === false, null, { timeout: 15000 });
+  const seq = await page.evaluate(() => JSON.parse(document.querySelector(".frame-stage").dataset.sequence));
   out.criteria.F4 = { ...seq, pass: Boolean(seq.recordedFingerprint) && seq.recordedFingerprint === seq.appliedFingerprint && seq.cur === 1 };
   });
   await criterion("F5", async () => {

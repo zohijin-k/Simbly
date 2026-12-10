@@ -34,7 +34,6 @@ export function cpuStudio(page, ctx) {
   const criterionSlot = h("div", { class: "experience-criterion" });
   const condBox = h("div", { class: "ctl" });
   let lanes = null;
-  let finished = false;
 
   const sel = () => cfg.multipliers.filter((m) => st.multipliers.includes(m));
   // Photo-correction depth shown for the existing complexity ids (saved data keeps the ids).
@@ -50,7 +49,6 @@ export function cpuStudio(page, ctx) {
   function mount() {
     lanes?.destroy();
     stage.replaceChildren();
-    finished = false;
     resultBox.hidden = true;
     criterionSlot.replaceChildren();
     lanes = createRenderLanes(stage, {
@@ -70,15 +68,6 @@ export function cpuStudio(page, ctx) {
     resultBox.hidden = true;
     setCriterionReady(false);
     ctrl.sync("idle");
-    window.__simbly = {
-      ...(window.__simbly ?? {}),
-      cpu: () => ({
-        complexity: st.complexity,
-        multipliers: sel(),
-        finished,
-        time: lanes.time,
-      }),
-    };
   }
 
   function setCriterionReady(ready) {
@@ -93,7 +82,6 @@ export function cpuStudio(page, ctx) {
   }
 
   function onFinish() {
-    finished = true;
     st.runs += 1;
     save();
     ctrl.sync("done");
@@ -229,14 +217,12 @@ export function cpuStudio(page, ctx) {
     onRun: () => {
       resultBox.hidden = true;
       setCriterionReady(false);
-      finished = false;
       lanes.run();
     },
     onPause: () => (lanes.running ? lanes.pause() : (lanes.resume(), false)),
     onReset: () => {
       lanes.reset();
       setCriterionReady(false);
-      finished = false;
       resultBox.hidden = true;
     },
   });
@@ -332,6 +318,5 @@ export function cpuStudio(page, ctx) {
   mount();
   return () => {
     lanes?.destroy();
-    delete window.__simbly;
   };
 }

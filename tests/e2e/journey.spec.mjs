@@ -47,7 +47,7 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
   const cpuPick = page.locator('input[name="enough-cpu"]');
   await expect(cpuPick.first()).toBeDisabled();
   await page.locator("[data-action='run']").click();
-  await page.waitForFunction(() => window.__simbly?.cpu?.().finished === true, null, { timeout: 30_000 });
+  await expect(cpuPick.first()).toBeEnabled({timeout:30_000});
   for (const row of cpu.rows) {
     await expect(
       page.locator(`[data-table="cpu"] tr[data-mult="${row.multiplier}"] td[data-seconds]`),
@@ -172,15 +172,17 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
   await expect(page.locator('[name="complexity"][data-value="normal"]')).toHaveClass(/\bon\b/);
   for (const m of CPU.multipliers) await expect(page.locator(`input[data-mult="${m}"]`)).toBeChecked();
   await expect(page.locator('input[name="enough-cpu"][data-value="1.5"]')).toBeChecked();
-  expect(await page.evaluate(() => window.__simbly.cpu())).toMatchObject({
-    complexity: CPU.complexity,
-    multipliers: CPU.multipliers,
-  });
+  expect(await page.locator('[name="complexity"][aria-checked="true"]').getAttribute("data-value")).toBe(CPU.complexity);
+  expect(await page.locator("input[data-mult]:checked").evaluateAll(inputs=>inputs.map(i=>Number(i.dataset.mult)))).toEqual(CPU.multipliers);
 
   await backToRecords();
   await reopen("gpu");
   await expect(page.locator('input[name="enough-gpu"]').first()).toBeChecked();
-  expect((await page.evaluate(() => window.__simbly.gpu())).lanes).toEqual(GPU_LANES);
+  const gpuLanes=await page.locator("[data-lane-editor]").evaluateAll(editors=>editors.map((el,i)=>{
+    const selected=name=>el.querySelector(`[name="${name}-${i}"][aria-checked="true"]`).dataset.value;
+    return {fps:Number(selected("fps")),latencyMs:Number(selected("lat")),pacing:selected("pace")};
+  }));
+  expect(gpuLanes).toEqual(GPU_LANES);
 
   await backToRecords();
   await reopen("storage");

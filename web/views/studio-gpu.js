@@ -337,21 +337,6 @@ export function gpuStudio(page, ctx) {
       initialLog,
       big: st.view === "sequential",
     });
-    window.__simbly = {
-      ...(window.__simbly ?? {}),
-      frame: () => lanes.getStats(),
-      gpu: () => ({
-        lanes: st.lanes.map((l) => ({ ...l })),
-        view: st.view,
-        cur,
-      }),
-      seq: () => ({
-        view: st.view,
-        cur,
-        recordedFingerprint: seqLog ? inputFingerprint(seqLog) : null,
-        appliedFingerprint: inputFingerprint(lanes.getLog()),
-      }),
-    };
     stage.dataset.scene = sceneChoice;
     stage.append(sceneRow);
     stage.dataset.interacted = "false";
@@ -762,6 +747,5 @@ export function gpuStudio(page, ctx) {
   mount();
   return () => {
     lanes?.destroy();
-    delete window.__simbly;
   };
 }
