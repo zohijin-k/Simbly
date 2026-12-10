@@ -21,6 +21,10 @@ const viewportFilter=option("--viewport");
 const gutter=option("--gutter");
 if(gutter!==null&&!['0','15'].includes(gutter))throw Error("--gutter는 0 또는 15여야 합니다.");
 const rareOnly=args.includes("--rare-only");
+const captureOnly=option("--capture-only");
+const motionReference=option("--motion-reference");
+const motionPhase=option("--motion-phase");
+if(captureOnly&&(!baselineDir||!viewportFilter))throw Error("--capture-only는 한 viewport의 캡처가 필요합니다.");
 const legacyOnly=args.includes("--legacy-only");
 if(rareOnly&&legacyOnly)throw Error("수집 범위 옵션이 충돌합니다.");
 if(rareOnly&&(!baselineDir||!viewportFilter))throw Error("--rare-only는 기준 폴더와 한 viewport가 필요합니다.");
@@ -44,6 +48,7 @@ const ruleMap=new Map(rules.map(r=>[`${r.file}:${r.index}`,r]));
 
 async function sample(page,route,state,coverage="legacy") {
   if(baseline)await page.clock.runFor(32);
+  if(baseline&&(!captureOnly||captureOnly===state))await baseline.prepare(page,{route,state,ordinal:samples.length+1});
   const result=await page.evaluate(()=>{
     const branches=globalThis.__cssAuditBranches;
     const activeSheets=new Set(Array.from(document.styleSheets).map(s=>{try{return new URL(s.href).pathname.split("/").at(-1)}catch{return null}}));
@@ -109,7 +114,7 @@ async function sample(page,route,state,coverage="legacy") {
   for(const [id,properties] of result.pairs){if(!overlaps.has(id))overlaps.set(id,new Set());properties.forEach(p=>overlaps.get(id).add(p));}
   errors.push(...result.errors.map(error=>({route,state,error})));
   samples.push({route,state,viewport:page.viewportSize(),matches:result.matched.length});
-  if(baseline)await baseline.capture(page,{route,state,matches:result.matched.length,coverage});
+  if(baseline&&(!captureOnly||captureOnly===state))await baseline.capture(page,{route,state,matches:result.matched.length,coverage,ordinal:samples.length});
 }
 
 async function open(page,base,route,query=""){
@@ -297,7 +302,7 @@ function owner(b,areas) {
 const server=await startServer(Number(option("--server-port")??0));
 const browser=await chromium.launch({args:gutter==="15"?["--disable-features=OverlayScrollbar"]:gutter==="0"?["--enable-features=OverlayScrollbar","--force-overlay-scrollbars"]:[]});
 try{
-  if(baselineDir)baseline=createBaseline(resolve(baselineDir),browser,{candidate:Boolean(candidateDir),expectedGutter:gutter===null?null:Number(gutter)});
+  if(baselineDir)baseline=createBaseline(resolve(baselineDir),browser,{candidate:Boolean(candidateDir),expectedGutter:gutter===null?null:Number(gutter),motionReference:motionReference?resolve(motionReference):null,motionPhase:motionPhase?resolve(motionPhase):null});
   const base=`http://127.0.0.1:${server.address().port}/v3/web/`;
   const prep=await browser.newPage();
   const props=await prep.evaluate(bodies=>{

@@ -19,13 +19,93 @@ export function verifyBaselineSource() {
   assert.equal(execFileSync("git", ["status", "--porcelain", "--", ...served], { encoding: "utf8" }).trim(), "", "배포 소스에 변경이 있습니다.");
 }
 
-export function createBaseline(dir, browser, {candidate=false,expectedGutter=null}={}) {
+export function createBaseline(dir, browser, {candidate=false,expectedGutter=null,motionReference=null,motionPhase=null}={}) {
   if(!candidate)verifyBaselineSource();
   const source=candidate?execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim():BASELINE_COMMIT;
   assert.ok(!existsSync(join(dir, "manifest.json")), "완성된 기준은 덮어쓸 수 없습니다.");
   const objects = join(dir, "objects");
   mkdirSync(objects, { recursive: true });
   const samples = [], visibility = {};
+  assert.ok(!(candidate&&motionReference),"후보 값으로 기준 위상을 맞추면 안 됩니다. 원본 위상 파일을 사용하세요.");
+  const phaseRecord=motionPhase?JSON.parse(readFileSync(motionPhase,"utf8")):null;
+  if(phaseRecord)assert.equal(phaseRecord.source,BASELINE_COMMIT);
+  const calibrated={};let phaseApplied=false;
+  const motionManifest=motionReference?JSON.parse(readFileSync(join(motionReference,"manifest.json"),"utf8")):null;
+  if(motionManifest)assert.equal(motionManifest.source,BASELINE_COMMIT);
+  async function matchMotion(page,route,state,ordinal){
+    phaseApplied=false;if(state!=="rare-motion-dialog")return;
+    if(phaseRecord){
+      const phase=phaseRecord.samples[state];assert.ok(phase,"원본 모션 위상 없음");
+      const result=await page.evaluate(phase=>{
+        const animations=document.getAnimations().filter(a=>a.animationName==="workspace-arrive"||a.effect?.target?.classList.contains("memory-demand-shortcut"));
+        if(animations.length!==phase.length)return {error:"원본과 후보 애니메이션 수가 다릅니다"};
+        const describe=a=>({name:a.animationName??null,property:a.transitionProperty??null,keyframes:a.effect.getKeyframes(),timing:a.effect.getTiming()});
+        for(const [i,record] of phase.entries()){
+          const a=animations[i];if(!a||JSON.stringify(describe(a))!==JSON.stringify(record.definition))return {error:"원본과 후보 애니메이션 정의가 다릅니다: "+i};
+          a.pause();a.currentTime=record.time;
+        }
+        return {applied:phase.length};
+      },phase);assert.ok(!result.error,result.error);phaseApplied=true;return;
+    }
+    if(!motionManifest)return;
+    const viewport=page.viewportSize(),theme=await page.evaluate(()=>matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    const old=motionManifest.samples.find(s=>s.route===route&&s.state===state&&s.viewport[0]===viewport.width&&s.theme===theme);
+    assert.ok(old,"모션 기준 상태 없음");
+    const bytes=readFileSync(join(motionReference,"objects",old.styles.object));assert.equal(sha(bytes),old.styles.sha256);
+    const snapshot=JSON.parse(brotliDecompressSync(bytes));
+    const targets=snapshot.rows.filter(r=>r.class?.split(/\s+/).includes("workspace-window")).map(r=>{
+      const translate=new Map(snapshot.dictionary[r.style]).get("translate");
+      const y=Number(translate?.split(" ")[1]?.replace("px",""));
+      return {translate,displacement:r.rect[1]-Math.round((r.rect[1]-y)*64)/64};
+    }).filter(t=>Number.isFinite(t.displacement));
+    assert.ok(targets.length,"기준 애니메이션 변화량 없음");
+    const button=snapshot.rows.find(r=>r.class?.split(/\s+/).includes("memory-demand-shortcut"));
+    const buttonStyle=new Map(snapshot.dictionary[button.style]);
+    const transitionTargets=Object.fromEntries(["border-top-color","border-right-color","border-bottom-color","border-left-color","box-shadow"].map(p=>[p,buttonStyle.get(p)]));
+    const result=await page.evaluate(({targets,transitionTargets})=>{
+      const animations=document.getAnimations().filter(a=>a.animationName==="workspace-arrive"&&a.effect?.target?.classList.contains("workspace-window"));
+      if(animations.length!==targets.length)return {error:`장면 애니메이션 수 ${animations.length}/${targets.length}`};
+      const all=document.getAnimations().filter(a=>a.animationName==="workspace-arrive"||a.effect?.target?.classList.contains("memory-demand-shortcut"));
+      for(const a of all)a.pause();
+      const applied=[],records=new Map();
+      const remember=(a,t)=>records.set(a,{time:t,definition:{name:a.animationName??null,property:a.transitionProperty??null,keyframes:a.effect.getKeyframes(),timing:a.effect.getTiming()}});
+      for(const [i,a] of animations.entries()){
+        const target=targets[i],el=a.effect.target,duration=Number(a.effect.getTiming().duration);
+        a.pause();a.currentTime=duration;const end=el.getBoundingClientRect().y;
+        let lo=0,hi=duration,match=false;
+        for(let n=0;n<60;n++){
+          const t=(lo+hi)/2;a.currentTime=t;
+          const displacement=el.getBoundingClientRect().y-end,translate=getComputedStyle(el).translate;
+          if(displacement===target.displacement&&translate===target.translate){applied.push({time:t,translate,displacement});remember(a,t);match=true;break;}
+          if(displacement>target.displacement||(displacement===target.displacement&&parseFloat(translate.split(" ")[1])>parseFloat(target.translate.split(" ")[1])))lo=t;else hi=t;
+        }
+        if(!match)return {error:`기준 애니메이션 위상 불일치 ${i}: ${getComputedStyle(el).translate}`};
+      }
+      const transitions=all.filter(a=>a.transitionProperty&&transitionTargets[a.transitionProperty]);
+      if(transitions.length!==Object.keys(transitionTargets).length)return {error:`버튼 전환 수 ${transitions.length}/${Object.keys(transitionTargets).length}`};
+      for(const a of transitions){
+        const property=a.transitionProperty,el=a.effect.target,target=transitionTargets[property],duration=Number(a.effect.getTiming().duration);
+        const scalar=value=>Number(property==="box-shadow"?value.match(/\/\s*([\d.]+)/)?.[1]:value.match(/oklab\(([\d.]+)/)?.[1]);
+        a.currentTime=duration/4;const start=scalar(getComputedStyle(el).getPropertyValue(property));a.currentTime=duration*3/4;const end=scalar(getComputedStyle(el).getPropertyValue(property));const desired=scalar(target);
+        if(![start,end,desired].every(Number.isFinite))return {error:"전환 위상 값 파싱 실패: "+property};
+        const sign=end>start?1:-1,goal=desired*sign;
+        const boundary=strict=>{
+          let lo=duration/1000000,hi=duration-duration/1000000;
+          for(let n=0;n<60;n++){const t=(lo+hi)/2;a.currentTime=t;const v=scalar(getComputedStyle(el).getPropertyValue(property))*sign;if(!Number.isFinite(v))break;if(strict?v<=goal:v<goal)lo=t;else hi=t;}
+          return (lo+hi)/2;
+        };
+        const low=boundary(false),high=boundary(true);let match=false;
+        for(let n=0;n<=300;n++){
+          const t=low+(high-low)*(n+0.5)/301;a.currentTime=t;
+          if(getComputedStyle(el).getPropertyValue(property)===target){remember(a,t);match=true;break;}
+        }
+        if(!match)return {error:`전환 위상 불일치 ${property}: ${getComputedStyle(el).getPropertyValue(property)}`};
+      }
+      if(all.some(a=>!records.has(a)))return {error:"기록되지 않은 모션 요소"};
+      return {applied,phase:all.map(a=>records.get(a))};
+    },{targets,transitionTargets});
+    assert.ok(!result.error,result.error);phaseApplied=true;calibrated[state]=result.phase;console.log("기준 모션 위상 재현",state,JSON.stringify(result.applied));
+  }
   function save(bytes, ext) {
     const hash = sha(bytes);
     const name = `${hash}.${ext}`;
@@ -35,7 +115,8 @@ export function createBaseline(dir, browser, {candidate=false,expectedGutter=nul
     return { object: name, sha256: hash, bytes: bytes.length };
   }
   return {
-    async capture(page, { route, state, matches, coverage }) {
+    async prepare(page,{route,state,ordinal}){await matchMotion(page,route,state,ordinal);},
+    async capture(page, { route, state, matches, coverage, ordinal }) {
       // The same clock schedule and capture code are used for subsequent comparisons.
       // A screenshot includes the actual viewport; computed styles cover the entire
       // document, including offscreen/hidden elements and generated pseudo-elements.
@@ -72,16 +153,18 @@ export function createBaseline(dir, browser, {candidate=false,expectedGutter=nul
       const visible=snapshot.actualVisibility;delete snapshot.actualVisibility;
       const bytes = Buffer.from(JSON.stringify(snapshot));
       const styles = save(brotliCompressSync(bytes, { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } }), "json.br");
+      if(phaseApplied)await page.evaluate(()=>document.getAnimations().filter(a=>a.animationName==="workspace-arrive"||a.effect?.target?.classList.contains("memory-demand-shortcut")).forEach(a=>a.play()));
       const png=await page.screenshot({ animations: "disabled", caret: "hide" });
       const width=await page.evaluate(()=>document.documentElement.getBoundingClientRect().width);
       assert.equal(width,snapshot.rows[0].rect[2],"캡처 도중 스크롤바 예약 폭이 변경됐습니다.");
       const screenshot=save(png,"png");
-      const id = `${String(samples.length+1).padStart(4,"0")}-${snapshot.viewport[0]}-${snapshot.theme}-${state.replace(/[^\w-]+/g,"-")}`;
+      const id = `${String(ordinal??samples.length+1).padStart(4,"0")}-${snapshot.viewport[0]}-${snapshot.theme}-${state.replace(/[^\w-]+/g,"-")}`;
       visibility[id]=visible;
       samples.push({ id, route, state, coverage, viewport: snapshot.viewport, theme: snapshot.theme, explicitTheme: snapshot.explicitTheme, reducedMotion: snapshot.reducedMotion, path: snapshot.path, title: snapshot.title, scroll: snapshot.scroll, nodes: snapshot.rows.length, matches, screenshot, styles: { ...styles, rawSha256: sha(bytes), rawBytes: bytes.length } });
     },
     finish({ errors, summary, viewportFilter }) {
       const manifest = { schema: "simbly-css-baseline-1", source, ...(candidate?{candidate:true}:{}), browser: { name:"chromium", version:browser.version(), playwright:JSON.parse(readFileSync("node_modules/playwright/package.json","utf8")).version }, environment: { platform: platform(), arch: arch(), release: release() }, screenshot: "viewport PNG; caret hidden; CSS animations disabled for screenshot; all computed styles and geometry stored separately", states: samples.length, legacyStates: samples.filter(r=>r.coverage==="legacy").length, additionalStates: samples.filter(r=>r.coverage==="rare").length, viewportFilter: viewportFilter??null, errors, audit: summary, samples };
+      if(Object.keys(calibrated).length)writeFileSync(join(dir,"motion-phase.json"),JSON.stringify({source:BASELINE_COMMIT,samples:calibrated},null,2)+"\n",{flag:"wx"});
       writeFileSync(join(dir,"visibility.json"),JSON.stringify({source,candidate,samples:visibility})+"\n",{flag:"wx"});
       writeFileSync(join(dir,"manifest.json"),JSON.stringify(manifest,null,2)+"\n",{flag:"wx"});
       assert.equal(errors.length,0,"기준 수집 오류가 남아 있습니다.");

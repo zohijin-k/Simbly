@@ -11,11 +11,13 @@ import {BASELINE_COMMIT,verifyBaseline} from './css-baseline.mjs';
 import {VIEWPORTS} from './css-baseline-merge.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const args=process.argv.slice(2),opt=k=>args.includes(k)?args[args.indexOf(k)+1]:null;
+const captureOnly=opt("--capture-only"),motionReference=opt("--motion-reference"),motionPhase=opt("--motion-phase");
+assert.ok(!(motionReference&&motionPhase));
 const all=args.includes('--all'),viewport=opt('--viewport')??'390-dark',kind=opt('--kind')??'rare';
 // The real error UI prints its loopback origin. These ports are transcribed
 // from the six frozen error screenshots, not normalized away from pixels.
 const errorPorts={'1494-light':60671,'1280-dark':60858,'768-light':60942,'390-light':61010,'390-dark':60643,'320-light':62543};
-assert.ok(VIEWPORTS.includes(viewport));assert.ok(['legacy','rare'].includes(kind));
+assert.ok(!all||!captureOnly);assert.ok(VIEWPORTS.includes(viewport));assert.ok(['legacy','rare'].includes(kind));
 const output=resolve(opt('--output')??join(root,'.runtime/css-baseline-replay-'+Date.now()));
 assert.ok(!existsSync(output),'재생 결과는 기존 기준과 다른 새 폴더여야 합니다.');
 mkdirSync(output,{recursive:true});
@@ -30,11 +32,11 @@ try{
   symlinkSync(join(root,'node_modules'),join(worktree,'node_modules'),'dir');
   const selected=[], combinedVisibility={};
   for(const v of all?VIEWPORTS:[viewport])for(const k of all?['legacy','rare']:[kind]){
-    const expected=original.samples.filter(s=>`${s.viewport[0]}-${s.theme}`===v&&s.coverage===k);
+    const expected=original.samples.filter(s=>`${s.viewport[0]}-${s.theme}`===v&&s.coverage===k&&(!captureOnly||s.state===captureOnly));
     const modes=[...new Set(expected.map(s=>s.scrollbarGutter))];
     for(const gutter of modes){
       const dir=join(output,`${v}-${k}${modes.length>1?'-gutter'+gutter:''}`);
-      run('tools/css-audit.mjs',[dir+'-audit.json','--baseline-dir',dir,'--viewport',v,`--${k}-only`,'--gutter',String(gutter),...(k==='rare'?['--server-port',String(errorPorts[v])]:[])]);
+      run('tools/css-audit.mjs',[dir+'-audit.json','--baseline-dir',dir,'--viewport',v,`--${k}-only`,'--gutter',String(gutter),...(captureOnly?['--capture-only',captureOnly]:[]),...(motionReference?['--motion-reference',resolve(motionReference)]:[]),...(motionPhase?['--motion-phase',resolve(motionPhase)]:[]),...(k==='rare'?['--server-port',String(errorPorts[v])]:[])]);
       console.log(verifyBaseline(dir));
       const captured=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
       const visibility=JSON.parse(readFileSync(join(dir,'visibility.json'),'utf8'));
