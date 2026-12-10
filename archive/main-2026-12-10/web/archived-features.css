@@ -1,0 +1,3618 @@
+/* Rules for features taken off the screens (MacBook 구성, 모델·예산 비교, 구성 기록 편집 등), moved out of the
+   stylesheets every page loads (2026-12-09). Not linked from index.html; keep them to restore those features. */
+
+/* ===== from service.css */
+.pv-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pv-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+}
+.pv-line {
+  margin: 0;
+}
+.ex-wrap {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.ex-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  position: sticky;
+  top: 72px;
+}
+.ex-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.ex-item.on {
+  border-left-color: var(--accent);
+  background: var(--soft);
+}
+.ex-k {
+  font-weight: 750;
+}
+.ex-t {
+  font-size: 14px;
+}
+.ex-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.ex-terms {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.ex-terms div {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 12px;
+}
+.ex-terms dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+.ex-terms dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ex-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.mac-source {
+  margin: 0;
+  color: var(--muted);
+}
+.mac-step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.mac-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.mac-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.mac-main p {
+  margin: 0;
+  max-width: 76ch;
+}
+.mac-q {
+  font-size: 15px;
+  color: var(--muted);
+}
+.mac-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mac-opt {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  padding: 8px 14px;
+  min-height: 48px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+}
+.mac-opt.on {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+.mac-opt-l {
+  font-weight: 650;
+}
+.mac-facts {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+.mac-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mac-not {
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+.ex-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+.ex-list {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+}
+@media (max-width: 900px) {
+.ex-item {
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+    min-width: 150px;
+  }
+}
+@media (max-width: 900px) {
+.ex-item.on {
+    border-bottom-color: var(--accent);
+  }
+}
+@media (max-width: 640px) {
+.ex-terms div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+@media (max-width: 640px) {
+.mac-step {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== from design-system.css */
+.starter-hero {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: end;
+  gap: 32px;
+  padding: 16px 0 32px;
+}
+.starter-hero h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 4.2vw, 3.75rem);
+  line-height: 1.18;
+  font-weight: 650;
+  letter-spacing: -0.06em;
+}
+.starter-hero .lede {
+  font-size: 16px;
+  padding-bottom: 4px;
+}
+.starter-tabs {
+  display: flex;
+  gap: 12px 40px;
+  border-bottom: 1px solid var(--border);
+  margin: 0 0 28px;
+}
+.starter-tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 14px 0;
+  min-height: 48px;
+  margin-bottom: -1px;
+  color: var(--muted);
+  font-size: 15px;
+  cursor: pointer;
+}
+.starter-tabs button:hover {
+  color: var(--text);
+}
+.starter-tabs [aria-selected="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 650;
+}
+.experience-panel .pv-act {
+  gap: 12px 24px;
+}
+.experience-panel .pv-act > .hint {
+  display: none;
+}
+.experience-panel .pv-act > .btn.text {
+  margin-left: auto;
+  padding-inline: 0;
+  font-size: 14px;
+}
+.mobile-lane-switch {
+  display: none;
+}
+.mac-entry-copy h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.mac-entry-copy .lede {
+  font-size: 15px;
+}
+.mac-entry-copy .small {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+.starter-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-top: 16px;
+    padding-bottom: 32px;
+  }
+}
+@media (max-width: 900px) {
+.starter-tabs {
+    gap: 24px;
+  }
+}
+@media (max-width: 640px) {
+.starter-hero {
+    padding: 4px 0 24px;
+    gap: 16px;
+  }
+}
+@media (max-width: 640px) {
+.starter-hero h1 {
+    font-size: clamp(1.9rem, 8.8vw, 2.5rem);
+    line-height: 1.25;
+  }
+}
+@media (max-width: 640px) {
+.starter-hero .lede {
+    font-size: 14px;
+    line-height: 1.8;
+    padding: 0;
+  }
+}
+@media (max-width: 640px) {
+.starter-hero .lede br {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+.starter-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    margin-bottom: 22px;
+  }
+}
+@media (max-width: 640px) {
+.starter-tabs button {
+    font-size: 14px;
+    text-align: left;
+    padding: 10px 0;
+    min-height: 44px;
+  }
+}
+@media (max-width: 640px) {
+.experience-panel .mobile-lane-switch {
+    display: flex;
+    align-self: flex-start;
+    gap: 16px;
+  }
+}
+@media (max-width: 640px) {
+.experience-panel .mobile-lane-switch button {
+    font-size: 14px;
+    min-height: 44px;
+    padding: 8px 2px;
+  }
+}
+@media (max-width: 640px) {
+.experience-panel .pv-stage[data-mobile-lane="0"] .lane[data-lane="1"],
+.experience-panel .pv-stage[data-mobile-lane="1"] .lane[data-lane="0"] {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+.experience-panel .pv-act {
+    gap: 8px;
+  }
+}
+@media (max-width: 640px) {
+.experience-panel .pv-act .seg {
+    width: 100%;
+    gap: 6px;
+  }
+}
+@media (max-width: 640px) {
+.experience-panel .pv-act .seg button {
+    flex: 1;
+    padding: 8px 2px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 640px) {
+.experience-panel .pv-act > .btn.text {
+    margin-left: 0;
+    min-height: 44px;
+  }
+}
+@media (max-width: 640px) {
+.mac-entry-copy h2 {
+    font-size: 22px;
+  }
+}
+.ex-wrap {
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 64px;
+}
+.ex-list {
+  top: 112px;
+}
+.ex-item {
+  padding: 20px 16px;
+  gap: 6px;
+  border-left-width: 2px;
+}
+.ex-k {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  order: 1;
+}
+.ex-t {
+  font-size: 17px;
+  font-weight: 650;
+}
+.ex-q {
+  display: none;
+}
+.ex-detail {
+  gap: 28px;
+}
+.ex-detail h2 {
+  margin: 0;
+}
+.ex-terms {
+  gap: 24px;
+}
+.ex-terms div {
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 24px;
+}
+.ex-preview {
+  border: 0;
+  border-radius: 0;
+  padding: 16px 0;
+  background: transparent;
+  gap: 18px;
+}
+.ex-preview .scene {
+  aspect-ratio: 16/10;
+}
+.mac-step {
+  padding: 40px 0 8px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.mac-main {
+  gap: 20px;
+}
+.mac-main h2 {
+  font-size: 28px;
+  margin: 0;
+}
+.mac-main .mac-q {
+  font-size: 17px;
+}
+.mac-opts {
+  gap: 12px;
+  margin: 4px 0;
+}
+.mac-opt {
+  min-height: 68px;
+  padding: 16px 24px;
+  border-color: var(--border);
+  border-radius: 4px;
+}
+.mac-opt.on {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.mac-facts {
+  line-height: 1.9;
+}
+.mac-not {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  line-height: 1.8;
+}
+.mac-source {
+  line-height: 1.8;
+}
+.mac-source summary {
+  color: var(--muted);
+}
+.mac-source p {
+  margin: 10px 0 0;
+}
+@media (max-width: 1100px) {
+.ex-wrap {
+    gap: 32px;
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+}
+@media (max-width: 1100px) {
+.mac-step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+@media (max-width: 900px) {
+.ex-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+.ex-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: static;
+    overflow: visible;
+  }
+}
+@media (max-width: 900px) {
+.ex-item {
+    min-width: 0;
+    border-left: 0;
+    border-bottom-width: 2px;
+    padding: 14px 12px;
+  }
+}
+@media (max-width: 900px) {
+.ex-t {
+    font-size: 14px;
+  }
+}
+@media (max-width: 900px) {
+.ex-item.on {
+    border-bottom-color: var(--accent);
+  }
+}
+@media (max-width: 640px) {
+.nav-start {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+.pv-act .seg {
+    width: 100%;
+    gap: 2px;
+  }
+}
+@media (max-width: 640px) {
+.pv-act .seg button {
+    flex: 1;
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 640px) {
+.ex-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+}
+@media (max-width: 640px) {
+.ex-terms div {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+@media (max-width: 640px) {
+.ex-preview {
+    padding: 16px 0;
+  }
+}
+@media (max-width: 640px) {
+.ex-preview .rlanes.compact .rlane {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (max-width: 640px) {
+.ex-preview .lanes {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+.ex-preview .tiles {
+    aspect-ratio: 16/7;
+  }
+}
+@media (max-width: 640px) {
+.mac-step {
+    grid-template-columns: 1fr;
+    padding-top: 28px;
+    gap: 12px;
+  }
+}
+@media (max-width: 640px) {
+.mac-main {
+    gap: 18px;
+  }
+}
+@media (max-width: 640px) {
+.mac-opt {
+    flex: 1 1 120px;
+    padding: 14px 18px;
+  }
+}
+@media (max-width: 640px) {
+.mac-main h2 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 640px) {
+.mac-links .btn {
+    width: 100%;
+  }
+}
+.mac-fact-details {
+  color: var(--muted);
+}
+.mac-fact-details ul {
+  margin-top: 12px;
+}
+
+/* ===== from workbench.css */
+.nav-guide {
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 10px 0;
+}
+.task-nav-copy {
+  display: flex;
+}
+.task-nav-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.workbench-heading h1 {
+  font-size: 30px;
+  line-height: 1.4;
+  font-weight: 650;
+  margin: 0 0 10px;
+}
+.workbench-heading p {
+  font-size: 15px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.8;
+  max-width: 70ch;
+}
+.memory-decision {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.memory-decision h3 {
+  font-size: 14px;
+  font-weight: 550;
+  margin: 0 0 12px;
+}
+.memory-save {
+  width: 100%;
+  font-size: 14px;
+}
+.memory-record-link {
+  font-size: 13px;
+  color: var(--text);
+}
+.memory-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 14px;
+}
+.memory-bottom-links a {
+  color: var(--text);
+}
+.memory-mobile-bar {
+  display: none;
+}
+@media (max-width: 640px) {
+.nav-guide {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+.task-nav-title {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+@media (max-width: 640px) {
+.workbench-heading h1 {
+    font-size: 26px;
+    line-height: 1.45;
+  }
+}
+@media (max-width: 640px) {
+.workbench-heading p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+@media (max-width: 640px) {
+.memory-mobile-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+@media (max-width: 640px) {
+.memory-mobile-bar > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+@media (max-width: 640px) {
+.memory-mobile-bar .small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 640px) {
+.memory-mobile-bar .btn {
+    font-size: 14px;
+    min-height: 44px;
+  }
+}
+@media (max-width: 640px) {
+.memory-bottom-links {
+    flex-direction: column;
+  }
+}
+.memory-decision {
+  margin-top: 16px;
+  padding-top: 16px;
+}
+@media (max-width: 640px) {
+.task-nav-title {
+    font-size: 14px;
+  }
+}
+
+/* ===== from product-ui.css */
+.workbench-heading h1 {
+  font-size: 38px;
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+.workbench-heading p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0;
+}
+.ex-reading h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 24px;
+}
+.ex-definition {
+  font-size: 20px;
+  line-height: 1.8;
+  margin: 0 0 24px;
+}
+.ex-example {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+.ex-more {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.ex-more summary {
+  min-height: 36px;
+  cursor: pointer;
+}
+.ex-visual {
+  background: var(--product-canvas);
+  padding: 28px;
+  border-radius: 18px;
+  min-width: 0;
+}
+.ex-visual > .small {
+  font-size: 12px;
+  margin: 20px 0 0;
+}
+.ex-visual .rl-time,
+.ex-visual .copy-time {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.mac-product-image.mac-catalog-image {
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: darken;
+  max-width: 540px;
+  height: auto;
+  aspect-ratio: 1.6;
+  background: transparent;
+}
+.mac-model-step select {
+  width: 100%;
+  min-height: 72px;
+  border: 1px solid var(--mac-line);
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--text);
+  background: var(--bg);
+  font-size: 17px;
+  font-weight: 500;
+}
+.mac-model-scope {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 14px 0 0;
+}
+.mac-auto-chip-note {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+.mac-chip-help {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.mac-chip-help > summary {
+  color: var(--mac-blue);
+  min-height: 36px;
+  cursor: pointer;
+}
+.mac-chip-help p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.mac-chip-help .mac-config-step {
+  padding: 16px 0 0;
+}
+.mac-chip-help .mac-config-step h2 {
+  font-size: 18px;
+}
+.mac-chip-help .mac-config-meaning {
+  display: none;
+}
+.mac-chip-current-label {
+  font-size: 12px !important;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+.mac-chip-current {
+  margin-top: 4px;
+  font-weight: 500;
+}
+.mac-product-caption p {
+  font-size: 12px;
+  margin: 0;
+}
+.mac-model-comparison {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 96px;
+}
+.mac-model-comparison[hidden] {
+  display: none;
+}
+.mac-model-comparison h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+.mac-model-comparison .svc-table {
+  min-width: 620px;
+}
+.model-table-sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 6px;
+}
+@media (max-width: 640px) {
+.workbench-heading h1 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 640px) {
+.workbench-heading p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 640px) {
+.ex-reading h2 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 640px) {
+.ex-definition {
+    font-size: 18px;
+  }
+}
+@media (max-width: 640px) {
+.ex-visual {
+    padding: 24px 16px;
+  }
+}
+@media (max-width: 640px) {
+.mac-model-step select {
+    font-size: 16px;
+    min-height: 64px;
+  }
+}
+@media (max-width: 640px) {
+.mac-chip-help > summary {
+    min-height: 44px;
+  }
+}
+@media (max-width: 640px) {
+.mac-config-actions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 640px) {
+.mac-model-comparison {
+    margin-top: 40px;
+  }
+}
+.ex-visual .rlanes.compact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.ex-visual .rlane {
+  display: block;
+  min-width: 0;
+}
+.ex-visual .tiles {
+  width: 100%;
+  height: 130px;
+}
+.ex-visual .rl-head p,
+.ex-visual .ev,
+.ex-visual .rl-mode,
+.ex-visual .rl-prog,
+.ex-visual .rl-note {
+  display: none;
+}
+.ex-visual .rl-head {
+  min-height: 44px;
+}
+.ex-visual .rl-head h3 {
+  font-size: 14px;
+}
+.ex-visual .rl-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 12px;
+}
+.ex-visual .rl-time {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* ===== from refinement.css */
+main:has(> .mac-config) {
+  max-width: 1360px;
+  padding: 0 40px 80px;
+}
+.workbench-heading h1 {
+  font-size: var(--service-title);
+  line-height: 1.25;
+  margin: 0 0 18px;
+  font-weight: 650;
+}
+.workbench-heading {
+  padding: 20px 0 28px;
+}
+.workbench-heading p {
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 52em;
+}
+.memory-task-details {
+  border-bottom: 1px solid var(--border);
+  padding: 0 0 12px;
+}
+.memory-task-details summary {
+  font-size: 16px;
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.memory-input .memory-save {
+  align-self: flex-start;
+  margin: 0;
+}
+.memory-decision {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.home-heading {
+  padding: 64px 0 40px;
+}
+.home-heading h1 {
+  font-size: clamp(44px, 4vw, 60px);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  font-weight: 650;
+  margin: 0 0 22px;
+}
+.home-heading p {
+  font-size: 21px;
+  line-height: 1.7;
+  margin: 0;
+  color: var(--muted);
+}
+.home-tabs {
+  display: flex;
+  gap: 32px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.home-tabs button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 16px;
+  padding: 16px 0;
+  min-height: 52px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.home-tabs button[aria-selected="true"] {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+.home-experience > .workbench-heading {
+  display: none;
+}
+.home-experience > .memory-bottom-links,
+.home-experience > .memory-mobile-bar {
+  display: none;
+}
+.home-mac {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 112px;
+  padding-top: 72px;
+  border-top: 1px solid var(--border);
+}
+.home-mac-image {
+  background: #f5f5f7;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.home-mac-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.45;
+  object-fit: cover;
+  mix-blend-mode: darken;
+}
+.home-mac h2 {
+  font-size: 36px;
+  line-height: 1.3;
+  margin: 0 0 24px;
+  font-weight: 600;
+}
+.home-mac p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 28px;
+}
+.home-mac .image-credit {
+  font-size: 13px;
+  margin: 24px 0 0;
+}
+.mac-selection-strip {
+  position: sticky;
+  top: 72px;
+  z-index: 2;
+  background: var(--bg);
+  padding: 14px 0;
+  margin: 0 0 22px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.mac-product-image {
+  animation: product-appear 180ms ease-out;
+}
+@media (max-width: 900px) {
+.home-mac {
+    gap: 32px;
+  }
+}
+@media (max-width: 900px) {
+.home-mac h2 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 640px) {
+.top-inner .nav-guide {
+    display: block;
+    font-size: 12px;
+  }
+}
+@media (max-width: 640px) {
+.top-inner .nav-guide {
+    margin-left: auto;
+  }
+}
+@media (max-width: 640px) {
+main:has(> .mac-config) {
+    padding: 0 20px 48px;
+  }
+}
+@media (max-width: 640px) {
+.home-heading {
+    padding: 40px 0 24px;
+  }
+}
+@media (max-width: 640px) {
+.home-heading h1 {
+    font-size: 40px;
+    max-width: 8em;
+  }
+}
+@media (max-width: 640px) {
+.home-heading p {
+    font-size: 18px;
+  }
+}
+@media (max-width: 640px) {
+.home-tabs {
+    gap: 0;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 640px) {
+.home-tabs button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 640px) {
+.workbench-heading p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 640px) {
+.workbench-heading {
+    padding: 8px 0 12px;
+  }
+}
+@media (max-width: 640px) {
+.task-nav-title {
+    font-size: 13px;
+  }
+}
+@media (max-width: 640px) {
+.memory-mobile-bar {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+.memory-input .memory-save {
+    width: 100%;
+  }
+}
+@media (max-width: 640px) {
+.memory-bottom-links {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 640px) {
+.home-mac {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 72px;
+    padding-top: 48px;
+  }
+}
+@media (max-width: 640px) {
+.home-mac h2 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 640px) {
+.home-mac p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 640px) {
+.mac-selection-strip {
+    position: static;
+    font-size: 14px;
+  }
+}
+@media (max-width: 640px) {
+.mac-config-heading p {
+    font-size: 18px;
+  }
+}
+@media (max-width: 640px) {
+.mac-config-heading {
+    padding: 40px 0 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+.mac-product-image {
+    animation: none;
+  }
+}
+.home-heading {
+  padding-bottom: 32px;
+}
+.home-tabs {
+  margin-bottom: 32px;
+}
+.storage-file-objects {
+  display: flex;
+  align-items: center;
+  padding: 12px 10px;
+  min-height: 140px;
+}
+.storage-file-object {
+  width: 96px;
+  height: 124px;
+  background: var(--bg);
+  border: 1px solid var(--product-line);
+  border-radius: 9px;
+  transform: rotate(-8deg);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 6px 14px #00000007;
+}
+.storage-file-object:nth-child(n + 2) {
+  margin-left: -30px;
+  transform: rotate(6deg);
+}
+.storage-file-object:nth-child(3) {
+  transform: rotate(-4deg);
+}
+.storage-file-object span {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.storage-file-object i {
+  height: 46px;
+  background: var(--product-canvas);
+  border-radius: 4px;
+}
+.storage-object-photos i,
+.storage-object-video i {
+  background: #b7cabb;
+  clip-path: polygon(0 100%, 35% 24%, 60% 70%, 78% 46%, 100% 100%);
+}
+@media (max-width: 640px) {
+.storage-file-objects {
+    min-height: 120px;
+  }
+}
+@media (max-width: 640px) {
+.storage-file-object {
+    width: 78px;
+    height: 100px;
+    padding: 12px;
+  }
+}
+@media (max-width: 640px) {
+.home-heading {
+    padding-top: 40px;
+  }
+}
+@media (max-width: 640px) {
+.home-tabs {
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 640px) {
+.top-inner .nav-guide {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+@media (max-width: 640px) {
+.top-inner .nav-guide {
+    font-size: 14px;
+  }
+}
+@media (max-width: 640px) {
+.memory-mobile-bar {
+    display: flex;
+  }
+}
+@media (max-width: 640px) {
+.home-experience > .memory-mobile-bar {
+    display: flex;
+  }
+}
+@media (max-width: 640px) {
+main:has(.memory-mobile-bar) {
+    padding-bottom: 100px;
+  }
+}
+@media (max-width: 640px) {
+.memory-mobile-bar > span {
+    min-width: 0;
+  }
+}
+@media (max-width: 640px) {
+.memory-mobile-bar > span > span:last-child {
+    font-size: 16px;
+  }
+}
+
+/* ===== from configuration.css */
+.configuration-capacity-search {
+  border-top: 1px solid var(--border);
+  padding: 18px 0;
+  margin-bottom: 30px;
+}
+.configuration-capacity-search > summary {
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.mac-workload-edit {
+  display: block;
+  margin: 6px auto 12px;
+  color: var(--accent) !important;
+  font-size: 14px !important;
+}
+.configuration-quick-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.configuration-quick-compare .btn {
+  min-height: 48px;
+  border-radius: 10px;
+  font-size: 15px;
+  padding: 12px 16px;
+  justify-content: flex-start;
+}
+.configuration-capacity-search {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.configuration-capacity-search > p {
+  color: var(--muted);
+}
+.configuration-capacity-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.configuration-capacity-choice > span {
+  font-size: 15px;
+}
+.configuration-changed {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 4px;
+}
+.configuration-virtual-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 24px 0 36px;
+  font-size: 15px;
+}
+.configuration-virtual-links p {
+  width: 100%;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+.mac-record-save {
+  min-height: 48px;
+  margin-top: 18px;
+  font-size: 16px;
+  padding: 12px 20px;
+  border-radius: 980px;
+}
+.ex-visual .rl-head h2 {
+  font-size: 16px;
+}
+@media (max-width: 640px) {
+.configuration-capacity-choice {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 640px) {
+.mac-record-save {
+    width: 100%;
+  }
+}
+.personal-performance-goals p {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  line-height: 1.8;
+}
+.personal-performance-goals strong {
+  font-size: 16px;
+  font-weight: 500;
+  min-width: 130px;
+}
+.personal-performance-goals span {
+  font-size: 16px;
+}
+
+/* ===== from interaction.css */
+.memory-continue {
+  font-size: 14px !important;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.6;
+}
+.memory-continue[hidden] {
+  display: none;
+}
+.configuration-quick-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.configuration-quick-compare .btn {
+  text-align: center;
+  min-height: 50px;
+}
+.mac-choice.is-selected {
+  background: var(--bg);
+}
+.mac-choice.is-selected::after {
+  content: none;
+}
+.mac-config-review .mac-config-save {
+  border-radius: 12px;
+  min-height: 46px;
+}
+.mac-record-save {
+  margin-top: 16px;
+  min-height: 48px !important;
+}
+.mac-config-saved {
+  line-height: 1.7;
+  min-height: 24px;
+}
+@media (max-width: 640px) {
+.configuration-quick-compare .btn {
+    width: 100%;
+  }
+}
+.mac-sim-section .reserve-action {
+  font-size: 13px;
+  padding: 6px 0;
+  min-height: 44px;
+  color: var(--accent);
+}
+.memory-live .memory-decision {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 26px;
+}
+.memory-live .memory-save {
+  width: fit-content;
+  min-width: 220px;
+  align-self: flex-start;
+  margin: 6px 0 0;
+}
+.memory-live .memory-record-link {
+  font-size: 13px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+}
+.memory-live .memory-continue {
+  padding: 0;
+  color: var(--accent);
+}
+@media (max-width: 640px) {
+.memory-live .memory-save {
+    width: 100%;
+  }
+}
+.mac-config .mac-sim-section .reserve-action {
+  color: var(--accent);
+  background: transparent;
+}
+
+/* ===== from workspace.css */
+.work-card .memory-save {
+  padding: 10px 12px;
+  margin: 0;
+  font-size: 13px;
+}
+.work-card .memory-continue {
+  font-size: 12px !important;
+  padding: 0;
+  min-height: 28px;
+  line-height: 1.5;
+}
+.work-card .memory-record-link {
+  font-size: 11px;
+  min-height: 24px;
+  line-height: 1.5;
+}
+.work-card .storage-file-objects {
+  min-height: 70px;
+  padding: 0;
+}
+.work-card .storage-file-object {
+  width: 54px;
+  height: 70px;
+  padding: 8px;
+  border-radius: 6px;
+}
+.work-card .storage-file-object i {
+  height: 24px;
+}
+.work-card .storage-file-object span {
+  font-size: 10px;
+}
+@media (min-width: 901px) {
+.tool-content > .workbench-heading {
+    flex-shrink: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+  }
+}
+@media (min-width: 901px) {
+.tool-content > .workbench-heading h1 {
+    font-size: 28px;
+    line-height: 1.3;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 901px) {
+.tool-content > .workbench-heading p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+@media (min-width: 901px) {
+.service-home .home-heading {
+    padding: 22px 0 16px;
+  }
+}
+@media (min-width: 901px) {
+.service-home .home-heading h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin: 0 0 10px;
+  }
+}
+@media (min-width: 901px) {
+.service-home .home-heading p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+@media (min-width: 901px) {
+.service-home .home-tabs {
+    margin: 0 0 14px;
+    gap: 26px;
+  }
+}
+@media (min-width: 901px) {
+.service-home .home-tabs button {
+    font-size: 14px;
+    min-height: 40px;
+    padding: 8px 0;
+  }
+}
+@media (min-width: 901px) {
+.service-home .home-mac {
+    margin-top: 18px;
+    padding: 0;
+    border: 0;
+    display: block;
+  }
+}
+@media (min-width: 901px) {
+.service-home .home-mac-image,
+.service-home .home-mac h2,
+.service-home .home-mac p {
+    display: none;
+  }
+}
+@media (min-width: 901px) {
+.service-home .home-mac .btn {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 900px) {
+.tool-content > .workbench-heading {
+    padding: 4px 0 6px;
+    margin: 0;
+  }
+}
+@media (max-width: 900px) {
+.tool-content > .workbench-heading h1 {
+    font-size: 24px;
+    line-height: 1.3;
+    margin: 0 0 6px;
+  }
+}
+@media (max-width: 900px) {
+.tool-content > .workbench-heading p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+@media (max-width: 900px) {
+.work-card .memory-continue {
+    font-size: 11px !important;
+    min-height: 30px;
+  }
+}
+@media (max-width: 900px) {
+.memory-mobile-bar {
+    display: none !important;
+  }
+}
+@media (max-width: 900px) {
+.service-home .home-heading {
+    padding: 20px 0 14px;
+  }
+}
+@media (max-width: 900px) {
+.service-home .home-heading h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 900px) {
+.service-home .home-heading p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 900px) {
+.service-home .home-tabs {
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 900px) {
+.service-home .home-tabs button {
+    font-size: 12px;
+    min-height: 38px;
+    padding: 7px 0;
+  }
+}
+@media (max-width: 900px) {
+.service-home .home-mac {
+    margin-top: 16px;
+    padding: 0;
+    border: 0;
+    display: block;
+  }
+}
+@media (max-width: 900px) {
+.service-home .home-mac-image,
+.service-home .home-mac h2,
+.service-home .home-mac p {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+.service-home .home-mac .btn {
+    font-size: 12px;
+    min-height: 36px;
+    padding: 7px 12px;
+  }
+}
+.home-experience > .workbench-heading {
+  display: none;
+}
+.work-card .memory-settings-details > summary {
+  display: none;
+}
+.work-card .memory-input .memory-settings-details {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* ===== from gpu-play.css */
+@media (min-width: 901px) {
+.service-home .home-heading {
+    padding: 12px 0 6px;
+  }
+}
+@media (min-width: 901px) {
+.service-home .home-heading h1 {
+    font-size: 32px;
+    margin-bottom: 6px;
+  }
+}
+
+/* ===== from purchase-guidance.css */
+.service-home .home-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.journey-profile-control {
+  flex: none;
+  max-width: 280px;
+  text-align: right;
+}
+.journey-profile-summary {
+  color: var(--muted);
+  font-size: 12px !important;
+  line-height: 18px !important;
+  margin: 6px 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.purchase-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.mac-purchase .purchase-preview-actions .btn,
+.mac-purchase .purchase-example-link {
+  min-height: 30px;
+  padding: 3px 0;
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 400;
+}
+.mac-purchase .purchase-preview-actions .work-profile-button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.mac-purchase .purchase-profile-summary {
+  font-size: 12px;
+  line-height: 20px;
+  height: 20px;
+  margin: 0 0 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+.purchase-profile-summary[data-status="obstacle"] {
+  color: var(--amber);
+  font-weight: 600;
+}
+.purchase-metric {
+  min-width: 0;
+}
+.purchase-metric h3 {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+.purchase-metric-value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-height: 38px;
+}
+.purchase-capacity {
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.purchase-check {
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--muted);
+}
+.purchase-check[data-status="below-minimum"],
+.purchase-check[data-status="unsupported"],
+.purchase-check[data-status="below-recommended"],
+.purchase-check[data-status="no-system-room"] {
+  color: var(--amber);
+  font-weight: 600;
+}
+.mac-purchase .purchase-metric-detail {
+  margin: 6px 0 0;
+  min-height: 36px;
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--muted);
+}
+.mac-purchase .purchase-preview-scope {
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+.mac-purchase .purchase-example-link {
+  margin: 0;
+}
+.purchase-review-overview {
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+}
+.purchase-review-overview[data-status="known-obstacle"] {
+  border-color: var(--amber);
+}
+.purchase-evidence-row {
+  padding: 16px 0;
+}
+.purchase-evidence-row + .purchase-evidence-row {
+  border-top: 1px solid var(--border);
+}
+.purchase-evidence-result {
+  color: var(--accent);
+  font-weight: 600;
+}
+.purchase-candidate-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.purchase-candidate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+}
+.purchase-candidate[data-selected="true"] {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.purchase-candidate .btn {
+  margin-top: auto;
+  min-height: 36px;
+  font-size: 12px;
+  padding: 6px 12px;
+}
+.purchase-candidate .purchase-note {
+  margin-bottom: 16px;
+}
+.purchase-candidate-status {
+  font-size: 13px !important;
+}
+.purchase-unverified ul {
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.purchase-mobile {
+  display: none;
+}
+@media (min-width: 901px) and (max-height: 740px) {
+.mac-purchase .purchase-profile-summary {
+    margin-bottom: 6px;
+  }
+}
+@media (min-width: 901px) and (max-height: 740px) {
+.purchase-metric h3 {
+    margin-bottom: 4px;
+  }
+}
+@media (min-width: 901px) and (max-height: 740px) {
+.purchase-capacity {
+    font-size: 26px;
+    line-height: 34px;
+  }
+}
+@media (min-width: 901px) and (max-height: 740px) {
+.purchase-metric-value {
+    min-height: 34px;
+  }
+}
+@media (min-width: 901px) and (max-height: 740px) {
+.mac-purchase .purchase-preview-scope {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 900px) {
+.service-home .home-heading {
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+@media (max-width: 900px) {
+.journey-profile-control {
+    max-width: 180px;
+  }
+}
+@media (max-width: 900px) {
+.journey-profile-control .journey-profile-summary {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .purchase-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    gap: 12px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 900px) {
+.purchase-mobile .btn {
+    font-size: 12px;
+    min-height: 36px;
+  }
+}
+@media (max-width: 600px) {
+.service-home .home-heading {
+    display: block;
+  }
+}
+@media (max-width: 600px) {
+.journey-profile-control {
+    margin-top: 16px;
+    text-align: left;
+  }
+}
+@media (max-width: 600px) {
+.purchase-candidate-list {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+.purchase-preview-actions {
+    gap: 12px;
+  }
+}
+@media (max-width: 600px) {
+.purchase-capacity {
+    font-size: 26px;
+  }
+}
+
+/* ===== from review-tools.css */
+.decision-page {
+  max-width: 1280px;
+}
+.decision-add select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 10px 12px;
+  width: 100%;
+}
+.review-form {
+  display: grid;
+  gap: 18px;
+}
+.decision-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.review-budget-form {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex: 1;
+}
+.review-budget-form label {
+  flex: 1;
+  max-width: 330px;
+}
+.decision-add {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex: 1;
+  justify-content: flex-end;
+}
+.decision-add label {
+  display: grid;
+  gap: 9px;
+  font-size: 14px;
+  flex: 1;
+  max-width: 330px;
+}
+.decision-candidates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.decision-candidates[data-count="1"] {
+  grid-template-columns: minmax(280px, 570px);
+}
+.decision-candidates[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.decision-candidate {
+  padding: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  min-width: 0;
+  background: var(--surface);
+}
+.decision-candidate[data-selected="true"] {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.decision-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: start;
+}
+.decision-card-head h2 {
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 0;
+}
+.decision-card-head .btn {
+  font-size: 14px;
+  padding: 2px 0;
+  min-height: 30px;
+}
+.decision-candidate > .muted {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 10px 0 20px;
+}
+.decision-facts {
+  margin: 20px 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.decision-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 10px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.decision-facts dt {
+  color: var(--muted);
+  flex: none;
+}
+.decision-facts dd {
+  margin: 0;
+  text-align: right;
+}
+.decision-assessment {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  min-height: 54px;
+  margin: 20px 0 12px;
+  color: var(--accent);
+}
+.decision-assessment[data-obstacle="true"] {
+  color: var(--amber);
+}
+.decision-app-checks {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.75;
+  padding-left: 18px;
+}
+.decision-price {
+  display: grid;
+  gap: 7px;
+  margin: 22px 0;
+}
+.decision-price strong {
+  font-size: 26px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.decision-price span {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.decision-price [data-over="true"] {
+  color: var(--amber);
+  font-weight: 600;
+}
+.decision-candidate .actions {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.decision-candidate .actions .btn {
+  font-size: 14px;
+  min-height: 40px;
+}
+.decision-choose {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  margin: 24px 0;
+  cursor: pointer;
+}
+.decision-choose input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.decision-candidate details {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.decision-conclusion {
+  margin: 32px 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.decision-reasons,
+.decision-checklist {
+  border: 0;
+  padding: 0;
+  margin: 0 0 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+}
+.decision-reasons legend,
+.decision-checklist legend {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.decision-checklist {
+  display: grid;
+}
+.has-pilot-bar .mac-config-mobile {
+  bottom: 52px;
+}
+.decision-page .table-scroll {
+  margin: 24px 0;
+}
+@media (min-width: 901px) {
+body.has-pilot-bar main:has(> .mac-config) {
+    height: calc(100dvh - 125px);
+  }
+}
+@media (max-width: 1000px) {
+.decision-candidates {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 1000px) {
+.decision-tools {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+@media (max-width: 1000px) {
+.decision-add {
+    justify-content: start;
+  }
+}
+@media (max-width: 1000px) {
+.decision-candidates[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1000px) {
+.decision-card-head h2 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 650px) {
+.decision-tools {
+    gap: 22px;
+  }
+}
+@media (max-width: 650px) {
+.review-budget-form,
+.decision-add {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+@media (max-width: 650px) {
+.review-budget-form label,
+.decision-add label {
+    max-width: none;
+  }
+}
+@media (max-width: 650px) {
+.decision-candidates,
+.decision-candidates[data-count="1"],
+.decision-candidates[data-count="2"] {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+.decision-candidate {
+    padding: 20px;
+  }
+}
+
+/* ===== from novice-clarity.css */
+.service-home .home-mac[hidden] {
+  display: none !important;
+}
+.mac-config.mac-purchase .mac-config-compatibility:empty {
+  display: none;
+}
+.service-home .home-heading-copy {
+  min-width: 0;
+}
+.service-home .home-heading h1 {
+  font-size: clamp(25px, 2.4vw, 34px);
+}
+.service-home .home-heading-copy > p {
+  max-width: 64ch;
+}
+.service-home .journey-profile-control {
+  max-width: 300px;
+}
+.novice-capacity-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+.novice-capacity-heading .memory-capacity-title {
+  margin: 0;
+}
+.novice-capacity-heading > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.memory-card-actions .memory-continue {
+  color: var(--accent);
+}
+.mac-config.mac-purchase .novice-option-help {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.novice-review-help {
+  max-width: 70ch;
+  font-size: 14px !important;
+  line-height: 1.6;
+}
+.decision-readiness {
+  margin: 0;
+  padding: 12px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  border-bottom: 1px solid var(--border);
+}
+.decision-readiness[data-ready="true"] {
+  color: var(--accent);
+}
+.decision-conclusion .decision-reasons {
+  min-width: 0;
+}
+@media (min-width: 1000px) and (max-height: 820px) {
+.mac-config.mac-purchase .novice-option-help {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 900px) {
+.service-home .home-heading {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 900px) {
+.service-home .journey-profile-control {
+    max-width: none;
+    text-align: left;
+  }
+}
+@media (max-width: 900px) {
+.service-home .journey-profile-summary {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    white-space: normal;
+  }
+}
+
+/* ===== from service-surfaces.css */
+.decision-page > .review-page-head {
+  margin: 0;
+  padding: 8px 0 0;
+}
+.page.decision-page {
+  gap: var(--ui-space-6);
+}
+.decision-page .review-empty {
+  margin: 0;
+  padding: var(--ui-space-6);
+  border-radius: var(--surface-radius);
+}
+.decision-page .review-page-head h1,
+.mac-config.mac-purchase .mac-config-heading h1 {
+  font: var(--ui-heading) var(--ui-font);
+  letter-spacing: 0;
+  margin: 0;
+}
+.decision-page .review-page-head p,
+.mac-config.mac-purchase .mac-heading-copy p {
+  font: var(--ui-body) var(--ui-font);
+  color: var(--muted);
+  margin: 0;
+}
+.decision-page .review-page-head h1 {
+  margin-bottom: 8px;
+}
+.mac-config.mac-purchase .mac-heading-copy p { margin-top: var(--ui-space-1); }
+.service-experience .work-card .storage-capacity-option.is-selected {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.service-experience .memory-capacity-card > .memory-save {
+  min-height: 44px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.service-experience .work-card .storage-file-choice {
+  padding-block: 12px;
+}
+.records-page .personal-performance-goals {
+  display: grid;
+  gap: 8px;
+}
+.records-page .personal-performance-goals p {
+  margin: 0;
+  gap: 8px 16px;
+  font-size: 14px;
+  line-height: 24px;
+}
+.records-page .personal-performance-goals :is(strong, span) {
+  font-size: 14px;
+  line-height: 24px;
+}
+.records-page .personal-performance-goals strong {
+  min-width: 112px;
+}
+@media (max-width: 900px) {
+.decision-page .review-page-head p {
+    font-size: 14px;
+    line-height: 24px;
+  }
+}
+.records-page .personal-performance-goals > .btn {
+  justify-self: start;
+  padding: 8px 0;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 24px;
+}
+@media (min-width: 901px) and (max-height: 760px) {
+.page.decision-page {
+    gap: var(--ui-space-8);
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+.decision-page .decision-tools {
+    margin-bottom: 0;
+    padding-block: 12px;
+  }
+}
+@media (max-width: 640px) {
+.mac-config.mac-purchase .mac-config-heading {
+    gap: 8px;
+    padding-block: 12px 8px;
+  }
+}
+@media (max-width: 640px) {
+.mac-config.mac-purchase .mac-model-switch {
+    margin-top: 0;
+  }
+}
+@media (max-width: 640px) {
+.mac-config.mac-purchase .mac-config-options > .mac-config-step {
+    padding-block: 8px;
+  }
+}
+.mac-purchase :is(.chip-scene-caption, .purchase-preview-scope) {
+  color: var(--muted);
+  font: var(--ui-caption) var(--ui-font);
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice:has(input:focus-visible) {
+  border-color: transparent;
+  box-shadow: none;
+  outline: 2px dashed var(--focus);
+  outline-offset: -2px;
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice:has(input:checked:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+.mac-config.mac-purchase .mac-config-heading {
+  padding: 0 0 var(--ui-space-6);
+}
+body:has(> main > .mac-purchase) {
+  overflow: visible;
+}
+body main:has(> .mac-purchase),
+.mac-config.mac-purchase .mac-config-layout,
+.mac-config.mac-purchase .mac-product {
+  height: auto;
+}
+body:has(> main > .mac-purchase) > .foot,
+.page.svc-mac.mac-config.mac-purchase {
+  display: block;
+}
+.mac-config.mac-purchase .mac-options-jump {
+  display: none;
+}
+.mac-config.mac-purchase .mac-config-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(352px, 34%);
+  gap: var(--ui-space-8);
+  align-items: start;
+}
+.mac-config.mac-purchase .mac-product {
+  display: block;
+  min-height: 0;
+  align-self: start;
+}
+.mac-config.mac-purchase .purchase-preview {
+  height: auto;
+  margin: 0;
+  padding: var(--ui-space-6);
+  border-radius: var(--surface-radius);
+  background: var(--soft);
+  box-shadow: none;
+}
+.mac-config.mac-purchase .mac-preview-toolbar {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: var(--ui-space-2) var(--ui-space-4);
+  margin: 0 0 var(--ui-space-3);
+}
+.mac-config.mac-purchase .mac-sim-heading {
+  margin-right: auto;
+  font: var(--ui-section) var(--ui-font);
+}
+.mac-config.mac-purchase :is(.purchase-more > summary, .work-profile-button) {
+  min-height: 44px;
+  padding: var(--ui-space-2) 0;
+  line-height: 24px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.mac-config.mac-purchase .work-profile-button {
+  border-color: transparent;
+  background: transparent;
+}
+.mac-purchase .chip-work-context {
+  margin-bottom: var(--ui-space-2);
+  gap: var(--ui-space-2);
+}
+.mac-purchase .chip-work {
+  flex: none;
+  min-height: 0;
+  height: clamp(240px, calc(100svh - 556px), 392px);
+}
+.mac-purchase .chip-work-stage:has(.work-app) {
+  border-radius: var(--surface-control-radius);
+}
+.mac-purchase .work-phone-screen {
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 5 / 6;
+  margin-block: var(--ui-space-2);
+}
+.mac-purchase .work-short-code {
+  align-content: start;
+  min-height: 0;
+  padding: var(--ui-space-6) var(--ui-space-4);
+  overflow: auto;
+  font-size: 15px;
+  line-height: 24px;
+}
+.mac-purchase .work-short-code .code-keyword {
+  color: var(--work-keyword);
+}
+.mac-purchase .work-photo-details:not([open]) {
+  inset: auto var(--ui-space-2) 0 auto;
+}
+.mac-purchase .work-photo-details:not([open]) > summary {
+  padding-inline: var(--ui-space-2);
+  color: #f5f5f7;
+  background: #1d1d1fe6;
+  border-radius: var(--surface-control-radius);
+}
+.mac-purchase [data-impact="chip"] > .impact-key {
+  position: static;
+  margin: var(--ui-space-2) 0 var(--ui-space-4);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.mac-purchase .chip-source-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ui-space-1) var(--ui-space-3);
+}
+.mac-config.mac-purchase [data-impact="chip"] .chip-example-action {
+  width: auto;
+  min-width: 160px;
+  padding-inline: var(--ui-space-4);
+  white-space: nowrap;
+}
+.mac-purchase .chip-scene-caption {
+  flex: 1 1 220px;
+}
+.mac-purchase .impact-panel {
+  display: block;
+}
+.mac-purchase .impact-capacities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-4);
+  background: var(--surface);
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border-radius: var(--surface-control-radius);
+}
+.mac-purchase .impact-capacities .impact-panel + .impact-panel {
+  padding-left: var(--ui-space-4);
+  border-left: 1px solid var(--border);
+}
+.mac-purchase .impact-capacities h3 {
+  display: block;
+  margin: 0;
+  color: var(--text);
+  font: var(--ui-label) var(--ui-font);
+}
+.mac-purchase .impact-capacities .impact-value {
+  font: var(--ui-number) var(--ui-font);
+  font-variant-numeric: tabular-nums;
+}
+.mac-purchase .impact-capacities .impact-value-row {
+  min-height: 0;
+  gap: 0 var(--ui-space-2);
+}
+.mac-purchase .impact-capacities :is(.impact-context, .impact-result) {
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  white-space: normal;
+  font: var(--ui-caption) var(--ui-font);
+}
+.mac-purchase .impact-capacities .impact-result {
+  margin-top: var(--ui-space-1);
+}
+.mac-purchase .impact-capacity-basis > summary,
+.mac-purchase .mac-product-details > summary {
+  min-height: 40px;
+  padding-block: var(--ui-space-2);
+  color: var(--accent);
+  font: var(--ui-caption) var(--ui-font);
+  cursor: pointer;
+}
+.mac-purchase .impact-capacities .impact-graph {
+  height: auto;
+  margin: 0;
+  gap: var(--ui-space-2);
+}
+.mac-config.mac-purchase .purchase-preview-scope {
+  display: block;
+  margin-top: var(--ui-space-2);
+}
+.mac-config.mac-purchase .mac-product-details {
+  margin: var(--ui-space-2) 0 0;
+}
+.mac-config.mac-purchase .mac-product-details figure {
+  margin: 0;
+  border-radius: var(--surface-radius);
+  overflow: hidden;
+  background: var(--soft);
+}
+.mac-config.mac-purchase .mac-product-details .mac-product-gallery {
+  display: block;
+  aspect-ratio: 3 / 1;
+  border-radius: 0;
+  background: var(--soft);
+}
+.mac-config.mac-purchase .mac-product-details .mac-catalog-image {
+  height: 170%;
+}
+.mac-config.mac-purchase .mac-product-details .mac-product-caption {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: var(--ui-space-2) var(--ui-space-4);
+}
+.mac-config.mac-purchase .mac-model-switch {
+  display: grid;
+  gap: var(--ui-space-2);
+  margin: 0;
+}
+.mac-config.mac-purchase .mac-model-switch > span {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  color: var(--text);
+  font: var(--ui-label) var(--ui-font);
+}
+.mac-config.mac-purchase .mac-model-switch select {
+  border-color: var(--mac-line);
+  background-color: var(--surface);
+  border-radius: var(--surface-control-radius);
+}
+.mac-config.mac-purchase .mac-config-options {
+  margin: 0;
+  gap: var(--ui-space-4);
+}
+.mac-config.mac-purchase .mac-config-options > .mac-config-step {
+  padding: 0;
+}
+.mac-config.mac-purchase .mac-config-options .mac-option-title {
+  font: var(--ui-label) var(--ui-font);
+}
+.mac-config.mac-purchase .mac-config-options .novice-option-help {
+  margin: 0;
+  font: var(--ui-caption) var(--ui-font);
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 88px), 1fr));
+  gap: var(--ui-space-2);
+  margin: var(--ui-space-2) 0 0;
+}
+.mac-config.mac-purchase .mac-config-options [data-group="chip"] .mac-choice-list {
+  grid-template-columns: 1fr;
+}
+.mac-config.mac-purchase .mac-config-options :is(.mac-choice, [data-group="chip"] .mac-choice) {
+  position: relative;
+  min-height: 48px;
+  height: auto;
+  padding: var(--ui-space-2) var(--ui-space-4);
+  border: 1px solid var(--mac-line);
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice.is-selected {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+}
+.mac-config.mac-purchase .mac-config-options .mac-choice-copy strong {
+  font: var(--ui-label) var(--ui-font);
+}
+.mac-config.mac-purchase .mac-config-compatibility {
+  min-height: 0;
+  margin: 0;
+  font: var(--ui-caption) var(--ui-font);
+}
+.mac-config.mac-purchase .mac-config-compatibility:empty {
+  display: none;
+}
+@media (min-width: 901px) {
+.mac-config.mac-purchase .mac-product {
+    position: sticky;
+    top: 72px;
+  }
+}
+@media (min-width: 901px) {
+.mac-config.mac-purchase .mac-product:has(details[open]) {
+    position: relative;
+    top: auto;
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+.mac-config.mac-purchase .mac-config-heading {
+    padding-bottom: var(--ui-space-3);
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+.mac-config.mac-purchase .purchase-preview {
+    padding: var(--ui-space-4);
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+.mac-purchase .chip-work {
+    height: 224px;
+  }
+}
+@media (max-width: 900px) {
+.mac-config.mac-purchase .mac-config-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-6);
+  }
+}
+@media (max-width: 900px) {
+.mac-config.mac-purchase .mac-options-jump {
+    display: inline-flex;
+    min-height: 44px;
+    padding: var(--ui-space-2) 0;
+    border: 0;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 900px) {
+.mac-config.mac-purchase .mac-config-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--ui-space-2) var(--ui-space-4);
+    padding: 0 0 var(--ui-space-3);
+  }
+}
+@media (max-width: 900px) {
+.mac-config.mac-purchase .purchase-preview {
+    padding: var(--ui-space-3);
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .chip-work {
+    height: clamp(216px, 58vw, 320px);
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .work-app-phone,
+.mac-purchase .work-app-code {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .chip-work-stage .work-editor,
+.mac-purchase .chip-work-stage .work-run-preview {
+    min-height: 0;
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase :is(.work-app-phone, .work-app-code) .work-run-preview {
+    border-left: 1px solid var(--border);
+    border-top: 0;
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .work-phone-screen {
+    flex: none;
+    width: min(100% - 16px, 116px);
+    margin: auto;
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .work-app .work-pane-head {
+    padding-inline: var(--ui-space-2);
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .work-pane-head > strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .work-app-photo .work-photo-preview {
+    min-height: 0;
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .chip-work:has(.work-photo-details[open]) {
+    height: auto;
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .work-app-photo:has(.work-photo-details[open]) .work-photo-preview {
+    min-height: 200px;
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .work-short-code {
+    font-size: 12px;
+    line-height: 20px;
+    padding: var(--ui-space-3) var(--ui-space-2);
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .impact-capacities {
+    gap: var(--ui-space-2);
+    padding-inline: var(--ui-space-3);
+  }
+}
+@media (max-width: 900px) {
+.mac-purchase .impact-capacities .impact-panel + .impact-panel {
+    padding-left: var(--ui-space-2);
+  }
+}
+
+/* ===== from sim-memory.css */
+@media (min-width: 901px) and (max-height: 760px) {
+.service-experience .memory-workbench .memory-save {
+    height: 44px;
+    min-height: 44px;
+    padding-block: 0;
+  }
+}
+
+/* ===== from sim-fit.css */
+@media (min-width: 901px) and (max-height: 800px) {
+.mac-config.mac-purchase .mac-config-options {
+    row-gap: 12px;
+  }
+}
+@media (min-width: 901px) and (max-height: 800px) {
+.mac-config.mac-purchase .mac-save {
+    padding-top: 0;
+  }
+}
+
+/* ===== from design-system.css (2026-12-09 정리) */
+.svc-mac {
+  max-width: 1000px;
+  margin: 0 auto;
+  gap: 28px;
+}
+.svc-mac .studio-head {
+  padding: 8px 0 12px;
+}
+
+/* ===== MacBook 화면만 쓰는 색 변수와 애니메이션 (service-surfaces.css·refinement.css에서 옮김, 2026-12-09 정리) */
+body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  --mac-line: #d2d2d7;
+  --work-paper: #fff;
+  --work-chrome: #ededf0;
+  --work-comment: #76767b;
+  --work-keyword: #76528b;
+}
+:root[data-theme="dark"]
+  body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  --mac-line: #515156;
+  --work-paper: #29292e;
+  --work-chrome: #323237;
+  --work-comment: #a1a1a6;
+  --work-keyword: #c5afe3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])
+    body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+    --mac-line: #515156;
+    --work-paper: #29292e;
+    --work-chrome: #323237;
+    --work-comment: #a1a1a6;
+    --work-keyword: #c5afe3;
+  }
+}
+@keyframes product-appear {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== 2026-12-10 CSS 정리: 화면에서 뺀 MacBook 구성·구성 기록에만 쓰이던 선택자 (원래 선택자 그대로) */
+.configuration-record {
+  padding: 28px 0;
+  border-top: 1px solid var(--border);
+}
+.configuration-record h3 {
+  font-size: 23px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+.configuration-record-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+}
+.configuration-record-heading p {
+  font-size: 21px;
+  font-weight: 500;
+  margin: 0;
+}
+.configuration-diff-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.configuration-diff-select input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.configuration-record p {
+  line-height: 1.8;
+}
+.configuration-record-purpose {
+  font-size: 17px;
+}
+.configuration-record .small {
+  font-size: 13px;
+}
+.configuration-record .btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 980px;
+  font-size: 15px;
+}
+.configuration-empty .btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 980px;
+  font-size: 15px;
+}
+.configuration-archive .btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 980px;
+  font-size: 15px;
+}
+.configuration-empty {
+  padding: 32px;
+  background: var(--product-canvas);
+  border-radius: 18px;
+}
+.configuration-empty p {
+  margin: 0 0 22px;
+  font-size: 18px;
+}
+.configuration-archive {
+  border-top: 1px solid var(--border);
+  padding: 22px 0;
+  margin-top: 28px;
+}
+.configuration-archive > summary {
+  min-height: 44px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.configuration-archived-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.configuration-record-diff {
+  margin: 24px 0;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.configuration-record-diff:empty {
+  display: none;
+}
+.configuration-record-diff h3 {
+  font-size: 24px;
+}
+.configuration-record-diff dl > div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.configuration-record-diff dd {
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .configuration-record-heading {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .configuration-record h3 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 640px) {
+  .configuration-record .actions {
+    gap: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .configuration-record-diff dl > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is( button, .btn, select, summary, .mac-choice, .memory-capacity-option, .svc-enough-opt ) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is(button, .btn, .mac-choice, .memory-capacity-option, .svc-enough-opt) {
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    color 140ms ease;
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is(button, .btn):not(:disabled) {
+  cursor: pointer;
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) button:disabled {
+  cursor: default;
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) .btn {
+  border-radius: 12px;
+  font-weight: 550;
+  min-height: 46px;
+  padding: 11px 18px;
+  line-height: 1.5;
+  box-shadow: none;
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) .btn.primary {
+  background: var(--primary-action);
+  border-color: var(--primary-action);
+  color: var(--on-primary-action);
+}
+:is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) .btn.text {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: none;
+  color: var(--muted);
+}
+@media (hover: hover) {
+  :where( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is(.btn, button):not(:disabled):hover {
+    border-color: var(--muted);
+  }
+}
+@media (hover: hover) {
+  :is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) .btn.primary:not(:disabled):hover {
+    border-color: var(--primary-action-hover);
+    box-shadow: inset 0 0 0 1px var(--primary-action-hover);
+  }
+}
+@media (hover: hover) {
+  :is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is(.mac-choice, .memory-capacity-option, .svc-enough-opt):hover {
+    border-color: var(--muted);
+  }
+}
+.mac-choice {
+  gap: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is( .tool-shell, .service-home, .svc-compare, .records-page, .mac-config ) :is(button, .btn, .mac-choice, .memory-capacity-option, .svc-enough-opt) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-6: 24px;
+  --ui-space-8: 32px;
+  --ui-space-12: 48px;
+  --hangul-tracking: 0.03em;
+  --ui-gutter: var(--ui-space-12);
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+  --ui-heading: 650 44px / 52px;
+  --ui-section: 600 24px / 32px;
+  --ui-label: 600 16px / 24px;
+  --ui-body: 400 16px / 24px;
+  --ui-caption: 400 13px / 20px;
+  --ui-number: 600 32px / 40px;
+  --surface-radius: var(--ui-space-6);
+  --surface-control-radius: var(--ui-space-3);
+  --bg: #fff;
+  --surface: #fff;
+  --soft: #f5f5f7;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --border: #e5e5e7;
+  --work-ink: #343438;
+}
+:root[data-theme="dark"] body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  --bg: #171719;
+  --surface: #1d1d1f;
+  --soft: #232326;
+  --text: #f5f5f7;
+  --muted: #a1a1a6;
+  --border: #38383c;
+  --work-ink: #e2e2e7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body:has(:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+    --bg: #171719;
+    --surface: #1d1d1f;
+    --soft: #232326;
+    --text: #f5f5f7;
+    --muted: #a1a1a6;
+    --border: #38383c;
+    --work-ink: #e2e2e7;
+  }
+}
+:is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page) {
+  --product-canvas: var(--soft);
+  --product-line: var(--border);
+  letter-spacing: normal;
+}
+body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) :is(.top-inner, .foot) {
+  margin-inline: auto;
+  padding-inline: var(--ui-gutter);
+}
+body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) .top-inner {
+  min-height: 56px;
+  padding-block: var(--ui-space-2);
+}
+body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  padding: var(--ui-space-6) var(--ui-gutter) var(--ui-space-12);
+  overflow: visible;
+}
+.page:is(.service-home, .svc-studio, .svc-compare, .mac-config.mac-purchase, .records-page, .decision-page) {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+:is(.service-home, .svc-compare, .decision-page, .records-page) .btn.primary {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.records-page .configuration-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-space-6);
+}
+.records-page .configuration-record {
+  margin: 0;
+  padding: var(--ui-space-6);
+  background: var(--soft);
+  border: 0;
+  border-radius: var(--surface-radius);
+}
+.records-page .configuration-empty {
+  margin: 0;
+  padding: var(--ui-space-6);
+  background: var(--soft);
+  border: 0;
+  border-radius: var(--surface-radius);
+}
+.records-page .configuration-record h3 {
+  font-size: 20px;
+  line-height: 28px;
+}
+.records-page .configuration-record .actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.records-page .configuration-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.records-page .configuration-empty p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+.records-page .configuration-archive {
+  padding: 16px 0 0;
+}
+.records-page .configuration-archive > summary {
+  min-height: 40px;
+  font-size: 14px;
+  line-height: 24px;
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  body:has(> main > :is(.svc-studio, .service-home, .svc-compare, .records-page, .mac-purchase, .decision-page)) {
+    --ui-heading: 650 36px / 44px;
+    --ui-gutter: var(--ui-space-8);
+  }
+}
+@media (max-width: 900px) {
+  body:has(> main > :is(.svc-studio, .service-home, .svc-compare, .records-page, .mac-purchase, .decision-page)) {
+    --ui-heading: 650 32px / 40px;
+    --ui-section: 600 20px / 28px;
+    --ui-body: 400 14px / 20px;
+    --ui-gutter: var(--ui-space-4);
+  }
+}
+@media (max-width: 900px) {
+  .records-page .configuration-records {
+    grid-template-columns: 1fr;
+    gap: var(--ui-space-6);
+  }
+}
+@media (max-width: 900px) {
+  .records-page .configuration-empty {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 600px) {
+  .records-page .configuration-record-heading {
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  .records-page .configuration-empty {
+    padding: 16px;
+  }
+}
+@media (max-width: 640px) {
+  body main:has(> :is(.svc-studio, .service-home, .svc-compare, .records-page, .mac-purchase, .decision-page)) {
+    padding-block: var(--ui-space-3) var(--ui-space-8);
+  }
+}
+:is(.service-experience, .mac-purchase, .records-page) :is(.btn, summary) {
+  word-break: keep-all;
+}
+:is(.service-experience, .mac-purchase, .records-page) :is(.btn.text:not(.danger), a:not(.btn, .studio-experiences a)) {
+  color: var(--accent);
+}
+:is(.service-experience, .mac-purchase, .records-page) .btn:not(.text) {
+  border-radius: var(--surface-control-radius);
+}
+:is(.service-experience, .mac-purchase, .records-page) .btn.primary {
+  border-radius: 999px;
+}
+.records-page .configuration-diff-select {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--surface-control-radius);
+  background: var(--surface);
+  color: var(--text);
+}
+.records-page .configuration-diff-select {
+  padding-inline: var(--ui-space-3);
+  cursor: pointer;
+}
+.records-page .configuration-diff-select > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+}
+.records-page .configuration-diff-select:has(input:checked) {
+  border-color: var(--selection-border);
+  box-shadow: var(--selection-inset);
+  color: var(--text);
+}
+.records-page .configuration-diff-select:has(input:focus-visible) {
+  border-color: transparent;
+  box-shadow: none;
+  outline: 2px dashed var(--focus);
+  outline-offset: -2px;
+}
+.records-page .configuration-diff-select:has(input:checked:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  body main:has(> :is(.svc-studio, .service-home, .svc-compare, .mac-purchase)) {
+    padding-top: var(--ui-space-3);
+  }
+}
+@media (390px <= width <= 640px) {
+  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) .top-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--ui-space-3);
+  }
+}
+@media (hover: hover) {
+  :is( .memory-app:not([aria-pressed="true"]), .memory-capacity-option:not(.on), .memory-demand-shortcut:not([aria-expanded="true"]), .memory-settings-dialog .memory-presets button:not([aria-pressed="true"]), .experience-storage .storage-config-pane .seg button:not(.on), .svc-enough-opt:not(:has(input:checked, input:disabled)), .svc-check:not(:has(input:checked, input:disabled)), .records-page .configuration-diff-select:not(:has(input:checked)), .work-profile-dialog .work-profile-app:not(:has(input:checked)), .mac-config .mac-choice:not(.is-selected), .mac-config select ):hover:not(:disabled, :focus-visible, :has(:focus-visible)) {
+    border-color: var(--hover-ring) !important;
+    box-shadow: inset 0 0 0 1px var(--hover-ring) !important;
+  }
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) {
+  margin: 0;
+  padding: 0;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary::-webkit-details-marker {
+  display: none;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary::after {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 3px 0;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals)[open] > summary::after {
+  margin-bottom: -3px;
+  transform: rotate(-135deg);
+}
+.records-page :is(.configuration-archive, .research-goals) > summary::after {
+  margin-left: auto;
+}
+@media (hover: hover) {
+  .records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary:hover {
+    color: var(--accent);
+  }
+}
+.records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .records-page :is(.personal-scope, .configuration-archive, .research-goals) > summary::after {
+    transition: none;
+  }
+}
+.records-page .configuration-archive {
+  padding-top: var(--ui-space-2);
+  border-top: 1px solid var(--border);
+}
+.records-page .configuration-archive {
+  margin-top: var(--ui-space-6);
+}
+.records-page :is(.configuration-archive, .research-goals)[open] > summary {
+  margin-bottom: var(--ui-space-2);
+}
+.records-page .configuration-archived-row {
+  gap: var(--ui-space-4);
+  min-height: 56px;
+  padding: var(--ui-space-1) 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.records-page .configuration-archived-row:last-child {
+  border-bottom: 0;
+}
+.records-page .configuration-archived-row > .btn.text {
+  min-height: 44px;
+  padding: 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) :is(.top-inner, .foot) {
+  max-width: calc(1200px + 2 * var(--ui-gutter));
+}
+body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
+  max-width: calc(1200px + 2 * var(--ui-gutter));
+}
+
+/* 2026-12-10: 현재 DOM 생성 코드에서 더 이상 만들지 않는 선택자 (원복용, 활성 시트 아님). */
+
+/* layout.css:229 — service studio는 taskNav()의 studio-experiences를 사용한다. svc-tabs/탭바는 service compare에서만 생성되므로 svc-studio 내부에는 없다. */
+@media (max-width: 640px) {
+  .svc-studio .svc-tabs {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+    }
+}
+
+/* layout.css:270 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+.task-nav {
+  display: flex;
+  flex-direction: row;
+  border-bottom: 1px solid var(--border);
+  gap: 32px;
+}
+
+/* layout.css:284 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 640px) {
+  .task-nav {
+      padding: 0;
+      gap: 0;
+      justify-content: space-between;
+    }
+}
+
+/* layout.css:393 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (min-width: 901px) {
+  .tool-shell > .task-nav {
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0;
+      gap: 24px;
+      min-height: 36px;
+    }
+}
+
+/* layout.css:433 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 900px) {
+  .tool-shell .task-nav {
+      margin: 0;
+      padding: 0;
+      min-height: 36px;
+      gap: 16px;
+    }
+}
+
+/* layout.css:772 — service studio는 taskNav()의 studio-experiences를 사용한다. svc-tabs/탭바는 service compare에서만 생성되므로 svc-studio 내부에는 없다. */
+.svc-studio .svc-tabbar {
+  margin-bottom: 4px;
+}
+
+/* layout.css:777 — service studio는 taskNav()의 studio-experiences를 사용한다. svc-tabs/탭바는 service compare에서만 생성되므로 svc-studio 내부에는 없다. */
+@media (max-width: 640px) {
+  .svc-studio .svc-tab-k {
+      display: none;
+    }
+}
+
+/* components.css:390 — studio-storage.js의 두 svc-step 제목은 experience-layout.js의 arrangeExperience()에서 화면을 완성하기 전에 제거된다(홈·studio 공통). */
+.svc-step {
+  margin-top: 8px;
+}
+
+/* components.css:799 — service studio는 taskNav()의 studio-experiences를 사용한다. svc-tabs/탭바는 service compare에서만 생성되므로 svc-studio 내부에는 없다. */
+@media (max-width: 640px) {
+  .svc-studio .svc-tabs a {
+      white-space: nowrap;
+      padding: 10px 0 14px;
+    }
+}
+
+/* components.css:804 — service studio는 taskNav()의 studio-experiences를 사용한다. svc-tabs/탭바는 service compare에서만 생성되므로 svc-studio 내부에는 없다. */
+@media (max-width: 640px) {
+  .svc-studio .svc-tab-t {
+      font-size: 14px;
+    }
+}
+
+/* components.css:828 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+.task-nav a {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 2px;
+  min-height: 60px;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-weight: 500;
+}
+
+/* components.css:840 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+.task-nav a:hover {
+  color: var(--text);
+}
+
+/* components.css:843 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+.task-nav a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+/* components.css:898 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 640px) {
+  .task-nav a {
+      flex-direction: column;
+      text-align: center;
+      gap: 8px;
+      justify-content: center;
+      min-height: 52px;
+    }
+}
+
+/* components.css:914 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+.task-nav .task-icon {
+  width: 19px;
+  height: 19px;
+}
+
+/* components.css:984 — 서비스 CPU createRenderLanes는 headingLevel:2를 넘기고 연구 h3는 service tool-content 밖에 위치한다. */
+.tool-content .rl-head h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* components.css:1056 — studio-storage.js의 두 svc-step 제목은 experience-layout.js의 arrangeExperience()에서 화면을 완성하기 전에 제거된다(홈·studio 공통). */
+.tool-content .svc-step {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 16px 0 0;
+}
+
+/* components.css:1305 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 640px) {
+  .task-nav a {
+      min-width: 0;
+      padding: 16px 0;
+      font-size: 14px;
+    }
+}
+
+/* components.css:1310 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 640px) {
+  .task-nav .task-icon {
+      display: none;
+    }
+}
+
+/* components.css:1893 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (min-width: 901px) {
+  .tool-shell .task-nav a {
+      min-height: 36px;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+}
+
+/* components.css:2005 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 900px) {
+  .tool-shell .task-nav a {
+      padding: 8px 0;
+      min-height: 36px;
+      font-size: 12px;
+    }
+}
+
+/* components.css:2670 — studio-storage.js에서 이전 조작 버튼을 querySelector로 찾는 참조만 남아 있고 생성 코드가 없다. */
+@media (max-width: 900px) {
+  .work-card-config-toggle::after {
+      content: "열기";
+    }
+}
+
+/* components.css:2673 — studio-storage.js에서 이전 조작 버튼을 querySelector로 찾는 참조만 남아 있고 생성 코드가 없다. */
+@media (max-width: 900px) {
+  .work-card-config-toggle[aria-expanded="true"]::after {
+      content: "닫기";
+    }
+}
+
+/* memory.css:30 — studio-memory.js는 memory-program-details를 section으로 만들고 app 버튼만 넣는다. 더 이상 summary/펼침 상태가 없다. */
+.memory-program-details summary {
+  font-size: 16px;
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+/* memory.css:37 — studio-memory.js의 작업 파일 section 제목은 h3이다. */
+.memory-file-section > h2 {
+  display: none;
+}
+
+/* memory.css:41 — studio-memory.js는 memory-program-details를 section으로 만들고 app 버튼만 넣는다. 더 이상 summary/펼침 상태가 없다. */
+.memory-program-details[open] summary {
+  margin-bottom: 12px;
+}
