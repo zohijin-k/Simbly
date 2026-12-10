@@ -1,4 +1,4 @@
-import { h } from "../../ui.js";
+import { h } from "../ui.js";
 export function arrangeGpuExperience(page) {
   const head = page.querySelector(".studio-head");
   const card = h("div", { class: "work-card experience-gpu gpu-workbench" });

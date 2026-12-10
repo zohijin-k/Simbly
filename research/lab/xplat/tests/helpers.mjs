@@ -3,7 +3,7 @@
 // temporary folders and are never stored as measurements.
 import { mkdirSync, writeFileSync, copyFileSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { simulate } from "../../sim/engine.mjs";
+import { simulate } from "../../../../engine/shared/des.mjs";
 import { sha256, sha256File, sessionPlan, KIT_VERSION } from "../kit/node/common.mjs";
 import { toScenario } from "../analysis/models.mjs";
 

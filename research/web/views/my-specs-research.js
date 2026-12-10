@@ -12,10 +12,10 @@ import {
   BLENDER_ENGINE_VERSION,
   SPEC_INTEL_VERSION,
 } from "../../engine/index.mjs";
-import { confirmArchive } from "../components/service/confirm-archive.js";
-import { configurationState } from "../components/service/configuration-editor.js";
-import { h, evTag, fmtS, download, toast } from "../ui.js";
-import { save } from "../store.js";
+import { confirmArchive } from "../../../web/components/confirm-archive.js";
+import { configurationState } from "../../../web/components/configuration-editor.js";
+import { h, evTag, fmtS, download, toast } from "../../../web/ui.js";
+import { save } from "../../../web/store/index.js";
 import { VERDICT_TEXT } from "./compare-intel.js";
 
 const SIM_LABEL = {

@@ -1,25 +1,25 @@
 #!/usr/bin/env node
-// FX-2 judged browser run (registered: v3/validation/FX-2.protocol.json). Judges FX-1's unjudged F2 criterion once.
+// FX-2 judged browser run (registered: research/validation/FX-2.protocol.json). Judges FX-1's unjudged F2 criterion once.
 // The F2 procedure is copied unchanged from run-fx1.mjs; only open() gained setup verification + bounded setup retries.
-//   node v3/validation/run-fx2.mjs        (normally started by v3/measure/phase4-queue.sh in a quiet window)
+//   node research/validation/run-fx2.mjs        (normally started by research/measure/phase4-queue.sh in a quiet window)
 import { chromium } from "@playwright/test";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import os from "node:os";
 import { join } from "node:path";
-import { startServer } from "../server.mjs";
-import { ROOT } from "../tests/helpers.mjs";
+import { startServer } from "../../server.mjs";
+import { ROOT } from "../../tests/helpers.mjs";
 import { meanFrameMs } from "../engine/index.mjs";
 import { externalCpuPercent } from "../measure/record-tiles.mjs";
 
-const proto = readFileSync(join(ROOT, "v3/validation/FX-2.protocol.json"));
-const reg = JSON.parse(readFileSync(join(ROOT, "v3/validation/FX-2.REGISTRATION.json"), "utf8"));
+const proto = readFileSync(join(ROOT, "research/validation/FX-2.protocol.json"));
+const reg = JSON.parse(readFileSync(join(ROOT, "research/validation/FX-2.REGISTRATION.json"), "utf8"));
 const sha = createHash("sha256").update(proto).digest("hex");
 if (sha !== reg.sha256) throw Error("FX-2 protocol changed after registration; refusing to run");
-const RES = join(ROOT, "v3/results");
+const RES = join(ROOT, "research/results");
 const judgedPath = join(RES, "fx2-browser-judged.json");
 if (existsSync(judgedPath)) {
-  console.error("FX-2 already judged (v3/results/fx2-browser-judged.json); later invocations are refused.");
+  console.error("FX-2 already judged (research/results/fx2-browser-judged.json); later invocations are refused.");
   process.exit(2);
 }
 const invalid = readdirSync(RES).filter((f) => /^fx2-invocation-\d+\.json$/.test(f)).length;

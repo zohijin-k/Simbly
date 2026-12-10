@@ -2,7 +2,7 @@
 
 Mac(Apple M2)에서 확정한 시뮬레이션 모델 구조가 다른 아키텍처·OS(Intel 하이브리드 x86-64 / Windows)에서도 성립하는지 검증하는 실험 경로다.
 기존 `lab/v2/measure`, `lab/v2/sim`, `lab/v2/analysis`, `lab/v2/results`는 **읽기만** 한다. 여기서 수정하지 않는다.
-보고: [docs/v2/CROSS_PLATFORM_VALIDATION.md](../../../docs/v2/CROSS_PLATFORM_VALIDATION.md).
+보고: [docs/v2/CROSS_PLATFORM_VALIDATION.md](../../../docs/feasibility-history/CROSS_PLATFORM_VALIDATION.md).
 
 | 경로 | 내용 |
 |---|---|

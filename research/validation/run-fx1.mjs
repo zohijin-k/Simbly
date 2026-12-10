@@ -1,23 +1,23 @@
 #!/usr/bin/env node
-// FX-1 judged browser run (registered: v3/validation/FX-1.protocol.json). Run 1 is judged and never overwritten;
+// FX-1 judged browser run (registered: research/validation/FX-1.protocol.json). Run 1 is judged and never overwritten;
 // later invocations write regression files only.
-//   node v3/validation/run-fx1.mjs
+//   node research/validation/run-fx1.mjs
 import { chromium } from "@playwright/test";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import os from "node:os";
 import { join } from "node:path";
-import { startServer } from "../server.mjs";
-import { ROOT } from "../tests/helpers.mjs";
+import { startServer } from "../../server.mjs";
+import { ROOT } from "../../tests/helpers.mjs";
 import { meanFrameMs } from "../engine/index.mjs";
 
-const proto = readFileSync(join(ROOT, "v3/validation/FX-1.protocol.json"));
-const reg = JSON.parse(readFileSync(join(ROOT, "v3/validation/FX-1.REGISTRATION.json"), "utf8"));
+const proto = readFileSync(join(ROOT, "research/validation/FX-1.protocol.json"));
+const reg = JSON.parse(readFileSync(join(ROOT, "research/validation/FX-1.REGISTRATION.json"), "utf8"));
 const sha = createHash("sha256").update(proto).digest("hex");
 if (sha !== reg.sha256) throw Error("FX-1 protocol changed after registration; refusing to run");
-const judgedPath = join(ROOT, "v3/results/fx1-browser-run1.json");
+const judgedPath = join(ROOT, "research/results/fx1-browser-run1.json");
 const judged = !existsSync(judgedPath);
-const outPath = judged ? judgedPath : join(ROOT, `v3/results/fx1-browser-regression-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
+const outPath = judged ? judgedPath : join(ROOT, `research/results/fx1-browser-regression-${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
 
 const PORT = 4319;
 const BASE = `http://127.0.0.1:${PORT}/v3/web/`;
@@ -26,7 +26,7 @@ const server = await startServer(PORT);
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1, colorScheme: "light" });
 const page = await ctx.newPage();
-const out = { schema: "simbly-v3-fx1-run-1", protocol: { id: "simbly-v3-fx-1", sha256: sha }, judged, priorInvocations: judged ? "invocation 1 crashed without output (runner bug, see v3/results/fx1-runner-crash-1.log)" : "judged run 1 exists; this is a regression run and never replaces it", ranAt: new Date().toISOString(), environment: { chromium: browser.version(), headless: true, loadAverageBefore: os.loadavg(), platform: `${os.platform()} ${os.release()}` }, criteria: {} };
+const out = { schema: "simbly-v3-fx1-run-1", protocol: { id: "simbly-v3-fx-1", sha256: sha }, judged, priorInvocations: judged ? "invocation 1 crashed without output (runner bug, see research/results/fx1-runner-crash-1.log)" : "judged run 1 exists; this is a regression run and never replaces it", ranAt: new Date().toISOString(), environment: { chromium: browser.version(), headless: true, loadAverageBefore: os.loadavg(), platform: `${os.platform()} ${os.release()}` }, criteria: {} };
 
 async function open(conditions, view = "side") {
   // Set the state on the studio page itself and reload; a hash navigation would let the app re-save its old state.

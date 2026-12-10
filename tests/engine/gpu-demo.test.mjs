@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createGpuDemoLog } from "../web/components/service/gpu-demo.js";
-import { createIntegrator, inputFingerprint } from "../engine/index.mjs";
+import { createGpuDemoLog } from "../../web/components/gpu-demo.js";
+import { createIntegrator, inputFingerprint } from "../../research/engine/index.mjs";
 test("the comparison example moves the same camera left and right, then returns to rest", () => {
   const log = createGpuDemoLog(),
     copy = createGpuDemoLog();

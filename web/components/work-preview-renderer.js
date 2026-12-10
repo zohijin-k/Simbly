@@ -1,4 +1,4 @@
-import { h } from "../../ui.js";
+import { h } from "../ui.js";
 
 /** One reusable texture renderer per workspace, with a visible 2D fallback and explicit cleanup. */
 export function createWorkRenderer(label) {

@@ -1,7 +1,7 @@
 // Determinism, task lifecycle, synchronized comparison, replay/reset, solver, catalog, server allowlist.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadAll } from "./helpers.mjs";
+import { loadAll } from "../helpers.mjs";
 import {
   synchronizedRun,
   comparable,
@@ -27,10 +27,10 @@ import {
   CATEGORIES,
   resolveSimulation,
   validateCondition,
-} from "../engine/index.mjs";
-import { computeKernel } from "../../lab/v2/measure/kernels.mjs";
-import { EXPECTED_TILE_CHECKSUM, TILE_ITERATIONS } from "../web/live/live-run.js";
-import { resolvePath } from "../server.mjs";
+} from "../../research/engine/index.mjs";
+import { computeKernel } from "../../research/lab/measure/kernels.mjs";
+import { EXPECTED_TILE_CHECKSUM, TILE_ITERATIONS } from "../../research/web/live/live-run.js";
+import { resolvePath } from "../../server.mjs";
 
 const { registry, packs, byId } = loadAll();
 
@@ -153,9 +153,12 @@ test("live run kernel is the reference kernel (checksum agrees with Node)", () =
 });
 
 test("local server serves only allowlisted paths", () => {
-  assert.ok(resolvePath("/v3/web/").file.endsWith("index.html"));
-  assert.ok(resolvePath("/lab/v2/sim/engine.mjs").file);
+  assert.equal(resolvePath("/v3/web/").redirect, "/web/");
+  assert.ok(resolvePath("/web/").file.endsWith("index.html"));
+  assert.ok(resolvePath("/research/index.html").file.endsWith("index.html"));
+  assert.ok(resolvePath("/engine/shared/des.mjs").file);
+  assert.ok(resolvePath("/v3/data/measurements/r1-bld1-a1-outputs/res360-s32.png").file.endsWith("research/data/measurements/r1-bld1-a1-outputs/res360-s32.png"));
   for (const p of ["/package.json", "/lab/v2/results/measurements-m2-run2.json", "/v3/web/../../.env", "/.runtime/releases/x", "/v3/tools/build-evidence.mjs"]) assert.equal(resolvePath(p).status, 404, p);
-  assert.equal(resolvePath("/").redirect, "/v3/web/");
+  assert.equal(resolvePath("/").redirect, "/web/");
   assert.equal(typeof fingerprint({ a: 1 }), "string");
 });

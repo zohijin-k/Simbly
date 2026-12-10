@@ -1,7 +1,7 @@
 # Simbly 3.0 · Experience Validation Protocol
 
-2026-11-30 KST · 기계 판독 원본: [`v3/validation/EVP-1.protocol.json`](../../v3/validation/EVP-1.protocol.json) (SHA256 `3be40644…9999`),
-[`EVP-2.protocol.json`](../../v3/validation/EVP-2.protocol.json) (SHA256 `e90f92ab…b8c8`). 등록 기록: `EVP-*.REGISTRATION.json`.
+2026-11-30 KST · 기계 판독 원본: [`v3/validation/EVP-1.protocol.json`](../../research/validation/EVP-1.protocol.json) (SHA256 `3be40644…9999`),
+[`EVP-2.protocol.json`](../../research/validation/EVP-2.protocol.json) (SHA256 `e90f92ab…b8c8`). 등록 기록: `EVP-*.REGISTRATION.json`.
 
 이 프로토콜은 Simbly 2.0 Feasibility Gate와 **분리된다**. 2.0 게이트(G1–G7)와 G5 FAIL은 여기서 다시 판정하지 않는다.
 등록은 저장소 내부 파일과 SHA256으로만 남는다(외부 타임스탬프 없음). 기록기는 등록 SHA와 다른 프로토콜로는 측정을 거부한다.
@@ -79,9 +79,9 @@
 
 | 프로토콜 | 원본 | 등록 SHA256 | 대상 |
 |---|---|---|---|
-| DEV-1 | [`v3/validation/DEV-1.protocol.json`](../../v3/validation/DEV-1.protocol.json) | `DEV-1.REGISTRATION.json` | TypeScript 빌드 실측 기록 |
-| FX-1 | [`v3/validation/FX-1.protocol.json`](../../v3/validation/FX-1.protocol.json) | `FX-1.REGISTRATION.json` | 프레임 체험 개선 요소 |
-| UV-1 (초안) | [`v3/validation/UV-1.protocol.draft.json`](../../v3/validation/UV-1.protocol.draft.json) | 미등록 | 사용자 가치 실험 (승인 전 실행 금지) |
+| DEV-1 | [`v3/validation/DEV-1.protocol.json`](../../research/validation/DEV-1.protocol.json) | `DEV-1.REGISTRATION.json` | TypeScript 빌드 실측 기록 |
+| FX-1 | [`v3/validation/FX-1.protocol.json`](../../research/validation/FX-1.protocol.json) | `FX-1.REGISTRATION.json` | 프레임 체험 개선 요소 |
+| UV-1 (초안) | [`v3/validation/UV-1.protocol.draft.json`](../../research/validation/UV-1.protocol.draft.json) | 미등록 | 사용자 가치 실험 (승인 전 실행 금지) |
 
 ### 7.1 DEV-1 (TypeScript 빌드)
 
@@ -111,7 +111,7 @@
 
 ### 7.3 EVP-2 진행 (Phase 2·3)
 
-시도 a3(2026-11-30 02:04 KST)은 외부 CPU 3회 연속 ≤ 100%를 확인하고 시작했으나 11/40에서 외부 CPU 360%(다른 프로젝트의 Python 테스트 프로세스, 약 400–600%)로 등록된 중단 조건이 작동했다 → non-conforming. 측정 환경 확인 기록: [`v3/results/measurement-environment-log.jsonl`](../../v3/results/measurement-environment-log.jsonl) (프로세스 이름·CPU만, 인자 없음). 외부 프로세스는 중지하지 않았다. 기준은 바꾸지 않았다.
+시도 a3(2026-11-30 02:04 KST)은 외부 CPU 3회 연속 ≤ 100%를 확인하고 시작했으나 11/40에서 외부 CPU 360%(다른 프로젝트의 Python 테스트 프로세스, 약 400–600%)로 등록된 중단 조건이 작동했다 → non-conforming. 측정 환경 확인 기록: [`v3/results/measurement-environment-log.jsonl`](../../research/results/measurement-environment-log.jsonl) (프로세스 이름·CPU만, 인자 없음). 외부 프로세스는 중지하지 않았다. 기준은 바꾸지 않았다.
 
 ### 7.4 UV-1 (사용자 가치, 초안)
 

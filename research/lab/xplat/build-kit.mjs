@@ -1,9 +1,9 @@
 // Build the Windows measurement kit package (immutable: an existing version is never overwritten).
 //
-//   node lab/v2/xplat/build-kit.mjs
+//   node research/lab/xplat/build-kit.mjs
 //
-// Output: lab/v2/xplat/dist/simbly-xplat-kit-<ver>/ , .zip , .zip.sha256
-// Refuses to build unless the workload sources are byte-identical to lab/v2/measure
+// Output: research/lab/xplat/dist/simbly-xplat-kit-<ver>/ , .zip , .zip.sha256
+// Refuses to build unless the workload sources are byte-identical to research/lab/measure
 // and the kit protocols are byte-identical to the registered ones.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, relative, resolve } from "node:path";

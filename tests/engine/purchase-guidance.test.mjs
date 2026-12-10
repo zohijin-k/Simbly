@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readJson } from "./helpers.mjs";
+import { readJson } from "../helpers.mjs";
 import { fixture, defaults } from "./configuration-fixture.mjs";
 import {
   assessPurchase,
@@ -8,15 +8,15 @@ import {
   validateAppRequirements,
   validSelectionProfile,
   EMPTY_SELECTION_PROFILE,
-} from "../engine/configuration/purchase-guidance.mjs";
+} from "../../engine/configuration/purchase-guidance.mjs";
 import {
   makeMacModel,
   normalizeMacPicks,
   isMacConfigurationSupported,
-} from "../engine/configuration/catalog.mjs";
-import { decodeState } from "../engine/configuration/state-codec.mjs";
+} from "../../engine/configuration/catalog.mjs";
+import { decodeState } from "../../engine/configuration/state-codec.mjs";
 const requirements = validateAppRequirements(
-  readJson("v3/data/service/app-requirements.json"),
+  readJson("data/service/app-requirements.json"),
 );
 const profile = (apps = [], filesGb = null, otherApp = "") => ({
   apps,

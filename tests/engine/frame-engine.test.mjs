@@ -1,7 +1,7 @@
 // Frame timing, input latency, representability, browser-limit handling, synchronized input, replay.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { vsyncs } from "./helpers.mjs";
+import { vsyncs } from "../helpers.mjs";
 import {
   FRAME_PRESETS,
   createFramePlanner,
@@ -21,7 +21,7 @@ import {
   validateFrameCondition,
   SIM_TICK_MS,
   CAMERA_START,
-} from "../engine/index.mjs";
+} from "../../research/engine/index.mjs";
 
 const P = Object.fromEntries(FRAME_PRESETS.map((p) => [p.id, p]));
 

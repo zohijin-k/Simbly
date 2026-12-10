@@ -1,8 +1,8 @@
 // Phase 5 §7: pack picks follow the user's task and goal, never evidence grade alone.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { goalBasedPicks, performanceTarget, performanceProfile, judgeTarget } from "../engine/index.mjs";
-import { loadAll } from "./helpers.mjs";
+import { goalBasedPicks, performanceTarget, performanceProfile, judgeTarget } from "../../research/engine/index.mjs";
+import { loadAll } from "../helpers.mjs";
 
 const { registry, packs } = loadAll();
 const cond = { workers: 8, background: 0 };

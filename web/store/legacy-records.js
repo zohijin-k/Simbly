@@ -1,9 +1,9 @@
 // 예전 MacBook 구성 기록 호환. MacBook 구성 화면은 뺐지만(2026-12-09) 저장된 선택·구성 기록은 지우지 않고 읽는다.
 // MacBook 목록·옵션 데이터와 모델 계산은 기록에 MacBook 선택이나 구성 기록이 있을 때, 또는 연구 화면·기록 파일
 // 내보내기처럼 그 값이 필요할 때만 불러온다. 불러온 뒤의 검사와 모델 적용 순서는 예전과 같다(app.js).
-import { loadMacOptions } from "../engine/experience.mjs";
+import { loadMacOptions } from "../../engine/experience.mjs";
 
-const getJson = (u) => fetch(u).then((r) => r.json());
+const getJson = (u) => fetch(new URL(u, import.meta.url)).then((r) => r.json());
 const filled = (x) => Boolean(x) && typeof x === "object" && Object.keys(x).length > 0;
 
 /** 저장된 서비스 기록에 MacBook 선택·모델별 옵션·비교 목록·구성 기록이 남아 있는가. */
@@ -24,9 +24,9 @@ export function legacyLoader(ctx) {
   return () =>
     (pending ??= (async () => {
       const [models, macDoc, catalogDoc] = await Promise.all([
-        import("./views/service/mac-models.js"),
-        getJson("../data/service/macbook-options.json"),
-        getJson("../data/service/macbook-catalog.json"),
+        import("../views/mac-models.js"),
+        getJson("../../data/service/macbook-options.json"),
+        getJson("../../data/service/macbook-catalog.json"),
       ]);
       Object.assign(ctx, {
         mac: loadMacOptions(macDoc),

@@ -1,7 +1,7 @@
 # Simbly 2.0 · Cross-platform Simulation Validation
 
 2026-11-29 KST 등록 · **2026-11-30 KST Windows 결과 반영** · 프로토콜 `simbly-v2-xplat-protocol-1` · 키트 `simbly-xplat-kit-1.0.0` · 엔진 `simbly-sim-0.1.0` (변경 없음)
-실험 경로: [`lab/v2/xplat/`](../../lab/v2/xplat/)
+실험 경로: [`lab/v2/xplat/`](../../research/lab/xplat)
 
 ## 0. 현재 상태
 
@@ -64,7 +64,7 @@ Windows에는 Node.js가 기본으로 없다. 측정에는 **Node.js v26.13.1 �
 
 ## 3. 사전 등록 프로토콜
 
-[`xplat-protocol-1.json`](../../lab/v2/xplat/protocol/xplat-protocol-1.json) · 등록 기록 [`REGISTRATION.json`](../../lab/v2/xplat/protocol/REGISTRATION.json).
+[`xplat-protocol-1.json`](../../research/lab/xplat/protocol/xplat-protocol-1.json) · 등록 기록 [`REGISTRATION.json`](../../research/lab/xplat/protocol/REGISTRATION.json).
 importer와 evaluator는 이 SHA와 다른 `protocol.json`으로 측정한 결과를 받아들이지 않는다.
 
 | 항목 | 등록 내용 |
@@ -113,7 +113,7 @@ Mac 원본의 시작 편차는 중앙 1.0 ms, 최대 103 ms(makespan의 6.4%)였
 
 ## 5. Hardware Metadata
 
-스키마: [`hardware-metadata.schema.json`](../../lab/v2/xplat/schemas/hardware-metadata.schema.json). 모든 필드는 `{value, source, status}` 형식이며,
+스키마: [`hardware-metadata.schema.json`](../../research/lab/xplat/schemas/hardware-metadata.schema.json). 모든 필드는 `{value, source, status}` 형식이며,
 status는 Measured, Derived, UserReported, Unknown 중 하나다. **Unknown 값은 공급사 사양으로 채우지 않는다.** Intel ARK 사양은 프로토콜의 `vendorSpec`에만 분리해 둔다.
 
 | 항목 | Windows 출처 (관리자 권한 불필요) |
@@ -162,7 +162,7 @@ status는 Measured, Derived, UserReported, Unknown 중 하나다. **Unknown 값�
 `evaluate.mjs`는 다음을 계산한다: 보류 중앙·최대·평균 APE, MAE, RMSE, 부호 오차(평균·중앙, 양수 = 모델이 느리게 예측), 반복성, 계열별·동시 실행 수준별 오차, 기준 모델 비교, 보정 비용, 세션 간 전이, 드리프트, 시작 편차.
 
 **분석 이식 검증:** 일반화한 코드로 기존 Mac run 2를 다시 계산했다. M0, M1, M2, M4의 보류 중앙·최대 APE와 최악 시나리오가 `validation-run2.json`과 **비트 단위로 같다** (테스트로 고정).
-결과 파일: [`results/mac-m2-reanalysis.json`](../../lab/v2/xplat/results/mac-m2-reanalysis.json) (원본은 수정하지 않음).
+결과 파일: [`results/mac-m2-reanalysis.json`](../../research/lab/xplat/results/mac-m2-reanalysis.json) (원본은 수정하지 않음).
 
 Mac run 2 (protocol-2 확증 세션, **동일 장비 예측**)의 새 지표:
 
@@ -240,9 +240,9 @@ node lab/v2/xplat/analysis/evaluate.mjs device lab/v2/xplat/results/devices/<lab
 
 ## 11. Galaxy Book3 측정 결과와 판정 (2026-11-30)
 
-자동 생성 수치: [`EVALUATION.md`](../../lab/v2/xplat/results/evaluations/win-20261129-144502Z/EVALUATION.md) · [`evaluation.json`](../../lab/v2/xplat/results/evaluations/win-20261129-144502Z/evaluation.json).
-탐색적 진단(판정 안 함): [`diagnostics.json`](../../lab/v2/xplat/results/evaluations/win-20261129-144502Z/diagnostics.json).
-게이트 재평가: [`feasibility-gate-reassessment-xplat-1.json`](../../lab/v2/xplat/results/feasibility-gate-reassessment-xplat-1.json).
+자동 생성 수치: [`EVALUATION.md`](../../research/lab/xplat/results/evaluations/win-20261129-144502Z/EVALUATION.md) · [`evaluation.json`](../../research/lab/xplat/results/evaluations/win-20261129-144502Z/evaluation.json).
+탐색적 진단(판정 안 함): [`diagnostics.json`](../../research/lab/xplat/results/evaluations/win-20261129-144502Z/diagnostics.json).
+게이트 재평가: [`feasibility-gate-reassessment-xplat-1.json`](../../research/lab/xplat/results/feasibility-gate-reassessment-xplat-1.json).
 
 **결론 한 줄:** Model B 구조는 i7-1355U에서 장비별 6조건 보정 후 계산 경합(A·C 계열)은 기준 안으로 예측했다. 그러나 메모리 스트림 경합(B·D 계열)을 16–25% 빠르게 예측해 최대 APE 기준을 넘었다. 등록 판정은 **"Model B fails (measurement valid)" — G5 FAIL on this device for Model B. Preserved as is. Model C only via protocol xplat-2 with new measurements.**
 
@@ -418,7 +418,7 @@ Model C를 진행할 때의 조건:
 
 ### 11.9 Feasibility Gate 재평가
 
-원본 [`feasibility-gate.json`](../../lab/v2/results/feasibility-gate.json)의 정의·기준·내용은 수정하지 않았다. SHA `c0a180e1`은 그대로다. 재평가는 [`feasibility-gate-reassessment-xplat-1.json`](../../lab/v2/xplat/results/feasibility-gate-reassessment-xplat-1.json)에 기록했다.
+원본 [`feasibility-gate.json`](../../research/lab/results/feasibility-gate.json)의 정의·기준·내용은 수정하지 않았다. SHA `c0a180e1`은 그대로다. 재평가는 [`feasibility-gate-reassessment-xplat-1.json`](../../research/lab/xplat/results/feasibility-gate-reassessment-xplat-1.json)에 기록했다.
 
 | 게이트 | 이전 | 재평가 | 근거 |
 |---|---|---|---|

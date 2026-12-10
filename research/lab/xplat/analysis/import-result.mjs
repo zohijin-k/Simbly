@@ -1,12 +1,12 @@
 // Import a result package returned from the measured device.
 //
-//   node lab/v2/xplat/analysis/import-result.mjs <simbly-xplat-result-*.zip | result-folder>
+//   node research/lab/xplat/analysis/import-result.mjs <simbly-xplat-result-*.zip | result-folder>
 //
 // 1. extracts a zip into a fresh scratch folder (zip contents are treated as untrusted data:
 //    nothing from it is executed; only JSON/text is read),
 // 2. verifies the optional <zip>.sha256 sidecar, SHA256SUMS, manifest, registered protocol,
 //    run plan, checksums, metadata and privacy (kit/node/validate-result.mjs),
-// 3. copies the verified files to lab/v2/xplat/results/devices/<label>/ (never overwrites),
+// 3. copies the verified files to research/lab/xplat/results/devices/<label>/ (never overwrites),
 // 4. writes import-record.json next to them.
 // Failed packages are NOT copied; the validator report is printed instead.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, copyFileSync, writeFileSync, rmSync } from "node:fs";
@@ -82,6 +82,6 @@ if (process.argv[1] && resolve(process.argv[1]) === new URL(import.meta.url).pat
   console.log("  summary:", JSON.stringify(r.report.summary));
   if (r.imported) {
     console.log(`imported -> ${relative(REPO, r.dest)}`);
-    console.log(`next: node lab/v2/xplat/analysis/evaluate.mjs device ${relative(REPO, r.dest)}`);
+    console.log(`next: node research/lab/xplat/analysis/evaluate.mjs device ${relative(REPO, r.dest)}`);
   } else process.exit(1);
 }

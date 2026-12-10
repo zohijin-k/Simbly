@@ -1,13 +1,13 @@
 // Import a result package returned from the Windows laptop (R2). Run on the Mac by an operator ONLY.
 //
-//   node v3/workload-kit/tools/import-result.mjs <simbly-v3-wk-result-*.zip>                  # verify only (default)
-//   node v3/workload-kit/tools/import-result.mjs <zip> --import [--allow-unregistered]       # verify + store
+//   node research/workload-kit/tools/import-result.mjs <simbly-v3-wk-result-*.zip>                  # verify only (default)
+//   node research/workload-kit/tools/import-result.mjs <zip> --import [--allow-unregistered]       # verify + store
 //
 // 1. requires <zip>.sha256 and checks it, 2. lists the zip (flat, allowed names only; contents are untrusted data —
 // nothing from it is executed), 3. extracts into a fresh scratch folder and runs the kit validator against the Mac's
 // copy of the protocol, 4. refuses smoke results (not evidence), unregistered results (unless --allow-unregistered,
 // then marked exploratory) and duplicates (same label, zip SHA or manifest SHA), 5. with --import only, copies the
-// verified files to v3/data/measurements/r2-wk1/<label>/ and writes import-record.json. Never overwrites.
+// verified files to research/data/measurements/r2-wk1/<label>/ and writes import-record.json. Never overwrites.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, copyFileSync, writeFileSync, rmSync } from "node:fs";
 import { join, resolve, basename, relative, dirname } from "node:path";
 import { tmpdir } from "node:os";
@@ -18,11 +18,11 @@ import { validateResultDir, RESULT_FILE } from "../kit/node/validate-result.mjs"
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO = resolve(HERE, "..", "..", "..");
-export const DEFAULT_DEST = join(REPO, "v3/data/measurements/r2-wk1");
-export const DEFAULT_RAW = join(REPO, "v3/data/raw/r2");
-export const BLD1_REGISTRATION = join(REPO, "v3/validation/BLD-1.REGISTRATION.json");
-export const PROTOCOL = join(REPO, "v3/workload-kit/protocol/WK-1.protocol.json");
-export const REGISTRATION = join(REPO, "v3/workload-kit/protocol/WK-1.REGISTRATION.json");
+export const DEFAULT_DEST = join(REPO, "research/data/measurements/r2-wk1");
+export const DEFAULT_RAW = join(REPO, "research/data/raw/r2");
+export const BLD1_REGISTRATION = join(REPO, "research/validation/BLD-1.REGISTRATION.json");
+export const PROTOCOL = join(REPO, "research/workload-kit/protocol/WK-1.protocol.json");
+export const REGISTRATION = join(REPO, "research/workload-kit/protocol/WK-1.REGISTRATION.json");
 const sha256File = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 
 /** Registration status of a result: registered only if the registration pins this protocol and predates the result. */
@@ -147,7 +147,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     for (const w of r.report.warnings) console.log("  warning:", w);
     if (!r.verified) process.exit(1);
     console.log(`registration: ${r.record.registration.registered ? "registered" : "UNREGISTERED — " + r.record.registration.reason}`);
-    if (r.imported) console.log(`imported -> ${relative(REPO, r.dest)}\nnext: node v3/workload-kit/tools/evaluate-comparability.mjs ${relative(REPO, r.dest)}`);
+    if (r.imported) console.log(`imported -> ${relative(REPO, r.dest)}\nnext: node research/workload-kit/tools/evaluate-comparability.mjs ${relative(REPO, r.dest)}`);
     else console.log(`verified only (nothing stored). Add --import to store under ${relative(REPO, r.dest)}`);
   } catch (e) {
     console.error(`refused: ${e.message}`);

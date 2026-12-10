@@ -1,12 +1,12 @@
-import { h } from "../../ui.js";
+import { h } from "../ui.js";
 import {
   selectExampleFiles,
   correctPhotoPixels,
-} from "../../../engine/configuration/work-scene.mjs";
+} from "../../engine/configuration/work-scene.mjs";
 import { createWorkRenderer } from "./work-preview-renderer.js";
 
 const PHOTO = new URL(
-  "../../assets/work-scenes/mountain-lake.jpg",
+  "../assets/work-scenes/mountain-lake.jpg",
   import.meta.url,
 ).href;
 const role = (part, text) =>

@@ -2,7 +2,7 @@
 
 2026-11-30 KST · Simbly · *Find your performance.* · 개발 프로토타입 (공개 출시 승인 아님, 새 릴리스 후보 아님)
 
-관련 문서: [DEMO_1_SCOPE](DEMO_1_SCOPE.md) · [DEMO_1_GUIDE](DEMO_1_GUIDE.md) (시연 순서·실행) · [SERVICE_ROADMAP](SERVICE_ROADMAP.md) (Phase 2 계획) · [BLD-1 결함 기록](../v3/BLD-1_PNG_HASH_DEFECT.md)
+관련 문서: [DEMO_1_SCOPE](DEMO_1_SCOPE.md) · [DEMO_1_GUIDE](DEMO_1_GUIDE.md) (시연 순서·실행) · [SERVICE_ROADMAP](SERVICE_ROADMAP.md) (Phase 2 계획) · [BLD-1 결함 기록](../research-history/BLD-1_PNG_HASH_DEFECT.md)
 
 ## 1. 결과 요약
 
@@ -109,7 +109,7 @@
 ## 9. 보존과 측정 관련
 
 - 측정 큐는 실행하지 않았다. 테스트 전 `v3/results/.measuring`가 없는 것을 확인했다(서비스 E2E는 이 파일이 있으면 시작을 거부한다). 다른 프로젝트의 프로세스는 건드리지 않았다.
-- BLD-1 PNG 해시 결함을 [별도 문서](../v3/BLD-1_PNG_HASH_DEFECT.md)에 기록했다. BLD-2는 파일 무결성(I1)과 픽셀 동일성(I2)을 분리하고, 독립 검증 조건(V1–V6: 이중 디코더, 양성·음성·손상 대조, 사전 해시 고정, 보존 파일로 재현)을 넣은 후보 `v3/validation/BLD-2.protocol.candidate.json`로 준비했다. 미등록이고 미실행이다. 기존 제안 파일은 그대로 두었다.
+- BLD-1 PNG 해시 결함을 [별도 문서](../research-history/BLD-1_PNG_HASH_DEFECT.md)에 기록했다. BLD-2는 파일 무결성(I1)과 픽셀 동일성(I2)을 분리하고, 독립 검증 조건(V1–V6: 이중 디코더, 양성·음성·손상 대조, 사전 해시 고정, 보존 파일로 재현)을 넣은 후보 `v3/validation/BLD-2.protocol.candidate.json`로 준비했다. 미등록이고 미실행이다. 기존 제안 파일은 그대로 두었다.
 
 ## 10. 후속 — Service Phase 2
 

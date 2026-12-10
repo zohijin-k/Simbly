@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Local static server for the Simbly 3.0 prototype. Loopback only, allowlisted paths only.
-//   node v3/server.mjs [--port 4317]
+//   node server.mjs [--port 4317]
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join, normalize, extname } from "node:path";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = dirname(fileURLToPath(import.meta.url));
 let devBusy = false;
 
 /**
@@ -15,7 +15,7 @@ let devBusy = false;
  * Streams NDJSON events. One run at a time (409 while busy).
  */
 async function devRun(req, res, url) {
-  const { DEV_SCENARIOS, runDevJob, verifyFixture, toolVersions, startBackgroundLoad } = await import("./measure/dev-harness.mjs");
+  const { DEV_SCENARIOS, runDevJob, verifyFixture, toolVersions, startBackgroundLoad } = await import("./research/measure/dev-harness.mjs");
   const scenario = url.searchParams.get("scenario") ?? "full";
   const background = Number(url.searchParams.get("background") ?? 0);
   if (!DEV_SCENARIOS[scenario] || ![0, 4].includes(background)) return res.writeHead(400, { "Content-Type": "text/plain" }).end("unsupported condition");
@@ -46,12 +46,16 @@ const PORT = Number(argPort > 0 ? process.argv[argPort + 1] : process.env.SIMBLY
 const HOST = "127.0.0.1";
 
 // Only these prefixes/files are served. Everything else in the repository stays private.
-const ALLOW = ["v3/web/", "v3/engine/", "v3/data/", "lab/v2/sim/engine.mjs", "lab/v2/measure/kernels.mjs"];
+const ALLOW = ["web/", "engine/", "data/", "research/index.html", "research/web/", "research/engine/", "research/data/", "research/lab/measure/kernels.mjs"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif", ".ico": "image/x-icon", ".avif": "image/avif", ".woff": "font/woff", ".woff2": "font/woff2", ".ttf": "font/ttf", ".otf": "font/otf", ".wasm": "application/wasm" };
 
 export function resolvePath(urlPath) {
   let p = decodeURIComponent(urlPath.split("?")[0]);
-  if (p === "/" || p === "") return { redirect: "/v3/web/" };
+  if (p === "/" || p === "" || p === "/v3/web" || p === "/v3/web/") return { redirect: "/web/" };
+  if (p === "/web" || p === "/research") return { redirect: p + "/" };
+  // Frozen evidence keeps old output image paths; local research can still
+  // read the same bytes. Vercel continues to exclude raw measurements.
+  if (p.startsWith("/v3/data/measurements/")) p = "/research/data/measurements/" + p.slice("/v3/data/measurements/".length);
   if (p.endsWith("/")) p += "index.html";
   const rel = normalize(p).replace(/^[/\\]+/, "").split("\\").join("/");
   if (rel.includes("..") || !ALLOW.some((a) => (a.endsWith("/") ? rel.startsWith(a) : rel === a))) return { status: 404 };
@@ -62,10 +66,10 @@ export function startServer(port = PORT) {
   const server = createServer(async (req, res) => {
     if (req.method !== "GET" && req.method !== "HEAD") return res.writeHead(405).end();
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
-    if (url.pathname === "/v3/api/dev/run" && req.method === "GET") return devRun(req, res, url);
-    if (url.pathname === "/v3/api/status") return res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ liveDev: true, busy: devBusy }));
+    if (["/v3/api/dev/run", "/research/api/dev/run"].includes(url.pathname) && req.method === "GET") return devRun(req, res, url);
+    if (["/v3/api/status", "/research/api/status"].includes(url.pathname)) return res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ liveDev: true, busy: devBusy }));
     const r = resolvePath(req.url ?? "/");
-    if (r.redirect) return res.writeHead(302, { Location: r.redirect }).end();
+    if (r.redirect) return res.writeHead(302, { Location: r.redirect + url.search }).end();
     if (r.status) return res.writeHead(r.status, { "Content-Type": "text/plain" }).end("Not found");
     try {
       const st = await stat(r.file);

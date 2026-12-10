@@ -1,6 +1,6 @@
 # Simbly 3.0 · Feasibility Report
 
-2026-11-30 KST · 엔진 `simbly-experience-0.1.0` · 원본: [`v3/results/`](../../v3/results/), [`v3/data/measurements/`](../../v3/data/measurements/).
+2026-11-30 KST · 엔진 `simbly-experience-0.1.0` · 원본: [`v3/results/`](../../research/results), [`v3/data/measurements/`](../../research/data/measurements).
 
 > Phase 2·3 (2026-11-30) 결과는 [PHASE_2_3_REPORT](PHASE_2_3_REPORT.md)에 있다. 이 문서의 Phase 1 판정과 수치는 바꾸지 않았다.
 
@@ -55,7 +55,7 @@
 | V2 반복성 | CV ≤ 5% 시나리오 0/7 (P-t1 12.4% … C-p8-b0 24.9%) | **FAIL** |
 | V3 세션 안정성 | 최대 \|Δ\| 61.1% | **FAIL** |
 
-**탐색적 진단 (판정에 쓰지 않음, [`evp1-diagnosis.json`](../../v3/results/evp1-diagnosis.json)):** 측정 직후 이 저장소와 무관한 다른 프로젝트의 Python 검증 스크립트가 CPU 약 550–580%(8코어 중 5–6개)를 쓰고 있었다. 실행 시간으로 보아 측정 구간 안에서 시작했다. 부하 평균은 측정 후 8.54로 올랐고, 단일 스레드 드리프트 지표 A-c1은 v2보다 13% 느렸다. 저전력 모드는 꺼져 있었고 열 경고는 없었다. EVP-1 적합성 조건에 외부 부하 기준이 없었으므로 세션은 적합이고 FAIL은 유지된다. 외부 프로세스는 중지하거나 건드리지 않았다.
+**탐색적 진단 (판정에 쓰지 않음, [`evp1-diagnosis.json`](../../research/results/evp1-diagnosis.json)):** 측정 직후 이 저장소와 무관한 다른 프로젝트의 Python 검증 스크립트가 CPU 약 550–580%(8코어 중 5–6개)를 쓰고 있었다. 실행 시간으로 보아 측정 구간 안에서 시작했다. 부하 평균은 측정 후 8.54로 올랐고, 단일 스레드 드리프트 지표 A-c1은 v2보다 13% 느렸다. 저전력 모드는 꺼져 있었고 열 경고는 없었다. EVP-1 적합성 조건에 외부 부하 기준이 없었으므로 세션은 적합이고 FAIL은 유지된다. 외부 프로세스는 중지하거나 건드리지 않았다.
 
 **적용한 사전 등록 실패 조치:** R1 모델 출력 → Unknown(V1) · EVP-1 세션에 반복성 실패 표시(V2) · 측정 세션 날짜와 세션 간 차이 표시(V3). Balanced 팩의 기본 실측은 반복성 기준을 통과했던 v2 확증 측정으로 두고, EVP-1 타일 기록은 전문가 보기에서 선택할 수 있다.
 
@@ -72,7 +72,7 @@
 
 ## 4. 브라우저 검증 (EVP-1 V5–V9, 첫 실행이 판정 대상)
 
-환경: Chromium 159.0.8154.6 headless, rAF 60.24 Hz(물리 디스플레이 아님), 부하 평균 8.9(외부 부하). 판정 원본 [`evp1-browser-run1.json`](../../v3/results/evp1-browser-run1.json) (SHA `79df1fa7…`), 판정 [`evp1-browser-evaluation.json`](../../v3/results/evp1-browser-evaluation.json).
+환경: Chromium 159.0.8154.6 headless, rAF 60.24 Hz(물리 디스플레이 아님), 부하 평균 8.9(외부 부하). 판정 원본 [`evp1-browser-run1.json`](../../research/results/evp1-browser-run1.json) (SHA `79df1fa7…`), 판정 [`evp1-browser-evaluation.json`](../../research/results/evp1-browser-evaluation.json).
 
 | 기준 | 측정 | 판정 |
 |---|---|---|

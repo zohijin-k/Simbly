@@ -55,7 +55,7 @@ Simbly를 처음 쓰는 사람 3~5명이 네 체험을 마치고 자신의 기�
 
 ## 앱의 사용성 점검 도구와 함께 쓰기
 
-`?qaStore=isolated#/usability`의 사용성 점검 도구(`simbly-usability-pilot-2`, [프로토콜](../../v3/data/usability/PILOT-2.protocol.md))로 이해도 질문과 선택 이유를 함께 남길 수 있다. 도구는 사용자 기록과 분리된 저장 공간을 쓴다.
+`?qaStore=isolated#/usability`의 사용성 점검 도구(`simbly-usability-pilot-2`, [프로토콜](../../research/data/usability/PILOT-2.protocol.md))로 이해도 질문과 선택 이유를 함께 남길 수 있다. 도구는 사용자 기록과 분리된 저장 공간을 쓴다.
 
 1. 진행자가 도구를 열고 `참가자 사용성 점검`과 동의를 선택한다. 진행자 연습은 `개발 리허설`로 한다.
 2. 참가자가 체험 전 질문 6개에 답한다.

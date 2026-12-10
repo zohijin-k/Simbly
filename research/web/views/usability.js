@@ -1,8 +1,8 @@
-import { resetPilotExperience } from "../../store.js";
-import { activateMacModel } from "./mac-models.js";
-import { decisionStore } from "../../components/service/decision-store.js";
+import { resetPilotExperience } from "../../../web/store/index.js";
+import { activateMacModel } from "../../../web/views/mac-models.js";
+import { decisionStore } from "../components/decision-store.js";
 import { EMPTY_DECISION } from "../../../engine/decision/review.mjs";
-import { h, toast } from "../../ui.js";
+import { h, toast } from "../../../web/ui.js";
 import {
   PILOT_VERSION,
   PILOT_PROTOCOLS,
@@ -17,13 +17,13 @@ import {
   analysis,
   pilotCsv,
   LIMITATIONS,
-} from "../../../engine/usability/pilot.mjs";
+} from "../../engine/usability/pilot.mjs";
 import {
   pilotStore,
   cleanPilot,
   mergePilotRecords,
-} from "../../components/service/pilot-store.js";
-import { downloadReview } from "../../components/service/review-store.js";
+} from "../components/pilot-store.js";
+import { downloadReview } from "../components/review-store.js";
 export function renderUsability(root, ctx, [sub]) {
   const store = pilotStore(ctx),
     page = h("section", { class: "page usability-page" });

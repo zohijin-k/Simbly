@@ -1,4 +1,4 @@
-import { h } from "../../ui.js";
+import { h } from "../ui.js";
 import { workWindowContent } from "./work-window.js";
 export function fileWindowContent(id) {
   if (id === "game" || id === "video") return workWindowContent(id);

@@ -4,7 +4,7 @@
 //   parameters  abstract model inputs (per-core throughput tables, bandwidth …) — via a model/illustrative record
 //   measured    directly measured performance metrics on the anchor reference device
 // Throughput is never derived from core counts, and GPU performance is never derived from VRAM.
-import { CLASSES } from "./evidence.mjs";
+import { CLASSES } from "../../engine/evidence.mjs";
 
 export const PHYSICAL_FIELDS = {
   "cpu.performanceCores": { label: "성능 코어", unit: "개", type: "int" },

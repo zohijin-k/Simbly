@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { localBox } from "../web/components/service/review-store.js";
+import { localBox } from "../../research/web/components/review-store.js";
 function environment({ raw = null, quota = false, isolated = false } = {}) {
   const map = new Map();
   const key = (isolated ? "simbly.qa." : "simbly.") + "test";

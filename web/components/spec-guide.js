@@ -1,4 +1,4 @@
-import { h } from "../../ui.js";
+import { h } from "../ui.js";
 const TERMS = {
   cpu: {
     name: "처리 속도",

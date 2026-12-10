@@ -1,6 +1,6 @@
 // Post-hoc diagnostics for an evaluated device result (protocol simbly-v2-xplat-protocol-1).
 //
-//   node lab/v2/xplat/analysis/diagnose.mjs <imported-result-folder> [--out <file.json>]
+//   node research/lab/xplat/analysis/diagnose.mjs <imported-result-folder> [--out <file.json>]
 //
 // EXPLORATORY. NOT JUDGED. Nothing here changes the registered acceptance result in evaluation.json.
 // Model definitions and calibration recipes are imported unchanged from models.mjs; this file only

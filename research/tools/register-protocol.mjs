@@ -3,12 +3,12 @@
 // (flag "wx": an existing registration is never overwritten). Changing a registered file afterwards makes every
 // recorder/importer refuse it; corrections go to an ERRATA file, never into the registered protocol.
 //
-//   node v3/tools/register-protocol.mjs wk-1
-//   node v3/tools/register-protocol.mjs bld-1 --mac-archive-sha256 <hex> --windows-archive-sha256 <hex> \
+//   node research/tools/register-protocol.mjs wk-1
+//   node research/tools/register-protocol.mjs bld-1 --mac-archive-sha256 <hex> --windows-archive-sha256 <hex> \
 //        --mac-executable-sha256 <hex> --windows-executable-sha256 <hex> --sha256-source <url-or-file>
 //
 // BLD-1 is registered only with the official Blender 4.5.17 hashes: the archive SHA256 values must come from the
-// official blender.org .sha256 file (verified by v3/tools/verify-blender-archive.mjs) and the executable SHA256 from
+// official blender.org .sha256 file (verified by research/tools/verify-blender-archive.mjs) and the executable SHA256 from
 // the installed / unpacked build. Nothing here downloads or installs anything.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,12 +17,12 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 export const TARGETS = {
-  "wk-1": { id: "simbly-v3-wk-1", file: "v3/workload-kit/protocol/WK-1.protocol.json", registration: "v3/workload-kit/protocol/WK-1.REGISTRATION.json" },
+  "wk-1": { id: "simbly-v3-wk-1", file: "research/workload-kit/protocol/WK-1.protocol.json", registration: "research/workload-kit/protocol/WK-1.REGISTRATION.json" },
   "bld-1": {
     id: "simbly-v3-bld-1",
-    candidate: "v3/validation/BLD-1.protocol.candidate.json",
-    file: "v3/validation/BLD-1.protocol.json",
-    registration: "v3/validation/BLD-1.REGISTRATION.json",
+    candidate: "research/validation/BLD-1.protocol.candidate.json",
+    file: "research/validation/BLD-1.protocol.json",
+    registration: "research/validation/BLD-1.REGISTRATION.json",
     requires: ["mac-archive-sha256", "windows-archive-sha256", "mac-executable-sha256", "windows-executable-sha256", "sha256-source"],
   },
 };

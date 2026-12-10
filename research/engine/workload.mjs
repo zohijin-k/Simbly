@@ -9,7 +9,7 @@ export const WORKLOADS = {
     label: "타일 렌더 작업 (32타일)",
     tiles: 32,
     kernel: {
-      source: "lab/v2/measure/kernels.mjs#computeKernel",
+      source: "research/lab/measure/kernels.mjs#computeKernel",
       iterationsPerTile: 82_500_000,
       note: "정수 xorshift32 연산. 작업 세트는 레지스터/L1 안. 실제 렌더러가 아님.",
     },

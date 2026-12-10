@@ -1,13 +1,13 @@
 // Cross-hardware evaluation for protocol simbly-v2-xplat-protocol-1.
 //
-//   node lab/v2/xplat/analysis/evaluate.mjs device <imported-result-folder> [--out <dir>] [--allow-invalid]
+//   node research/lab/xplat/analysis/evaluate.mjs device <imported-result-folder> [--out <dir>] [--allow-invalid]
 //       Model A / Model B (+ secondary) on a device result. Writes evaluation.json + EVALUATION.md.
-//   node lab/v2/xplat/analysis/evaluate.mjs mac-reanalysis [--out <file.json>]
+//   node research/lab/xplat/analysis/evaluate.mjs mac-reanalysis [--out <file.json>]
 //       Same metrics for the existing Mac runs (protocol-2), read-only. Mac files are never modified.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from "node:fs";
 import { join, resolve, dirname, basename, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SIM_ENGINE_VERSION } from "../../sim/engine.mjs";
+import { SIM_ENGINE_VERSION } from "../../../../engine/shared/des.mjs";
 import { sha256File, median } from "../kit/node/common.mjs";
 import { validateResultDir } from "../kit/node/validate-result.mjs";
 import { observe, calibrate, calibrationSet, predictAll, derivedParameters, MODEL_A, MODEL_B, SECONDARY } from "./models.mjs";

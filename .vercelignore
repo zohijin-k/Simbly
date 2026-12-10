@@ -1,42 +1,37 @@
-# Vercel에는 로컬 서버(v3/server.mjs)의 ALLOW 목록 안의 정적 파일만 올린다. 그중 화면이 쓰지 않는
-# 측정 원본(v3/data/measurements, 연구 측정 도구용)과 보관 기능 CSS는 뺀다.
+# 배포는 서비스·연구 화면에서 읽는 정적 파일만 포함한다.
 /*
 !/vercel.json
-!/v3
-/v3/*
-!/v3/web
-!/v3/engine
-!/v3/data
-!/lab
-/lab/*
-!/lab/v2
-/lab/v2/*
-!/lab/v2/sim
-!/lab/v2/measure
-/lab/v2/sim/*
-!/lab/v2/sim/engine.mjs
-/lab/v2/measure/*
-!/lab/v2/measure/kernels.mjs
+!/web
+!/engine
+!/data
+!/research
+/research/*
+!/research/index.html
+!/research/web
+!/research/engine
+!/research/data
+!/research/lab
+/research/lab/*
+!/research/lab/measure
+/research/lab/measure/*
+!/research/lab/measure/kernels.mjs
 .DS_Store
-# 화면에서 뺀 기능의 CSS: 되살릴 수 있게 저장소에는 두고 배포하지 않는다.
-/v3/web/archived-features.css
-/v3/web/mac-config.css
-/v3/web/mac-purchase.css
-/v3/web/mac-option-impact.css
-/v3/web/sim-mac.css
-# 측정 원본과 Blender 출력: 측정 도구와 테스트만 읽고 화면은 쓰지 않는다.
-/v3/data/measurements
-# 화면에서 뺀 기능의 JS(MacBook 구성·모델과 예산 비교): 되살릴 수 있게 저장소에는 두고 배포하지 않는다.
-/v3/web/views/service/mac-guide.js
-/v3/web/views/service/mac-baseline.js
-/v3/web/views/service/mac-record.js
-/v3/web/views/service/decision.js
-/v3/web/components/service/option-impact.js
-/v3/web/components/service/chip-work.js
-/v3/web/components/service/chip-workspace.js
-/v3/web/components/service/work-preview-renderer.js
-/v3/web/components/service/purchase-preview.js
-/v3/web/components/service/mac-live-preview.js
-/v3/web/components/service/configuration-history.js
-# 데이터 폴더의 설명 문서: 화면은 읽지 않는다.
-/v3/data/**/*.md
+/research/data/measurements
+/data/**/*.md
+/research/data/**/*.md
+/web/archived-features.css
+/web/mac-config.css
+/web/mac-purchase.css
+/web/mac-option-impact.css
+/web/sim-mac.css
+/web/views/mac-guide.js
+/web/views/mac-baseline.js
+/web/views/mac-record.js
+/web/views/decision.js
+/web/components/option-impact.js
+/web/components/chip-work.js
+/web/components/chip-workspace.js
+/web/components/work-preview-renderer.js
+/web/components/purchase-preview.js
+/web/components/mac-live-preview.js
+/web/components/configuration-history.js

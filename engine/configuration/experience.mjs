@@ -1,7 +1,7 @@
 // Capacity-only configuration: official product facts + user-defined illustrative demand.
 // Existing DES, frame engine, evidence records and purchase gates are not modified.
 import { storageUsage, capacityUnits } from "../service/storage.mjs";
-import { paretoMinimal } from "../solver.mjs";
+import { paretoMinimal } from "../../research/engine/solver.mjs";
 import { makeMacModel, normalizeMacPicks } from "./catalog.mjs";
 import { round, preferences, configurationDemand } from "./demand.mjs";
 export {

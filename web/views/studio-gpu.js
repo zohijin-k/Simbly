@@ -1,7 +1,7 @@
 import { experienceHeading } from "./experience-heading.js";
 import { experienceDialog, experienceTable } from "./experience-dialog.js";
-import { specGuide } from "../../components/service/spec-guide.js";
-import { createGpuDemoLog } from "../../components/service/gpu-demo.js";
+import { specGuide } from "../components/spec-guide.js";
+import { createGpuDemoLog } from "../components/gpu-demo.js";
 // GPU Experience Studio: frame rate, frame pacing and added input latency set independently per lane,
 // run on the v3 Frame Experience Engine with one shared input log (synchronized). Side-by-side or one at a time.
 import {
@@ -9,7 +9,7 @@ import {
   gpuComparison,
   gpuLaneLabel,
   inputFingerprint,
-} from "../../../engine/experience.mjs";
+} from "../../engine/experience.mjs";
 import {
   h,
   segmented,
@@ -18,9 +18,9 @@ import {
   viewToggle,
   fmtMs,
   fmtPct,
-} from "../../ui.js";
-import { save } from "../../store.js";
-import { createFrameLanes } from "../../components/frame-lanes.js";
+} from "../ui.js";
+import { save } from "../store/index.js";
+import { createFrameLanes } from "../components/frame-lanes.js";
 import {
   sv,
   virtualBanner,

@@ -1,6 +1,6 @@
 # Simbly 2.0 · Feasibility Report
 
-2026-11-29 KST · 측정 기기 1대 · 엔진 `simbly-sim-0.1.0` · 원본: [`lab/v2/results/`](../../lab/v2/results/)
+2026-11-29 KST · 측정 기기 1대 · 엔진 `simbly-sim-0.1.0` · 원본: [`lab/v2/results/`](../../research/lab/results)
 
 ## 0. 결론
 
@@ -20,7 +20,7 @@
 > - G5는 **FAIL (평가됨)**이다. Model B 보류 오차가 중앙 6.4%, 최대 22.8%로 최대 기준 20%를 넘었다. 메모리 경합이 원인이다.
 > - G4는 두 번째 장비에서 재현됐다(7.3배). G3의 Windows 근거는 FAIL(78.6% / 85.7%)이다. G2는 Apple M2 한정으로 범위를 좁혔다.
 > - 전체 판정 NOT PASSED와 제품 개발 차단은 그대로다.
-> - 근거: [CROSS_PLATFORM_VALIDATION §11](CROSS_PLATFORM_VALIDATION.md#11-galaxy-book3-측정-결과와-판정-2026-11-30), [재평가 JSON](../../lab/v2/xplat/results/feasibility-gate-reassessment-xplat-1.json).
+> - 근거: [CROSS_PLATFORM_VALIDATION §11](CROSS_PLATFORM_VALIDATION.md#11-galaxy-book3-측정-결과와-판정-2026-11-30), [재평가 JSON](../../research/lab/xplat/results/feasibility-gate-reassessment-xplat-1.json).
 
 요약: **시뮬레이션 방법은 한 기기에서 작동함이 실측으로 확인됐다.** 그러나 제품 약속인 “내가 살 PC를 미리 시승한다”를
 뒷받침할 근거(다른 하드웨어, 실제 프로그램, 실제 부품)는 아직 없다. 이 상태로 실제 구매 판단에 쓰이는 제품을 만들면
@@ -58,14 +58,14 @@
 - D: compute와 stream 혼합
 - E: 렌더형 작업 + 백그라운드 메모리 스트리밍 4 스레드
 
-순서는 seed 고정 셔플, 실행 사이 1초 휴지. 측정 하네스: [`lab/v2/measure/`](../../lab/v2/measure/).
+순서는 seed 고정 셔플, 실행 사이 1초 휴지. 측정 하네스: [`lab/v2/measure/`](../../research/lab/measure).
 
 ### 1.4 사전 등록과 누출 방지
 
-- [protocol-v1](../../lab/v2/measure/protocol-v1.json) (SHA256 `6e1112d8…`): 훈련 시나리오 6개(A-c1, A-c4, A-c8, B-s1, B-s8, P-t1)만으로
+- [protocol-v1](../../research/lab/measure/protocol-v1.json) (SHA256 `6e1112d8…`): 훈련 시나리오 6개(A-c1, A-c4, A-c8, B-s1, B-s8, P-t1)만으로
   파라미터를 맞추고 나머지 22개는 보류. 주 모델 M3, 합격 기준(중앙 ≤10%, 최대 ≤20%)을 측정 전에 기록.
 - 단위 크기와 후보 모델은 기록하지 않은 8회 파일럿 이후 정했다. 파일럿 값은 보정·검증에 쓰지 않았다 (protocol에 명시).
-- run 1 결과를 본 뒤 M4를 설계했으므로 **run 1은 M4를 검증할 수 없다.** M4는 [protocol-v2](../../lab/v2/measure/protocol-v2.json)
+- run 1 결과를 본 뒤 M4를 설계했으므로 **run 1은 M4를 검증할 수 없다.** M4는 [protocol-v2](../../research/lab/measure/protocol-v2.json)
   (SHA256 `8a0d5ffd…`)로 다시 등록하고 **새 측정 run 2**로 확증했다. 시나리오·단위·반복·휴지는 동일, 순서 seed만 변경.
 
 ## 2. 모델
@@ -131,7 +131,7 @@ C 계열의 편향은 제품 대표 시나리오(“렌더 중 다른 작업”)
 
 ### 3.5 다른 하드웨어로의 전이 (기존 내부 Blender 데이터)
 
-[`cross-hardware-blender.json`](../../lab/v2/results/cross-hardware-blender.json): 표본 5개 이상 16개 CPU, 장치 하나씩 빼고 예측.
+[`cross-hardware-blender.json`](../../research/lab/results/cross-hardware-blender.json): 표본 5개 이상 16개 CPU, 장치 하나씩 빼고 예측.
 
 | 규칙 | 중앙 | 최대 |
 |---|---|---|

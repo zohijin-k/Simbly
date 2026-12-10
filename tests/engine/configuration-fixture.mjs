@@ -1,17 +1,17 @@
-import { readJson } from "./helpers.mjs";
-import { loadServiceConfig, loadMacOptions } from "../engine/index.mjs";
+import { readJson } from "../helpers.mjs";
+import { loadServiceConfig, loadMacOptions } from "../../research/engine/index.mjs";
 import {
   validateMacCatalog,
   makeMacModel,
   normalizeMacPicks,
-} from "../engine/configuration/catalog.mjs";
-import { preferences } from "../engine/configuration/experience.mjs";
-export const config = loadServiceConfig(readJson("v3/data/service/demo1.json"));
+} from "../../engine/configuration/catalog.mjs";
+import { preferences } from "../../engine/configuration/experience.mjs";
+export const config = loadServiceConfig(readJson("data/service/demo1.json"));
 export const template = loadMacOptions(
-  readJson("v3/data/service/macbook-options.json"),
+  readJson("data/service/macbook-options.json"),
 );
 export const catalog = validateMacCatalog(
-  readJson("v3/data/service/macbook-catalog.json"),
+  readJson("data/service/macbook-catalog.json"),
 );
 export function fixture() {
   const mac = makeMacModel(

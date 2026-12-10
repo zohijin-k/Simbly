@@ -2,8 +2,8 @@
 // Rehearsal logic only — no participant data exists or is created here.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadAll } from "./helpers.mjs";
-import { buildTasks, scoreSession, orderTasks, allocateConditions, STUDY } from "../web/views/study.js";
+import { loadAll } from "../helpers.mjs";
+import { buildTasks, scoreSession, orderTasks, allocateConditions, STUDY } from "../../research/web/views/study.js";
 
 const { registry, packs, byId } = loadAll();
 const ctx = { registry, packs, packsById: byId };
@@ -66,10 +66,10 @@ test("allocation: permuted blocks of 4 stay balanced", () => {
 });
 
 test("UV-1b (Phase 5): separate draft with A/B/C, information equivalence, pilot vs confirmatory; UV-1 stays a 2-arm draft", async () => {
-  const { readJson } = await import("./helpers.mjs");
-  const uv1 = readJson("v3/validation/UV-1.protocol.draft.json");
+  const { readJson } = await import("../helpers.mjs");
+  const uv1 = readJson("research/validation/UV-1.protocol.draft.json");
   assert.deepEqual(Object.keys(uv1.design.conditions), ["A", "B"], "earlier plan preserved as-is");
-  const b = readJson("v3/validation/UV-1b.protocol.draft.json");
+  const b = readJson("research/validation/UV-1b.protocol.draft.json");
   assert.match(b.status, /not registered, not run/);
   assert.deepEqual(Object.keys(b.conditions), ["A", "B", "C"]);
   assert.match(b.conditions.C.informationEquivalence, /ONLY/);

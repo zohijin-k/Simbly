@@ -6,10 +6,10 @@
 //   3. An illustrative record (unanchored virtual pack)                                 -> Illustrative
 //   4. Otherwise (no model, or a model that FAILED validation, e.g. R2 / G5 FAIL)      -> Unknown
 //      The failed model's number is kept as `estimate` for the expert view only.
-import { simulate, fingerprint } from "./core.mjs";
-import { evidenced, unknown } from "./evidence.mjs";
+import { simulate, fingerprint } from "../../engine/core.mjs";
+import { evidenced, unknown } from "../../engine/evidence.mjs";
 import { renderScenario, validateCondition, jobDefinition } from "./workload.mjs";
-import { tilesFromTrace } from "./task-engine.mjs";
+import { tilesFromTrace } from "../../engine/task-engine.mjs";
 
 /** Class of a model's outputs. A model record is Modeled only if its registry class says so (pre-registered
  *  PASS and no un-restored experience-validation failure; decided by tools/build-evidence.mjs). */

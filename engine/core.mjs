@@ -9,7 +9,7 @@ export {
   fingerprint,
   canonical,
   SIM_ENGINE_VERSION,
-} from "../../lab/v2/sim/engine.mjs";
+} from "./shared/des.mjs";
 
 export const EXPERIENCE_ENGINE_VERSION = "simbly-experience-0.2.0";
 

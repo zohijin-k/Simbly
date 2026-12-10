@@ -1,5 +1,5 @@
-import { h } from "../../ui.js";
-import { personalSpecification } from "../../../engine/configuration/demand.mjs";
+import { h } from "../ui.js";
+import { personalSpecification } from "../../engine/configuration/demand.mjs";
 import { configurationState } from "./configuration-editor.js";
 export function personalSpecificationBlock(ctx) {
   const state = configurationState(ctx),

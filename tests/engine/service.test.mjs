@@ -1,11 +1,11 @@
 // Service Phase 1 · Demo 1 engine tests (pure; no browser).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readJson, sha256 } from "./helpers.mjs";
+import { readJson, sha256 } from "../helpers.mjs";
 import {
   memoryPresetSelection,
   toggleMemoryPreset,
-} from "../web/components/service/memory-presets.js";
+} from "../../web/components/memory-presets.js";
 import {
   loadServiceConfig,
   loadMacOptions,
@@ -39,11 +39,11 @@ import {
   experienceSummary,
   macSelections,
   DES_SOURCE,
-} from "../engine/index.mjs";
+} from "../../research/engine/index.mjs";
 
-const doc = readJson("v3/data/service/demo1.json");
+const doc = readJson("data/service/demo1.json");
 const cfg = loadServiceConfig(doc);
-const mac = loadMacOptions(readJson("v3/data/service/macbook-options.json"));
+const mac = loadMacOptions(readJson("data/service/macbook-options.json"));
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) <= eps, `${a} != ${b}`);
 
 // ------------------------------------------------------------------ config & evidence

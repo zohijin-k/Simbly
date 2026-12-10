@@ -2,10 +2,10 @@ import {
   profileLabel,
   selectionProfile,
   createWorkProfile,
-} from "../components/service/work-profile.js";
-import { personalSpecificationBlock } from "../components/service/personal-specification.js?v=20261209-workload";
+} from "../components/work-profile.js";
+import { personalSpecificationBlock } from "../components/personal-specification.js?v=20261209-workload";
 import { h } from "../ui.js";
-import { summaryBlock as demoSummaryBlock } from "./service/compare.js";
+import { summaryBlock as demoSummaryBlock } from "./compare.js";
 
 // 작업과 기준: the work summary and experience criteria. The research simulation records below them load
 // with the evidence registry only when their section is opened (ctx.loadResearch, app.js).
@@ -18,7 +18,7 @@ export function renderMySpecs(root, ctx) {
     body.replaceChildren(h("p", { class: "small muted" }, "연구 기록을 불러오는 중입니다."));
     try {
       const [{ renderResearchRecords }] = await Promise.all([
-        import("./my-specs-research.js"),
+        import("../../research/web/views/my-specs-research.js"),
         ctx.loadResearch(),
       ]);
       if (body.isConnected) renderResearchRecords(body, ctx);

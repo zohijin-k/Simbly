@@ -2,15 +2,15 @@
 // Evaluates BLD-1 criteria B1, B2, B4 exactly as registered (B3 = unit test on the rebuilt registry; B5 needs R2).
 // Judged attempt = first CONFORMING attempt (environment-only definition, BLD-1 "conformance"); never replaced.
 // Written once: an existing evaluation file is never overwritten.
-//   node v3/validation/evaluate-bld1.mjs   → v3/results/bld1-evaluation.json
+//   node research/validation/evaluate-bld1.mjs   → research/results/bld1-evaluation.json
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { median, cv } from "../engine/core.mjs";
+import { median, cv } from "../../engine/core.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-export const OUT = join(ROOT, "v3/results/bld1-evaluation.json");
+export const OUT = join(ROOT, "research/results/bld1-evaluation.json");
 
 export function evaluateBldDoc(doc, design) {
   const cells = [];
@@ -45,15 +45,15 @@ export function evaluateBldDoc(doc, design) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (existsSync(OUT)) {
-    console.error("BLD-1 already evaluated (v3/results/bld1-evaluation.json); never re-evaluated or overwritten.");
+    console.error("BLD-1 already evaluated (research/results/bld1-evaluation.json); never re-evaluated or overwritten.");
     process.exit(2);
   }
-  const protoPath = join(ROOT, "v3/validation/BLD-1.protocol.json");
-  const reg = JSON.parse(readFileSync(join(ROOT, "v3/validation/BLD-1.REGISTRATION.json"), "utf8"));
+  const protoPath = join(ROOT, "research/validation/BLD-1.protocol.json");
+  const reg = JSON.parse(readFileSync(join(ROOT, "research/validation/BLD-1.REGISTRATION.json"), "utf8"));
   const protoSha = createHash("sha256").update(readFileSync(protoPath)).digest("hex");
   if (protoSha !== reg.sha256) throw Error("BLD-1 protocol changed after registration");
   const proto = JSON.parse(readFileSync(protoPath, "utf8"));
-  const dir = join(ROOT, "v3/data/measurements");
+  const dir = join(ROOT, "research/data/measurements");
   const files = readdirSync(dir).filter((f) => /^r1-bld1-a\d+\.json$/.test(f)).sort((a, b) => Number(/a(\d+)/.exec(a)[1]) - Number(/a(\d+)/.exec(b)[1]));
   if (!files.length) throw Error("no BLD-1 recording");
   const docs = files.map((f) => [f, JSON.parse(readFileSync(join(dir, f), "utf8"))]);
@@ -62,16 +62,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     schema: "simbly-v3-bld1-evaluation-1",
     protocol: { id: proto.id, sha256: protoSha },
     evaluatedAt: new Date().toISOString(),
-    attempts: docs.map(([f, d]) => ({ file: `v3/data/measurements/${f}`, conforming: d.conformance?.conforming === true, reasons: d.conformance?.reasons ?? [], programFailures: d.outcome?.programFailures ?? [], runs: d.runs.length })),
+    attempts: docs.map(([f, d]) => ({ file: `research/data/measurements/${f}`, conforming: d.conformance?.conforming === true, reasons: d.conformance?.reasons ?? [], programFailures: d.outcome?.programFailures ?? [], runs: d.runs.length })),
   };
   if (!judged) {
     out.verdict = "not-judged";
     out.reason = "no conforming attempt";
   } else {
     const [f, d] = judged;
-    out.measurement = { file: `v3/data/measurements/${f}`, sha256: createHash("sha256").update(readFileSync(join(dir, f))).digest("hex"), session: d.session, blender: d.blender };
+    out.measurement = { file: `research/data/measurements/${f}`, sha256: createHash("sha256").update(readFileSync(join(dir, f))).digest("hex"), session: d.session, blender: d.blender };
     Object.assign(out, evaluateBldDoc(d, proto.design));
-    out.B3 = { note: "replay fidelity is judged by node --test v3/tests/blender-engine.test.mjs on the rebuilt registry" };
+    out.B3 = { note: "replay fidelity is judged by node --test tests/research/blender-engine.test.mjs on the rebuilt registry" };
     out.B5 = { note: "cross-platform image comparison needs the R2 (WK-1) Blender result; not judged here" };
   }
   writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n", { flag: "wx" });

@@ -1,4 +1,4 @@
-import { h } from "../../ui.js";
+import { h } from "../ui.js";
 
 export function experienceDialog({ id, title, label = title, compact }, ...content) {
   const heading = h("h2", { id: `${id}-title` }, title);

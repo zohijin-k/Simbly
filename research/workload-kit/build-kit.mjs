@@ -1,9 +1,9 @@
 // Build the Simbly v3 workload kit for the Windows reference laptop R2 (immutable: an existing version is never
 // overwritten).
 //
-//   node v3/workload-kit/build-kit.mjs            → v3/workload-kit/dist/simbly-v3-workload-kit-<ver>/ , .zip , .zip.sha256
+//   node research/workload-kit/build-kit.mjs            → research/workload-kit/dist/simbly-v3-workload-kit-<ver>/ , .zip , .zip.sha256
 //
-// Assembles the kit from its own files (v3/workload-kit/kit) plus byte-identical copies of the measured job sources,
+// Assembles the kit from its own files (research/workload-kit/kit) plus byte-identical copies of the measured job sources,
 // and refuses to build unless every copy equals its source (SHA256), the dev-tsc fixture equals its sealed manifest,
 // the Blender scene equals its manifest, and the bundled TypeScript / @types/node are the versions DEV-1 used.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, readdirSync, statSync } from "node:fs";
@@ -21,26 +21,26 @@ export const KIT_VERSION = /KIT_VERSION = "([^"]+)"/.exec(readFileSync(join(HERE
 
 /** [kit path, repository source] — copied byte-identically and verified. */
 export const IDENTICAL = [
-  ["node/kernels.mjs", "lab/v2/measure/kernels.mjs"],
-  ["node/worker.mjs", "lab/v2/measure/worker.mjs"],
-  ["node/harness-lib.mjs", "lab/v2/measure/harness-lib.mjs"],
-  ["node/telemetry.mjs", "lab/v2/xplat/kit/node/telemetry.mjs"],
-  ["node/metadata.mjs", "lab/v2/xplat/kit/node/metadata.mjs"],
-  ["windows/collect-metadata.ps1", "lab/v2/xplat/kit/windows/collect-metadata.ps1"],
-  ["windows/telemetry.ps1", "lab/v2/xplat/kit/windows/telemetry.ps1"],
-  ["setup-runtime.ps1", "lab/v2/xplat/kit/setup-runtime.ps1"],
-  ["runtime/README.txt", "lab/v2/xplat/kit/runtime/README.txt"],
-  ["blender/adapter.mjs", "v3/measure/blender/adapter.mjs"],
-  ["blender/png.mjs", "v3/measure/blender/png.mjs"],
-  ["workloads/blender-scene/scene.py", "v3/workloads/blender-scene/scene.py"],
-  ["workloads/blender-scene/manifest.json", "v3/workloads/blender-scene/manifest.json"],
-  ["protocol/WK-1.protocol.json", "v3/workload-kit/protocol/WK-1.protocol.json"],
-  ["protocol/WK-1.REGISTRATION.json", "v3/workload-kit/protocol/WK-1.REGISTRATION.json"],
-  ["protocol/WK-smoke.json", "v3/workload-kit/protocol/WK-smoke.json"],
+  ["node/kernels.mjs", "research/lab/measure/kernels.mjs"],
+  ["node/worker.mjs", "research/lab/measure/worker.mjs"],
+  ["node/harness-lib.mjs", "research/lab/measure/harness-lib.mjs"],
+  ["node/telemetry.mjs", "research/lab/xplat/kit/node/telemetry.mjs"],
+  ["node/metadata.mjs", "research/lab/xplat/kit/node/metadata.mjs"],
+  ["windows/collect-metadata.ps1", "research/lab/xplat/kit/windows/collect-metadata.ps1"],
+  ["windows/telemetry.ps1", "research/lab/xplat/kit/windows/telemetry.ps1"],
+  ["setup-runtime.ps1", "research/lab/xplat/kit/setup-runtime.ps1"],
+  ["runtime/README.txt", "research/lab/xplat/kit/runtime/README.txt"],
+  ["blender/adapter.mjs", "research/measure/blender/adapter.mjs"],
+  ["blender/png.mjs", "research/measure/blender/png.mjs"],
+  ["workloads/blender-scene/scene.py", "research/workloads/blender-scene/scene.py"],
+  ["workloads/blender-scene/manifest.json", "research/workloads/blender-scene/manifest.json"],
+  ["protocol/WK-1.protocol.json", "research/workload-kit/protocol/WK-1.protocol.json"],
+  ["protocol/WK-1.REGISTRATION.json", "research/workload-kit/protocol/WK-1.REGISTRATION.json"],
+  ["protocol/WK-smoke.json", "research/workload-kit/protocol/WK-smoke.json"],
 ];
 /** [kit dir, repository dir] — whole trees copied byte-identically. */
 export const TREES = [
-  ["workloads/dev-tsc", "v3/workloads/dev-tsc"],
+  ["workloads/dev-tsc", "research/workloads/dev-tsc"],
   ["tools/node_modules/typescript", "node_modules/typescript"],
   ["tools/node_modules/@types/node", "node_modules/@types/node"],
   ["tools/node_modules/undici-types", "node_modules/undici-types"],
@@ -61,7 +61,7 @@ const keep = (f) => !f.split("/").some((s) => s === ".DS_Store");
 
 /** Check every precondition; returns the file plan [{ kit, src }] or throws. */
 export function planKit({ sourceRoot = REPO } = {}) {
-  const kitRoot = join(sourceRoot, "v3/workload-kit");
+  const kitRoot = join(sourceRoot, "research/workload-kit");
   const kitFiles = join(kitRoot, "kit");
   const plan = [];
   for (const f of walk(kitFiles).filter(keep)) plan.push({ kit: f, src: join(kitFiles, f) });
@@ -69,13 +69,13 @@ export function planKit({ sourceRoot = REPO } = {}) {
   for (const [k, s] of TREES) for (const f of walk(join(sourceRoot, s)).filter(keep)) plan.push({ kit: `${k}/${f}`, src: join(sourceRoot, s, f), identical: `${s}/${f}` });
   const dup = plan.map((p) => p.kit).filter((k, i, a) => a.indexOf(k) !== i);
   if (dup.length) throw Error("duplicate kit paths: " + dup.join(", "));
-  // dev-tsc fixture vs its sealed manifest (same scheme as v3/measure/dev-harness.mjs buildManifest)
-  const man = JSON.parse(readFileSync(join(sourceRoot, "v3/workloads/dev-tsc/manifest.json"), "utf8"));
-  const fx = join(sourceRoot, "v3/workloads/dev-tsc/fixture");
+  // dev-tsc fixture vs its sealed manifest (same scheme as research/measure/dev-harness.mjs buildManifest)
+  const man = JSON.parse(readFileSync(join(sourceRoot, "research/workloads/dev-tsc/manifest.json"), "utf8"));
+  const fx = join(sourceRoot, "research/workloads/dev-tsc/fixture");
   const now = sha256(walk(fx).sort().map((f) => `${f}:${sha256File(join(fx, f))}`).join("\n"));
   if (now !== man.fixtureSha256) throw Error(`dev-tsc fixture ${now} differs from its manifest ${man.fixtureSha256}`);
-  const scene = JSON.parse(readFileSync(join(sourceRoot, "v3/workloads/blender-scene/manifest.json"), "utf8"));
-  const sceneNow = sha256(scene.files.map((f) => `${f.path}:${sha256File(join(sourceRoot, "v3/workloads/blender-scene", f.path))}`).join("\n"));
+  const scene = JSON.parse(readFileSync(join(sourceRoot, "research/workloads/blender-scene/manifest.json"), "utf8"));
+  const sceneNow = sha256(scene.files.map((f) => `${f.path}:${sha256File(join(sourceRoot, "research/workloads/blender-scene", f.path))}`).join("\n"));
   if (sceneNow !== scene.sceneSha256) throw Error("Blender scene differs from its manifest");
   const proto = JSON.parse(readFileSync(join(kitRoot, "protocol/WK-1.protocol.json"), "utf8"));
   const tw = proto.workloads.find((w) => w.id === "tsc");
@@ -134,8 +134,8 @@ export function buildKit({ distDir = join(HERE, "dist"), zip = true, log = conso
     builtAt: new Date().toISOString(),
     status: "prepared on the Mac; not run on Windows",
     protocol: { id: "simbly-v3-wk-1", file: "protocol/WK-1.protocol.json", sha256: protocolSha256, registration: "registered on the Mac (protocol/WK-1.REGISTRATION.json) before any R2 measurement" },
-    workloads: { tsc: { fixtureSha256, typescript: "5.9.3", typesNode: "26.0.0" }, tiles: { source: "lab/v2/measure (byte-identical)" }, blender: { sceneSha256, optional: true, bundled: false } },
-    runtime: JSON.parse(readFileSync(join(sourceRoot, "v3/workload-kit/protocol/WK-1.protocol.json"), "utf8")).runtime,
+    workloads: { tsc: { fixtureSha256, typescript: "5.9.3", typesNode: "26.0.0" }, tiles: { source: "research/lab/measure (byte-identical)" }, blender: { sceneSha256, optional: true, bundled: false } },
+    runtime: JSON.parse(readFileSync(join(sourceRoot, "research/workload-kit/protocol/WK-1.protocol.json"), "utf8")).runtime,
     workloadEquivalence: { files: equivalence.length, allIdentical: true, sources: [...IDENTICAL.map(([k, s]) => ({ kitFile: k, source: s, sha256: sha256File(join(OUT, k)) })), ...TREES.map(([k, s]) => ({ kitDir: k, source: s, files: equivalence.filter((e) => e.kitFile.startsWith(k + "/")).length }))] },
     files: files.map((f) => ({ path: f, bytes: statSync(join(OUT, f)).size, sha256: sha256File(join(OUT, f)) })),
   };

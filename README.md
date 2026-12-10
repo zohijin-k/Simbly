@@ -43,7 +43,7 @@
 | :---: | :---: |
 | ![언덕과 숲, 길이 있는 풍경 장면을 두 프레임 조건으로 나란히 비교하는 화면](docs/screenshots/gpu-landscape.jpg) | ![밤하늘 아래 숲과 길이 있는 풍경 장면을 비교하는 다크 모드 화면](docs/screenshots/dark-gpu-landscape.jpg) |
 
-GIF는 초당 15장이라 실제 부드러움 차이는 담기지 않습니다. 차이는 [데모](https://simbly-six.vercel.app/v3/web/#/studio/gpu)에서 직접 장면을 끌어 확인할 수 있습니다. 타임라인의 채운 칸은 새 장면, 빈 칸은 같은 장면을 한 번 더 보여 준 것이고, ▼는 입력이 들어온 시점과 그 입력이 처음 반영된 장면을 잇습니다.
+GIF는 초당 15장이라 실제 부드러움 차이는 담기지 않습니다. 차이는 [데모](https://simbly-six.vercel.app/web/#/studio/gpu)에서 직접 장면을 끌어 확인할 수 있습니다. 타임라인의 채운 칸은 새 장면, 빈 칸은 같은 장면을 한 번 더 보여 준 것이고, ▼는 입력이 들어온 시점과 그 입력이 처음 반영된 장면을 잇습니다.
 
 ### 작업과 기준 · 모바일
 
@@ -57,18 +57,18 @@ GIF는 초당 15장이라 실제 부드러움 차이는 담기지 않습니다. 
 
 ## 체험 조건과 한계
 
-모든 체험 조건은 **가상 예시**입니다. 같은 작업에서 조건 하나만 바꿔 *내가 느끼는 차이*를 확인하는 도구이며, 특정 노트북·칩의 실제 성능이나 구매 추천이 아닙니다. 값과 근거 분류는 [`v3/data/service/demo1.json`](v3/data/service/demo1.json)에 있습니다.
+모든 체험 조건은 **가상 예시**입니다. 같은 작업에서 조건 하나만 바꿔 *내가 느끼는 차이*를 확인하는 도구이며, 특정 노트북·칩의 실제 성능이나 구매 추천이 아닙니다. 값과 근거 분류는 [`data/service/demo1.json`](data/service/demo1.json)에 있습니다.
 
 | 체험 | 조건 |
 | :--- | :--- |
 | CPU | 가상 4코어 프로세서(코어당 1.0 CU/s) × 1.0·1.5·2.0배, 32조각, 보정 수준별 조각당 0.4·0.75·1.25 CU |
 | GPU | 30·45·60 fps, 추가 입력 지연 0·60·150 ms, 간격 흔들림 3% 또는 35%(+1.2초마다 평균 60 ms 끊김) |
-| 메모리 | app별 가상 사용량(GB, 화면에서 수정 가능). app 공식 최소·권장 메모리는 [`app-requirements.json`](v3/data/service/app-requirements.json)에 따로 두고 합산하지 않음 |
+| 메모리 | app별 가상 사용량(GB, 화면에서 수정 가능). app 공식 최소·권장 메모리는 [`app-requirements.json`](data/service/app-requirements.json)에 따로 두고 합산하지 않음 |
 | 저장 공간 | 가상 파일 크기, 시스템 예약 30GB(예시), 전송 속도 500·1,500·3,000 MB/s, 전송 시간 = 크기 ÷ 속도 |
 
 - 화면에는 가상 체험·실측·모델 추정·미확인을 구분해 표시합니다.
-- GPU 화면 갱신 간격은 headless 브라우저에서만 검증했고, 입력 지연 실측 검증은 실패 상태로 남아 있습니다([`validation-status.json`](v3/data/validation-status.json)). 실제 체감 지연은 기기와 모니터에 따라 다릅니다.
-- 연구용 실측은 기준 기기 한 대(MacBook Air M2)에서만 했고, 네 체험의 조건은 실측값이 아닙니다. 측정 도구와 기록은 [`v3/README.md`](v3/README.md)에 있습니다.
+- GPU 화면 갱신 간격은 headless 브라우저에서만 검증했고, 입력 지연 실측 검증은 실패 상태로 남아 있습니다([`validation-status.json`](data/validation-status.json)). 실제 체감 지연은 기기와 모니터에 따라 다릅니다.
+- 연구용 실측은 기준 기기 한 대(MacBook Air M2)에서만 했고, 네 체험의 조건은 실측값이 아닙니다. 측정 도구와 기록은 [`research/README.md`](research/README.md)에 있습니다.
 - **아직 사용자 검증 전입니다.** 사양표의 숫자만 볼 때보다 차이를 더 잘 이해하게 되는지는 사람을 대상으로 확인하지 않았습니다. 관찰 계획만 [`USER_OBSERVATION_PLAN.md`](docs/service/USER_OBSERVATION_PLAN.md)에 있습니다.
 - 화면 반응 자체가 조건마다 달라지는 것은 GPU 체험입니다. CPU·저장 공간은 정한 배율과 속도로 계산한 기다리는 시간을, 메모리는 사용량 계산을 장면으로 보여 줍니다.
 
@@ -81,15 +81,15 @@ GIF는 초당 15장이라 실제 부드러움 차이는 담기지 않습니다. 
 | 화면 | HTML, CSS, JavaScript(ES modules), 장면은 Canvas 2D로 직접 그림 |
 | CPU 체험 | 이산 사건 시뮬레이션(`simbly-sim-0.1.0`)이 32개 조각을 코어에 배정하고, 실행 기록으로 사진 보정과 코어 타임라인을 그림 |
 | GPU 체험 | Frame Experience Engine(`simbly-frame-0.2.0`)이 프레임 간격·흔들림·끊김과 입력 지연을 적용해 화면마다 보여 줄 장면을 결정 |
-| 메모리·저장 공간 | 사용량·남는 공간·압박 단계, 전송 시간 계산 (`v3/engine/service/`) |
+| 메모리·저장 공간 | 사용량·남는 공간·압박 단계, 전송 시간 계산 (`engine/service/`) |
 | 기록 | 브라우저 localStorage (로그인·서버 저장 없음) |
 | 배포 | Vercel 정적 호스팅. 로컬 서버가 허용하는 경로만 올리고 같은 CSP(`script-src 'self'`)를 적용 ([`vercel.json`](vercel.json)) |
 
 ```mermaid
 flowchart LR
-    User["사용자 조작<br/>(app 선택 · 내보내기 · 장면 끌기)"] --> UI["체험 화면<br/>v3/web"]
+    User["사용자 조작<br/>(app 선택 · 내보내기 · 장면 끌기)"] --> UI["체험 화면<br/>web"]
     Data[("입력값 · 공식 조건<br/>demo1.json · app-requirements.json")] --> Engine
-    UI -->|조건| Engine["계산 엔진 v3/engine<br/>DES · Frame · Memory · Storage"]
+    UI -->|조건| Engine["계산 엔진 engine<br/>DES · Frame · Memory · Storage"]
     Engine -->|실행 기록| UI
     UI -->|고른 기준| Store[("localStorage")]
     Store --> Records["작업과 기준"]
@@ -102,17 +102,17 @@ GPU 체험은 매 화면 갱신마다 엔진에 현재 시각을 넘기고, 엔�
 
 | 경로 | 내용 |
 | :--- | :--- |
-| [`v3/web/`](v3/web) | 현재 서비스 화면 (`views/service/` 체험, `components/` 장면·타임라인, `css/` 역할별 스타일: 토큰·기본·레이아웃·공통 요소·화면별, 연구 화면 전용 `research.css`는 연구 화면을 열 때만 불러옴) |
-| [`v3/engine/`](v3/engine) | 체험·비교 계산 엔진 |
-| [`v3/data/service/`](v3/data/service) | 체험 입력값, app 공식 요구 조건, 보관된 제품 옵션 |
-| [`v3/tests/`](v3/tests) | 회귀 테스트 |
-| [`v3/README.md`](v3/README.md) | 연구 시뮬레이션·측정 도구 안내 |
-| [`lab/v2/`](lab/v2) | 연구 시뮬레이션 엔진과 측정 기록 (CPU 체험 엔진과 검증 테스트가 사용) |
+| [`web/`](web) | 현재 서비스 화면 (`views/` 체험, `components/` 장면·타임라인, `css/` 역할별 스타일: 토큰·기본·레이아웃·공통 요소·화면별, 연구 화면 전용 `research.css`는 연구 화면을 열 때만 불러옴) |
+| [`engine/`](engine) | 체험·비교 계산 엔진 |
+| [`data/service/`](data/service) | 체험 입력값, app 공식 요구 조건, 보관된 제품 옵션 |
+| [`tests/`](tests) | 회귀 테스트 |
+| [`research/README.md`](research/README.md) | 연구 시뮬레이션·측정 도구 안내 |
+| [`research/lab/`](research/lab) | 연구 시뮬레이션·측정 기록 (서비스 공통 DES는 engine/shared에 유지) |
 | [`docs/`](docs) | 이전 단계의 설계·검증 기록 (작성 당시 기준이라 일부 링크는 보관 브랜치로 옮긴 파일을 가리킴) |
 
 **보관된 기능** · MacBook 구성 비교(`#/mac`)와 모델·예산 비교(`#/decision`)는 체험 결과를 실제 칩 성능으로 옮길 근거가 없어 2026-12-09에 화면에서 뺐습니다. 두 주소는 메모리 체험으로 이동하며, 코드와 제품 옵션 데이터, 브라우저에 저장된 예전 구성 기록은 그대로 보관합니다. 제품 이미지는 라이선스 근거가 없어 저장소에서 뺐습니다.
 
-**연구 화면** · `#/lab`·`#/simulations`·`#/packs`·`#/study`·`#/usability`와 연구용 스튜디오·비교(`#/studio/render-job` 등)는 Simbly 본 기능이 아니라, 이전 실측 연구와 검증 절차를 확인하는 화면입니다. 바닥글의 `연구 자료와 버전 정보`나 주소로만 들어가며, 열 때 근거 등록부·연구 엔진·연구 화면 스타일(`css/research.css`)을 따로 불러오므로 첫 화면에는 포함되지 않습니다. 측정 원본(`v3/data/measurements`)은 저장소에만 두고 배포하지 않습니다.
+**연구 화면** · `#/lab`·`#/simulations`·`#/packs`·`#/study`·`#/usability`와 연구용 스튜디오·비교(`#/studio/render-job` 등)는 Simbly 본 기능이 아니라, 이전 실측 연구와 검증 절차를 확인하는 화면입니다. 바닥글의 `연구 자료와 버전 정보`나 주소로만 들어가며, 열 때 근거 등록부·연구 엔진·연구 화면 스타일(`css/research.css`)을 따로 불러오므로 첫 화면에는 포함되지 않습니다. 예전 공개 주소 `/v3/web/#/...`는 서비스 `/web/` 또는 연구 `/research/index.html`로 연결됩니다. 측정 원본(`research/data/measurements`)은 저장소에만 두고 배포하지 않습니다.
 
 **이전 구현** · 처음 만든 PC 구성 플랫폼(Next.js·Spring·PostgreSQL)과 단계별 보고서·테스트 기록은 [`archive/pc-platform`](https://github.com/zohijin-k/Simbly/tree/archive/pc-platform) 브랜치와 `archive-2026-12-09` 태그에 보관했습니다.
 
@@ -122,7 +122,7 @@ GPU 체험은 매 화면 갱신마다 엔진에 현재 시각을 넘기고, 엔�
 - `components.css`: 여러 화면에서 쓰는 버튼·카드·대화 상자·작업 창과 함께 움직여야 하는 변형 규칙. `home.css`, `memory.css`, `cpu.css`, `gpu.css`, `storage.css`, `records.css`: 각 화면 고유 규칙.
 - `research.css`는 연구 진입 시에만 불러옵니다. 화면이 만들지 않는 것이 코드에서 확인된 선택자는 `archived-features.css`에 이유와 함께 두고 어떤 화면에서도 불러오지 않습니다.
 
-[CSS 감사 결과](v3/validation/CSS_AUDIT.json)는 실제 Chromium 화면 768개 상태에서 같은 요소·의사 요소, 같은 실효 CSS 속성, 우선순위, 중요도와 활성 조건을 비교한 기록입니다. 정리 전후를 같은 방법으로 재측정했습니다.
+[CSS 감사 결과](tools/CSS_AUDIT.json)는 실제 Chromium 화면에서 같은 요소·의사 요소, 같은 실효 CSS 속성, 우선순위, 중요도와 활성 조건을 비교한 기록입니다. 아래 표는 CSS 정리 당시 768개 상태의 동일 방식 전후 측정값입니다.
 
 | 항목 | 정리 전 | 정리 후 |
 | :--- | ---: | ---: |
@@ -132,14 +132,16 @@ GPU 체험은 매 화면 갱신마다 엔진에 현재 시각을 넘기고, 엔�
 | 역할 경고 규칙 | 695 | 369 |
 | 크롤링 미확인 고유 선택자 | 397 | 375 |
 
+폴더 이동 후에는 CSS 파일의 내용·규칙 해시를 그대로 유지하고 호버 상태를 명시적으로 재현하는 12개 샘플을 추가했습니다. 780개 상태에서 파일 간 겹침 0, 역할 경고 369, 미확인 선택자 375로 재확인했으며, 이미 있던 파일 내부 색상 겹침 1쌍을 추가로 관찰했습니다(1,172쌍).
+
 역할 경고에는 공통 요소로 함께 유지한 화면별 변형이 포함됩니다. 파일 안의 조건부 덮어쓰기, 역할 경고와 미확인 선택자는 감사 결과에 개별 이유·조건·파일과 줄 번호를 남겼습니다. 생성 불가능을 입증하지 못한 선택자는 삭제하지 않았습니다. 따라서 역할 경고와 미확인 선택자를 0으로 정리한 것은 아닙니다. 기본 검사에서 규칙이나 화면 코드가 바뀌면 감사 결과를 다시 생성해야 하며, 파일 간 겹침과 동일 선택자·조건·속성 중복이 다시 생기면 실패합니다.
 
 감사와 직전 커밋 화면 비교는 기존 Playwright로 실행합니다.
 
 ```sh
-node v3/tools/css-audit.mjs /tmp/simbly-css-audit.json
-node v3/tools/css-audit-report.mjs /tmp/simbly-css-audit.json
-node v3/tools/ui-regression.mjs --ref HEAD --output /tmp/simbly-ui-regression
+node tools/css-audit.mjs /tmp/simbly-css-audit.json
+node tools/css-audit-report.mjs /tmp/simbly-css-audit.json
+node tools/ui-regression.mjs --ref HEAD --output /tmp/simbly-ui-regression
 ```
 
 ## 개발
@@ -148,32 +150,34 @@ AI 코딩 도구를 활용해 기획·구현한 개인 프로젝트입니다.
 
 실행에는 외부 패키지 설치가 필요 없습니다(Node.js 26.13.1, `.node-version`). 화면 테스트에만 개발용 의존성 `@playwright/test`를 씁니다(`npm ci` 후 `npx playwright install chromium firefox webkit`). GitHub Actions는 기본 테스트와 세 브라우저별 화면 테스트를 별도 작업으로 실행합니다.
 
-### 엔진 테스트 (`npm run test:v3`)
+### 기본 검사 (`npm test`, `npm run test:research`)
 
-`v3/tests`의 31개 파일, 301개 테스트입니다(2026-12-10 실행: 통과 301, 건너뜀 0). Node 내장 테스트 러너로 계산 엔진·데이터·저장 기록·문서 링크·CSS 구조를 확인합니다.
+`tests/engine`과 `tests/research`의 기본 검사 31개 파일, 301개 테스트(서비스 및 구조 151개, 연구 150개)입니다(2026-12-10 실행: 통과 301, 건너뜀 0). Node 내장 테스트 러너로 계산 엔진·데이터·저장 기록·문서 링크·CSS 구조를 확인합니다.
 
 - **지금 화면 47개** · 네 체험의 설정과 계산 20개, GPU 프레임 엔진 12개, GPU 예시 입력 1개, 저장된 기록을 읽고 복구하는 동작 14개
 - **보관된 기능·연구 도구 248개** · MacBook 구성·결정·구매 안내·카탈로그와 연구용 실측·근거 기록·측정 도구. 기본 테스트는 작은 고정 자료로 실제 해시 비교·키트 구성·tsc 결과 처리 함수를 호출해 검사 로직만 확인합니다. 원본 압축본과 실제 tsc를 대신했다는 뜻은 아닙니다.
 - **저장소 회귀 6개** · 상대 문서 링크와 이미지 경로 검사 2개, CSS 규칙 파서·실제 로딩 순서·감사 결과 보호 4개.
 
-**외부 실물 연구 검증 (`npm run test:research`)** · 실제 v2 ZIP·RC 압축본 해시, 실제 TypeScript 실행과 키트 자체 검사는 이 명령에서만 확인합니다. 필요한 원본이나 도구가 없으면 파일명을 출력하고 실패하며, CI에서는 실행하지 않습니다.
+**외부 실물 연구 검증 (`npm run test:research:external`)** · 실제 v2 ZIP·RC 압축본 해시, 실제 TypeScript 실행과 키트 자체 검사는 이 명령에서만 확인합니다. 필요한 원본이나 도구가 없으면 파일명을 출력하고 실패하며, CI에서는 실행하지 않습니다.
 
 ### 화면 테스트 (`npm run test:e2e`)
 
-`v3/tests/e2e`의 6개 파일, 46개 테스트를 Chromium·Firefox·WebKit에서 각각 실행합니다(2026-12-10 실행: 총 138개 통과).
+`tests/e2e`의 7개 파일, 67개 테스트를 Chromium·Firefox·WebKit에서 각각 실행합니다(2026-12-10 실행: 총 201개 통과).
 
 - **네 체험 흐름** · 메모리·CPU·GPU·저장 공간을 끝까지 하고 기준을 고른 뒤, 작업과 기준에서 다시 열어 같은 조건으로 돌아오는지 확인합니다. 화면의 핵심 숫자는 같은 엔진 함수로 다시 계산해 대조합니다.
 - **배치** · 1494 라이트와 390 다크에서 서비스·연구 화면 15곳의 콘솔 오류와 가로 넘침이 없는지, 설정 dialog가 Esc로 닫히고 초점이 돌아오는지 확인합니다.
 - **저장 기록** · 예전 형식(MacBook 구성 기록 포함)은 그대로 읽히고, 손상되거나 일부만 맞는 기록은 원본을 보존한 채 복구되는지 확인합니다. 예전 구성 기록이 없으면 MacBook 데이터를 불러오지 않는지도 확인합니다.
 - **GPU 모션 줄이기** · 1494×948·1280×720 라이트, 390×844 다크에서 장면의 픽셀로 캐릭터·나무·동전·드론, 해의 비율과 정지 상태를 검사합니다.
+- **예전 공개 주소** · 서비스·연구의 예전 해시 주소 20개와 미리보기 쿼리 보존을 확인합니다.
 - **연구 화면 불러오기** · 연구 화면 모듈이나 스타일을 받지 못하면 `다시 시도` 화면이 뜨고, 연구 화면 스타일은 첫 화면에서 받지 않는지, 근거 분류 안내는 한국어로 표시하는지 확인합니다.
 
 ```sh
-npm run dev       # http://127.0.0.1:4317/v3/web/
-npm run test:v3
+npm run dev       # http://127.0.0.1:4317/web/
+npm test
+npm run test:research
 npm run test:e2e  # 처음 한 번: npx playwright install chromium firefox webkit
 ```
 
 ## 사진 출처
 
-CPU 체험의 풍경 사진은 Mark Burnett의 [Scenic View Of Mountains](https://www.pexels.com/photo/scenic-view-of-mountains-1095817/)(Pexels, [Pexels 라이선스](https://www.pexels.com/license/))입니다. 체험 화면의 `완료 시간과 근거`에도 같은 출처를 표시합니다. 기록은 [`credits.json`](v3/web/assets/work-scenes/credits.json)에 있습니다.
+CPU 체험의 풍경 사진은 Mark Burnett의 [Scenic View Of Mountains](https://www.pexels.com/photo/scenic-view-of-mountains-1095817/)(Pexels, [Pexels 라이선스](https://www.pexels.com/license/))입니다. 체험 화면의 `완료 시간과 근거`에도 같은 출처를 표시합니다. 기록은 [`credits.json`](web/assets/work-scenes/credits.json)에 있습니다.

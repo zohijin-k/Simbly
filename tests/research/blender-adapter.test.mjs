@@ -6,7 +6,7 @@ import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { deflateSync } from "node:zlib";
-import { ROOT } from "./helpers.mjs";
+import { ROOT } from "../helpers.mjs";
 import { makeBlenderStub } from "./blender-stub.mjs";
 import {
   parseProgressLine,
@@ -21,10 +21,10 @@ import {
   BLENDER_PRESETS,
   BLENDER_DEVICES,
   PROGRESS_RULE,
-} from "../measure/blender/adapter.mjs";
-import { decodePng, encodePng, chunk, PNG_SIGNATURE, compareImages, withinTolerance, pixelSha256 } from "../measure/blender/png.mjs";
+} from "../../research/measure/blender/adapter.mjs";
+import { decodePng, encodePng, chunk, PNG_SIGNATURE, compareImages, withinTolerance, pixelSha256 } from "../../research/measure/blender/png.mjs";
 
-const SCENE_DIR = join(ROOT, "v3/workloads/blender-scene");
+const SCENE_DIR = join(ROOT, "research/workloads/blender-scene");
 const SCENE = join(SCENE_DIR, "scene.py");
 
 // ---------------------------------------------------------------- parser (FIXTURE lines, hand-written in Blender CLI format)

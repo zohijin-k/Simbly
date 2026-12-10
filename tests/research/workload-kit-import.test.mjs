@@ -1,5 +1,5 @@
 // Mac-side import and comparability tools of the v3 workload kit.
-// All Windows results here are SYNTHETIC TEST FIXTURES written to temp dirs (never to v3/data); they exist only to test
+// All Windows results here are SYNTHETIC TEST FIXTURES written to temp dirs (never to research/data); they exist only to test
 // verification, refusal and comparison logic. No Windows measurement exists.
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -9,9 +9,9 @@ import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { ROOT, readJson } from "./helpers.mjs";
+import { ROOT, readJson } from "../helpers.mjs";
 
-const WK = join(ROOT, "v3/workload-kit");
+const WK = join(ROOT, "research/workload-kit");
 const PROTOCOL = join(WK, "protocol/WK-1.protocol.json");
 const imp = await import(pathToFileURL(join(WK, "tools/import-result.mjs")).href);
 const ev = await import(pathToFileURL(join(WK, "tools/evaluate-comparability.mjs")).href);
@@ -32,7 +32,7 @@ function writeSynthetic(dir, { label = "win-synthetic-test", mutate = null, prot
   writeFileSync(join(dir, "metadata.json"), JSON.stringify({ schema: "simbly-xplat-hardware-metadata-1", platform: "win32", note: FIXTURE_NOTE, fields: { cpuModel: F("SYNTHETIC CPU (test fixture)"), cpuArchitecture: F("x64"), runtimeArch: F("x64"), logicalProcessors: F(12), physicalCores: F(10), osName: F("Synthetic Windows"), osVersion: F("0"), runtime: F("v26.13.1"), powerSource: F("AC"), memoryCapacityBytes: F(16e9) } }));
   writeFileSync(join(dir, "environment.json"), JSON.stringify({ note: FIXTURE_NOTE }));
   writeFileSync(join(dir, "run-log.txt"), FIXTURE_NOTE + "\n");
-  const dev = readJson("v3/data/measurements/r1-dev1-a2.json");
+  const dev = readJson("research/data/measurements/r1-dev1-a2.json");
   const macOut = (sc) => dev.runs.find((r) => r.scenario === sc && r.profile === "default").output;
   const base = { schema: "simbly-v3-wk-workload-1", kitVersion: "test", kitIntegrity: { status: "verified", note: FIXTURE_NOTE }, protocol: protocol.id, protocolSha256: protoSha, evidence: protocol.evidence !== false, platform: "win32", startedAt: "2000-01-01T00:00:00Z", finishedAt: "2000-01-01T00:10:00Z", status: "complete", abortReason: null, powerEvidence: "Measured", deviations: [], dataClass: FIXTURE_NOTE, warmup: [], telemetry: [] };
   for (const w of protocol.workloads) {
@@ -47,7 +47,7 @@ function writeSynthetic(dir, { label = "win-synthetic-test", mutate = null, prot
       const job =
         w.id === "tsc"
           ? { fixtureSha256: w.fixtureSha256, tools: { node: "v26.13.1", typescript: "5.9.3", typesNode: "26.0.0" }, command: kitTsc.COMMAND, profile: "default", scenarios: Object.fromEntries(w.scenarios.map((s) => [s, { ...kitTsc.DEV_SCENARIOS[s], tsconfig: kitTsc.storedTsconfig(s) }])) }
-          : { units: w.units, expectedChecksums: w.expectedChecksums, scenarios: w.scenarios, workloadFiles: Object.fromEntries(["kernels.mjs", "worker.mjs", "harness-lib.mjs"].map((f) => [f, shaFile(join(ROOT, "lab/v2/measure", f))])) };
+          : { units: w.units, expectedChecksums: w.expectedChecksums, scenarios: w.scenarios, workloadFiles: Object.fromEntries(["kernels.mjs", "worker.mjs", "harness-lib.mjs"].map((f) => [f, shaFile(join(ROOT, "research/lab/measure", f))])) };
       rec = { ...base, workload: w.id, orderSeed: w.orderSeed, repetitions: w.repetitions, job, runs };
     }
     if (mutate) rec = mutate(rec) ?? rec;
@@ -131,7 +131,7 @@ test("importer refuses tampered zips, wrong sidecars, unexpected files and smoke
     const t7 = join(d, "t7");
     writeSynthetic(t7);
     writeFileSync(join(t7, "run-log.txt"), "error at C:\\Users\\someone\\kit\n");
-    seal(t7, "win-synthetic-test", shaFile(PROTOCOL), readJson("v3/workload-kit/protocol/WK-1.protocol.json"));
+    seal(t7, "win-synthetic-test", shaFile(PROTOCOL), readJson("research/workload-kit/protocol/WK-1.protocol.json"));
     assert.equal(imp.importResult(zipDir(t7, join(d, "t7.zip")), opts(7)).imported, false);
     // smoke result (not evidence) is never imported
     const smokeProto = join(WK, "protocol/WK-smoke.json");
@@ -204,7 +204,7 @@ test("evaluator refuses to call anything measured on Windows without a genuine i
     const empty = join(d, "none");
     assert.deepEqual(ev.windowsStatus(empty).measuredOnWindows, false);
     assert.match(ev.windowsStatus(empty).message, /측정된 값이 없습니다/);
-    assert.ok(!existsSync(join(ROOT, "v3/data/measurements/r2-wk1")), "nothing imported into the repository");
+    assert.ok(!existsSync(join(ROOT, "research/data/measurements/r2-wk1")), "nothing imported into the repository");
   } finally {
     rmSync(d, { recursive: true, force: true });
   }
@@ -231,7 +231,7 @@ test("import keeps the raw package byte-for-byte apart from the normalized copy"
 test("Blender admission: CPU only, pinned 4.5.17, BLD-1 registered before the result; otherwise exploratory", () => {
   const d = tmp();
   try {
-    const protocol = readJson("v3/workload-kit/protocol/WK-1.protocol.json");
+    const protocol = readJson("research/workload-kit/protocol/WK-1.protocol.json");
     const reg = join(d, "bld1-reg.json");
     writeFileSync(reg, JSON.stringify({ registeredAt: "2026-12-01T00:00:00Z", windowsExecutableSha256: "aa" }));
     const w = (o) => writeFileSync(join(d, "workload-blender.json"), JSON.stringify({ status: "complete", job: { device: "CPU" }, detection: { version: "4.5.17", binarySha256: "aa" }, ...o }));

@@ -1,7 +1,7 @@
 import { FRAME_PRESETS, validateFrameCondition, inputFingerprint } from "../../engine/index.mjs";
-import { h, evTag, toast, viewToggle, add } from "../ui.js";
-import { save } from "../store.js";
-import { createFrameLanes, laneLabel } from "../components/frame-lanes.js";
+import { h, evTag, toast, viewToggle, add } from "../../../web/ui.js";
+import { save } from "../../../web/store/index.js";
+import { createFrameLanes, laneLabel } from "../../../web/components/frame-lanes.js";
 
 const LETTERS = ["A", "B", "C"];
 

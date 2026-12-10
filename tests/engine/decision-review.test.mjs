@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fixture } from "./configuration-fixture.mjs";
-import { readJson } from "./helpers.mjs";
+import { readJson } from "../helpers.mjs";
 import {
   EMPTY_DECISION,
   addCandidate,
@@ -14,13 +14,13 @@ import {
   validDate,
   createDecisionReport,
   decisionReportHtml,
-} from "../engine/decision/review.mjs";
+} from "../../engine/decision/review.mjs";
 import {
   makeMacModel,
   normalizeMacPicks,
-} from "../engine/configuration/catalog.mjs";
+} from "../../engine/configuration/catalog.mjs";
 const f = fixture(),
-  requirements = readJson("v3/data/service/app-requirements.json");
+  requirements = readJson("data/service/app-requirements.json");
 const args = (
   profile = { apps: ["android-emulator"], filesGb: 200, otherApp: "" },
 ) => ({

@@ -1,4 +1,4 @@
-import { h } from "../../ui.js";
+import { h } from "../ui.js";
 const PATHS = {
   memory: "M3 5h13v10H3z M7 15v4h14V9h-5 M6 8h7 M6 11h4",
   storage: "M4 4h6l2 3h8v13H4z M8 13h8 M13 10l3 3-3 3",

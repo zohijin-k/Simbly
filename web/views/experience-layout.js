@@ -1,7 +1,7 @@
 import { arrangeGpuExperience } from "./gpu-layout.js";
-import { specGuide } from "../../components/service/spec-guide.js";
+import { specGuide } from "../components/spec-guide.js";
 import { experienceDialog } from "./experience-dialog.js";
-import { h } from "../../ui.js";
+import { h } from "../ui.js";
 // One bounded work surface. Existing controls, engine references and handlers are reused.
 export function arrangeExperience(page, id) {
   if (id === "memory") return;

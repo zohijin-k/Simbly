@@ -1,7 +1,7 @@
 import { SIMULATIONS, FRAME_PRESETS, PHYSICAL_FIELDS, PARAMETER_FIELDS, MEASURED_FIELDS, resolveField, packsForSimulation, observedAdvantages, conditionText, recommendationGate, packTraits, goalBasedPicks, targetsFromSpecs } from "../../engine/index.mjs";
-import { h, evTag, toast, fmtS } from "../ui.js";
-import { save } from "../store.js";
-import { laneLabel } from "../components/frame-lanes.js";
+import { h, evTag, toast, fmtS } from "../../../web/ui.js";
+import { save } from "../../../web/store/index.js";
+import { laneLabel } from "../../../web/components/frame-lanes.js";
 
 const MAX = 3;
 

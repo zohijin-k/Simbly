@@ -1,6 +1,6 @@
-import { h } from "../../ui.js";
-import { optionImpact } from "../../../engine/configuration/option-impact.mjs";
-import { capacityLabel } from "../../../engine/service/storage.mjs";
+import { h } from "../ui.js";
+import { optionImpact } from "../../engine/configuration/option-impact.mjs";
+import { capacityLabel } from "../../engine/service/storage.mjs";
 import { createChipWork } from "./chip-work.js";
 
 const gb = (n) => `${Number(n.toFixed(1))}GB`;

@@ -1,4 +1,4 @@
-import { removeData } from "../../../engine/service/memory.mjs";
+import { removeData } from "../../engine/service/memory.mjs";
 
 // Shared illustrative workspaces for the memory tool and MacBook live preview.
 export const PRESETS = {

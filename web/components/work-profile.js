@@ -1,9 +1,9 @@
-import { h } from "../../ui.js";
-import { save } from "../../store.js";
+import { h } from "../ui.js";
+import { save } from "../store/index.js";
 import {
   EMPTY_SELECTION_PROFILE,
   validSelectionProfile,
-} from "../../../engine/configuration/app-requirements.mjs";
+} from "../../engine/configuration/app-requirements.mjs";
 
 export function selectionProfile(ctx) {
   const service = ctx.state.service;

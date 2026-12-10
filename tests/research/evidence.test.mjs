@@ -1,8 +1,8 @@
 // Evidence classification, provenance tracking and Unknown handling.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadAll, readJson, sha256, clone } from "./helpers.mjs";
-import { createRegistry, evidenced, unknown, traceProvenance, validateRecord, synchronizedRun, evaluateRender, median } from "../engine/index.mjs";
+import { loadAll, readJson, sha256, clone } from "../helpers.mjs";
+import { createRegistry, evidenced, unknown, traceProvenance, validateRecord, synchronizedRun, evaluateRender, median } from "../../research/engine/index.mjs";
 
 const { registry, regDoc, packs, byId } = loadAll();
 
@@ -11,12 +11,12 @@ test("reuse reproduces the published v2 Model B verdicts exactly", () => {
   const r2 = registry.require("model.r2.B").validation;
   assert.deepEqual([r1.heldOut.medianApe, r1.heldOut.maxApe, r1.status], [0.028401, 0.084374, "preregistered-pass"]);
   assert.deepEqual([r2.heldOut.medianApe, r2.heldOut.maxApe, r2.status], [0.063694, 0.228379, "preregistered-fail"]);
-  const ev = readJson("lab/v2/xplat/results/evaluations/win-20261129-144502Z/evaluation.json");
+  const ev = readJson("research/lab/xplat/results/evaluations/win-20261129-144502Z/evaluation.json");
   assert.equal(r2.heldOut.maxApe.toFixed(6), ev.acceptance.crossDeviceModelValid.maxApe.toFixed(6));
 });
 
 test("measured values come from raw files: medians recomputed independently", () => {
-  const raw = readJson("lab/v2/results/measurements-m2-run2.json");
+  const raw = readJson("research/lab/results/measurements-m2-run2.json");
   for (const sc of ["C-p8-b0", "C-p8-b4", "C-p4-b4"]) {
     const xs = raw.runs.filter((r) => r.scenario === sc).map((r) => r.pool.jobSeconds);
     assert.equal(registry.require(`m.r1.v2run2.${sc}`).stats.median, median(xs), sc);

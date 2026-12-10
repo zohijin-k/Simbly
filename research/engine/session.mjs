@@ -1,8 +1,8 @@
 // Replay & Reset: an experiment session is fully described by its inputs, so it can be
 // serialized, reset to its initial state, and replayed to the same logical result.
-import { fingerprint, EXPERIENCE_ENGINE_VERSION } from "./core.mjs";
+import { fingerprint, EXPERIENCE_ENGINE_VERSION } from "../../engine/core.mjs";
 import { synchronizedRun } from "./comparison.mjs";
-import { replayLane, createInputLog } from "./frame-engine.mjs";
+import { replayLane, createInputLog } from "../../engine/frame-engine.mjs";
 
 export function renderSession({ packIds, condition, sessions = {} }) {
   return { kind: "render", engine: EXPERIENCE_ENGINE_VERSION, packIds: [...packIds], condition: { ...condition }, sessions: { ...sessions } };

@@ -1,5 +1,5 @@
 // "고른 기준 지우기" 등에서 쓰는 보관 확인 dialog. 예전 구성 기록 화면(configuration-history.js) 없이 불러온다.
-import { h } from "../../ui.js";
+import { h } from "../ui.js";
 export function confirmArchive({ title, onConfirm }) {
   const dialog = h(
     "dialog",

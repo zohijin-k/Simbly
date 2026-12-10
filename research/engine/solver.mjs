@@ -4,7 +4,7 @@
 // plus an illustrative exploration of virtual core configurations. Pareto minimality follows the
 // dominance semantics of packages/engine-reference/src/solver.ts (no worse in every objective,
 // strictly better in one), applied here to (performance cores, efficiency cores).
-import { simulate } from "./core.mjs";
+import { simulate } from "../../engine/core.mjs";
 import { evaluateRender } from "./performance-model.mjs";
 import { renderScenario, validateCondition } from "./workload.mjs";
 import { evaluateDev, validateDevCondition, DEV_WORKLOAD } from "./dev-engine.mjs";

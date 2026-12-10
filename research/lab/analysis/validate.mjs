@@ -1,9 +1,9 @@
 // Calibrate candidate models on training scenarios only, predict held-out scenarios,
 // and evaluate the pre-registered acceptance criteria.
-// Usage: node lab/v2/analysis/validate.mjs <protocol.json> <out.json> <measurements.json>...
+// Usage: node research/lab/analysis/validate.mjs <protocol.json> <out.json> <measurements.json>...
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { simulate, SIM_ENGINE_VERSION } from "../sim/engine.mjs";
+import { simulate, SIM_ENGINE_VERSION } from "../../../engine/shared/des.mjs";
 
 const [protocolPath, outPath, ...measurementPaths] = process.argv.slice(2);
 if (!measurementPaths.length) {

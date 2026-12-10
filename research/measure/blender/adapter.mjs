@@ -23,7 +23,7 @@ export const BLENDER_ADAPTER_VERSION = "simbly-blender-adapter-0.1.0";
 export const BLENDER_WORKLOAD_ID = "blender-scene";
 export const SCENE_FILES = ["scene.py"];
 
-/** Fixed job presets: 2 resolutions × 2 sample counts. Must equal PRESETS in v3/workloads/blender-scene/scene.py. */
+/** Fixed job presets: 2 resolutions × 2 sample counts. Must equal PRESETS in research/workloads/blender-scene/scene.py. */
 export const BLENDER_PRESETS = Object.freeze({
   "res360-s32": Object.freeze({ id: "res360-s32", width: 640, height: 360, samples: 32, label: "640×360 · 32 샘플" }),
   "res360-s128": Object.freeze({ id: "res360-s128", width: 640, height: 360, samples: 128, label: "640×360 · 128 샘플" }),

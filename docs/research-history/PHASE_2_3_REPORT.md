@@ -61,7 +61,7 @@ DEV-1 시도 a1 (2026-11-30 02:16–02:21 KST, R1, AC, 저전력 모드 꺼짐) 
 - 단일 연산 탐침: 기본 0.603 s, clamp 1.776 s → 비율 2.94 (D4 기준 1.25 이상이나 판정 아님).
 - 같은 기기에서 효율 코어 제한 시 전체 빌드가 약 5.7배 느렸다. 코어 수(8 → 4)보다 코어 종류의 영향이 크다는 정황이나, 이 기기·이 작업·비적합 세션에 한정된다.
 - 단위 테스트에서 실제 tsc를 다시 실행해 a1과 같은 출력 해시를 재현했다(같은 입력 → 같은 출력). E2E에서는 로컬 서버를 통한 실제 실행 3회를 확인했다.
-- 원본: [`v3/data/measurements/r1-dev1-a1.json`](../../v3/data/measurements/r1-dev1-a1.json), 평가 [`dev1-evaluation.json`](../../v3/results/dev1-evaluation.json) (verdict: not-judged).
+- 원본: [`v3/data/measurements/r1-dev1-a1.json`](../../research/data/measurements/r1-dev1-a1.json), 평가 [`dev1-evaluation.json`](../../research/results/dev1-evaluation.json) (verdict: not-judged).
 
 판정이 나면 `retry-measurements.sh`가 `evaluate-dev.mjs` → `apply-dev1.mjs` → `build-evidence.mjs` → D3 테스트를 순서대로 실행한다. D2가 PASS이면 개발 시뮬레이션이 자동으로 available이 된다(카탈로그 게이트). UI 경로는 비적합 기록을 임시로 값처럼 쓰는 **UI 스모크 모드**(`SIMBLY_E2E_DEV_UI`, 결과는 scratch 폴더, 근거 아님)로 E2E 23/23을 확인했다. 이 과정에서 실행 프로파일이 다른 팩이 같은 기기의 렌더 측정을 물려받는 잠재 버그를 찾아 고쳤다(테스트 추가).
 
@@ -83,7 +83,7 @@ DEV-1 시도 a1 (2026-11-30 02:16–02:21 KST, R1, AC, 저전력 모드 꺼짐) 
 | 입력→광자 구분 | “브라우저 입력→화면 갱신”(측정·미검증)과 “실제 입력→빛”(장비 없음, Unknown)을 Studio·Compare에서 분리 | FX-1 F5 **PASS** |
 | 예측 금지 | 조건은 모두 Illustrative, 특정 게임·GPU·구매 PC 예측 없음 | 문구·테스트 |
 
-FX-1 실행 공개: 러너 첫 호출은 러너 버그(상태 덮어쓰기)로 결과 없이 중단됐다([`fx1-runner-crash-1.log`](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/results/fx1-runner-crash-1.log)). 수정 후 호출이 판정 실행 run 1이며([`fx1-browser-run1.json`](../../v3/results/fx1-browser-run1.json)), 그 안에서 F2만 단일 화면 설정 오류로 평가되지 못했다. 판정 전 개발 중에 같은 기능을 E2E 회귀로 돌려 본 적이 있다.
+FX-1 실행 공개: 러너 첫 호출은 러너 버그(상태 덮어쓰기)로 결과 없이 중단됐다([`fx1-runner-crash-1.log`](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/results/fx1-runner-crash-1.log)). 수정 후 호출이 판정 실행 run 1이며([`fx1-browser-run1.json`](../../research/results/fx1-browser-run1.json)), 그 안에서 F2만 단일 화면 설정 오류로 평가되지 못했다. 판정 전 개발 중에 같은 기능을 E2E 회귀로 돌려 본 적이 있다.
 
 ## 5. 사양팩 생성 및 추천 조건
 
@@ -139,7 +139,7 @@ FX-1 실행 공개: 러너 첫 호출은 러너 버그(상태 덮어쓰기)로 �
 
 **판정 없음.** EVP-1 실패 조치는 그대로: R1 모델 출력 Unknown, 기본 실측은 v2 확증 측정.
 
-측정 환경 정상화: AC 전원·저전력 모드 꺼짐은 매번 충족. 백그라운드 CPU는 [`measurement-environment-log.jsonl`](../../v3/results/measurement-environment-log.jsonl)에 기록(프로세스 이름·CPU만). 관측된 외부 부하는 다른 프로젝트의 Python 테스트 프로세스(400–700%, 반복 실행)와 데스크톱 앱들(합계 100–200%)이다. 이것을 EVP-1 실패 원인으로 **확정하지 않고** 환경 변수로 기록한다. 다른 프로젝트의 프로세스는 중지하지 않았고, 측정 기준과 안전 정지 조건은 바꾸지 않았다. 측정하지 못한 동안 R1 모델은 Unknown을 유지한다.
+측정 환경 정상화: AC 전원·저전력 모드 꺼짐은 매번 충족. 백그라운드 CPU는 [`measurement-environment-log.jsonl`](../../research/results/measurement-environment-log.jsonl)에 기록(프로세스 이름·CPU만). 관측된 외부 부하는 다른 프로젝트의 Python 테스트 프로세스(400–700%, 반복 실행)와 데스크톱 앱들(합계 100–200%)이다. 이것을 EVP-1 실패 원인으로 **확정하지 않고** 환경 변수로 기록한다. 다른 프로젝트의 프로세스는 중지하지 않았고, 측정 기준과 안전 정지 조건은 바꾸지 않았다. 측정하지 못한 동안 R1 모델은 Unknown을 유지한다.
 
 ## 11. 전체 테스트 결과
 
@@ -159,7 +159,7 @@ FX-1 실행 공개: 러너 첫 호출은 러너 버그(상태 덮어쓰기)로 �
 
 ## 12. 사용자 가치 검증 환경
 
-`#/study`: 조건 A(수치 표만) / B(프레임·빌드 체험 후 같은 표). 과제 정답은 실행 시점에 엔진이 계산(렌더 배수, 빌드 배수, 목표 충족 최소 구성, 근거 등급 식별, 한계 이해 다중 선택). 기록: 이해도, 충분한 기준 발견, 확신도 1–7, 과도한 사양 선택, 단계별·총 시간, 한계 이해. 실제 참가자 세션 버튼은 **비활성**(승인 전). 리허설 2회(A·B)가 E2E에서 끝까지 동작함을 확인했다 — 이는 사용자 가치 근거가 아니다. 이름·연락처·자유 서술 수집 없음. 초안 [`UV-1.protocol.draft.json`](../../v3/validation/UV-1.protocol.draft.json).
+`#/study`: 조건 A(수치 표만) / B(프레임·빌드 체험 후 같은 표). 과제 정답은 실행 시점에 엔진이 계산(렌더 배수, 빌드 배수, 목표 충족 최소 구성, 근거 등급 식별, 한계 이해 다중 선택). 기록: 이해도, 충분한 기준 발견, 확신도 1–7, 과도한 사양 선택, 단계별·총 시간, 한계 이해. 실제 참가자 세션 버튼은 **비활성**(승인 전). 리허설 2회(A·B)가 E2E에서 끝까지 동작함을 확인했다 — 이는 사용자 가치 근거가 아니다. 이름·연락처·자유 서술 수집 없음. 초안 [`UV-1.protocol.draft.json`](../../research/validation/UV-1.protocol.draft.json).
 
 ## 13. 실행 방법
 
@@ -173,7 +173,7 @@ node v3/validation/evaluate-dev.mjs && node v3/tools/build-evidence.mjs
 sh v3/measure/wait-and-record.sh N         # EVP-2 시도 N
 ```
 
-자세한 내용: [v3/README](../../v3/README.md).
+자세한 내용: [v3/README](../../research/README.md).
 
 ## 14. 남은 기술적·제품적 문제
 

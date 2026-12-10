@@ -5,14 +5,14 @@ import { readFileSync, existsSync, statSync, mkdirSync, writeFileSync, symlinkSy
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { ROOT } from "./helpers.mjs";
-import { buildKit, KIT_VERSION } from "../workload-kit/build-kit.mjs";
+import { ROOT } from "../helpers.mjs";
+import { buildKit, KIT_VERSION } from "../../research/workload-kit/build-kit.mjs";
 
 export const hash = p => createHash("sha256").update(readFileSync(p)).digest("hex");
 export function fixedKitSource(root) {
   // Preserve the actual repository workloads, hash manifest, protocol and runner.
-  for(const dir of ["v3","lab"]) symlinkSync(join(ROOT,dir),join(root,dir),"dir");
-  const fixtures=join(ROOT,"v3/tests/fixtures/research");
+  for(const dir of ["research","engine","data"]) symlinkSync(join(ROOT,dir),join(root,dir),"dir");
+  const fixtures=join(ROOT,"tests/fixtures/research");
   const versions=JSON.parse(readFileSync(join(fixtures,"tool-versions.json"),"utf8"));
   for(const [name,metadata] of Object.entries(versions)){
     const packageRoot=join(root,"node_modules",name);
@@ -48,10 +48,10 @@ export async function verifyKitConstruction(sourceRoot,distDir,{real=false}={}){
   const sums=readFileSync(join(r.out,"SHA256SUMS"),"utf8").trim().split("\n");
   assert.equal(sums.length,km.files.length+1);
   for(const [k,src] of [
-    ["node/worker.mjs","lab/v2/measure/worker.mjs"],
-    ["node/kernels.mjs","lab/v2/measure/kernels.mjs"],
-    ["node/harness-lib.mjs","lab/v2/measure/harness-lib.mjs"],
-    ["blender/adapter.mjs","v3/measure/blender/adapter.mjs"],
+    ["node/worker.mjs","research/lab/measure/worker.mjs"],
+    ["node/kernels.mjs","research/lab/measure/kernels.mjs"],
+    ["node/harness-lib.mjs","research/lab/measure/harness-lib.mjs"],
+    ["blender/adapter.mjs","research/measure/blender/adapter.mjs"],
     ["tools/node_modules/typescript/lib/_tsc.js","node_modules/typescript/lib/_tsc.js"],
   ])assert.equal(hash(join(r.out,k)),hash(join(sourceRoot,src)),k);
   for(const lic of [

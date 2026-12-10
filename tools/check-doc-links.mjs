@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { dirname, join, resolve, relative, extname, isAbsolute } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT=fileURLToPath(new URL("../../",import.meta.url));
+const ROOT=fileURLToPath(new URL("../",import.meta.url));
 const EXCLUDED=new Set([".git","node_modules",".runtime",".vercel",".results","playwright-report","dist","__pycache__"]);
 function walk(dir){
   return readdirSync(dir,{withFileTypes:true}).flatMap(e=>{

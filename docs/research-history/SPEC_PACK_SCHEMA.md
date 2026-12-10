@@ -1,6 +1,6 @@
 # Simbly 3.0 · Spec Pack Schema
 
-2026-11-30 KST · 스키마 `simbly-spec-pack-set-1` · 데이터 버전 `packs-0.2.0` (Phase 2·3에서 확장) · 데이터 [`v3/data/spec-packs.json`](../../v3/data/spec-packs.json) · 검증 `v3/engine/spec-packs.mjs`, `v3/tests/spec-pack-schema.test.mjs`.
+2026-11-30 KST · 스키마 `simbly-spec-pack-set-1` · 데이터 버전 `packs-0.2.0` (Phase 2·3에서 확장) · 데이터 [`v3/data/spec-packs.json`](../../research/data/spec-packs.json) · 검증 `v3/engine/spec-packs.mjs`, `v3/tests/spec-pack-schema.test.mjs`.
 
 **모든 사양팩은 가상 프로파일이며 실제 구매용 권장 사양으로 검증되지 않았다** (`virtual: true`, `purchaseValidated: false` 강제).
 

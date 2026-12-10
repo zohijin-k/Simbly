@@ -1,8 +1,8 @@
 // Unit tests for the Simbly 2.0 feasibility simulation engine.
-// Run: node --test lab/v2/tests/
+// Run: node --test research/lab/tests/
 import test from "node:test";
 import assert from "node:assert/strict";
-import { simulate, frameAt, fingerprint, compareTraces, explain } from "../sim/engine.mjs";
+import { simulate, frameAt, fingerprint, compareTraces, explain } from "../../../engine/shared/des.mjs";
 
 const hw = {
   id: "t",

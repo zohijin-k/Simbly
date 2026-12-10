@@ -1,6 +1,6 @@
 // Capacity rows (Memory and Storage): the SAME demand drawn against several capacities.
 // Widths are set through the CSSOM (CSP forbids style attributes, not CSSOM writes).
-import { h, evTag } from "../../ui.js";
+import { h, evTag } from "../ui.js";
 
 const pct = (x) => `${Math.max(0, Math.min(100, x * 100)).toFixed(3)}%`;
 

@@ -3,12 +3,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, readJson, loadAll } from "./helpers.mjs";
-import { evaluateDev, synchronizedDevRun, devLifecycleAt, validateDevCondition, observedDifference, liveComparable, DEV_WORKLOAD } from "../engine/index.mjs";
+import { ROOT, readJson, loadAll } from "../helpers.mjs";
+import { evaluateDev, synchronizedDevRun, devLifecycleAt, validateDevCondition, observedDifference, liveComparable, DEV_WORKLOAD } from "../../research/engine/index.mjs";
 
 const { registry, packs, byId } = loadAll();
 const devRecords = registry.list((r) => r.kind === "measurement" && r.workload === "dev-tsc");
-const evalPath = "v3/results/dev1-evaluation.json";
+const evalPath = "research/results/dev1-evaluation.json";
 
 test("D3 replay fidelity: lifecycle reconstructs every recorded phase boundary and the completion time (100%)", () => {
   assert.ok(devRecords.length, "DEV-1 recording missing");
@@ -91,8 +91,8 @@ test("live run is comparable with the recording only for an identical job", () =
 test("DEV-1 judged result is consistent with the catalog and validation status", async () => {
   assert.ok(existsSync(join(ROOT, evalPath)), "DEV-1 evaluation missing");
   const ev = readJson(evalPath);
-  const st = readJson("v3/data/validation-status.json").elements;
-  const { categoryById, applyValidation } = await import("../engine/index.mjs");
+  const st = readJson("data/validation-status.json").elements;
+  const { categoryById, applyValidation } = await import("../../research/engine/index.mjs");
   applyValidation(st);
   if (ev.verdict === "not-judged") {
     assert.notEqual(categoryById("development").status, "available", "D2 not judged → development must not be offered as available");
@@ -106,11 +106,11 @@ test("DEV-1 judged result is consistent with the catalog and validation status",
 });
 
 test("tsc 결과 처리: 실제 harness를 고정 실행 자료로 호출한다 (실제 컴파일 아님)", async () => {
-  const { runDevJob, verifyFixture } = await import("../measure/dev-harness.mjs");
+  const { runDevJob, verifyFixture } = await import("../../research/measure/dev-harness.mjs");
   verifyFixture();
   const events = [];
   const r = await runDevJob("full", "default", {
-    compilerPath: join(ROOT, "v3/tests/fixtures/research/tsc.cjs"),
+    compilerPath: join(ROOT, "tests/fixtures/research/tsc.cjs"),
     onEvent: e => events.push(e.type),
   });
   assert.equal(r.exitCode, 0, r.log);

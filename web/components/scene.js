@@ -2,7 +2,7 @@
 // Draws ONE frame state; timing is decided by the frame engine, never here.
 import { createRng } from "../../engine/core.mjs";
 import { cssVar } from "../ui.js";
-import { drawGameScene, cachedLayer } from "./service/gpu-game-scene.js";
+import { drawGameScene, cachedLayer } from "./gpu-game-scene.js";
 
 const PILLARS = (() => {
   const rng = createRng(20261130);

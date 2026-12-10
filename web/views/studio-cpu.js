@@ -1,12 +1,12 @@
 import { experienceHeading } from "./experience-heading.js";
 import { experienceDialog, experienceTable } from "./experience-dialog.js";
-import { specGuide } from "../../components/service/spec-guide.js";
+import { specGuide } from "../components/spec-guide.js";
 // CPU Experience Studio: the same batch of 32 photos is corrected and exported on virtual processors (1.0x · 1.5x · 2.0x).
 // Each engine tile is one photo; the engine timeline (4 photos at a time) is the only source of timing.
-import { cpuComparison } from "../../../engine/experience.mjs";
-import { h, segmented, transport, toast, evTag } from "../../ui.js";
-import { save } from "../../store.js";
-import { createRenderLanes } from "../../components/render-lanes.js";
+import { cpuComparison } from "../../engine/experience.mjs";
+import { h, segmented, transport, toast, evTag } from "../ui.js";
+import { save } from "../store/index.js";
+import { createRenderLanes } from "../components/render-lanes.js";
 import {
   sv,
   virtualBanner,

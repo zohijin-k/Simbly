@@ -1,5 +1,5 @@
 // Cross-platform workload equivalence: the Windows kit must run exactly the Mac workload.
-// Run: node --test lab/v2/xplat/tests/
+// Run: node --test research/lab/xplat/tests/
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";

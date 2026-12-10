@@ -1,7 +1,7 @@
 // Comparability report: an IMPORTED Windows (R2) workload-kit result vs the Mac (R1) DEV-1 / EVP / BLD-1 records.
 //
-//   node v3/workload-kit/tools/evaluate-comparability.mjs                      # status: which imported results exist
-//   node v3/workload-kit/tools/evaluate-comparability.mjs <imported-dir> [--json]
+//   node research/workload-kit/tools/evaluate-comparability.mjs                      # status: which imported results exist
+//   node research/workload-kit/tools/evaluate-comparability.mjs <imported-dir> [--json]
 //
 // Per workload: "comparable" | "comparable-with-caveats" | "not-comparable", judged on the JOB (input SHA, program
 // versions, settings, method). OS / runtime / hardware differences are listed separately and become caveats.
@@ -35,7 +35,7 @@ export function loadImportedResult(dir, { protocolPath = PROTOCOL } = {}) {
 
 /** Mac (R1) references from the repository: DEV-1 recording, tile records + EVP-2 units, BLD-1 recording (if any). */
 export function loadMacReferences(repo = REPO) {
-  const meas = join(repo, "v3/data/measurements");
+  const meas = join(repo, "research/data/measurements");
   const files = existsSync(meas) ? readdirSync(meas) : [];
   const devDocs = files.filter((f) => /^r1-dev1-a\d+\.json$/.test(f)).map((f) => ({ f, d: readJson(join(meas, f)) }));
   const dev = devDocs.find((x) => x.d.conformance?.conforming) ?? devDocs.at(-1) ?? null;
@@ -45,7 +45,7 @@ export function loadMacReferences(repo = REPO) {
     const outputs = {};
     for (const r of runs) (outputs[r.scenario] ??= new Set()).add(r.output?.sha256);
     tsc = {
-      source: `v3/data/measurements/${dev.f}`,
+      source: `research/data/measurements/${dev.f}`,
       session: dev.d.session,
       conforming: dev.d.conformance?.conforming === true,
       fixtureSha256: dev.d.workload.fixtureSha256,
@@ -58,18 +58,18 @@ export function loadMacReferences(repo = REPO) {
       environment: dev.d.environment,
     };
   }
-  const reg = existsSync(join(repo, "v3/data/evidence/registry.json")) ? readJson(join(repo, "v3/data/evidence/registry.json")) : { records: [] };
+  const reg = existsSync(join(repo, "research/data/evidence/registry.json")) ? readJson(join(repo, "research/data/evidence/registry.json")) : { records: [] };
   const tileRecs = reg.records.filter((r) => r.kind === "measurement" && r.workload === "render-tile-32" && r.device === "R1" && ((r.preference ?? 0) > 0 || r.deviation === null));
-  const evp = existsSync(join(repo, "v3/validation/EVP-2.protocol.json")) ? readJson(join(repo, "v3/validation/EVP-2.protocol.json")) : null;
+  const evp = existsSync(join(repo, "research/validation/EVP-2.protocol.json")) ? readJson(join(repo, "research/validation/EVP-2.protocol.json")) : null;
   const tiles = {
     records: tileRecs.map((r) => ({ id: r.id, condition: r.condition, protocol: r.source.protocol })),
     units: evp?.measurement?.units ?? null,
     expectedTileChecksum: evp?.measurement?.expectedTileChecksum ?? null,
-    workloadFiles: Object.fromEntries(["kernels.mjs", "worker.mjs", "harness-lib.mjs"].map((f) => [f, sha256File(join(repo, "lab/v2/measure", f))])),
+    workloadFiles: Object.fromEntries(["kernels.mjs", "worker.mjs", "harness-lib.mjs"].map((f) => [f, sha256File(join(repo, "research/lab/measure", f))])),
   };
   const bld = files.filter((f) => /^r1-bld1-a\d+\.json$/.test(f)).map((f) => ({ f, d: readJson(join(meas, f)) }));
   const b = bld.find((x) => x.d.conformance?.conforming) ?? bld.at(-1) ?? null;
-  const blender = b ? { source: `v3/data/measurements/${b.f}`, conforming: b.d.conformance?.conforming === true, version: b.d.blender?.version, sceneSha256: b.d.workload?.sceneSha256, presets: Object.keys(b.d.workload?.presets ?? {}), outputs: Object.fromEntries(Object.keys(b.d.workload?.presets ?? {}).map((p) => [p, [...new Set(b.d.runs.filter((r) => r.preset === p).map((r) => r.output?.pixelSha256))]])) } : null;
+  const blender = b ? { source: `research/data/measurements/${b.f}`, conforming: b.d.conformance?.conforming === true, version: b.d.blender?.version, sceneSha256: b.d.workload?.sceneSha256, presets: Object.keys(b.d.workload?.presets ?? {}), outputs: Object.fromEntries(Object.keys(b.d.workload?.presets ?? {}).map((p) => [p, [...new Set(b.d.runs.filter((r) => r.preset === p).map((r) => r.output?.pixelSha256))]])) } : null;
   return { tsc, tiles, blender, environment: tsc?.environment ?? null };
 }
 

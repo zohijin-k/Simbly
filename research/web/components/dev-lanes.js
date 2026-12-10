@@ -2,8 +2,8 @@
 // Phase boundaries come from tsc's own timers in the recording. Nothing is interpolated except the
 // elapsed-time counter and the bar position inside the current phase (display only).
 import { devLifecycleAt } from "../../engine/index.mjs";
-import { h, evTag, fmtS, cssVar } from "../ui.js";
-import { createPlayback } from "./playback.js";
+import { h, evTag, fmtS, cssVar } from "../../../web/ui.js";
+import { createPlayback } from "../../../web/components/playback.js";
 
 const MODE_TEXT = {
   "measured-replay": "실측 기록 재생",

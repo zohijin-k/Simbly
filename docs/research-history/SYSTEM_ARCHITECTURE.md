@@ -1,6 +1,6 @@
 # Simbly 3.0 · System Architecture
 
-2026-11-30 KST · 코드: [`v3/`](../../v3/) · 엔진 `simbly-experience-0.1.0` (+ 재사용 `simbly-sim-0.1.0`, `simbly-frame-0.1.0`).
+2026-11-30 KST · 코드: [`v3/`](../../research) · 엔진 `simbly-experience-0.1.0` (+ 재사용 `simbly-sim-0.1.0`, `simbly-frame-0.1.0`).
 
 ## 1. 배치와 기술 선택
 

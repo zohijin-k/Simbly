@@ -2,8 +2,8 @@
 // Real participant sessions are DISABLED until approval (STUDY.approved=false). Rehearsal sessions are self-checks and
 // are never reported as user-value evidence. No names, contacts or free text are collected; data stays in this browser.
 import { FRAME_PRESETS, synchronizedRun, synchronizedDevRun, solveRender, packsForSimulation, createRng } from "../../engine/index.mjs";
-import { h, evTag, fmtS, download, toast, fill } from "../ui.js";
-import { createFrameLanes } from "../components/frame-lanes.js";
+import { h, evTag, fmtS, download, toast, fill } from "../../../web/ui.js";
+import { createFrameLanes } from "../../../web/components/frame-lanes.js";
 import { createDevLanes } from "../components/dev-lanes.js";
 import { devLaneSpecs } from "./lane-specs.js";
 

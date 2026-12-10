@@ -12,8 +12,8 @@ __pycache__/
 
 # 검수·테스트 스크린샷: 로컬에만 보관 (결과 페이지의 html·json·로그는 저장소에 남김)
 # 앱이 쓰는 이미지(v3/web/assets)와 측정 원본(v3/data/measurements)은 제외하지 않는다.
-v3/results/screenshots/
-lab/v2/results/screenshots/
+research/results/screenshots/
+research/lab/results/screenshots/
 
 # Vercel CLI 연결 정보
 .vercel
@@ -23,5 +23,11 @@ AGENTS.md
 CLAUDE.md
 
 # 화면 테스트(Playwright) 결과
-v3/tests/e2e/.results/
+tests/e2e/.results/
 playwright-report/
+
+# 개인 VS Code 실행 설정
+.vscode/tasks.json
+
+# 이전 작업에서 생성한 화면 테스트 산출물
+v3/tests/e2e/.results/

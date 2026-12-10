@@ -1,5 +1,5 @@
 // Map engine runs to lane descriptions shared by Starter previews and Studio.
-import { sessionLabel, qualityText } from "../ui.js";
+import { sessionLabel, qualityText } from "../../../web/ui.js";
 
 function packSubtitle(ctx, pack, measured) {
   if (!pack.anchor) return "가상 구성 (예시)";

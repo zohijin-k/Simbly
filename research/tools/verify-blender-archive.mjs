@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Verify a downloaded official Blender archive against the official blender.org checksum file. Read-only:
 // downloads nothing, installs nothing, executes nothing from the archive.
-//   node v3/tools/verify-blender-archive.mjs <blender-4.5.17-macos-arm64.dmg> <blender-4.5.17.sha256>
+//   node research/tools/verify-blender-archive.mjs <blender-4.5.17-macos-arm64.dmg> <blender-4.5.17.sha256>
 import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 import { basename } from "node:path";

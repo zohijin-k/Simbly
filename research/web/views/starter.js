@@ -1,14 +1,14 @@
 import { CATEGORIES, KINDS, STARTER_PRIORITY, FRAME_PRESETS, resolveSimulation, synchronizedRun, synchronizedDevRun, packsForSimulation, goalBasedPicks } from "../../engine/index.mjs";
 import { currentGoal } from "./packs.js";
-import { h, segmented, evTag } from "../ui.js";
-import { createFrameLanes } from "../components/frame-lanes.js";
-import { createRenderLanes } from "../components/render-lanes.js";
+import { h, segmented, evTag } from "../../../web/ui.js";
+import { createFrameLanes } from "../../../web/components/frame-lanes.js";
+import { createRenderLanes } from "../../../web/components/render-lanes.js";
 import { createDevLanes } from "../components/dev-lanes.js";
 import { createBlenderLanes } from "../components/blender-lanes.js";
 import { blenderLaneSpecs } from "./studio-blender.js";
 import { evaluateBlender, BLENDER_WORKLOAD } from "../../engine/index.mjs";
 import { renderLaneSpecs, devLaneSpecs } from "./lane-specs.js";
-import { save } from "../store.js";
+import { save } from "../../../web/store/index.js";
 
 const P = Object.fromEntries(FRAME_PRESETS.map((p) => [p.id, p]));
 const FRAME_PAIRS = {

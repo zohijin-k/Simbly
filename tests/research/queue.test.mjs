@@ -1,15 +1,15 @@
 // Measurement-queue regression tests (Phase 5 §3). Background: FX-2 incident — the Phase 4 shell queue invoked a
-// crashing runner 700 times (v3/results/fx2-launch-failures.json). Every test uses a fake runner in a temp folder;
-// nothing here measures, launches a browser, or touches v3/results.
+// crashing runner 700 times (research/results/fx2-launch-failures.json). Every test uses a fake runner in a temp folder;
+// nothing here measures, launches a browser, or touches research/results.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { spawn, spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { runQueue, checks, acquireLock, waitQuiet, tapClassifier, pidAlive, EXIT, ROOT } from "../measure/queue.mjs";
+import { runQueue, checks, acquireLock, waitQuiet, tapClassifier, pidAlive, EXIT, ROOT } from "../../research/measure/queue.mjs";
 
-const QUEUE = join(ROOT, "v3/measure/queue.mjs");
+const QUEUE = join(ROOT, "research/measure/queue.mjs");
 const FAKE = `
 const fs = require("fs");
 const [mode, dir] = process.argv.slice(2);
@@ -237,9 +237,9 @@ test("TAP classifier: a failing test run is a recorded result; a missing summary
 });
 
 test("retired phase4-queue.sh refuses to start (no log written, no runner)", () => {
-  const log = join(ROOT, "v3/results/phase4-queue.log");
+  const log = join(ROOT, "research/results/phase4-queue.log");
   const before = readFileSync(log, "utf8");
-  const r = spawnSync("sh", [join(ROOT, "v3/measure/phase4-queue.sh"), "5", "3", String(Math.floor(Date.now() / 1000) + 60)], { encoding: "utf8" });
+  const r = spawnSync("sh", [join(ROOT, "research/measure/phase4-queue.sh"), "5", "3", String(Math.floor(Date.now() / 1000) + 60)], { encoding: "utf8" });
   assert.equal(r.status, 5);
   assert.match(r.stderr, /queue\.mjs/);
   assert.equal(readFileSync(log, "utf8"), before);

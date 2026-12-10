@@ -149,7 +149,12 @@ async function extra(page,base,width,theme){
     await sample(page,"#/studio/gpu","conditions-dialog");
     const plus=page.locator('[data-action="add-lane"]'); if(await plus.isVisible())await plus.click();
   });
-  await doState("#/studio/storage","copy",()=>page.getByRole("tab",{name:"파일 옮기기"}).click());
+  await doState("#/studio/storage","copy",async()=>{
+    await page.getByRole("tab",{name:"파일 옮기기"}).click();
+    await sample(page,"#/studio/storage","copy-unhovered");
+    const control=page.locator(".tool-content .seg button.on:visible").first();
+    if(await control.isVisible())await control.hover();
+  });
   await doState("#/my-specs","preview",async()=>{for(const d of await page.locator("main details").all())await d.evaluate(x=>x.open=true);},"?preview=creator");
   await doState("#/studio/storage","fill-more",async()=>{
     for(const b of await page.locator('[data-action="add-file"]').all()) if(await b.isEnabled())await b.click();
@@ -168,6 +173,12 @@ async function extra(page,base,width,theme){
       }
     });
   }
+  // Explicitly visit the existing segmented control: document navigation
+  // no longer carries pointer hover from a preceding research route.
+  await doState("#/studio/render-job","seg-hover",async()=>{
+    const control=page.locator(".seg button.on:visible").first();
+    if(await control.isVisible())await control.hover();
+  });
   await doState("#/my-specs","manual-theme",async()=>{
     const toggle=page.locator("#theme");
     await toggle.click();

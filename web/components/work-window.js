@@ -1,4 +1,4 @@
-import { h } from "../../ui.js";
+import { h } from "../ui.js";
 // Original, illustrative app surfaces. No user documents, game assets or real app performance.
 const block = (className, ...children) =>
   h("div", { class: className }, ...children);

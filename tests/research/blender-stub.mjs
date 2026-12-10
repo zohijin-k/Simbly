@@ -6,9 +6,9 @@ import { mkdtempSync, writeFileSync, chmodSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
-import { ROOT } from "./helpers.mjs";
+import { ROOT } from "../helpers.mjs";
 
-const PNG_URL = pathToFileURL(join(ROOT, "v3/measure/blender/png.mjs")).href;
+const PNG_URL = pathToFileURL(join(ROOT, "research/measure/blender/png.mjs")).href;
 
 /** Stub modes (env SIMBLY_STUB_MODE): progress | silent | buffered | fail | badpng */
 export function makeBlenderStub() {

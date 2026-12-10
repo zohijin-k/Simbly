@@ -5,7 +5,7 @@ import {
   chipWorkChoices,
   chipRoleFocus,
   chipRoleChange,
-} from "../engine/configuration/chip-work.mjs";
+} from "../../engine/configuration/chip-work.mjs";
 const profile = (apps = [], otherApp = "") => ({
   apps,
   otherApp,

@@ -24,4 +24,4 @@
 | [../service/](../service/DEMO_1_REPORT.md) | **Service Phase 1 · Demo 1** (Interactive Performance Experience): 보고·범위·시연 가이드·서비스 로드맵 |
 | [PHASE_4_REPORT](PHASE_4_REPORT.md) | **Phase 4 최종 보고** (EVP-2·DEV-1·FX-2 판정, 개발 시뮬레이션 활성화, Spec Intelligence, Compare, My Specs, Blender, Windows 키트, UV-1) |
 
-실행물: [v3/](../../v3/README.md) (프로토타입·엔진·테스트·실행 가이드).
+실행물: [v3/](../../research/README.md) (프로토타입·엔진·테스트·실행 가이드).

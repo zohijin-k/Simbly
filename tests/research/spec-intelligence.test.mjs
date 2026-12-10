@@ -3,7 +3,7 @@
 // evidence-derived pack traits. Records added below are TEST-ONLY, in memory, never written to disk.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadAll, readJson, clone } from "./helpers.mjs";
+import { loadAll, readJson, clone } from "../helpers.mjs";
 import {
   performanceTarget,
   targetsFromSpecs,
@@ -21,11 +21,11 @@ import {
   createRegistry,
   loadPacks,
   FRAME_PRESETS,
-} from "../engine/index.mjs";
+} from "../../research/engine/index.mjs";
 
 const { registry, packs, byId, packDoc, regDoc } = loadAll();
-const scopes = readJson("v3/data/support-scopes.json");
-const traitDoc = readJson("v3/data/pack-traits.json");
+const scopes = readJson("research/data/support-scopes.json");
+const traitDoc = readJson("research/data/pack-traits.json");
 const T = (maxSeconds, condition, simulation = "render-job") => performanceTarget({ simulation, maxSeconds, condition });
 
 test("layer 1: a performance target is a user choice, carries no evidence and no hardware", () => {
@@ -297,8 +297,8 @@ test("hardwareRequirements alone: Illustrative cells never produce observations"
 });
 
 test("Blender: available only when the BLD-1 activation gate passed; never a hardware requirement; examples never judged", async () => {
-  const { CATEGORIES, SIMULATIONS, applyValidation, resolveSimulation, VALIDATION_GATES } = await import("../engine/index.mjs");
-  const els = readJson("v3/data/validation-status.json").elements;
+  const { CATEGORIES, SIMULATIONS, applyValidation, resolveSimulation, VALIDATION_GATES } = await import("../../research/engine/index.mjs");
+  const els = readJson("data/validation-status.json").elements;
   applyValidation(els);
   assert.equal(VALIDATION_GATES["blender-render"].element, "blender.activation");
   const open = els["blender.activation"]?.status === "pass";

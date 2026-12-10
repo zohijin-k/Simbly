@@ -2,7 +2,7 @@
 
 실현 가능성 검증용 실험실 코드다. **제품 코드가 아니며** rc 소스 fingerprint 범위(`apps packages scripts tests …`) 밖에 둔다.
 Feasibility Gate가 통과되기 전에는 `apps/`·`packages/`로 옮기지 않는다. 판정: [`results/feasibility-gate.json`](results/feasibility-gate.json),
-보고: [docs/v2/FEASIBILITY_REPORT.md](../../docs/v2/FEASIBILITY_REPORT.md).
+보고: [docs/v2/FEASIBILITY_REPORT.md](../../docs/feasibility-history/FEASIBILITY_REPORT.md).
 
 | 경로 | 내용 |
 |---|---|

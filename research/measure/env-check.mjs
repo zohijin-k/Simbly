@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Measurement-environment check (record only). Uses the SAME precondition functions as the EVP-2 recorder;
 // it never changes thresholds, never starts a measurement, and never touches other processes.
-//   node v3/measure/env-check.mjs [--label text]   → appends one line to v3/results/measurement-environment-log.jsonl
+//   node research/measure/env-check.mjs [--label text]   → appends one line to research/results/measurement-environment-log.jsonl
 // External processes are recorded by executable basename and %CPU only (no arguments, no paths).
 import { appendFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -11,7 +11,7 @@ import os from "node:os";
 import { powerSource, lowPowerMode, externalCpuPercent } from "./record-tiles.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const LOG = join(ROOT, "v3/results/measurement-environment-log.jsonl");
+const LOG = join(ROOT, "research/results/measurement-environment-log.jsonl");
 const EXTERNAL_LIMIT = 100; // EVP-2 registered precondition (unchanged)
 
 export function topExternal(n = 5) {

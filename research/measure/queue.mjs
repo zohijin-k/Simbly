@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Phase 5 measurement queue (replaces the step loops of phase4-queue.sh, which is kept as a record).
 //
-// Control rules (each one has a regression test in v3/tests/queue.test.mjs):
+// Control rules (each one has a regression test in tests/research/queue.test.mjs):
 //   1. One queue at a time: a lock file holding {pid,startedAt}. A second queue refuses while that pid lives.
 //      A lock whose pid is dead is recorded as stale, then replaced.
 //   2. A step whose registered result is already judged is skipped — never re-run.
@@ -15,7 +15,7 @@
 //   7. Max runtime per step: SIGTERM, then SIGKILL after a grace period; recorded as a timeout incident.
 //   8. User interrupt (SIGINT/SIGTERM/SIGHUP): the child is terminated, locks removed, an incident is written.
 //
-//   node v3/measure/queue.mjs --steps xplat --deadline <epoch_s>     (production steps: see PHASE5_STEPS)
+//   node research/measure/queue.mjs --steps xplat --deadline <epoch_s>     (production steps: see PHASE5_STEPS)
 import { spawn, spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -305,7 +305,7 @@ export function tapClassifier(path) {
   };
 }
 
-const MEAS = join(ROOT, "v3/data/measurements");
+const MEAS = join(ROOT, "research/data/measurements");
 export const bldAttempts = () =>
   (existsSync(MEAS) ? readdirSync(MEAS) : [])
     .map((f) => /^r1-bld1-a(\d+)\.json$/.exec(f))
@@ -315,8 +315,8 @@ export const bldAttempts = () =>
 const BLD_MAX_ATTEMPTS = 5; // BLD-1 conformance.nextAttempt
 
 export function phase5Steps() {
-  const xplatLog = join(ROOT, "v3/results/xplat-tests-phase5.log");
-  const recorder = join(ROOT, "v3/measure/blender/record-blender.mjs");
+  const xplatLog = join(ROOT, "research/results/xplat-tests-phase5.log");
+  const recorder = join(ROOT, "research/measure/blender/record-blender.mjs");
   const nextAttempt = () => (bldAttempts().at(-1)?.n ?? 0) + 1;
   let lastAttempt = null;
   return {
@@ -335,7 +335,7 @@ export function phase5Steps() {
       ],
       needsQuiet: true,
       cmd: () => ((lastAttempt = nextAttempt()), [process.execPath, recorder, "--attempt", String(lastAttempt)]),
-      stdoutPath: () => join(ROOT, `v3/results/bld1-attempt${nextAttempt()}.log`),
+      stdoutPath: () => join(ROOT, `research/results/bld1-attempt${nextAttempt()}.log`),
       maxRuntimeMs: 4 * 3600 * 1000,
       classify: (out) => {
         const a = bldAttempts().find((x) => x.n === lastAttempt);
@@ -351,23 +351,23 @@ export function phase5Steps() {
     },
     "bld1-finish": {
       id: "bld1-finish",
-      judged: () => existsSync(join(ROOT, "v3/results/bld1-evaluation.json")),
+      judged: () => existsSync(join(ROOT, "research/results/bld1-evaluation.json")),
       preflight: [{ name: "conforming BLD-1 attempt", fn: () => (bldAttempts().some((a) => a.doc.conformance?.conforming) ? { ok: true, detail: "found" } : { ok: false, detail: "no conforming BLD-1 attempt to evaluate" }) }],
       needsQuiet: false,
-      cmd: [process.execPath, join(ROOT, "v3/tools/finish-bld1.mjs")],
-      stdoutPath: join(ROOT, "v3/results/bld1-finish.log"),
+      cmd: [process.execPath, join(ROOT, "research/tools/finish-bld1.mjs")],
+      stdoutPath: join(ROOT, "research/results/bld1-finish.log"),
       maxRuntimeMs: 20 * 60 * 1000,
-      classify: (out) => (out.code === 0 && existsSync(join(ROOT, "v3/results/bld1-evaluation.json")) ? { recorded: true, detail: "evaluated and applied" } : { recorded: false, detail: `finish-bld1 exit ${out.code}` }),
+      classify: (out) => (out.code === 0 && existsSync(join(ROOT, "research/results/bld1-evaluation.json")) ? { recorded: true, detail: "evaluated and applied" } : { recorded: false, detail: `finish-bld1 exit ${out.code}` }),
     },
     xplat: {
       id: "xplat-tests",
       judged: () => existsSync(xplatLog) && tapClassifier(xplatLog)({ code: 0 }).recorded,
       preflight: [
         { name: "dependencies", fn: checks.dependencies([]) },
-        { name: "test files", fn: checks.files(["analysis", "equivalence", "kit"].map((n) => join(ROOT, `lab/v2/xplat/tests/${n}.test.mjs`))) },
+        { name: "test files", fn: checks.files(["analysis", "equivalence", "kit"].map((n) => join(ROOT, `research/lab/xplat/tests/${n}.test.mjs`))) },
       ],
       needsQuiet: true,
-      cmd: [process.execPath, "--test", "--test-reporter=tap", "lab/v2/xplat/tests/"],
+      cmd: [process.execPath, "--test", "--test-reporter=tap", "research/lab/xplat/tests/"],
       stdoutPath: xplatLog,
       maxRuntimeMs: 20 * 60 * 1000,
       classify: tapClassifier(xplatLog),
@@ -386,11 +386,11 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const steps = names.map((n) => all[n] ?? (console.error(`unknown step ${n}`), process.exit(2)));
   const r = await runQueue({
     steps,
-    lockPath: join(ROOT, "v3/results/.queue.lock"),
-    measuringPath: join(ROOT, "v3/results/.measuring"),
-    logPath: join(ROOT, "v3/results/phase5-queue.log"),
-    incidentPath: join(ROOT, "v3/results/queue-incidents.jsonl"),
-    quietLogPath: join(ROOT, "v3/results/phase5-quiet.log"),
+    lockPath: join(ROOT, "research/results/.queue.lock"),
+    measuringPath: join(ROOT, "research/results/.measuring"),
+    logPath: join(ROOT, "research/results/phase5-queue.log"),
+    incidentPath: join(ROOT, "research/results/queue-incidents.jsonl"),
+    quietLogPath: join(ROOT, "research/results/phase5-quiet.log"),
     externalCpu: externalCpuPercent,
     quietLimit: 100, // registered EVP-2/DEV-1 precondition, unchanged
     quietChecks: 3,

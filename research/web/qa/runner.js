@@ -1,5 +1,5 @@
 // Local opt-in QA. This module is loaded only with ?a11y=1; no network or user-record fixture mutation.
-import { h } from "../ui.js";
+import { h } from "../../../web/ui.js";
 const routes = [
   "/",
   "/studio/cpu",

@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { loadAll, clone, ROOT } from "./helpers.mjs";
+import { loadAll, clone, ROOT } from "../helpers.mjs";
 import {
   createRegistry,
   evaluateBlender,
@@ -18,8 +18,8 @@ import {
   SUGGESTED_BLENDER_CATALOG_ENTRY,
   CATEGORIES,
   applyValidation,
-} from "../engine/index.mjs";
-import { BLENDER_PRESETS, BLENDER_WORKLOAD_ID as ADAPTER_ID } from "../measure/blender/adapter.mjs";
+} from "../../research/engine/index.mjs";
+import { BLENDER_PRESETS, BLENDER_WORKLOAD_ID as ADAPTER_ID } from "../../research/measure/blender/adapter.mjs";
 
 const { regDoc, registry, packs } = loadAll();
 
@@ -79,7 +79,7 @@ test("with the real registry: Measured only where a visible BLD-1 record exists 
 
 test("B3 replay fidelity on the real registry: every Blender record replays its recorded start, points and completion exactly", () => {
   const recs = registry.list((r) => r.kind === "measurement" && r.workload === BLENDER_WORKLOAD_ID);
-  if (existsSync(join(ROOT, "v3/results/bld1-evaluation.json")) && JSON.parse(readFileSync(join(ROOT, "v3/results/bld1-evaluation.json"), "utf8")).measurement) assert.ok(recs.length > 0, "a judged BLD-1 attempt must produce records");
+  if (existsSync(join(ROOT, "research/results/bld1-evaluation.json")) && JSON.parse(readFileSync(join(ROOT, "research/results/bld1-evaluation.json"), "utf8")).measurement) assert.ok(recs.length > 0, "a judged BLD-1 attempt must produce records");
   for (const rec of recs) {
     const tl = blenderTimeline(rec);
     assert.ok(replayMatchesRecording(tl), rec.id);
@@ -155,8 +155,8 @@ test("conditions are validated; synchronized lanes share one job; catalog entry 
   for (const r of run.rows) if (!run.lanes.find((l) => l.pack.id === r.packId).pack.anchor) assert.equal(r.completion.class, "Unknown");
   assert.equal(SUGGESTED_BLENDER_CATALOG_ENTRY.category.status, "pending");
   assert.equal(SUGGESTED_BLENDER_CATALOG_ENTRY.gate["blender-render"].element, "blender.activation", "activation = B3 pass AND >= 1 preset B2 pass (BLD-1 B6)");
-  const st = JSON.parse(readFileSync(join(ROOT, "v3/data/validation-status.json"), "utf8")).elements["blender.activation"];
-  const els = JSON.parse(readFileSync(join(ROOT, "v3/data/validation-status.json"), "utf8")).elements;
+  const st = JSON.parse(readFileSync(join(ROOT, "data/validation-status.json"), "utf8")).elements["blender.activation"];
+  const els = JSON.parse(readFileSync(join(ROOT, "data/validation-status.json"), "utf8")).elements;
   applyValidation(els);
   assert.equal(CATEGORIES.find((c) => c.id === "blender").status === "available", st?.status === "pass", "available exactly when the BLD-1 activation gate passed");
 });

@@ -1,5 +1,5 @@
-import { createWorkProfile } from "../../components/service/work-profile.js";
-import { h } from "../../ui.js";
+import { createWorkProfile } from "../components/work-profile.js";
+import { h } from "../ui.js";
 import { markVisited } from "./common.js";
 import { cpuStudio } from "./studio-cpu.js";
 import { gpuStudio } from "./studio-gpu.js";

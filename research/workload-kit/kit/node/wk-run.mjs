@@ -5,7 +5,7 @@
 // with --blender AND a user-provided Blender, otherwise recorded as not-installed / not-requested and skipped).
 // Concurrent work = background 4 compute threads of the same worker.
 //
-// Safety (as lab/v2/xplat): STOP file, Ctrl+C (partial results kept), AC power / battery threshold, background-CPU
+// Safety (as research/lab/xplat): STOP file, Ctrl+C (partial results kept), AC power / battery threshold, background-CPU
 // quiet rule before every run, ACPI thermal pause, per-run timeout, per-workload time cap, minimum free memory.
 //
 //   node node/wk-run.mjs run --protocol protocol/WK-1.protocol.json --out results/<label>

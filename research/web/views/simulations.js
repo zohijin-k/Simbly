@@ -1,5 +1,5 @@
 import { SIMULATIONS } from "../../engine/index.mjs";
-import { h, evTag } from "../ui.js";
+import { h, evTag } from "../../../web/ui.js";
 import { categoryList } from "./starter.js";
 
 export function renderSimulations(root, ctx) {

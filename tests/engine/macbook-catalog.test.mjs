@@ -1,24 +1,24 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readJson } from "./helpers.mjs";
+import { readJson } from "../helpers.mjs";
 import {
   loadMacOptions,
   loadServiceConfig,
   memoryComparison,
   emptyWorkspace,
-} from "../engine/index.mjs";
+} from "../../research/engine/index.mjs";
 import {
   validateMacCatalog,
   makeMacModel,
   normalizeMacPicks,
   selectMacOption,
   activateMacModel,
-} from "../web/views/service/mac-models.js";
+} from "../../web/views/mac-models.js";
 const catalog = validateMacCatalog(
-  readJson("v3/data/service/macbook-catalog.json"),
+  readJson("data/service/macbook-catalog.json"),
 );
 const template = loadMacOptions(
-  readJson("v3/data/service/macbook-options.json"),
+  readJson("data/service/macbook-options.json"),
 );
 const model = (id) =>
   makeMacModel(
@@ -122,7 +122,7 @@ test("switching models restores each configuration without replacing apps or fil
   assert.equal(storage.lib, files);
 });
 test("previous-generation 8GB memory uses the same demand calculation", () => {
-  const cfg = loadServiceConfig(readJson("v3/data/service/demo1.json"));
+  const cfg = loadServiceConfig(readJson("data/service/demo1.json"));
   const result = memoryComparison(cfg, emptyWorkspace(), [8, 16, 24]);
   assert.equal(result.rows.length, 3);
   assert.equal(result.rows[0].capacityGb, 8);

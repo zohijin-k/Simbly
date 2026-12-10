@@ -1,8 +1,8 @@
 // Development task harness: runs the REAL TypeScript compiler (tsc, installed in this repository's node_modules)
 // on a frozen copy of this repository's own TypeScript sources and records start / progress / completion events.
 //
-// Used by: v3/measure/record-dev.mjs (registered measurement), v3/server.mjs (local "run on this device"),
-//          v3/tests/dev-harness.test.mjs.
+// Used by: research/measure/record-dev.mjs (registered measurement), server.mjs (local "run on this device"),
+//          tests/dev-harness.test.mjs.
 //
 // What is fixed (the job input):  fixture files (SHA256 manifest), tsconfig (generated here), TypeScript version,
 //                                 @types/node version, scenario edit, command line.
@@ -17,8 +17,8 @@ import { dirname, join, relative } from "node:path";
 import os from "node:os";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-export const FIXTURE = join(ROOT, "v3/workloads/dev-tsc/fixture");
-export const MANIFEST = join(ROOT, "v3/workloads/dev-tsc/manifest.json");
+export const FIXTURE = join(ROOT, "research/workloads/dev-tsc/fixture");
+export const MANIFEST = join(ROOT, "research/workloads/dev-tsc/manifest.json");
 const TSC = join(ROOT, "node_modules/typescript/bin/tsc");
 const TYPES = join(ROOT, "node_modules/@types");
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
@@ -266,7 +266,7 @@ export async function startBackgroundLoad(n) {
   const ctl = new SharedArrayBuffer(16);
   const c = new Int32Array(ctl);
   const ws = Array.from({ length: n }, () => {
-    const w = new Worker(new URL("../../lab/v2/measure/worker.mjs", import.meta.url), { workerData: { role: "background", control: ctl, kind: "compute", iterations: 330_000_000 } });
+    const w = new Worker(new URL("../lab/measure/worker.mjs", import.meta.url), { workerData: { role: "background", control: ctl, kind: "compute", iterations: 330_000_000 } });
     return { w, ready: new Promise((r) => w.on("message", (m) => m.type === "ready" && r())), done: new Promise((r) => w.on("message", (m) => m.type === "done" && r(m))) };
   });
   await Promise.all(ws.map((x) => x.ready));

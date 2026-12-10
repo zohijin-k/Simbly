@@ -2,7 +2,7 @@
 // per-pack strengths and weaknesses in this task, and what cannot be compared. Every number is recomputed by the
 // engine from evidence; Illustrative and Unknown values never produce a verdict or a difference.
 import { performanceTarget, exploreSpecs, profileDifference, strengthsAndWeaknesses, conditionText } from "../../engine/index.mjs";
-import { h, evTag, fmtS, fmtPct } from "../ui.js";
+import { h, evTag, fmtS, fmtPct } from "../../../web/ui.js";
 
 export const VERDICT_TEXT = {
   meets: "충족",

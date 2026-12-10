@@ -3,13 +3,13 @@
 // One render per preset at background 0. Checks: version/build, the settings scene.py actually applied, log and
 // progress parsing, PNG decoding and size. Times are recorded for transparency but are NOT evidence, never judged,
 // and never enter the registry. Written once (flag wx).
-//   node v3/measure/blender/compat-check.mjs   → v3/results/bld1-compat-check.json
+//   node research/measure/blender/compat-check.mjs   → research/results/bld1-compat-check.json
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { detectBlender, runJob, BLENDER_PRESETS, BLENDER_ADAPTER_VERSION } from "./adapter.mjs";
 import { ROOT } from "../dev-harness.mjs";
 
-const OUT = join(ROOT, "v3/results/bld1-compat-check.json");
+const OUT = join(ROOT, "research/results/bld1-compat-check.json");
 const b = detectBlender();
 if (!b.usable) {
   console.error("Blender not usable:", b.error ?? b.searched);
@@ -17,7 +17,7 @@ if (!b.usable) {
 }
 const runs = [];
 for (const preset of Object.keys(BLENDER_PRESETS)) {
-  const r = await runJob({ preset }, { blenderPath: b.path, scenePath: join(ROOT, "v3/workloads/blender-scene/scene.py"), timeoutMs: 900_000 });
+  const r = await runJob({ preset }, { blenderPath: b.path, scenePath: join(ROOT, "research/workloads/blender-scene/scene.py"), timeoutMs: 900_000 });
   const status = r.events.filter((e) => e.type === "render-status");
   runs.push({
     preset,
@@ -50,4 +50,4 @@ const doc = {
   runs,
 };
 writeFileSync(OUT, JSON.stringify(doc, null, 1) + "\n", { flag: "wx" });
-console.log(`compatible=${doc.compatible}${problems.length ? " · " + problems.join("; ") : ""} → v3/results/bld1-compat-check.json`);
+console.log(`compatible=${doc.compatible}${problems.length ? " · " + problems.join("; ") : ""} → research/results/bld1-compat-check.json`);

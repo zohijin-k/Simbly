@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // After the first conforming BLD-1 attempt: evaluate (B1, B2, B4) → rebuild registry → B3 test on the rebuilt
-// registry → apply verdicts (activation gate B6) → rebuild registry. Started by v3/measure/queue.mjs (step bld1-finish).
+// registry → apply verdicts (activation gate B6) → rebuild registry. Started by research/measure/queue.mjs (step bld1-finish).
 // Stops at the first failing command (exit != 0); the evaluation file is written once and never overwritten.
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
@@ -13,9 +13,9 @@ const run = (args, ok = [0]) => {
   if (!ok.includes(r.status)) process.exit(r.status ?? 1);
   return r.status;
 };
-run(["v3/validation/evaluate-bld1.mjs"]);
-run(["v3/tools/build-evidence.mjs"]);
-const b3 = run(["--test", "v3/tests/blender-engine.test.mjs"], [0, 1]) === 0 ? "pass" : "fail";
+run(["research/validation/evaluate-bld1.mjs"]);
+run(["research/tools/build-evidence.mjs"]);
+const b3 = run(["--test", "tests/research/blender-engine.test.mjs"], [0, 1]) === 0 ? "pass" : "fail";
 console.log(`B3 = ${b3}`);
-run(["v3/tools/apply-bld1.mjs", "--b3", b3]);
-run(["v3/tools/build-evidence.mjs"]);
+run(["research/tools/apply-bld1.mjs", "--b3", b3]);
+run(["research/tools/build-evidence.mjs"]);

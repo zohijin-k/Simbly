@@ -1,6 +1,6 @@
-import { confirmArchive } from "../../components/service/confirm-archive.js";
-import { ensureMacModel } from "../../legacy-records.js";
-import { configurationState } from "../../components/service/configuration-editor.js";
+import { confirmArchive } from "../components/confirm-archive.js";
+import { ensureMacModel } from "../store/legacy-records.js";
+import { configurationState } from "../components/configuration-editor.js";
 // Service Compare: the same job under two or more conditions, recomputed from the engine for the current Studio settings
 // (never stored numbers), the user's "enough" choice, and the experience summary (linked to My Specs).
 import {
@@ -13,12 +13,12 @@ import {
   storageUsage,
   experienceSummary,
   macSelections,
-} from "../../../engine/experience.mjs";
-import { h, evTag, toast, download, fmtMs } from "../../ui.js";
-import { save } from "../../store.js";
-import { createRenderLanes } from "../../components/render-lanes.js";
-import { createCapacityBars } from "../../components/service/capacity-bars.js";
-import { createCopyLanes } from "../../components/service/copy-lanes.js";
+} from "../../engine/experience.mjs";
+import { h, evTag, toast, download, fmtMs } from "../ui.js";
+import { save } from "../store/index.js";
+import { createRenderLanes } from "../components/render-lanes.js";
+import { createCapacityBars } from "../components/capacity-bars.js";
+import { createCopyLanes } from "../components/copy-lanes.js";
 import {
   EXP,
   sv,

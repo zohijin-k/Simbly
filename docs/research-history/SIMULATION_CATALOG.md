@@ -1,6 +1,6 @@
 # Simbly 3.0 · Simulation Catalog
 
-2026-11-30 KST · `catalog-0.2.0` (Phase 2·3) · 코드 [`v3/engine/catalog.mjs`](../../v3/engine/catalog.mjs). 0.1.0 내용은 아래 §1–4에 보존하고 §5에 변경을 추가한다.
+2026-11-30 KST · `catalog-0.2.0` (Phase 2·3) · 코드 [`v3/engine/catalog.mjs`](../../research/engine/catalog.mjs). 0.1.0 내용은 아래 §1–4에 보존하고 §5에 변경을 추가한다.
 
 ## 1. 작업 유형 (Starter에 노출)
 

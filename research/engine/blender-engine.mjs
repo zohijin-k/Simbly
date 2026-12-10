@@ -13,14 +13,14 @@
 //
 // Status today: no BLD-1 measurement exists (Blender is not installed on R1). Every pack evaluates to Unknown.
 // Pure module: no DOM, no Node APIs, no I/O. Runs in Node and the browser.
-import { fingerprint, median, cv } from "./core.mjs";
-import { evidenced, unknown } from "./evidence.mjs";
+import { fingerprint, median, cv } from "../../engine/core.mjs";
+import { evidenced, unknown } from "../../engine/evidence.mjs";
 
 export const BLENDER_ENGINE_VERSION = "simbly-blender-0.1.0";
-/** Registry workload id (same value as BLENDER_WORKLOAD_ID in v3/measure/blender/adapter.mjs). */
+/** Registry workload id (same value as BLENDER_WORKLOAD_ID in research/measure/blender/adapter.mjs). */
 export const BLENDER_WORKLOAD_ID = "blender-scene";
 
-/** Same preset ids as v3/measure/blender/adapter.mjs BLENDER_PRESETS (checked by tests). */
+/** Same preset ids as research/measure/blender/adapter.mjs BLENDER_PRESETS (checked by tests). */
 export const BLENDER_WORKLOAD = {
   id: BLENDER_WORKLOAD_ID,
   label: "Blender 렌더 (Cycles · CPU)",
@@ -227,7 +227,7 @@ export function blenderRecordsFromRecording(doc, source) {
 }
 
 /**
- * Suggested catalog wiring (NOT applied here; v3/engine/catalog.mjs is edited by its owner).
+ * Suggested catalog wiring (NOT applied here; research/engine/catalog.mjs is edited by its owner).
  * status "pending": implemented, but no registered validation has passed — never offered as working.
  */
 export const SUGGESTED_BLENDER_CATALOG_ENTRY = Object.freeze({

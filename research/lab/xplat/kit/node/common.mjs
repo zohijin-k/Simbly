@@ -24,9 +24,9 @@ export const cv = (a) => {
 };
 
 /**
- * Same seeded Fisher-Yates (mulberry32) as lab/v2/measure/harness-lib.mjs.
+ * Same seeded Fisher-Yates (mulberry32) as research/lab/measure/harness-lib.mjs.
  * harness-lib does not export it, so it is reproduced here and verified against
- * the recorded Mac run order in lab/v2/xplat/tests/equivalence.test.mjs.
+ * the recorded Mac run order in research/lab/xplat/tests/equivalence.test.mjs.
  */
 export function shuffle(a, seed) {
   let s = seed >>> 0;

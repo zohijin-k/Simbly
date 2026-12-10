@@ -1,13 +1,13 @@
 import { acknowledge } from "./interaction.js";
-import { configurationDemand } from "../../../engine/configuration/experience.mjs";
+import { configurationDemand } from "../../engine/configuration/experience.mjs";
 // Reuse the service engine and the same workspace/library; capacities never set CPU/GPU speed.
 import {
   memoryComparison,
   storageUsage,
   capacityLabel,
-} from "../../../engine/experience.mjs";
-import { h } from "../../ui.js";
-import { sv, gb } from "../../views/service/common.js";
+} from "../../engine/experience.mjs";
+import { h } from "../ui.js";
+import { sv, gb } from "../views/common.js";
 import { PRESETS } from "./memory-presets.js";
 
 const sameItems = (a, b) => [...a].sort().join() === [...b].sort().join();

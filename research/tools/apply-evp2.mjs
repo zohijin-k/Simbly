@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Applies the EVP-2 evaluation (v3/results/evp2-measurement-evaluation.json) to v3/data/validation-status.json by the
+// Applies the EVP-2 evaluation (research/results/evp2-measurement-evaluation.json) to data/validation-status.json by the
 // registered judgement rules (EVP-2.protocol.json → judgementRules, failureActions). EVP-1 entries are never changed.
 // V1 pass → model.r1.B render-job outputs may be Modeled again (build-evidence applies it; EVP-1 FAIL stays disclosed).
 // V2 fail → EVP-2 timelines stay selectable with a repeatability flag and do not become the default replay.
@@ -8,12 +8,12 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const f = join(ROOT, "v3/results/evp2-measurement-evaluation.json");
+const f = join(ROOT, "research/results/evp2-measurement-evaluation.json");
 if (!existsSync(f)) { console.error("no EVP-2 evaluation — nothing applied"); process.exit(1); }
 const ev = JSON.parse(readFileSync(f, "utf8"));
-const p = join(ROOT, "v3/data/validation-status.json");
+const p = join(ROOT, "data/validation-status.json");
 const st = JSON.parse(readFileSync(p, "utf8"));
-const base = { protocol: "simbly-v3-evp-2", evaluation: "v3/results/evp2-measurement-evaluation.json", judgedAttempt: ev.measurement.file };
+const base = { protocol: "simbly-v3-evp-2", evaluation: "research/results/evp2-measurement-evaluation.json", judgedAttempt: ev.measurement.file };
 const v = (x) => (x ? "pass" : "fail");
 const pct = (x) => `${(x * 100).toFixed(1)}%`;
 const notConforming = ev.attemptsConsidered.filter((a) => !a.conforming).map((a) => a.file).join(", ");

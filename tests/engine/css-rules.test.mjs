@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseStylesheet, specificity, exactOverlaps, effectiveProperty, readRules, FILE_ORDER, structuralHash } from "../tools/css-rules.mjs";
+import { parseStylesheet, specificity, exactOverlaps, effectiveProperty, readRules, FILE_ORDER, structuralHash } from "../../tools/css-rules.mjs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT } from "./helpers.mjs";
+import { ROOT } from "../helpers.mjs";
 
 test("CSS 감사 파서: 중첩 조건과 선택자 목록, 속성·우선순위를 독립적으로 읽는다",()=>{
   const rules=parseStylesheet(`/* test */ @media (max-width:640px) {
@@ -27,17 +27,17 @@ test("CSS 감사 파서: 겹치는 물리·논리 속성과 분리된 우선순�
   assert.deepEqual(exactOverlaps([...a,...b]),[{pair:"a.css:0|b.css:0",properties:["color"]}]);
 });
 test("CSS 감사 순서가 실제 진입점의 스타일 로딩 순서와 일치한다",()=>{
-  const html=readFileSync(join(ROOT,"v3/web/index.html"),"utf8");
+  const html=readFileSync(join(ROOT,"web/index.html"),"utf8");
   const css=[...html.matchAll(/href="css\/([^?"#]+\.css)/g)].map(m=>m[1]);
   assert.deepEqual(css,FILE_ORDER.filter(f=>f!=="research.css"));
-  assert.match(readFileSync(join(ROOT,"v3/web/app.js"),"utf8"),/css\/research\.css/);
+  assert.match(readFileSync(join(ROOT,"web/app.js"),"utf8"),/css\/research\.css/);
   assert.ok(readRules().length>0);
   assert.match(structuralHash(),/^[0-9a-f]{64}$/);
 });
 
 test("CSS 감사: 실제 화면에서 확인한 겹침·역할·미확인 선택자 목록을 보호한다", async ()=>{
-  const { verifyAuditRecord }=await import("../tools/css-audit-report.mjs");
-  const record=JSON.parse(readFileSync(join(ROOT,"v3/validation/CSS_AUDIT.json"),"utf8"));
+  const { verifyAuditRecord }=await import("../../tools/css-audit-report.mjs");
+  const record=JSON.parse(readFileSync(join(ROOT,"tools/CSS_AUDIT.json"),"utf8"));
   assert.deepEqual(verifyAuditRecord(record),[]);
   assert.equal(record.summary.crossFilePairs,0,"서로 다른 CSS 역할 파일 간 겹침이 다시 생겼습니다.");
   assert.equal(record.summary.exactPairs,0,"동일 선택자·조건·속성 선언이 다시 겹칩니다.");

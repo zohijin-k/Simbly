@@ -134,7 +134,7 @@ export const VALIDATION_GATES = {
   ...BLENDER.gate,
 };
 
-/** Apply validation status (v3/data/validation-status.json elements). Call once at start-up. */
+/** Apply validation status (data/validation-status.json elements). Call once at start-up. */
 export function applyValidation(elements) {
   for (const [simId, g] of Object.entries(VALIDATION_GATES)) {
     const ok = elements?.[g.element]?.status === "pass";

@@ -1,7 +1,7 @@
 import {
   decodeState,
   validateServiceReferences,
-} from "../engine/configuration/state-codec.mjs";
+} from "../../engine/configuration/state-codec.mjs";
 import { PREVIEW_RECORDS } from "./preview-records.js";
 // Preview of a fictional record (?preview=<id>): starts from that record, keeps changes in this page only,
 // and never reads or writes the user's stored records.

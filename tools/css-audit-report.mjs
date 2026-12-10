@@ -5,9 +5,9 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readRules, exactOverlaps, structuralHash, markupHash } from "./css-rules.mjs";
 
-const ROOT=fileURLToPath(new URL("../../",import.meta.url));
-const WEB=join(ROOT,"v3/web");
-const DEFAULT=join(ROOT,"v3/validation/CSS_AUDIT.json");
+const ROOT=fileURLToPath(new URL("../",import.meta.url));
+const WEB=join(ROOT,"web");
+const DEFAULT=join(ROOT,"tools/CSS_AUDIT.json");
 
 function webSources(){
   const out=[];
@@ -16,10 +16,11 @@ function webSources(){
       const rel=prefix+e.name,p=join(dir,e.name);
       if(e.isDirectory())walk(p,rel+"/");
       else if(/\.(js|html)$/.test(e.name)&&!e.name.endsWith(".min.js"))
-        out.push({file:"v3/web/"+rel,lines:readFileSync(p,"utf8").split("\n")});
+        out.push({file:rel,lines:readFileSync(p,"utf8").split("\n")});
     }
   }
-  walk(WEB);return out;
+  walk(WEB,"web/");walk(join(ROOT,"research/web"),"research/web/");
+  out.push({file:"research/index.html",lines:readFileSync(join(ROOT,"research/index.html"),"utf8").split("\n")});return out;
 }
 const ruleId=r=>r.file+":"+r.index;
 const exactCross=rules=>exactOverlaps(rules).filter(p=>{
@@ -102,7 +103,7 @@ export function verifyAuditRecord(report,rules=readRules()){
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const [rawPath,output=DEFAULT,beforePath]=process.argv.slice(2);
-  if(!rawPath)throw Error("사용법: node v3/tools/css-audit-report.mjs <실제 감사 JSON> [보고서 경로] [정리 전 감사 JSON]");
+  if(!rawPath)throw Error("사용법: node tools/css-audit-report.mjs <실제 감사 JSON> [보고서 경로] [정리 전 감사 JSON]");
   const raw=JSON.parse(readFileSync(rawPath,"utf8"));
   const old=existsSync(output)?JSON.parse(readFileSync(output,"utf8")):null;
   const before=beforePath?JSON.parse(readFileSync(beforePath,"utf8")):old?.before?{summary:old.before}:null;

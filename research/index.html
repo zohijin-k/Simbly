@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simbly — 노트북 사양 체험</title>
+    <meta
+      name="description"
+      content="메모리·CPU·GPU·저장 공간의 차이를 같은 작업에서 나란히 겪어 보고, 나에게 충분한 기준을 남기는 체험형 웹앱입니다. 체험 조건은 가상 예시이며 실제 제품 성능이 아닙니다."
+    />
+    <link rel="stylesheet" href="/web/css/tokens.css?v=20261210" />
+    <link rel="stylesheet" href="/web/css/base.css?v=20261210" />
+    <link rel="stylesheet" href="/web/css/layout.css?v=20261210" />
+    <link rel="stylesheet" href="/web/css/components.css?v=20261210" />
+    <link rel="stylesheet" href="/web/css/home.css?v=20261210" />
+    <link rel="stylesheet" href="/web/css/memory.css?v=20261210" />
+    <link rel="stylesheet" href="/web/css/cpu.css?v=20261210" />
+    <link rel="stylesheet" href="/web/css/gpu.css?v=20261210" />
+    <link rel="stylesheet" href="/web/css/storage.css?v=20261210" />
+    <link rel="stylesheet" href="/web/css/records.css?v=20261210" />
+    <script type="module" src="/web/app.js?v=20261210"></script>
+  </head>
+  <body>
+    <a class="skip" href="#app">본문으로 건너뛰기</a>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="#/" aria-label="Simbly 홈"
+          ><svg
+            class="brand-mark"
+            width="25"
+            height="28"
+            viewBox="0 0 25 28"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M7 4h16v5H7zM2 12h16v5H2zM7 20h16v5H7z"
+              fill="currentColor"
+            /></svg
+          >Simbly<span class="brand-period">.</span></a
+        >
+        <nav class="nav" aria-label="주 메뉴">
+          <a href="#/studio/memory" data-nav="studio">사양 체험</a>
+          <a
+            class="nav-icon"
+            href="#/my-specs"
+            data-nav="my-specs"
+            aria-label="작업과 기준"
+            title="작업과 기준"
+            ><svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4.5 20.5c.9-3.9 3.9-6 7.5-6s6.6 2.1 7.5 6" /></svg
+          ></a>
+        </nav>
+        <button
+          class="icon-btn"
+          id="theme"
+          type="button"
+          aria-label="테마 전환"
+          title="테마 전환"
+        >
+          ◐
+        </button>
+      </div>
+    </header>
+    <main id="app" tabindex="-1"><p class="loading">불러오는 중…</p></main>
+    <footer class="foot">
+      <div class="footer-line">
+        <a class="brand" href="#/">Simbly<span class="brand-period">.</span></a
+        ><a href="#/my-specs">작업과 기준</a>
+      </div>
+      <p>
+        체험으로 사양의 차이를 이해하고, 내 작업에 맞는 기준을 남기세요. 체험
+        수치로 실제 제품 성능을 예측하지 않습니다.
+      </p>
+      <details class="footer-research">
+        <summary>연구 자료와 버전 정보</summary>
+        <p>
+          <a href="#/simulations">연구 시뮬레이션·지원 범위</a> ·
+          <a href="#/lab">연구 시작</a> ·
+          <a href="#/study">검증 실험 환경</a> ·
+          <a href="?preview=creator#/my-specs">예시 기록 미리보기</a>
+        </p>
+        <p class="mono" id="versions"></p>
+      </details>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

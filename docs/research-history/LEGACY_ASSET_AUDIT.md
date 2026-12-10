@@ -5,7 +5,7 @@
 
 ## 1. 보존 확인 (작업 시작 시 기록 → 종료 시 재검증)
 
-기준선: [`v3/validation/PRESERVATION_BASELINE.json`](../../v3/validation/PRESERVATION_BASELINE.json). 모든 값은 `v3/tests/integrity.test.mjs`가 매 실행마다 다시 확인한다.
+기준선: [`v3/validation/PRESERVATION_BASELINE.json`](../../research/validation/PRESERVATION_BASELINE.json). 모든 값은 `v3/tests/integrity.test.mjs`가 매 실행마다 다시 확인한다.
 
 | 대상 | 값 | 상태 |
 |---|---|---|

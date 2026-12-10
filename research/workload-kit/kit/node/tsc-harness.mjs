@@ -1,4 +1,4 @@
-// TypeScript build harness for the v3 workload kit — a portable copy of the job defined by v3/measure/dev-harness.mjs.
+// TypeScript build harness for the v3 workload kit — a portable copy of the job defined by research/measure/dev-harness.mjs.
 //
 // Same job as DEV-1 on R1: the frozen fixture (SHA256 manifest), the same scenario definitions (DEV_SCENARIOS),
 // the same tsconfig (tsconfigFor; only the absolute typeRoots path differs and is stored as a placeholder),
@@ -23,7 +23,7 @@ const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 
 export const KIT_TSC_HARNESS_VERSION = "simbly-wk-tsc-harness-0.1.0";
 
-/** Identical to DEV_SCENARIOS in v3/measure/dev-harness.mjs (verified by tests). */
+/** Identical to DEV_SCENARIOS in research/measure/dev-harness.mjs (verified by tests). */
 export const DEV_SCENARIOS = {
   full: {
     id: "full",

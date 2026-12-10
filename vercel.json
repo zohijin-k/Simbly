@@ -5,14 +5,40 @@
   "buildCommand": "echo \"static site: no build\"",
   "outputDirectory": ".",
   "redirects": [
-    { "source": "/", "destination": "/v3/web/", "permanent": false },
-    { "source": "/v3/web", "destination": "/v3/web/", "permanent": false }
+    {
+      "source": "/",
+      "destination": "/web/",
+      "permanent": false
+    },
+    {
+      "source": "/v3/web",
+      "destination": "/web/",
+      "permanent": false
+    },
+    {
+      "source": "/v3/web/",
+      "destination": "/web/",
+      "permanent": false
+    },
+    {
+      "source": "/web",
+      "destination": "/web/",
+      "permanent": false
+    },
+    {
+      "source": "/research",
+      "destination": "/research/index.html",
+      "permanent": false
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"

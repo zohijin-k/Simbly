@@ -2,7 +2,7 @@
 // No screenshot baseline is committed; the previous revision is extracted to a temporary directory.
 import { chromium, firefox, webkit } from "playwright";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -44,13 +44,14 @@ const cases = [
 
 const root = mkdtempSync(join(tmpdir(), "simbly-ui-reference-"));
 let servers = [];
+let baselineHasNewPath = false;
 mkdirSync(output, { recursive: true });
 
 function unpack() {
   const tar = execFileSync("git", ["archive", ref], { maxBuffer: 100 * 1024 * 1024 });
   execFileSync("tar", ["-xf", "-", "-C", root], { input: tar });
 }
-const urlFor = server => `http://127.0.0.1:${server.address().port}/v3/web/`;
+const urlFor = server => `http://127.0.0.1:${server.address().port}${server===servers[0]&&!baselineHasNewPath?"/v3/web/":"/web/"}`;
 
 async function capture(page, base, item) {
   await page.bringToFront();
@@ -111,7 +112,7 @@ async function capture(page, base, item) {
       const snapshot = pseudo => {
         const cs = getComputedStyle(el, pseudo);
         // Sorting normalizes the browser's custom-property enumeration order.
-        return Array.from(cs).sort().map(name => [name, cs.getPropertyValue(name).replaceAll(location.origin, "")]);
+        return Array.from(cs).sort().map(name => [name, cs.getPropertyValue(name).replaceAll(location.origin, "").replaceAll("/v3/web/", "/web/")]);
       };
       // Include every computed property, generated pseudo-elements, and element geometry.
       const pseudos = ["::before", "::after"].filter(p => !["none", "normal"].includes(getComputedStyle(el, p).content));
@@ -233,7 +234,8 @@ async function auditBrowser(name) {
 }
 try {
   unpack();
-  const baseline = await import(pathToFileURL(join(root,"v3/server.mjs")).href);
+  baselineHasNewPath=existsSync(join(root,"server.mjs"));
+  const baseline = await import(pathToFileURL(join(root,baselineHasNewPath?"server.mjs":"v3/server.mjs")).href);
   servers = await Promise.all([baseline.startServer(0),startServer(0)]);
   const results = await Promise.all(names.map(auditBrowser));
   writeFileSync(join(output,"report.json"), JSON.stringify({ref,results},null,2));

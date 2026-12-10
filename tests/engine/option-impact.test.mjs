@@ -1,15 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readJson } from "./helpers.mjs";
+import { readJson } from "../helpers.mjs";
 import {
   makeMacModel,
   normalizeMacPicks,
   selectMacOption,
-} from "../engine/configuration/catalog.mjs";
-import { optionImpact } from "../engine/configuration/option-impact.mjs";
-const catalog = readJson("v3/data/service/macbook-catalog.json"),
-  template = readJson("v3/data/service/macbook-options.json"),
-  requirements = readJson("v3/data/service/app-requirements.json");
+} from "../../engine/configuration/catalog.mjs";
+import { optionImpact } from "../../engine/configuration/option-impact.mjs";
+const catalog = readJson("data/service/macbook-catalog.json"),
+  template = readJson("data/service/macbook-options.json"),
+  requirements = readJson("data/service/app-requirements.json");
 const profile = (apps = [], filesGb = null, otherApp = "") => ({
   apps,
   filesGb,

@@ -4,7 +4,7 @@ import {
   EXAMPLE_FILES,
   selectExampleFiles,
   correctPhotoPixels,
-} from "../engine/configuration/work-scene.mjs";
+} from "../../engine/configuration/work-scene.mjs";
 
 test("editing the example's extension changes actual selected files without mutating its input", () => {
   const before = [...EXAMPLE_FILES];

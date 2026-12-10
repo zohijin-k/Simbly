@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // EVP-1 recorder: runs a registered protocol and keeps PER-TILE start/end times.
-// Reuses lab/v2/measure/worker.mjs and kernels.mjs unchanged (same code as the v2 reference measurements).
-//   node v3/measure/record-tiles.mjs v3/validation/EVP-1.protocol.json [--attempt 1]
+// Reuses research/lab/measure/worker.mjs and kernels.mjs unchanged (same code as the v2 reference measurements).
+//   node research/measure/record-tiles.mjs research/validation/EVP-1.protocol.json [--attempt 1]
 import { Worker } from "node:worker_threads";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -11,7 +11,7 @@ import { dirname, join, relative } from "node:path";
 import os from "node:os";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const WORKER = new URL("../../lab/v2/measure/worker.mjs", import.meta.url);
+const WORKER = new URL("../lab/measure/worker.mjs", import.meta.url);
 const now = () => performance.timeOrigin + performance.now();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const sh = (cmd, args) => {
@@ -131,7 +131,7 @@ async function main() {
   if (reg.sha256 !== digest) throw Error(`protocol SHA256 ${digest} does not match registration ${reg.sha256}; refusing to measure`);
   const protocol = JSON.parse(bytes);
   const session = `${protocol.sessionPrefix ?? "evp1"}-a${attempt}`;
-  const out = join(ROOT, "v3/data/measurements", `r1-${session}.json`);
+  const out = join(ROOT, "research/data/measurements", `r1-${session}.json`);
   if (existsSync(out)) throw Error(`${relative(ROOT, out)} exists; measurements are never overwritten (use a new --attempt)`);
   const m = protocol.measurement;
   const powerBefore = powerSource();

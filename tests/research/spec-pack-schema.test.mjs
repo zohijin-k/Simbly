@@ -1,8 +1,8 @@
 // Spec Pack schema: separation of physical / parameters / measured, Unknown rules, no core-count shortcuts.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadAll, clone } from "./helpers.mjs";
-import { loadPacks, validatePack, evaluateRender, createRegistry, resolveField } from "../engine/index.mjs";
+import { loadAll, clone } from "../helpers.mjs";
+import { loadPacks, validatePack, evaluateRender, createRegistry, resolveField } from "../../research/engine/index.mjs";
 
 const { registry, regDoc, packDoc, packs, byId } = loadAll();
 

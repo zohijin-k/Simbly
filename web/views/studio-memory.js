@@ -1,7 +1,7 @@
 import { experienceHeading } from "./experience-heading.js";
-import { specGuide } from "../../components/service/spec-guide.js";
-import { arrangeWindowStack } from "../../components/service/window-stack.js";
-import { workWindowContent } from "../../components/service/work-window.js";
+import { specGuide } from "../components/spec-guide.js";
+import { arrangeWindowStack } from "../components/window-stack.js";
+import { workWindowContent } from "../components/work-window.js";
 import {
   openProgram,
   closeProgram,
@@ -10,13 +10,13 @@ import {
   setDemand,
   demandOf,
   emptyWorkspace,
-} from "../../../engine/experience.mjs";
-import { h, toast } from "../../ui.js";
-import { save } from "../../store.js";
+} from "../../engine/experience.mjs";
+import { h, toast } from "../ui.js";
+import { save } from "../store/index.js";
 import {
   createCapacityBars,
   segLegend,
-} from "../../components/service/capacity-bars.js";
+} from "../components/capacity-bars.js";
 import { sv, evidenceList, gb, memoryCapacities, journeyStep } from "./common.js";
 import { memoryRows } from "./rows.js";
 import { taskIcon } from "./task-nav.js";
@@ -24,7 +24,7 @@ import {
   PRESETS,
   memoryPresetSelection,
   toggleMemoryPreset,
-} from "../../components/service/memory-presets.js";
+} from "../components/memory-presets.js";
 const FILE_NAMES = {
   tabs10: "브라우저 탭 10개",
   photos50: "고해상도 사진 50장",

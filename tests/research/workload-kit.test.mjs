@@ -7,34 +7,34 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { ROOT, readJson } from "./helpers.mjs";
+import { ROOT, readJson } from "../helpers.mjs";
 import { fixedKitSource, verifyKitConstruction, verifyBlenderStepStatus } from "./research-test-support.mjs";
 
-const WK = join(ROOT, "v3/workload-kit");
-const measuring = () => existsSync(join(ROOT, "v3/results/.measuring")) && "registered measurement running (v3/results/.measuring)";
+const WK = join(ROOT, "research/workload-kit");
+const measuring = () => existsSync(join(ROOT, "research/results/.measuring")) && "registered measurement running (research/results/.measuring)";
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const tmp = () => mkdtempSync(join(process.env.TMPDIR ?? tmpdir(), "simbly-wk-test-"));
 
 test("WK-1 draft is preserved; the final protocol is registered before any R2 result and keeps the draft's jobs", () => {
-  const draft = readJson("v3/workload-kit/protocol/WK-1.protocol.draft.json");
+  const draft = readJson("research/workload-kit/protocol/WK-1.protocol.draft.json");
   assert.equal(draft.status, "draft", "the Phase 4 draft stays a draft");
-  const p = readJson("v3/workload-kit/protocol/WK-1.protocol.json");
+  const p = readJson("research/workload-kit/protocol/WK-1.protocol.json");
   assert.equal(p.status, "final");
-  const reg = readJson("v3/workload-kit/protocol/WK-1.REGISTRATION.json");
+  const reg = readJson("research/workload-kit/protocol/WK-1.REGISTRATION.json");
   assert.equal(reg.sha256, sha(join(WK, "protocol/WK-1.protocol.json")), "registered file unchanged since registration");
   assert.ok(Date.parse(reg.registeredAt) <= Date.now());
-  assert.ok(!existsSync(join(ROOT, "v3/data/measurements/r2-wk1")), "no R2 result imported yet");
+  assert.ok(!existsSync(join(ROOT, "research/data/measurements/r2-wk1")), "no R2 result imported yet");
   for (const id of ["tsc", "tiles"]) assert.deepEqual(p.workloads.find((w) => w.id === id), draft.workloads.find((w) => w.id === id), `${id} job unchanged from the draft`);
   assert.equal(p.workloads.find((w) => w.id === "blender").blender.version, "4.5.17");
   assert.equal(p.criteria.W6.pass, "PSNR >= 40 dB AND meanAbsDiff <= 1.0 (8-bit levels) for the preset");
   assert.match(p.deviceUnderTest.declared.topology, /10 physical cores \/ 12 logical/);
   const byId = Object.fromEntries(p.workloads.map((w) => [w.id, w]));
   assert.deepEqual(Object.keys(byId), ["tsc", "tiles", "blender"]);
-  assert.equal(byId.tsc.fixtureSha256, readJson("v3/workloads/dev-tsc/manifest.json").fixtureSha256);
+  assert.equal(byId.tsc.fixtureSha256, readJson("research/workloads/dev-tsc/manifest.json").fixtureSha256);
   assert.equal(byId.tsc.profile, "default");
   assert.ok(byId.tsc.notComparable["ecore-clamp"]);
   assert.deepEqual(byId.tsc.background, [0, 4]);
-  const evp = readJson("v3/validation/EVP-2.protocol.json").measurement;
+  const evp = readJson("research/validation/EVP-2.protocol.json").measurement;
   assert.equal(byId.tiles.units.tile.iterations, evp.units.tile.iterations);
   assert.equal(byId.tiles.expectedChecksums.tile, evp.expectedTileChecksum);
   for (const sc of byId.tiles.scenarios) {
@@ -42,15 +42,15 @@ test("WK-1 draft is preserved; the final protocol is registered before any R2 re
     assert.deepEqual({ pool: sc.pool, background: sc.background ?? [] }, { pool: ref.pool, background: ref.background ?? [] }, sc.id);
   }
   assert.equal(byId.blender.optional, true);
-  assert.equal(byId.blender.sceneSha256, readJson("v3/workloads/blender-scene/manifest.json").sceneSha256);
+  assert.equal(byId.blender.sceneSha256, readJson("research/workloads/blender-scene/manifest.json").sceneSha256);
   assert.equal(p.runtime.node, "v26.13.1");
-  const smoke = readJson("v3/workload-kit/protocol/WK-smoke.json");
+  const smoke = readJson("research/workload-kit/protocol/WK-smoke.json");
   assert.equal(smoke.evidence, false);
 });
 
-test("kit TypeScript harness defines the same job as v3/measure/dev-harness.mjs", async () => {
+test("kit TypeScript harness defines the same job as research/measure/dev-harness.mjs", async () => {
   const kit = await import(pathToFileURL(join(WK, "kit/node/tsc-harness.mjs")).href);
-  const mac = await import("../measure/dev-harness.mjs");
+  const mac = await import("../../research/measure/dev-harness.mjs");
   assert.deepEqual(kit.DEV_SCENARIOS, mac.DEV_SCENARIOS);
   for (const s of Object.values(mac.DEV_SCENARIOS)) {
     const a = kit.tsconfigFor(s, "X"),
@@ -87,7 +87,7 @@ test("실제 kit 계획 함수는 고정 자료의 잘못된 TypeScript 버전�
     const packageFile=join(root,"node_modules/typescript/package.json");
     const meta=JSON.parse(readFileSync(packageFile,"utf8"));
     writeFileSync(packageFile,JSON.stringify({...meta,version:"0.0.0"}));
-    const {planKit}=await import("../workload-kit/build-kit.mjs");
+    const {planKit}=await import("../../research/workload-kit/build-kit.mjs");
     assert.throws(()=>planKit({sourceRoot:root}),/typescript is 0.0.0/);
   }finally{rmSync(d,{recursive:true,force:true});}
 });

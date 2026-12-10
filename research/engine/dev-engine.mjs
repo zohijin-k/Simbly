@@ -3,8 +3,8 @@
 // There is no performance model for this workload. A pack gets a value only when a measurement exists for
 // exactly (anchor device, execution profile, scenario, background). Everything else is Unknown — no estimate,
 // no illustrative number. Phase boundaries come from tsc's own timers (--extendedDiagnostics) recorded per run.
-import { fingerprint } from "./core.mjs";
-import { evidenced, unknown } from "./evidence.mjs";
+import { fingerprint } from "../../engine/core.mjs";
+import { evidenced, unknown } from "../../engine/evidence.mjs";
 
 export const DEV_ENGINE_VERSION = "simbly-dev-0.1.0";
 export const DEV_WORKLOAD_ID = "dev-tsc";

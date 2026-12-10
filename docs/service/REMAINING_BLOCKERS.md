@@ -14,4 +14,4 @@
 | Next/Spring 실제 통합 | 계약·어댑터·DDL 초안만 구현. PC BOM 계약에 Mac 기록을 억지로 변환하지 않음 | 전용 계약, 서버 소유권·CSRF·용량 제한·부모 소유권, 실제 이전·롤백 검토 후 새 후보 절차 |
 | 기존 엔진·출시 차단 | G5 FAIL, BLD-1 미판정, R2·UV 및 기존 출시 조건 유지 | 기존 연구·출시 문서의 자원과 결정 |
 
-이번 로컬 작업에 대한 추가 승인은 필요하지 않다. DB 마이그레이션, 외부 배포, 새 릴리스 후보, 측정·모집은 실행하지 않았다. 기존 [PHASE_5_REPORT](../v3/PHASE_5_REPORT.md)와 [INTEGRATION_PLAN](../v3/INTEGRATION_PLAN.md)의 차단 근거를 유지한다.
+이번 로컬 작업에 대한 추가 승인은 필요하지 않다. DB 마이그레이션, 외부 배포, 새 릴리스 후보, 측정·모집은 실행하지 않았다. 기존 [PHASE_5_REPORT](../research-history/PHASE_5_REPORT.md)와 [INTEGRATION_PLAN](../research-history/INTEGRATION_PLAN.md)의 차단 근거를 유지한다.

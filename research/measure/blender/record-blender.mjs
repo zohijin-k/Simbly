@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // BLD-1 recorder: real Blender Cycles CPU renders of the self-authored scene, as registered in
-// v3/validation/BLD-1.protocol.json (only a DRAFT exists today: v3/validation/BLD-1.protocol.draft.json).
-//   node v3/measure/blender/record-blender.mjs --attempt N        # measure (refuses unless every precondition holds)
-//   node v3/measure/blender/record-blender.mjs --check            # report preconditions only, run nothing
+// research/validation/BLD-1.protocol.json (only a DRAFT exists today: research/validation/BLD-1.protocol.draft.json).
+//   node research/measure/blender/record-blender.mjs --attempt N        # measure (refuses unless every precondition holds)
+//   node research/measure/blender/record-blender.mjs --check            # report preconditions only, run nothing
 //
 // Refuses (exit 2, nothing written) when: no Blender binary is found (nothing is ever installed), BLD-1 is not
 // registered or its SHA differs from the registration, the detected Blender version / binary SHA differ from the
@@ -17,13 +17,13 @@ import os from "node:os";
 import { detectBlender, verifyScene, runJob, BLENDER_PRESETS, BLENDER_FIXED_SETTINGS, BLENDER_ADAPTER_VERSION, PROGRESS_RULE, BLENDER_WORKLOAD_ID } from "./adapter.mjs";
 import { ROOT, deviceIdentity } from "../dev-harness.mjs";
 import { powerSource, lowPowerMode, externalCpuPercent } from "../record-tiles.mjs";
-import { createRng } from "../../engine/core.mjs";
+import { createRng } from "../../../engine/core.mjs";
 
-const WORKER = new URL("../../../lab/v2/measure/worker.mjs", import.meta.url);
-const SCENE_DIR = join(ROOT, "v3/workloads/blender-scene");
-const PROTOCOL = join(ROOT, "v3/validation/BLD-1.protocol.json");
-const REGISTRATION = join(ROOT, "v3/validation/BLD-1.REGISTRATION.json");
-const DRAFT = join(ROOT, "v3/validation/BLD-1.protocol.draft.json");
+const WORKER = new URL("../../lab/measure/worker.mjs", import.meta.url);
+const SCENE_DIR = join(ROOT, "research/workloads/blender-scene");
+const PROTOCOL = join(ROOT, "research/validation/BLD-1.protocol.json");
+const REGISTRATION = join(ROOT, "research/validation/BLD-1.REGISTRATION.json");
+const DRAFT = join(ROOT, "research/validation/BLD-1.protocol.draft.json");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EXIT_REFUSED = 2;
 
@@ -122,8 +122,8 @@ async function main() {
   if (!Number.isInteger(attempt) || attempt < 1) refuse("usage: record-blender.mjs --attempt N (N >= 1)");
   const { protocol, protocolSha256, scene } = pre;
   const session = `bld1-a${attempt}`;
-  const out = join(ROOT, "v3/data/measurements", `r1-${session}.json`);
-  const outputsDir = join(ROOT, "v3/data/measurements", `r1-${session}-outputs`);
+  const out = join(ROOT, "research/data/measurements", `r1-${session}.json`);
+  const outputsDir = join(ROOT, "research/data/measurements", `r1-${session}-outputs`);
   if (existsSync(out) || existsSync(outputsDir)) refuse(`${relative(ROOT, out)} exists; measurements are never overwritten`);
   const powerBefore = powerSource();
   if (powerBefore.source !== "AC") refuse("stop condition: not on AC power (" + powerBefore.raw + ")");

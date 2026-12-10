@@ -6,8 +6,8 @@
 //   - at completion, the image this Blender build actually rendered for that preset (kept by the recorder).
 // Unknown lanes (no record) never run and never get a value.
 import { blenderLifecycleAt } from "../../engine/index.mjs";
-import { h, evTag, fmtS } from "../ui.js";
-import { createPlayback } from "./playback.js";
+import { h, evTag, fmtS } from "../../../web/ui.js";
+import { createPlayback } from "../../../web/components/playback.js";
 
 export function createBlenderLanes(root, { lanes, onFinish, speed = 1 }) {
   const views = lanes.map((l) => {

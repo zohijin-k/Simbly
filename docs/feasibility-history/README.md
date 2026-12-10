@@ -17,4 +17,4 @@
 | [CROSS_PLATFORM_VALIDATION](CROSS_PLATFORM_VALIDATION.md) | E1/G5: Windows 측정 키트·사전 등록·평가. **Galaxy Book3 측정 완료 (2026-11-30): Model B 최대 APE 22.8% > 20% → G5 FAIL (평가됨)** (§11) |
 | [CROSS_PLATFORM_EVALUATION_TEMPLATE](CROSS_PLATFORM_EVALUATION_TEMPLATE.md) | 측정 후 평가 보고서 구조 |
 
-실행물: 와이어프레임 (원본 보관본 없음) · [실험실 코드와 원본 결과](../../lab/v2/).
+실행물: 와이어프레임 (원본 보관본 없음) · [실험실 코드와 원본 결과](../../research/lab).

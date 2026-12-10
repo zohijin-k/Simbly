@@ -1,14 +1,14 @@
 {
-  "name": "simbly-v3",
+  "name": "simbly-research",
   "version": "0.3.0-dev.2",
   "private": true,
   "type": "module",
-  "description": "Simbly v3 · 체험 엔진과 연구용 측정·검증 도구 (서비스 실행과 테스트는 저장소 루트의 npm run dev · npm run test:v3)",
+  "description": "Simbly 연구 측정·검증 도구",
   "scripts": {
-    "start": "node server.mjs",
+    "start": "node ../server.mjs",
     "evidence": "node tools/build-evidence.mjs",
     "evidence:check": "node tools/build-evidence.mjs --check",
-    "test": "node --test tests/",
+    "test": "npm --prefix .. run test:research",
     "measure:evp1": "node measure/record-tiles.mjs validation/EVP-1.protocol.json",
     "evaluate:dev": "node validation/evaluate-dev.mjs",
     "validate:fx1": "node validation/run-fx1.mjs",

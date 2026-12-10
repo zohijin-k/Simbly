@@ -1,15 +1,15 @@
 // Model runner: expected results for every protocol scenario.
 //
-//   node lab/v2/xplat/analysis/predict.mjs --result <imported-result-folder> [--session 1]
+//   node research/lab/xplat/analysis/predict.mjs --result <imported-result-folder> [--session 1]
 //       calibrate from that session's registered calibration conditions only and print the
 //       predicted median time of every scenario for Model A, Model B and the secondary models.
-//   node lab/v2/xplat/analysis/predict.mjs --profile <hardware-profile.json> [--protocol <p.json>]
+//   node research/lab/xplat/analysis/predict.mjs --profile <hardware-profile.json> [--protocol <p.json>]
 //       run Model B (fairShare, engine simbly-sim-0.1.0) for an explicit hardware profile
 //       {pCores,eCores,pSpeed[],eSpeed,streamRatePerSpeed,memoryBandwidth,work:{compute,tile,stream}}.
 // Predictions are model outputs, not measurements.
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { simulate } from "../../sim/engine.mjs";
+import { simulate } from "../../../../engine/shared/des.mjs";
 import { observe, calibrate, calibrationSet, predictAll, toScenario, MODEL_A, MODEL_B, SECONDARY } from "./models.mjs";
 import { REGISTERED_PROTOCOL } from "./evaluate.mjs";
 

@@ -7,10 +7,10 @@ import {
   memoryComparison,
   storageUsage,
   capacityLabel,
-} from "../../../engine/experience.mjs";
-import { h, evTag } from "../../ui.js";
-import { acknowledge } from "../../components/service/interaction.js";
-import { save } from "../../store.js";
+} from "../../engine/experience.mjs";
+import { h, evTag } from "../ui.js";
+import { acknowledge } from "../components/interaction.js";
+import { save } from "../store/index.js";
 import { sv, gb } from "./common.js";
 import { size } from "./mac-baseline.js";
 import { NAMES, pressureOf } from "./studio-memory.js?v=20261209-journey";

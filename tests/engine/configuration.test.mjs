@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fixture, defaults } from "./configuration-fixture.mjs";
-import { toggleMemoryPreset } from "../web/components/service/memory-presets.js";
+import { toggleMemoryPreset } from "../../web/components/memory-presets.js";
 import {
   preferences,
   configurationDemand,
@@ -9,7 +9,7 @@ import {
   findCapacityConfigurations,
   compareConfigurations,
   personalSpecification,
-} from "../engine/configuration/experience.mjs";
+} from "../../engine/configuration/experience.mjs";
 import {
   makeConfigurationRecord,
   restoreConfigurationRecord,
@@ -17,11 +17,11 @@ import {
   archiveRecord,
   recoverRecord,
   validateConfigurationRecord,
-} from "../engine/configuration/records.mjs";
+} from "../../engine/configuration/records.mjs";
 import {
   decodeState,
   validateServiceReferences,
-} from "../engine/configuration/state-codec.mjs";
+} from "../../engine/configuration/state-codec.mjs";
 const record = (s) =>
   makeConfigurationRecord(s, {
     id: "test-a",

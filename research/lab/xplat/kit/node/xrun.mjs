@@ -2,7 +2,7 @@
 //
 // The timed code path is NOT reimplemented: every run calls runScenario() from
 // harness-lib.mjs, which together with worker.mjs and kernels.mjs is a byte-identical
-// copy of lab/v2/measure (verified by SHA256 in KIT_MANIFEST.json and the lab tests).
+// copy of research/lab/measure (verified by SHA256 in KIT_MANIFEST.json and the lab tests).
 // This file only adds: protocol sessions, warm-up, safety stops, between-run telemetry,
 // checksum verification, metadata, result manifest and SHA256 sums.
 //

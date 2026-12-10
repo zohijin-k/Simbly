@@ -12,7 +12,7 @@
 //
 // Never: derive a market-wide minimum from two measured devices; infer performance from core count, RAM or VRAM;
 // invent prices; turn an Illustrative or Unknown value into a verdict.
-import { fingerprint } from "./core.mjs";
+import { fingerprint } from "../../engine/core.mjs";
 import { evaluateRender } from "./performance-model.mjs";
 import { WORKLOADS, validateCondition } from "./workload.mjs";
 import { evaluateDev, validateDevCondition, DEV_WORKLOAD, observedDifference } from "./dev-engine.mjs";
@@ -36,7 +36,7 @@ const TASKS = {
     metric: "completion-seconds",
     validate: (c) => validateCondition("render-tile-32", c),
     evaluate: (pack, c, registry) => evaluateRender(pack, c, registry).completion,
-    demand: { trait: "parallel", basis: "32개 타일을 여러 작업 스레드가 동시에 계산하는 작업 (작업 정의 v3/engine/workload.mjs)" },
+    demand: { trait: "parallel", basis: "32개 타일을 여러 작업 스레드가 동시에 계산하는 작업 (작업 정의 research/engine/workload.mjs)" },
     unverified: ["gpu", "memory", "storage", "cpuModel", "price"],
   },
   "dev-build": {

@@ -1,4 +1,4 @@
-// Shared helpers for the Simbly v3 workload kit (adapted copy of lab/v2/xplat/kit/node/common.mjs:
+// Shared helpers for the Simbly v3 workload kit (adapted copy of research/lab/xplat/kit/node/common.mjs:
 // same shuffle, CPU sampling, sanitizer and PII patterns; new KIT_VERSION and workload plan helpers).
 // No dependencies outside the Node standard library.
 import { createHash } from "node:crypto";
@@ -25,9 +25,9 @@ export const cv = (a) => {
 };
 
 /**
- * Same seeded Fisher-Yates (mulberry32) as lab/v2/measure/harness-lib.mjs.
+ * Same seeded Fisher-Yates (mulberry32) as research/lab/measure/harness-lib.mjs.
  * harness-lib does not export it, so it is reproduced here and verified against
- * the recorded Mac run order in lab/v2/xplat/tests/equivalence.test.mjs.
+ * the recorded Mac run order in research/lab/xplat/tests/equivalence.test.mjs.
  */
 export function shuffle(a, seed) {
   let s = seed >>> 0;

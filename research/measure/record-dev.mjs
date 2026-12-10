@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// DEV-1 recorder: real tsc runs on the frozen fixture, as registered in v3/validation/DEV-1.protocol.json.
-//   node v3/measure/record-dev.mjs --attempt N
+// DEV-1 recorder: real tsc runs on the frozen fixture, as registered in research/validation/DEV-1.protocol.json.
+//   node research/measure/record-dev.mjs --attempt N
 // Refuses to run if the protocol SHA differs from its registration, if the fixture differs from its manifest,
 // or if the output file exists. Stops (non-conforming) on battery, low-power mode, external CPU > 100%.
 import { Worker } from "node:worker_threads";
@@ -11,10 +11,10 @@ import { join, relative } from "node:path";
 import os from "node:os";
 import { ROOT, verifyFixture, toolVersions, runDevJob, deviceIdentity, DEV_SCENARIOS, DEV_PROFILES, DEV_HARNESS_VERSION, tsconfigFor } from "./dev-harness.mjs";
 import { powerSource, lowPowerMode, externalCpuPercent } from "./record-tiles.mjs";
-import { createRng } from "../engine/core.mjs";
+import { createRng } from "../../engine/core.mjs";
 
-const WORKER = new URL("../../lab/v2/measure/worker.mjs", import.meta.url);
-const PROBE = join(ROOT, "v3/measure/kernel-probe.mjs");
+const WORKER = new URL("../lab/measure/worker.mjs", import.meta.url);
+const PROBE = join(ROOT, "research/measure/kernel-probe.mjs");
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function startBackground(n) {
@@ -78,15 +78,15 @@ function shuffle(a, seed) {
 
 async function main() {
   const attempt = Number(process.argv[process.argv.indexOf("--attempt") + 1] || 1) || 1;
-  const protoPath = join(ROOT, "v3/validation/DEV-1.protocol.json");
+  const protoPath = join(ROOT, "research/validation/DEV-1.protocol.json");
   const bytes = readFileSync(protoPath);
   const digest = createHash("sha256").update(bytes).digest("hex");
-  const reg = JSON.parse(readFileSync(join(ROOT, "v3/validation/DEV-1.REGISTRATION.json"), "utf8"));
+  const reg = JSON.parse(readFileSync(join(ROOT, "research/validation/DEV-1.REGISTRATION.json"), "utf8"));
   if (reg.sha256 !== digest) throw Error("DEV-1 protocol changed after registration; refusing to measure");
   const protocol = JSON.parse(bytes);
   const manifest = verifyFixture();
   const session = `dev1-a${attempt}`;
-  const out = join(ROOT, "v3/data/measurements", `r1-${session}.json`);
+  const out = join(ROOT, "research/data/measurements", `r1-${session}.json`);
   if (existsSync(out)) throw Error(`${relative(ROOT, out)} exists; measurements are never overwritten`);
   const powerBefore = powerSource();
   if (powerBefore.source !== "AC") throw Error("stop condition: not on AC power (" + powerBefore.raw + ")");

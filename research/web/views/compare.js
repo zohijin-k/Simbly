@@ -20,9 +20,9 @@ import {
   BLENDER_WORKLOAD,
   BLENDER_ENGINE_VERSION,
 } from "../../engine/index.mjs";
-import { h, evTag, fmtS, fmtMs, fmtPct, signedPct, toast, sessionLabel, qualityText, fill } from "../ui.js";
-import { save } from "../store.js";
-import { laneLabel } from "../components/frame-lanes.js";
+import { h, evTag, fmtS, fmtMs, fmtPct, signedPct, toast, sessionLabel, qualityText, fill } from "../../../web/ui.js";
+import { save } from "../../../web/store/index.js";
+import { laneLabel } from "../../../web/components/frame-lanes.js";
 import { targetVerdicts, differencePanel, prosConsPanel } from "./compare-intel.js";
 import { experienceLink } from "../components/experience-link.js";
 

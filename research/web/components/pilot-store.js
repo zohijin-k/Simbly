@@ -6,7 +6,7 @@ import {
   scoreAnswers,
   conceptsFor,
   PILOT_EVENTS,
-} from "../../../engine/usability/pilot.mjs";
+} from "../../engine/usability/pilot.mjs";
 const stores = new WeakMap();
 export function pilotStore(ctx) {
   if (!stores.has(ctx))

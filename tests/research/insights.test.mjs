@@ -1,7 +1,7 @@
 // Spec-pack insights, recommendation blocking, before/after comparability, personal target spec, frame pacing, study keys.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadAll, readJson, clone } from "./helpers.mjs";
+import { loadAll, readJson, clone } from "../helpers.mjs";
 import {
   observedAdvantages,
   packsForSimulation,
@@ -23,7 +23,7 @@ import {
   createLaneStats,
   canonical,
   EXPERIENCE_ENGINE_VERSION,
-} from "../engine/index.mjs";
+} from "../../research/engine/index.mjs";
 
 const { registry, packs, byId, packDoc, regDoc } = loadAll();
 const P = Object.fromEntries(FRAME_PRESETS.map((p) => [p.id, p]));
@@ -149,7 +149,7 @@ test("lane stats report presented-interval spread (SD)", () => {
 });
 
 test("validation status file lists every new element with a known status", () => {
-  const st = readJson("v3/data/validation-status.json").elements;
+  const st = readJson("data/validation-status.json").elements;
   for (const k of ["dev.repeatability", "dev.outputDeterminism", "dev.replayFidelity", "frame.equalMeanPacing", "frame.multiScreenSelfLoad", "frame.limitHandlingExecuted", "frame.sequentialSameInput", "frame.photonDisclosure"])
     assert.ok(["pass", "fail", "not-judged", "pass-vacuous", "invalid"].includes(st[k]?.status), k);
 });

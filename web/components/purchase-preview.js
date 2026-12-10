@@ -1,12 +1,12 @@
-import { includeCurrentCandidate } from "./decision-store.js";
+import { includeCurrentCandidate } from "../../research/web/components/decision-store.js";
 import { createOptionImpact } from "./option-impact.js";
-import { toast } from "../../ui.js";
-import { capacityLabel } from "../../../engine/service/storage.mjs";
-import { h } from "../../ui.js";
+import { toast } from "../ui.js";
+import { capacityLabel } from "../../engine/service/storage.mjs";
+import { h } from "../ui.js";
 import {
   assessPurchase,
   memoryCandidates,
-} from "../../../engine/configuration/purchase-guidance.mjs";
+} from "../../engine/configuration/purchase-guidance.mjs";
 import {
   createWorkProfile,
   selectionProfile,

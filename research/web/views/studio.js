@@ -13,9 +13,9 @@ import {
   DEV_ENGINE_VERSION,
   traceProvenance,
 } from "../../engine/index.mjs";
-import { h, evTag, segmented, toast, fmtS, sessionLabel, qualityText, transport, viewToggle, signedPct, add, fill } from "../ui.js";
-import { save } from "../store.js";
-import { createRenderLanes } from "../components/render-lanes.js";
+import { h, evTag, segmented, toast, fmtS, sessionLabel, qualityText, transport, viewToggle, signedPct, add, fill } from "../../../web/ui.js";
+import { save } from "../../../web/store/index.js";
+import { createRenderLanes } from "../../../web/components/render-lanes.js";
 import { createDevLanes } from "../components/dev-lanes.js";
 import { renderLaneSpecs, devLaneSpecs } from "./lane-specs.js";
 import { runLive } from "../live/live-run.js";

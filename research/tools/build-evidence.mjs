@@ -7,14 +7,18 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { dirname, join, relative } from "node:path";
-import { observe, calibrate, predictAll, MODEL_B, toScenario } from "../../lab/v2/xplat/analysis/models.mjs";
-import { median, cv } from "../engine/core.mjs";
+import { dirname, join as pathJoin, relative } from "node:path";
+import { observe, calibrate, predictAll, MODEL_B, toScenario } from "../lab/xplat/analysis/models.mjs";
+import { median, cv } from "../../engine/core.mjs";
 import { blenderRecordsFromRecording } from "../engine/blender-engine.mjs";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+import { relocatedPath, historicalPath } from "../paths.mjs";
+const ROOT = pathJoin(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const join = (base, ...parts) => base === ROOT
+  ? pathJoin(base, relocatedPath(pathJoin(...parts)))
+  : pathJoin(base, ...parts);
 const OUT = join(ROOT, "v3/data/evidence/registry.json");
-const rel = (p) => relative(ROOT, p).split("\\").join("/");
+const rel = (p) => historicalPath(relative(ROOT, p).split("\\").join("/"));
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 const baseline = readJson(join(ROOT, "v3/validation/PRESERVATION_BASELINE.json"));

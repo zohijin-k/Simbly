@@ -2,7 +2,7 @@
 // One row per lane, same order as Studio: the completion time the replay ended at, its measured min–max range, and
 // the user's goal as a vertical line. Example values are drawn hatched and Unknown rows have no bar — nothing is
 // invented. Not a decorative chart: every mark is a value from the engine row it sits on.
-import { h, evTag, fmtS } from "../ui.js";
+import { h, evTag, fmtS } from "../../../web/ui.js";
 
 // CSP (style-src 'self') forbids style attributes; CSSOM properties set from script are allowed.
 const placed = [];

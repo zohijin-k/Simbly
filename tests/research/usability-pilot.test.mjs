@@ -16,11 +16,11 @@ import {
   PILOT_V1,
   PILOT_VERSION,
   REQUIRED_EXPOSURE,
-} from "../engine/usability/pilot.mjs";
+} from "../../research/engine/usability/pilot.mjs";
 import {
   cleanPilot,
   mergePilotRecords,
-} from "../web/components/service/pilot-store.js";
+} from "../../research/web/components/pilot-store.js";
 const start = (mode = "rehearsal", seed = 1, id = "p-test-00000001") =>
   newPilot({
     id,

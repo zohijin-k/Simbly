@@ -8,4 +8,4 @@
 | `feasibility-gate-reassessment-xplat-1.json` | G1–G7 재평가. 원본 `lab/v2/results/feasibility-gate.json`은 수정하지 않음 |
 
 판정: Model B 세션 1 보류 오차는 중앙 6.4%, 최대 22.8%(B-s4)로 최대 기준 20%를 넘었다 → **G5 FAIL (이 장비, Model B)**. 측정은 유효하다.
-보고: [docs/v2/CROSS_PLATFORM_VALIDATION.md §11](../../../../docs/v2/CROSS_PLATFORM_VALIDATION.md).
+보고: [docs/v2/CROSS_PLATFORM_VALIDATION.md §11](../../../../docs/feasibility-history/CROSS_PLATFORM_VALIDATION.md).

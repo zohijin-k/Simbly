@@ -1,9 +1,9 @@
 import { experienceHeading } from "./experience-heading.js";
 import { experienceTable } from "./experience-dialog.js";
-import { arrangeWindowStack } from "../../components/service/window-stack.js";
-import { fileWindowContent } from "../../components/service/file-window.js";
+import { arrangeWindowStack } from "../components/window-stack.js";
+import { fileWindowContent } from "../components/file-window.js";
 import { taskIcon } from "./task-nav.js";
-import { revealResult } from "../../components/service/interaction.js";
+import { revealResult } from "../components/interaction.js";
 // Storage Experience Studio: what capacity changes is how much fits and how much room is left for new work.
 // Part 1 fills the same files into 512GB · 1TB · 2TB. Part 2 copies one more file at three illustrative transfer speeds,
 // so the wait is felt; capacity only decides whether the file fits and what remains (it never changes the copy time).
@@ -14,14 +14,14 @@ import {
   copyComparison,
   storageUsage,
   capacityLabel,
-} from "../../../engine/experience.mjs";
-import { h, segmented, toast, evTag } from "../../ui.js";
-import { save } from "../../store.js";
+} from "../../engine/experience.mjs";
+import { h, segmented, toast, evTag } from "../ui.js";
+import { save } from "../store/index.js";
 import {
   createCapacityBars,
   segLegend,
-} from "../../components/service/capacity-bars.js";
-import { createCopyLanes } from "../../components/service/copy-lanes.js";
+} from "../components/capacity-bars.js";
+import { createCopyLanes } from "../components/copy-lanes.js";
 import {
   sv,
   virtualBanner,

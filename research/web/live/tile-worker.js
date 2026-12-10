@@ -1,6 +1,6 @@
 // Actual execution on this device: the SAME kernel as the reference measurements
-// (lab/v2/measure/kernels.mjs#computeKernel), one tile at a time, handed out by the main thread.
-import { computeKernel } from "../../../lab/v2/measure/kernels.mjs";
+// (research/lab/measure/kernels.mjs#computeKernel), one tile at a time, handed out by the main thread.
+import { computeKernel } from "../../lab/measure/kernels.mjs";
 
 const now = () => performance.timeOrigin + performance.now();
 let role = "pool",

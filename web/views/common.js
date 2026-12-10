@@ -1,6 +1,6 @@
 // Shared pieces of the Service Phase 1 screens (Starter, Explore, Studio, Compare, MacBook guide).
-import { h, evTag } from "../../ui.js";
-import { save } from "../../store.js";
+import { h, evTag } from "../ui.js";
+import { save } from "../store/index.js";
 
 export const EXP = {
   cpu: {

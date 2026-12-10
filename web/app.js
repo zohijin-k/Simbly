@@ -19,30 +19,30 @@ import {
   storeStatus,
   preview,
   recoveryBytes,
-} from "./store.js";
-import { PREVIEW_RECORDS } from "./preview-records.js";
+} from "./store/index.js";
+import { PREVIEW_RECORDS } from "./store/preview-records.js";
 import { renderMySpecs } from "./views/my-specs.js?v=20261209-lazy";
-import { renderServiceStarter } from "./views/service/starter.js?v=20261209-lazy";
-import { renderServiceStudio } from "./views/service/studio.js?v=20261209-lazy";
-import { renderServiceCompare } from "./views/service/compare.js";
-import { hasLegacyRecords, legacyLoader, ensureMacModel } from "./legacy-records.js";
+import { renderServiceStarter } from "./views/starter.js?v=20261209-lazy";
+import { renderServiceStudio } from "./views/studio.js?v=20261209-lazy";
+import { renderServiceCompare } from "./views/compare.js";
+import { hasLegacyRecords, legacyLoader, ensureMacModel } from "./store/legacy-records.js";
 
 /** Research screens: [module, export], imported on first visit. */
 const RESEARCH_VIEWS = {
-  lab: ["./views/starter.js", "renderStarter"],
-  simulations: ["./views/simulations.js", "renderSimulations"],
-  packs: ["./views/packs.js", "renderPacks"],
-  studio: ["./views/studio.js", "renderStudio"],
-  compare: ["./views/compare.js", "renderCompare"],
-  study: ["./views/study.js", "renderStudy"],
-  usability: ["./views/service/usability.js", "renderUsability"],
+  lab: ["../research/web/views/starter.js", "renderStarter"],
+  simulations: ["../research/web/views/simulations.js", "renderSimulations"],
+  packs: ["../research/web/views/packs.js", "renderPacks"],
+  studio: ["../research/web/views/studio.js", "renderStudio"],
+  compare: ["../research/web/views/compare.js", "renderCompare"],
+  study: ["../research/web/views/study.js", "renderStudy"],
+  usability: ["../research/web/views/usability.js", "renderUsability"],
 };
 
 const app = document.getElementById("app");
 observeKoreanTypography(document.body);
 let cleanup = null;
 
-const getJson = (u) => fetch(u).then((r) => r.json());
+const getJson = (u) => fetch(new URL(u, import.meta.url)).then((r) => r.json());
 
 async function loadData() {
   // MacBook 목록·옵션은 예전 기록이 있을 때만 불러온다(legacy-records.js).
@@ -66,11 +66,11 @@ function researchLoader(ctx) {
   return () =>
     (pending ??= (async () => {
       const [engine, reg, packs, traitDoc, scopes] = await Promise.all([
-        import("../engine/index.mjs"),
-        getJson("../data/evidence/registry.json"),
-        getJson("../data/spec-packs.json"),
-        getJson("../data/pack-traits.json"),
-        getJson("../data/support-scopes.json"),
+        import("../research/engine/index.mjs"),
+        getJson("../research/data/evidence/registry.json"),
+        getJson("../research/data/spec-packs.json"),
+        getJson("../research/data/pack-traits.json"),
+        getJson("../research/data/support-scopes.json"),
         ensureMacModel(ctx), // 연구 화면은 MacBook 목록(ctx.macCatalog)도 쓴다
       ]);
       const registry = engine.createRegistry(reg);
@@ -99,7 +99,7 @@ function loadResearchStyles() {
   return (researchStyles ??= new Promise((resolve, reject) => {
     const link = Object.assign(document.createElement("link"), {
       rel: "stylesheet",
-      href: "css/research.css?v=20261210",
+      href: "/research/web/css/research.css?v=20261210",
     });
     link.onload = () => resolve();
     link.onerror = () => {
@@ -115,7 +115,7 @@ function loadResearchStyles() {
 function pilotLoader(ctx) {
   let pending = null;
   return () =>
-    (pending ??= import("./components/service/pilot-store.js")
+    (pending ??= import("../research/web/components/pilot-store.js")
       .then((m) => m.installPilotBar(ctx))
       .catch((e) => {
         pending = null;
@@ -196,6 +196,13 @@ async function route(ctx) {
     !((path === "studio" || path === "compare") && service(rest[0]))
       ? RESEARCH_VIEWS[path]
       : null;
+  // The fragment is client-side only: direct old URLs and in-page navigation
+  // cross the two entry pages while keeping the query and exact fragment.
+  const atResearch = location.pathname.startsWith("/research/");
+  if (Boolean(research) !== atResearch) {
+    location.replace((research ? "/research/index.html" : "/web/") + location.search + location.hash);
+    return false;
+  }
   let researchView = null;
   if (research) {
     try {
@@ -385,10 +392,9 @@ try {
       .catch(() => {});
   });
   window.addEventListener("hashchange", () => route(ctx));
-  await route(ctx);
-  document.documentElement.dataset.ready = "true";
+  if (await route(ctx) !== false) document.documentElement.dataset.ready = "true";
   if (new URLSearchParams(location.search).get("a11y") === "1")
-    await import("./qa/runner.js");
+    await import("../research/web/qa/runner.js");
 } catch (e) {
   app.replaceChildren(
     h(

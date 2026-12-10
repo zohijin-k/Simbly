@@ -1,6 +1,6 @@
 // BLD-1 recorder refusals and record shape. Nothing here measures Blender: the recorder is only started to prove it
 // refuses (no Blender; or only a TEST STUB plus an unregistered draft protocol), and the record-shape test converts a
-// TEST-ONLY in-memory recording built from stub runs. Nothing is written to v3/data or v3/results.
+// TEST-ONLY in-memory recording built from stub runs. Nothing is written to research/data or research/results.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync, readdirSync, readFileSync } from "node:fs";
@@ -8,13 +8,13 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { ROOT, readJson, loadAll, clone } from "./helpers.mjs";
+import { ROOT, readJson, loadAll, clone } from "../helpers.mjs";
 import { makeBlenderStub } from "./blender-stub.mjs";
-import { runJob } from "../measure/blender/adapter.mjs";
-import { createRegistry, evaluateBlender, blenderRecordsFromRecording, blenderLifecycleAt, replayMatchesRecording, BLENDER_WORKLOAD_ID } from "../engine/index.mjs";
+import { runJob } from "../../research/measure/blender/adapter.mjs";
+import { createRegistry, evaluateBlender, blenderRecordsFromRecording, blenderLifecycleAt, replayMatchesRecording, BLENDER_WORKLOAD_ID } from "../../research/engine/index.mjs";
 
-const RECORDER = join(ROOT, "v3/measure/blender/record-blender.mjs");
-const MEAS = join(ROOT, "v3/data/measurements");
+const RECORDER = join(ROOT, "research/measure/blender/record-blender.mjs");
+const MEAS = join(ROOT, "research/data/measurements");
 const listMeas = () => readdirSync(MEAS).sort().join("\n");
 
 function runRecorder(env, args = ["--attempt", "990"]) {
@@ -22,16 +22,16 @@ function runRecorder(env, args = ["--attempt", "990"]) {
 }
 
 test("BLD-1 draft stays a draft; the registered protocol (Phase 5) pins 4.5.17 and its registration predates every recording", () => {
-  const d = readJson("v3/validation/BLD-1.protocol.draft.json");
+  const d = readJson("research/validation/BLD-1.protocol.draft.json");
   assert.equal(d.status, "draft");
   assert.equal(d.workload.id, BLENDER_WORKLOAD_ID);
   assert.equal(d.workload.blender.version, null, "the Phase 4 draft is unchanged");
-  const reg = readJson("v3/validation/BLD-1.REGISTRATION.json");
-  assert.equal(reg.sha256, createHash("sha256").update(readFileSync(join(ROOT, "v3/validation/BLD-1.protocol.json"))).digest("hex"), "registered file unchanged");
-  const p = readJson("v3/validation/BLD-1.protocol.json");
+  const reg = readJson("research/validation/BLD-1.REGISTRATION.json");
+  assert.equal(reg.sha256, createHash("sha256").update(readFileSync(join(ROOT, "research/validation/BLD-1.protocol.json"))).digest("hex"), "registered file unchanged");
+  const p = readJson("research/validation/BLD-1.protocol.json");
   assert.equal(p.workload.blender.version, "4.5.17");
   assert.equal(p.workload.blender.binarySha256, reg.macExecutableSha256);
-  for (const f of readdirSync(MEAS).filter((x) => /^r1-bld1-a\d+\.json$/.test(x))) assert.ok(Date.parse(readJson(`v3/data/measurements/${f}`).startedAt) > Date.parse(reg.registeredAt), `${f} after registration`);
+  for (const f of readdirSync(MEAS).filter((x) => /^r1-bld1-a\d+\.json$/.test(x))) assert.ok(Date.parse(readJson(`research/data/measurements/${f}`).startedAt) > Date.parse(reg.registeredAt), `${f} after registration`);
   for (const k of ["B1", "B2", "B3", "B4"]) assert.ok(d.criteria[k].pass, k);
   assert.match(d.scope, /CPU only/);
   assert.match(d.scope, /not GPU/);
@@ -71,7 +71,7 @@ test("record shape: TEST-ONLY recording → evidence records → Measured only f
   try {
     const runs = [];
     for (const [rep, mode] of [[0, "progress"], [1, "progress"], [2, "silent"]]) {
-      const r = await runJob({ preset: "res360-s32" }, { blenderPath: stub.file, scenePath: join(ROOT, "v3/workloads/blender-scene/scene.py"), workDir: stub.dir, env: { ...process.env, SIMBLY_STUB_MODE: mode } });
+      const r = await runJob({ preset: "res360-s32" }, { blenderPath: stub.file, scenePath: join(ROOT, "research/workloads/blender-scene/scene.py"), workDir: stub.dir, env: { ...process.env, SIMBLY_STUB_MODE: mode } });
       runs.push({ preset: "res360-s32", profile: "default", background: 0, rep, order: rep, ...r });
     }
     const doc = {

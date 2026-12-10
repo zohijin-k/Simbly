@@ -4,13 +4,13 @@
 //   - "동시 작업": the same preset on the reference device with no / medium concurrent CPU work
 //   - "사양팩":   the same preset and condition across spec packs (only R1 has Blender records → others are Unknown)
 import { evaluateBlender, BLENDER_WORKLOAD, BLENDER_WORKLOAD_ID } from "../../engine/index.mjs";
-import { h, segmented, transport, add } from "../ui.js";
+import { h, segmented, transport, add } from "../../../web/ui.js";
 import { createBlenderLanes } from "../components/blender-lanes.js";
-import { save } from "../store.js";
+import { save } from "../../../web/store/index.js";
 
 const C = BLENDER_WORKLOAD.conditions;
 
-/** Lane specs from the engine; the image is the kept output of the judged attempt (served from v3/data). */
+/** Lane specs from the engine; the image is the kept output of the judged attempt (served from research/data). */
 export function blenderLaneSpecs(ctx, rows, { titleOf }) {
   return rows.map(({ id, pack, result }) => {
     const rec = result.measured ? ctx.registry.get(result.measured.id) : null;

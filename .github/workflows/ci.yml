@@ -10,7 +10,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
-      - run: npm run test:v3
+      - run: npm test
+      - run: npm run test:research
   e2e:
     strategy:
       fail-fast: false
@@ -30,5 +31,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: e2e-results-${{ matrix.browser }}
-          path: v3/tests/e2e/.results/
+          path: tests/e2e/.results/
           retention-days: 7

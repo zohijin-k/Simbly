@@ -1,5 +1,5 @@
 // Comparison Engine: run the SAME job definition and condition on several packs, then compare.
-import { fingerprint, EXPERIENCE_ENGINE_VERSION } from "./core.mjs";
+import { fingerprint, EXPERIENCE_ENGINE_VERSION } from "../../engine/core.mjs";
 import { evaluateRender } from "./performance-model.mjs";
 import { validateCondition, jobDefinition } from "./workload.mjs";
 

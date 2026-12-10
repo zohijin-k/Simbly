@@ -1,11 +1,11 @@
 // Cross-hardware model set for protocol simbly-v2-xplat-protocol-1.
 //
-// The simulation engine (lab/v2/sim/engine.mjs, simbly-sim-0.1.0) is used unchanged.
-// The calibration recipes are the protocol-2 recipes of lab/v2/analysis/validate.mjs
+// The simulation engine (engine/shared/des.mjs, simbly-sim-0.1.0) is used unchanged.
+// The calibration recipes are the protocol-2 recipes of research/lab/analysis/validate.mjs
 // generalised from "4 P + 4 E" to measured P/E core counts, with the same arithmetic
 // order so that on Apple M2 data they reproduce validation-run2.json exactly
-// (asserted in lab/v2/xplat/tests/analysis.test.mjs).
-import { simulate } from "../../sim/engine.mjs";
+// (asserted in research/lab/xplat/tests/analysis.test.mjs).
+import { simulate } from "../../../../engine/shared/des.mjs";
 import { median, cv } from "../kit/node/common.mjs";
 
 export const MODEL_A = "A-independent";

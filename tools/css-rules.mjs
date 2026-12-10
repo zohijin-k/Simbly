@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const CSS_DIR = fileURLToPath(new URL("../web/css/", import.meta.url));
+export const RESEARCH_CSS_DIR = fileURLToPath(new URL("../research/web/css/", import.meta.url));
 export const FILE_ORDER = ["tokens","base","layout","components","home","memory","cpu","gpu","storage","records","research"].map(x=>x+".css");
 
 function balancedEnd(s, start, open, close) {
@@ -107,7 +108,7 @@ export function parseStylesheet(source,file="<css>") {
 export function readRules(dir=CSS_DIR) {
   const files=readdirSync(dir).filter(x=>x.endsWith(".css"));
   if(files.some(x=>!FILE_ORDER.includes(x))) throw Error("CSS file order not registered: "+files.filter(x=>!FILE_ORDER.includes(x)).join(", "));
-  return FILE_ORDER.filter(x=>files.includes(x)).flatMap(file=>parseStylesheet(readFileSync(join(dir,file),"utf8"),file));
+  return FILE_ORDER.filter(x=>files.includes(x) || (dir===CSS_DIR && x==="research.css")).flatMap(file=>parseStylesheet(readFileSync(join(file==="research.css" && dir===CSS_DIR ? RESEARCH_CSS_DIR : dir,file),"utf8"),file));
 }
 
 export function exactOverlaps(rules) {
@@ -163,7 +164,7 @@ export function effectiveProperty(prop, writingMode="horizontal-tb", direction="
 
 // Selector matching also depends on the rendered markup. Include the web source
 // (not the archived/vendor stylesheet) so a DOM change requires a fresh crawl.
-export function markupHash(root=fileURLToPath(new URL("../web/",import.meta.url))) {
+export function markupHash(root=fileURLToPath(new URL("../",import.meta.url))) {
   const paths=[];
   function walk(dir,prefix=""){
     for(const entry of readdirSync(dir,{withFileTypes:true})){
@@ -172,7 +173,9 @@ export function markupHash(root=fileURLToPath(new URL("../web/",import.meta.url)
       else if(/\.(js|html)$/.test(entry.name)&&!entry.name.endsWith(".min.js"))paths.push(relative);
     }
   }
-  walk(root);
+  walk(join(root,"web"),"web/");
+  walk(join(root,"research/web"),"research/web/");
+  paths.push("research/index.html");
   const hash=createHash("sha256");
   for(const p of paths.sort())hash.update(p+"\0").update(readFileSync(join(root,p))).update("\0");
   return hash.digest("hex");

@@ -2,9 +2,9 @@
 
 **Find your performance.** 같은 작업을 서로 다른 가상 사양팩에서 동시에 체험하고, 수치와 근거를 비교해 나에게 충분한 성능 기준을 정하는 개발 프로토타입입니다.
 
-0.3.0-dev.2 (Phase 2·3: Starter, Spec Packs, Simulation Studio · Phase 4: Real Workloads & Specification Intelligence · Phase 5: Real Performance Experience — 보고 docs/v3/PHASE_5_REPORT.md) · 공개 출시 승인 아님 · 새 릴리스 후보 아님 · 사양팩은 가상 프로파일이며 구매용 권장 사양으로 검증되지 않았습니다.
+0.3.0-dev.2 (Phase 2·3: Starter, Spec Packs, Simulation Studio · Phase 4: Real Workloads & Specification Intelligence · Phase 5: Real Performance Experience — 보고 docs/research-history/PHASE_5_REPORT.md) · 공개 출시 승인 아님 · 새 릴리스 후보 아님 · 사양팩은 가상 프로파일이며 구매용 권장 사양으로 검증되지 않았습니다.
 이 디렉터리는 0.2.0-rc 소스 fingerprint 범위 밖에 있으며 기존 릴리스·실험 자료를 수정하지 않습니다.
-문서: [docs/v3](../docs/v3/README.md).
+문서: [docs/research-history](../docs/research-history/README.md).
 
 ## Service Phase 1 · Demo 1 (Interactive Performance Experience)
 
@@ -24,7 +24,7 @@
 엔진: `engine/service/` (기존 DES·Frame·Task·Evidence 엔진 재사용) · 입력값: `data/service/demo1.json` · MacBook 옵션(공식 출처·확인 날짜): `data/service/macbook-options.json` — MacBook 구성 화면(`#/mac`)은 2026-12-09에 서비스에서 빠졌고 데이터와 코드만 보관합니다.
 
 ```sh
-node --test v3/tests/service.test.mjs     # 서비스 엔진 단위 테스트
+node --test tests/engine/service.test.mjs     # 서비스 엔진 단위 테스트
 ```
 
 아래 표의 연구 화면은 그대로 동작합니다(이전 Starter는 `#/lab`).
@@ -34,10 +34,10 @@ node --test v3/tests/service.test.mjs     # 서비스 엔진 단위 테스트
 필요한 것: Node 26.13.1 (저장소 `.node-version`). 실행에는 새 패키지가 필요 없고, 화면 테스트(`npm run test:e2e`)만 루트의 개발용 의존성 `@playwright/test`와 Chromium을 씁니다.
 
 ```sh
-node v3/server.mjs            # http://127.0.0.1:4317/  (포트 변경: --port 5000)
+node server.mjs            # http://127.0.0.1:4317/  (포트 변경: --port 5000)
 ```
 
-브라우저에서 `http://127.0.0.1:4317/`을 열면 Starter(`/v3/web/`)로 이동합니다. 서버는 loopback 전용이고 허용된 경로만 제공합니다.
+브라우저에서 `http://127.0.0.1:4317/`을 열면 Starter(`/web/`)로 이동합니다. 서버는 loopback 전용이고 허용된 경로만 제공합니다.
 
 | 화면 | 주소 |
 |---|---|
@@ -48,43 +48,43 @@ node v3/server.mjs            # http://127.0.0.1:4317/  (포트 변경: --port 5
 | My Specs (개인 성능 목표 명세서) | `#/my-specs` |
 | 사용자 가치 검증 실험 환경 (리허설만) | `#/study` |
 
-**이 기기에서 실제 빌드 실행**(TypeScript 빌드 Studio)은 로컬 서버의 `GET /v3/api/dev/run?scenario=full|incremental&background=0|4`가 고정된 작업(`v3/measure/dev-harness.mjs`)만 실행합니다. 사용자 입력은 열거값으로만 검증되고, 명령·경로·인자로 전달되지 않습니다. 한 번에 하나만 실행합니다. 정적 호스팅에서는 이 기능이 비활성으로 표시됩니다.
+**이 기기에서 실제 빌드 실행**(TypeScript 빌드 Studio)은 로컬 서버의 `GET /v3/api/dev/run?scenario=full|incremental&background=0|4`가 고정된 작업(`research/measure/dev-harness.mjs`)만 실행합니다. 사용자 입력은 열거값으로만 검증되고, 명령·경로·인자로 전달되지 않습니다. 한 번에 하나만 실행합니다. 정적 호스팅에서는 이 기능이 비활성으로 표시됩니다.
 
 ## 테스트와 검증
 
 ```sh
-node --test v3/tests/                     # 엔진·스키마·근거·보존 단위 테스트
-node v3/tools/build-evidence.mjs --check  # Evidence Registry가 보존된 원본에서 재생성되는지 확인
+npm run test:research                     # 엔진·스키마·근거·보존 단위 테스트
+node research/tools/build-evidence.mjs --check  # Evidence Registry가 보존된 원본에서 재생성되는지 확인
 ```
 
-지금의 화면 테스트(`v3/tests/e2e`, `npm run test:e2e`)는 네 체험 흐름·저장 기록 복구·연구 화면 불러오기를 확인합니다. Demo 1 전체 흐름·연구 Starter 회귀·디자인 캡처를 하던 예전 e2e 스크립트는 `archive/pc-platform` 브랜치에 보관했고, `docs/`의 단계 보고서에 남은 e2e 결과는 그 스크립트로 실행한 당시 기록입니다.
+지금의 화면 테스트(`tests/e2e`, `npm run test:e2e`)는 네 체험 흐름·저장 기록 복구·연구 화면 불러오기를 확인합니다. Demo 1 전체 흐름·연구 Starter 회귀·디자인 캡처를 하던 예전 e2e 스크립트는 `archive/pc-platform` 브랜치에 보관했고, `docs/`의 단계 보고서에 남은 e2e 결과는 그 스크립트로 실행한 당시 기록입니다.
 
 측정 환경 확인(기록만, 측정 시작 안 함):
 
 ```sh
-node v3/measure/env-check.mjs --label "메모"   # → v3/results/measurement-environment-log.jsonl
+node research/measure/env-check.mjs --label "메모"   # → research/results/measurement-environment-log.jsonl
 ```
 
 측정 (기기 전체 CPU를 1–3분 사용, AC 전원 필수, 다른 무거운 작업이 없을 때. 대기 스크립트는 외부 CPU ≤ 100%가 15초 간격 3회 연속일 때만 시작):
 
 ```sh
-node v3/measure/queue.mjs --steps xplat,bld1,bld1-finish --deadline <epoch_s>   # Phase 5 큐 (중복 실행 거부, 판정된 단계 재실행 금지, 실행기 결함 시 즉시 중단 → results/queue-incidents.jsonl)
-#   측정 중에는 v3/results/.measuring 이 있다 — 그동안 테스트·빌드를 시작하지 않는다
+node research/measure/queue.mjs --steps xplat,bld1,bld1-finish --deadline <epoch_s>   # Phase 5 큐 (중복 실행 거부, 판정된 단계 재실행 금지, 실행기 결함 시 즉시 중단 → results/queue-incidents.jsonl)
+#   측정 중에는 research/results/.measuring 이 있다 — 그동안 테스트·빌드를 시작하지 않는다
 #   phase4-queue.sh 는 기록으로만 남아 있고 실행하면 거부된다 (FX-2 700회 실행 실패 사고)
-node v3/tools/apply-evp2.mjs              # EVP-2 판정 → validation-status (EVP-1 기록은 변경 안 함)
-node v3/tools/apply-fx2.mjs               # FX-2 판정 → validation-status (FX-1 F2는 변경 안 함)
-sh v3/measure/wait-and-record.sh N        # EVP-2 시도 N (렌더 타일 기록)
-sh v3/measure/wait-and-record-dev.sh N    # DEV-1 시도 N (실제 tsc 빌드 기록)
-node v3/validation/evaluate-dev.mjs       # DEV-1 D1/D2/D4 판정 → v3/results/dev1-evaluation.json
-node v3/validation/run-fx1.mjs            # FX-1 브라우저 판정 (첫 실행만 판정, 이후 회귀 파일)
+node research/tools/apply-evp2.mjs              # EVP-2 판정 → validation-status (EVP-1 기록은 변경 안 함)
+node research/tools/apply-fx2.mjs               # FX-2 판정 → validation-status (FX-1 F2는 변경 안 함)
+sh research/measure/wait-and-record.sh N        # EVP-2 시도 N (렌더 타일 기록)
+sh research/measure/wait-and-record-dev.sh N    # DEV-1 시도 N (실제 tsc 빌드 기록)
+node research/validation/evaluate-dev.mjs       # DEV-1 D1/D2/D4 판정 → research/results/dev1-evaluation.json
+node research/validation/run-fx1.mjs            # FX-1 브라우저 판정 (첫 실행만 판정, 이후 회귀 파일)
 ```
 
 기존 EVP 명령:
 
 ```sh
-node v3/measure/record-tiles.mjs v3/validation/EVP-2.protocol.json --attempt N   # 등록 SHA 불일치 시 거부, 기존 파일 덮어쓰기 거부
-node v3/validation/evaluate-evp.mjs 2                                           # V1–V3 판정 → v3/results/evp2-measurement-evaluation.json
-node v3/tools/build-evidence.mjs                                                # registry 재생성
+node research/measure/record-tiles.mjs research/validation/EVP-2.protocol.json --attempt N   # 등록 SHA 불일치 시 거부, 기존 파일 덮어쓰기 거부
+node research/validation/evaluate-evp.mjs 2                                           # V1–V3 판정 → research/results/evp2-measurement-evaluation.json
+node research/tools/build-evidence.mjs                                                # registry 재생성
 ```
 
 ## 구조

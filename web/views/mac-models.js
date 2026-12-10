@@ -3,7 +3,7 @@ import {
   makeMacModel,
   normalizeMacPicks,
   selectMacOption,
-} from "../../../engine/configuration/catalog.mjs";
+} from "../../engine/configuration/catalog.mjs";
 export { validateMacCatalog, makeMacModel, normalizeMacPicks, selectMacOption };
 export function activateMacModel(ctx, id, { syncExperience = true } = {}) {
   const entry =
