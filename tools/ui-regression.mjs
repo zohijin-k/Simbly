@@ -103,14 +103,16 @@ async function capture(page, base, item) {
   // modal leaves the pointer over an inert background, and WebKit can update
   // that hover state on different compositor turns.
   if(item.state!=="hover")await page.mouse.move(0,0);
-  if(item.route === "#/studio/cpu") await page.waitForLoadState("networkidle");
+  if(item.route === "#/studio/cpu" || item.state === "home-cpu") await page.waitForLoadState("networkidle");
   // The research frame studio intentionally reports browser-dependent measurements.
   // Compare its initial rendered scene before the first live statistics publication.
   await page.clock.runFor(item.route === "#/studio/frame-experience" ? 64 : 200);
   await page.waitForTimeout(100);
   const computed = await page.evaluate(async () => {
     const digest = async value => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))), x => x.toString(16).padStart(2, "0")).join("");
-    const nodes = Array.from(document.querySelectorAll("*"));
+    // Resource hints are non-rendering head metadata; compare every other
+    // element including its full computed styles and geometry.
+    const nodes = Array.from(document.querySelectorAll("*:not(head > link[rel=modulepreload])"));
     const styles = nodes.map(el => {
       const snapshot = pseudo => {
         const cs = getComputedStyle(el, pseudo);
@@ -204,7 +206,7 @@ async function auditBrowser(name) {
         await page.clock.pauseAt(new Date("2026-12-10T00:10:00Z"));
       }
       try {
-        for (const item of cases.filter(c => !option("--route", "") || c.route.includes(option("--route", "")))) {
+        for (const item of cases.filter(c => (!option("--route", "") || c.route.includes(option("--route", ""))) && (!option("--route-exact", "") || c.route === option("--route-exact", "")))) {
           const id = `${name}-${width}-${colorScheme}-${item.route.replace(/[^\w]+/g,"-")}-${item.state}`;
           try {
             const before = await capture(pages[0],urlFor(servers[0]),item);
