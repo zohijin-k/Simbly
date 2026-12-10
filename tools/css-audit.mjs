@@ -14,8 +14,12 @@ import { captureRareStates } from "./css-baseline-states.mjs";
 
 const args=process.argv.slice(2);
 const option=name=>args.includes(name)?args[args.indexOf(name)+1]:null;
-const baselineDir=option("--baseline-dir");
+const candidateDir=option("--candidate-dir");
+if(candidateDir&&option("--baseline-dir"))throw Error("기준과 후보 캡처 옵션을 함께 사용할 수 없습니다.");
+const baselineDir=option("--baseline-dir")??candidateDir;
 const viewportFilter=option("--viewport");
+const gutter=option("--gutter");
+if(gutter!==null&&!['0','15'].includes(gutter))throw Error("--gutter는 0 또는 15여야 합니다.");
 const rareOnly=args.includes("--rare-only");
 const legacyOnly=args.includes("--legacy-only");
 if(rareOnly&&legacyOnly)throw Error("수집 범위 옵션이 충돌합니다.");
@@ -216,7 +220,7 @@ async function extra(page,base,width,theme){
   // Focus, pointer and transient UI states must be matched as real DOM states,
   // not inferred from the presence of class names in source.
   await doState("#/","shell-focus-hover",async()=>{
-    await page.locator(".skip").focus();
+    await page.locator(".skip, .l-skip").focus();
     await sample(page,"#/","skip-focus");
     for(const link of await page.locator(".nav a:visible").all()){
       await link.hover();
@@ -256,7 +260,12 @@ async function extra(page,base,width,theme){
 // rendered components are shared. Unmatched selectors are not guessed.
 function owner(b,areas) {
   const rule=ruleMap.get(b.rule), selector=b.selector;
-  if(rule.declarations.every(d=>d.property.startsWith("--")||d.property==="color-scheme"))return "tokens.css";
+  if(rule.declarations.every(d=>d.property.startsWith("--")||d.property==="color-scheme")){
+    const owner=["memory","cpu","gpu","storage","home","my-specs","compare","research"].find(name=>rule.declarations.some(d=>d.property.startsWith(`--${name}-`)));
+    return owner?owner+".css":"tokens.css";
+  }
+  if(/^\.l-/.test(selector))return "layout.css";
+  if(/^\.c-/.test(selector))return "components.css";
   if(/^body\s+main(?:\b|:)/.test(selector)||/^body:has\(.*\)\s+(?::is\(\.top-inner,\s*\.foot\)|\.(?:top-inner|foot))/.test(selector))return "layout.css";
   if(/^(?:\.skip|\.top(?:-inner)?|\.brand(?:-mark|-period)?|\.nav(?:-icon)?|\.foot(?:er(?:-[\w-]+)?)?|\.page)(?=[\s.:#[>+~]|$)/.test(selector)||/^main(?:\b|:)/.test(selector)) {
     // .page.svc-studio is a shared page frame; .page.records-page is records-specific.
@@ -285,10 +294,10 @@ function owner(b,areas) {
   return "components.css";
 }
 
-const server=await startServer(0);
-const browser=await chromium.launch();
+const server=await startServer(Number(option("--server-port")??0));
+const browser=await chromium.launch({args:gutter==="15"?["--disable-features=OverlayScrollbar"]:gutter==="0"?["--enable-features=OverlayScrollbar","--force-overlay-scrollbars"]:[]});
 try{
-  if(baselineDir)baseline=createBaseline(resolve(baselineDir),browser);
+  if(baselineDir)baseline=createBaseline(resolve(baselineDir),browser,{candidate:Boolean(candidateDir),expectedGutter:gutter===null?null:Number(gutter)});
   const base=`http://127.0.0.1:${server.address().port}/v3/web/`;
   const prep=await browser.newPage();
   const props=await prep.evaluate(bodies=>{

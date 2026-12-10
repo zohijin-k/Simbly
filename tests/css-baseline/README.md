@@ -10,3 +10,7 @@
 재생성 도구는 원본 커밋의 detached worktree를 만들고 캡처 도구만 복사한다. 제품 소스는 변경하지 않는다. 결과의 해시 일치·불일치를 별도로 보고하며, 환경 차이가 있으면 자동 합격시키지 않는다. `scrollbarGutter`는 macOS 브라우저의 0/15px 예약 폭이다. 다른 환경/폰트/스크롤바 배치는 래스터 허용 오차가 아니다. 원본 해시를 변경하지 않는다.
 
 기존 감사 원시 결과 및 첫 화면 CSS 응답 자료는 로컬 원본 폴더에 보존한다. 첫 화면 CSS 기준 10개·273,259바이트와 감사 집계는 해시 목록의 메타데이터에도 기록돼 있다.
+
+재생성할 때 원본의 상태별 스크롤바 모드를 브라우저 실행 옵션으로 요청하고 실제 예약 폭을 검사한다. 서로 다른 모드로 수집된 구간은 모드별로 재생한 뒤 대응하는 상태만 합친다. 연구 모듈 오류에 표시되는 포트도 원본 스크린샷에서 확인한 값을 사용한다. 사용자 macOS 전역 설정은 바꾸지 않는다.
+
+후보 캡처는 동일 크기·테마에서 `node tools/css-audit.mjs .runtime/candidate-audit.json --candidate-dir .runtime/candidate --viewport 390-dark --rare-only --server-port 60643 --gutter 15`처럼 별도로 실행한다. `node tools/css-baseline-compare.mjs .runtime/css-baseline .runtime/candidate .runtime/compare.json [동일원본재생폴더]`로 픽셀·시각 스타일·그 외 보고 항목을 구분한다. 다른 스크롤바 폭이나 확인되지 않은 래스터 차이는 불합격이다.

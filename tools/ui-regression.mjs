@@ -111,7 +111,9 @@ async function capture(page, base, item) {
   await page.waitForTimeout(100);
   const computed = await page.evaluate(() => {
     const path=el=>el.parentElement?path(el.parentElement)+"/"+el.localName+":"+Array.from(el.parentElement.children).filter(x=>x.localName===el.localName).indexOf(el):el.localName;
-    return Array.from(document.querySelectorAll("*")).map(el=>{
+    const dictionary=[],index=new Map();
+    const intern=values=>{const key=JSON.stringify(values);if(!index.has(key)){index.set(key,dictionary.length);dictionary.push(values);}return index.get(key);};
+    const rows=Array.from(document.querySelectorAll("*")).map(el=>{
       const snapshot=pseudo=>{const cs=getComputedStyle(el,pseudo);return Array.from(cs).sort().map(name=>[name,cs.getPropertyValue(name).replaceAll(location.origin,"").replaceAll("/v3/web/","/web/")]);};
       const r=el.getBoundingClientRect(),pseudos=["::before","::after"].filter(p=>!["none","normal"].includes(getComputedStyle(el,p).content));
       if(el.matches("dialog[open]"))pseudos.push("::backdrop");
@@ -119,10 +121,13 @@ async function capture(page, base, item) {
       if(el.matches("input[placeholder],textarea[placeholder]"))pseudos.push("::placeholder");
       if(el.matches('input[type="file"]'))pseudos.push("::file-selector-button");
       const visible=!el.closest("head")&&el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true,contentVisibilityAuto:true})&&el.getClientRects().length>0;
-      return {key:path(el),tag:el.localName,class:el.getAttribute("class"),id:el.id,visible,rect:[r.x,r.y,r.width,r.height],css:snapshot(null),pseudos:pseudos.map(p=>[p,snapshot(p)])};
+      return {key:path(el),tag:el.localName,class:el.getAttribute("class"),id:el.id,visible,rect:[r.x,r.y,r.width,r.height],css:intern(snapshot(null)),pseudos:pseudos.map(p=>[p,intern(snapshot(p))])};
     });
+    return {rows,dictionary};
   });
   const screenshot = await page.screenshot({ animations: "disabled" });
+  const rootWidth=await page.evaluate(()=>document.documentElement.getBoundingClientRect().width);
+  if(rootWidth!==computed.rows[0].rect[2])throw Error(`캡처 중 스크롤바 예약 폭 변경: ${computed.rows[0].rect[2]} → ${rootWidth}`);
   if(item.state==="manual-theme")await page.evaluate(()=>localStorage.removeItem("simbly.v3.theme"));
   return { computed, screenshot };
 }
@@ -189,6 +194,7 @@ async function auditBrowser(name) {
             const before = await capture(pages[0],urlFor(servers[0]),item);
             const after = await capture(pages[1],urlFor(servers[1]),item);
             const { pixels,maxChannelDelta } = await pixelDiff(pages[1], before.screenshot, after.screenshot);
+            const gutter=[width-before.computed.rows[0].rect[2],width-after.computed.rows[0].rect[2]];
             const comparison=compareComputedRows(before.computed,after.computed);
             const {styleNodes}=comparison;
             let proof=null;
@@ -199,7 +205,7 @@ async function auditBrowser(name) {
               proof={sameSourceVerified:true,...repeated,styleNodes:compareComputedRows(before.computed,replay.computed).styleNodes,candidatePixels:candidate.pixels};
             }
             const rasterOnly=isRasterOnly({pixels,maxChannelDelta,styleNodes},proof);
-            const result={width,height,colorScheme,...item,pixels,maxChannelDelta,styleNodes,rasterOnly,proof,...comparison};
+            const result={width,height,colorScheme,...item,pixels,maxChannelDelta,gutter,styleNodes,rasterOnly,proof,...comparison};
             results.push(result);
             if (pixels || styleNodes) {
               writeFileSync(join(output, id+"-before.png"), before.screenshot);

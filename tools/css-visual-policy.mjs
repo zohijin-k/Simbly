@@ -9,10 +9,11 @@ export function visualProperty(name){
   return exact.has(normalized)||prefix.test(normalized);
 }
 export function compareComputedRows(before,after){
-  const a=new Map(before.map(row=>[row.key,row])),b=new Map(after.map(row=>[row.key,row]));
+  const expand=data=>Array.isArray(data)?data:data.rows.map(row=>({...row,css:data.dictionary[row.css],pseudos:row.pseudos.map(([p,i])=>[p,data.dictionary[i]])}));
+  const a=new Map(expand(before).map(row=>[row.key,row])),b=new Map(expand(after).map(row=>[row.key,row]));
   const visual=new Map(),reported=new Map(),visualNodes=new Set();
   function record(key,name,old,next,gated){
-    if(JSON.stringify(old)===JSON.stringify(next))return;
+    if(old===next||(Array.isArray(old)&&Array.isArray(next)&&JSON.stringify(old)===JSON.stringify(next)))return;
     const store=gated?visual:reported,id=JSON.stringify([name,old,next]);
     let entry=store.get(id);if(!entry){entry={property:name,before:old??null,after:next??null,count:0,examples:[]};store.set(id,entry);}
     entry.count++;if(entry.examples.length<5)entry.examples.push(key);if(gated)visualNodes.add(key);
