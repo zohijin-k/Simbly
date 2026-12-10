@@ -1,5 +1,4 @@
-// Preserve the existing narrow CPU raster tolerance. Other CPU states qualify
-// only when every input to the served product is byte-identical to the baseline.
+// Byte-identical source verification and evidence-based raster policy.
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -26,9 +25,11 @@ export function sameSourceBytes(before, after, paths = servedInputs) {
   return a.size > 0 && a.size === b.size &&
     [...a].every(([path, bytes]) => b.has(path) && bytes.equals(b.get(path)));
 }
-export function isRasterOnly(item, sameSource = false, browser = "") {
-  return item.route === "#/studio/cpu" && item.styleNodes === 0 &&
-    item.pixels > 0 && item.maxChannelDelta <= 2 &&
-    (["default", "finished"].includes(item.state) ||
-      (sameSource && browser === "webkit" && item.state === "cpu-settings"));
+// Evidence must come from an actual second capture of the pinned source. The
+// candidate must match that replay pixel-for-pixel; a blanket <=2 allowance
+// or an exception based only on the route/browser is never sufficient.
+export function isRasterOnly(item, proof = null) {
+  return item.pixels > 0 && item.maxChannelDelta <= 2 && item.styleNodes === 0 &&
+    proof?.sameSourceVerified === true && proof.pixels > 0 &&
+    proof.maxChannelDelta <= 2 && proof.styleNodes === 0 && proof.candidatePixels === 0;
 }

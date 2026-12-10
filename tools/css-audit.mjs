@@ -9,6 +9,18 @@ import { startServer } from "../server.mjs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createBaseline } from "./css-baseline.mjs";
+import { captureRareStates } from "./css-baseline-states.mjs";
+
+const args=process.argv.slice(2);
+const option=name=>args.includes(name)?args[args.indexOf(name)+1]:null;
+const baselineDir=option("--baseline-dir");
+const viewportFilter=option("--viewport");
+const rareOnly=args.includes("--rare-only");
+const legacyOnly=args.includes("--legacy-only");
+if(rareOnly&&legacyOnly)throw Error("수집 범위 옵션이 충돌합니다.");
+if(rareOnly&&(!baselineDir||!viewportFilter))throw Error("--rare-only는 기준 폴더와 한 viewport가 필요합니다.");
+let baseline=null;
 
 const rules=readRules();
 const initialStructure=structuralHash(rules),initialMarkup=markupHash();
@@ -26,7 +38,8 @@ const seen=new Map(), overlaps=new Map(), missed=new Set(branches.map(b=>b.id)),
 const map=new Map(branches.map(b=>[b.id,b]));
 const ruleMap=new Map(rules.map(r=>[`${r.file}:${r.index}`,r]));
 
-async function sample(page,route,state) {
+async function sample(page,route,state,coverage="legacy") {
+  if(baseline)await page.clock.runFor(32);
   const result=await page.evaluate(()=>{
     const branches=globalThis.__cssAuditBranches;
     const activeSheets=new Set(Array.from(document.styleSheets).map(s=>{try{return new URL(s.href).pathname.split("/").at(-1)}catch{return null}}));
@@ -92,13 +105,16 @@ async function sample(page,route,state) {
   for(const [id,properties] of result.pairs){if(!overlaps.has(id))overlaps.set(id,new Set());properties.forEach(p=>overlaps.get(id).add(p));}
   errors.push(...result.errors.map(error=>({route,state,error})));
   samples.push({route,state,viewport:page.viewportSize(),matches:result.matched.length});
+  if(baseline)await baseline.capture(page,{route,state,matches:result.matched.length,coverage});
 }
 
 async function open(page,base,route,query=""){
   await page.goto("about:blank");await page.goto(base+query+route);
   if(route==="#/packs")await page.waitForURL(u=>u.hash==="#/simulations");
   await page.locator("html[data-ready=true]").waitFor();
-  await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(50);
+  await page.evaluate(()=>document.fonts.ready);
+  if(baseline)await page.clock.runFor(200);
+  await page.waitForTimeout(50);
 }
 
 async function extra(page,base,width,theme){
@@ -136,6 +152,7 @@ async function extra(page,base,width,theme){
   await doState("#/studio/memory","hover",async()=>{for(const item of await page.locator(".memory-app").all()){await item.hover();await sample(page,"#/studio/memory","hover-app");}});
   await doState("#/studio/cpu","finished",async()=>{
     await page.locator('[data-action="run"]').click();
+    if(baseline){await page.clock.runFor(32);await page.clock.fastForward(12000);}
     await page.locator('input[name="enough-cpu"]:enabled').first().waitFor({state:"attached",timeout:30000});
     await sample(page,"#/studio/cpu","finished-unselected");
     await page.locator('label:has(input[name="enough-cpu"][data-value="1.5"])').click();
@@ -271,6 +288,7 @@ function owner(b,areas) {
 const server=await startServer(0);
 const browser=await chromium.launch();
 try{
+  if(baselineDir)baseline=createBaseline(resolve(baselineDir),browser);
   const base=`http://127.0.0.1:${server.address().port}/v3/web/`;
   const prep=await browser.newPage();
   const props=await prep.evaluate(bodies=>{
@@ -284,16 +302,21 @@ try{
   const modes=["horizontal-tb","vertical-rl","vertical-lr"].flatMap(writingMode=>["ltr","rtl"].map(direction=>[writingMode,direction]));
   branches.forEach((b,i)=>{b.props=props[i].map(([property,importance])=>[modes.map(([wm,dir])=>effectiveProperty(property,wm,dir)),importance]);delete b.body;});
   for(const [width,height,theme] of sizes){
+    if(viewportFilter&&viewportFilter!==`${width}-${theme}`)continue;
     const context=await browser.newContext({viewport:{width,height},colorScheme:theme,reducedMotion:"reduce"});
     await context.addInitScript(value=>{globalThis.__cssAuditBranches=value;},branches);
     const page=await context.newPage();
-    page.setDefaultTimeout(4000);
+    page.setDefaultTimeout(baseline?10000:4000);
+    if(baseline){await page.clock.install({time:new Date("2026-12-10T00:00:00Z")});await page.clock.pauseAt(new Date("2026-12-10T00:10:00Z"));}
     try{
-      for(const route of routes){
-        try{await open(page,base,route);await sample(page,route,"default");}
-        catch(e){errors.push({route,width,theme,error:String(e)});}
+      if(!rareOnly){
+        for(const route of routes){
+          try{await open(page,base,route);await sample(page,route,"default");}
+          catch(e){errors.push({route,width,theme,error:String(e)});}
+        }
+        await extra(page,base,width,theme);
       }
-      await extra(page,base,width,theme);
+      if(baseline&&!legacyOnly)await captureRareStates(page,base,open,sample,errors,width,theme);
     }finally{await context.close();}
     console.log("crawl",width,theme, "samples",samples.length,"pairs",overlaps.size,"unmatched",missed.size);
   }
@@ -309,6 +332,7 @@ try{
   const file=resolve(process.argv[2]??join(tmpdir(),"simbly-css-audit.json"));
   writeFileSync(file,JSON.stringify(report,null,2));console.log(JSON.stringify(summary,null,2));console.log(file);
   if(summary.errors)process.exitCode=1;
+  if(baseline)baseline.finish({errors,summary,viewportFilter});
   if(structuralHash()!==initialStructure||markupHash()!==initialMarkup){
     console.error("감사 도중 CSS 또는 화면 코드가 변경됐습니다.");process.exitCode=1;
   }

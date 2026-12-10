@@ -34,3 +34,6 @@ v3/tests/e2e/.results/
 
 # Separately provisioned, pinned real research tools (not service devDependencies)
 research/.external-tools/
+
+# CSS rewrite baseline artifacts (never track PNG/style payloads)
+tests/css-baseline/objects/

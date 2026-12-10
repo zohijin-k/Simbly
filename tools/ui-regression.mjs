@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { sameSourceBytes, isRasterOnly } from "./ui-regression-policy.mjs";
+import { compareComputedRows } from "./css-visual-policy.mjs";
 import { startServer } from "../server.mjs";
 
 const args = process.argv.slice(2);
@@ -108,25 +109,18 @@ async function capture(page, base, item) {
   // Compare its initial rendered scene before the first live statistics publication.
   await page.clock.runFor(item.route === "#/studio/frame-experience" ? 64 : 200);
   await page.waitForTimeout(100);
-  const computed = await page.evaluate(async () => {
-    const digest = async value => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))), x => x.toString(16).padStart(2, "0")).join("");
-    // Resource hints are non-rendering head metadata; compare every other
-    // element including its full computed styles and geometry.
-    const nodes = Array.from(document.querySelectorAll("*:not(head > link[rel=modulepreload])"));
-    const styles = nodes.map(el => {
-      const snapshot = pseudo => {
-        const cs = getComputedStyle(el, pseudo);
-        // Sorting normalizes the browser's custom-property enumeration order.
-        return Array.from(cs).sort().map(name => [name, cs.getPropertyValue(name).replaceAll(location.origin, "").replaceAll("/v3/web/", "/web/")]);
-      };
-      // Include every computed property, generated pseudo-elements, and element geometry.
-      const pseudos = ["::before", "::after"].filter(p => !["none", "normal"].includes(getComputedStyle(el, p).content));
-      const r = el.getBoundingClientRect();
-      return [el.localName, el.getAttribute("class"), el.id, [r.x, r.y, r.width, r.height], snapshot(null), ...pseudos.map(snapshot)];
+  const computed = await page.evaluate(() => {
+    const path=el=>el.parentElement?path(el.parentElement)+"/"+el.localName+":"+Array.from(el.parentElement.children).filter(x=>x.localName===el.localName).indexOf(el):el.localName;
+    return Array.from(document.querySelectorAll("*")).map(el=>{
+      const snapshot=pseudo=>{const cs=getComputedStyle(el,pseudo);return Array.from(cs).sort().map(name=>[name,cs.getPropertyValue(name).replaceAll(location.origin,"").replaceAll("/v3/web/","/web/")]);};
+      const r=el.getBoundingClientRect(),pseudos=["::before","::after"].filter(p=>!["none","normal"].includes(getComputedStyle(el,p).content));
+      if(el.matches("dialog[open]"))pseudos.push("::backdrop");
+      if(el.matches("li")&&getComputedStyle(el).display==="list-item")pseudos.push("::marker");
+      if(el.matches("input[placeholder],textarea[placeholder]"))pseudos.push("::placeholder");
+      if(el.matches('input[type="file"]'))pseudos.push("::file-selector-button");
+      const visible=!el.closest("head")&&el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true,contentVisibilityAuto:true})&&el.getClientRects().length>0;
+      return {key:path(el),tag:el.localName,class:el.getAttribute("class"),id:el.id,visible,rect:[r.x,r.y,r.width,r.height],css:snapshot(null),pseudos:pseudos.map(p=>[p,snapshot(p)])};
     });
-    globalThis.__cssComparisonSnapshot=styles;
-    const hashes = await Promise.all(styles.map(s => digest(JSON.stringify(s))));
-    return { nodes: hashes, hash: await digest(hashes.join("")) };
   });
   const screenshot = await page.screenshot({ animations: "disabled" });
   if(item.state==="manual-theme")await page.evaluate(()=>localStorage.removeItem("simbly.v3.theme"));
@@ -171,23 +165,6 @@ async function homeRequests(browser, base) {
   return { requests: files.length, bytes: files.reduce((n, f) => n + (f.bytes ?? 0), 0), unknown: files.filter(f => f.bytes === null).length, files };
 }
 
-async function detailDifferences(beforePage, afterPage, before, after) {
-  const indexes=[];
-  for(let i=0;i<Math.max(before.nodes.length,after.nodes.length)&&indexes.length<12;i++)
-    if(before.nodes[i]!==after.nodes[i])indexes.push(i);
-  const read=page=>page.evaluate(indexes=>{
-    const nodes=globalThis.__cssComparisonSnapshot;
-    return indexes.map(i=>{
-      const row=nodes?.[i];if(!row)return null;
-      const [tag,cls,id,rect,css,...pseudos]=row;
-      return {tag,cls,id,rect,css:Object.fromEntries(css),pseudos};
-    });
-  },indexes);
-  const [a,b]=await Promise.all([read(beforePage),read(afterPage)]);
-  return indexes.map((index,i)=>({index,before:a[i]&&{tag:a[i].tag,cls:a[i].cls,id:a[i].id,rect:a[i].rect},
-    after:b[i]&&{tag:b[i].tag,cls:b[i].cls,id:b[i].id,rect:b[i].rect},
-    properties:a[i]&&b[i]?Object.keys({...a[i].css,...b[i].css}).filter(k=>a[i].css[k]!==b[i].css[k]).map(k=>[k,a[i].css[k],b[i].css[k]]):[]}));
-}
 async function auditBrowser(name) {
   const browser = await ({ chromium, firefox, webkit })[name].launch();
   try {
@@ -212,19 +189,22 @@ async function auditBrowser(name) {
             const before = await capture(pages[0],urlFor(servers[0]),item);
             const after = await capture(pages[1],urlFor(servers[1]),item);
             const { pixels,maxChannelDelta } = await pixelDiff(pages[1], before.screenshot, after.screenshot);
-            const styleNodes = before.computed.hash === after.computed.hash ? 0 :
-              before.computed.nodes.filter((hash,i) => hash !== after.computed.nodes[i]).length + Math.max(0, after.computed.nodes.length-before.computed.nodes.length);
-            // Keep exact pixel counts. The observed settings-window raster noise
-            // is allowed only for WebKit and proven byte-identical served inputs;
-            // changed product code keeps the previous narrower tolerance.
-            const rasterOnly = isRasterOnly({ ...item, pixels, maxChannelDelta, styleNodes }, sameSource, name);
-            const result = { width,height,colorScheme,...item,pixels,maxChannelDelta,styleNodes,rasterOnly };
-            if(styleNodes)result.details=await detailDifferences(pages[0],pages[1],before.computed,after.computed);
+            const comparison=compareComputedRows(before.computed,after.computed);
+            const {styleNodes}=comparison;
+            let proof=null;
+            if(pixels>0&&maxChannelDelta<=2&&styleNodes===0){
+              const replay=await capture(pages[0],urlFor(servers[0]),item);
+              const repeated=await pixelDiff(pages[1],before.screenshot,replay.screenshot);
+              const candidate=await pixelDiff(pages[1],replay.screenshot,after.screenshot);
+              proof={sameSourceVerified:true,...repeated,styleNodes:compareComputedRows(before.computed,replay.computed).styleNodes,candidatePixels:candidate.pixels};
+            }
+            const rasterOnly=isRasterOnly({pixels,maxChannelDelta,styleNodes},proof);
+            const result={width,height,colorScheme,...item,pixels,maxChannelDelta,styleNodes,rasterOnly,proof,...comparison};
             results.push(result);
             if (pixels || styleNodes) {
               writeFileSync(join(output, id+"-before.png"), before.screenshot);
               writeFileSync(join(output, id+"-after.png"), after.screenshot);
-              console.log("DIFF", name, JSON.stringify({...result,details:undefined}));
+              console.log("DIFF", name, JSON.stringify({...result,visualDifferences:undefined,reportedDifferences:undefined}));
             }
           } catch(error) {
             results.push({width,height,colorScheme,...item,error:String(error)});
