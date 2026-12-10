@@ -1,18 +1,18 @@
-import { capacityLabel } from "../../engine/service/storage.mjs";
-import { h, toast, download } from "../ui.js";
-import { save } from "../store/index.js";
+import { capacityLabel } from "../../../engine/service/storage.mjs";
+import { h, toast, download } from "../../ui.js";
+import { save } from "../../store.js";
 import {
   makeConfigurationRecord,
   restoreConfigurationRecord,
   recordDifferences,
   archiveRecord,
   recoverRecord,
-} from "../../engine/configuration/records.mjs";
+} from "../../../engine/configuration/records.mjs";
 import {
   evaluateConfiguration,
   personalSpecification,
   CONFIGURATION_VERSION,
-} from "../../engine/configuration/experience.mjs";
+} from "../../../engine/configuration/experience.mjs";
 import { configurationState } from "./configuration-editor.js";
 import { confirmArchive } from "./confirm-archive.js";
 export { confirmArchive };

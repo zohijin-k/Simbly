@@ -1,10 +1,10 @@
-import { h } from "../ui.js";
+import { h } from "../../ui.js";
 import { createTaskWorkspace } from "./chip-workspace.js";
 import {
   chipWorkChoices,
   chipRoleFocus,
   chipRoleChange,
-} from "../../engine/configuration/chip-work.mjs";
+} from "../../../engine/configuration/chip-work.mjs";
 
 export function createChipWork({ mac, getProfile, onChange }) {
   let data,

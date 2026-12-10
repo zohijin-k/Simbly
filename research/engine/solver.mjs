@@ -9,13 +9,8 @@ import { evaluateRender } from "./performance-model.mjs";
 import { renderScenario, validateCondition } from "./workload.mjs";
 import { evaluateDev, validateDevCondition, DEV_WORKLOAD } from "./dev-engine.mjs";
 
-export function dominatesMin(a, b, keys) {
-  return keys.every((k) => a[k] <= b[k]) && keys.some((k) => a[k] < b[k]);
-}
-
-export function paretoMinimal(items, keys) {
-  return items.filter((x) => !items.some((y) => y !== x && dominatesMin(y, x, keys)));
-}
+import { paretoMinimal } from "../../engine/shared/pareto.mjs";
+export { dominatesMin, paretoMinimal } from "../../engine/shared/pareto.mjs";
 
 /** Virtual configurations derived from a calibrated base model (same derivation as the Performance pack). */
 export function exploreConfigurations(baseModel, condition, maxP = 8, maxE = 8, workload = "render-tile-32") {

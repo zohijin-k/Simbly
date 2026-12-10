@@ -1,5 +1,5 @@
-import { h, toast } from "../ui.js";
-import { save } from "../store/index.js";
+import { h, toast } from "../../ui.js";
+import { save } from "../../store.js";
 import {
   addCandidate,
   removeCandidate,
@@ -9,19 +9,19 @@ import {
   validQuote,
   validDate,
   REASONS,
-} from "../../engine/decision/review.mjs";
+} from "../../../engine/decision/review.mjs";
 import {
   makeMacModel,
   normalizeMacPicks,
-} from "../../engine/configuration/catalog.mjs";
+} from "../../../engine/configuration/catalog.mjs";
 import {
   selectionProfile,
   profileLabel,
   createWorkProfile,
-} from "../components/work-profile.js";
-import { decisionStore } from "../../research/web/components/decision-store.js";
-import { downloadReview } from "../../research/web/components/review-store.js";
-import { capacityLabel } from "../../engine/service/storage.mjs";
+} from "../../components/service/work-profile.js";
+import { decisionStore } from "../../components/service/decision-store.js";
+import { downloadReview } from "../../components/service/review-store.js";
+import { capacityLabel } from "../../../engine/service/storage.mjs";
 const money = (n) => (n === null ? "미입력" : `${n.toLocaleString("ko-KR")}원`);
 const today = () =>
   new Intl.DateTimeFormat("en-CA", {

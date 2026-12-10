@@ -1,20 +1,20 @@
-import { revealResult } from "../components/interaction.js";
+import { revealResult } from "../../components/service/interaction.js";
 import {
   evaluateConfiguration,
   compareConfigurations,
   findCapacityConfigurations,
-} from "../../engine/configuration/experience.mjs";
-import { createConfigurationEditor } from "../components/configuration-editor.js";
-import { h, toast } from "../ui.js";
-import { save } from "../store/index.js";
+} from "../../../engine/configuration/experience.mjs";
+import { createConfigurationEditor } from "../../components/service/configuration-editor.js";
+import { h, toast } from "../../ui.js";
+import { save } from "../../store.js";
 import {
   memoryComparison,
   storageUsage,
   capacityLabel,
-} from "../../engine/experience.mjs";
+} from "../../../engine/experience.mjs";
 import { sv, gb } from "./common.js";
-import { createPurchasePreview } from "../components/purchase-preview.js";
-import { createMacLivePreview } from "../components/mac-live-preview.js";
+import { createPurchasePreview } from "../../components/service/purchase-preview.js";
+import { createMacLivePreview } from "../../components/service/mac-live-preview.js";
 import {
   experienceBaseline,
   memoryOptionResult,
@@ -22,8 +22,8 @@ import {
   officialAppsFor,
 } from "./mac-baseline.js";
 import { createMacRecord } from "./mac-record.js";
-import { saveCurrentConfiguration } from "../components/configuration-history.js";
-import { configurationState } from "../components/configuration-editor.js";
+import { saveCurrentConfiguration } from "../../components/service/configuration-history.js";
+import { configurationState } from "../../components/service/configuration-editor.js";
 import {
   activateMacModel,
   makeMacModel,

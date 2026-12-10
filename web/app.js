@@ -1,6 +1,4 @@
-// The first page loads only the four experiences, 작업과 기준 and their data. Research screens, the evidence
-// registry, the research styles (css/research.css) and the usability pilot load when they are opened (see
-// RESEARCH_VIEWS, loadResearch and loadResearchStyles below).
+// Service entry and shared shell. Research entry injects its own adapter; this module never imports research code.
 import {
   EXPERIENCE_ENGINE_VERSION,
   SIM_ENGINE_VERSION,
@@ -25,18 +23,18 @@ import { renderMySpecs } from "./views/my-specs.js?v=20261209-lazy";
 import { renderServiceStarter } from "./views/starter.js?v=20261209-lazy";
 import { renderServiceStudio } from "./views/studio.js?v=20261209-lazy";
 import { renderServiceCompare } from "./views/compare.js";
-import { hasLegacyRecords, legacyLoader, ensureMacModel } from "./store/legacy-records.js";
+import { hasLegacyRecords, legacyLoader } from "./store/legacy-records.js";
 
-/** Research screens: [module, export], imported on first visit. */
-const RESEARCH_VIEWS = {
-  lab: ["../research/web/views/starter.js", "renderStarter"],
-  simulations: ["../research/web/views/simulations.js", "renderSimulations"],
-  packs: ["../research/web/views/packs.js", "renderPacks"],
-  studio: ["../research/web/views/studio.js", "renderStudio"],
-  compare: ["../research/web/views/compare.js", "renderCompare"],
-  study: ["../research/web/views/study.js", "renderStudy"],
-  usability: ["../research/web/views/usability.js", "renderUsability"],
-};
+// Route recognition does not load research modules.
+const RESEARCH_PATHS = new Set(["lab","simulations","packs","study","usability","studio","compare"]);
+let researchAdapter = null;
+function isResearchRoute(path,sub) {
+  return RESEARCH_PATHS.has(path) &&
+    !((path === "studio" || path === "compare") && (!sub || EXPERIENCES.includes(sub)));
+}
+function toResearch(search=location.search, hash=location.hash) {
+  location.replace("/research/index.html"+search+hash);
+}
 
 const app = document.getElementById("app");
 observeKoreanTypography(document.body);
@@ -58,69 +56,6 @@ async function loadData() {
     svc: loadServiceConfig(svcDoc),
     appRequirements: validateAppRequirements(requirementsDoc),
   };
-}
-
-/** Evidence registry, spec packs and the research engines, loaded once for the research screens and records. */
-function researchLoader(ctx) {
-  let pending = null;
-  return () =>
-    (pending ??= (async () => {
-      const [engine, reg, packs, traitDoc, scopes] = await Promise.all([
-        import("../research/engine/index.mjs"),
-        getJson("../research/data/evidence/registry.json"),
-        getJson("../research/data/spec-packs.json"),
-        getJson("../research/data/pack-traits.json"),
-        getJson("../research/data/support-scopes.json"),
-        ensureMacModel(ctx), // 연구 화면은 MacBook 목록(ctx.macCatalog)도 쓴다
-      ]);
-      const registry = engine.createRegistry(reg);
-      const packList = engine.loadPacks(packs, registry);
-      engine.applyValidation(ctx.validation);
-      Object.assign(ctx, {
-        registry,
-        packs: packList,
-        packsById: new Map(packList.map((p) => [p.id, p])),
-        excluded: engine.excludedPacks(packs, registry),
-        packNotice: packs.notice,
-        packVersion: packs.version,
-        traitDoc,
-        scopes,
-      });
-      return engine;
-    })().catch((e) => {
-      pending = null;
-      throw e;
-    }));
-}
-
-/** Styles only the research screens use: linked when one of them first opens, after the service stylesheets. */
-let researchStyles = null;
-function loadResearchStyles() {
-  return (researchStyles ??= new Promise((resolve, reject) => {
-    const link = Object.assign(document.createElement("link"), {
-      rel: "stylesheet",
-      href: "/research/web/css/research.css?v=20261210",
-    });
-    link.onload = () => resolve();
-    link.onerror = () => {
-      link.remove();
-      researchStyles = null;
-      reject(new Error("연구 화면 스타일을 불러오지 못했습니다"));
-    };
-    document.head.append(link);
-  }));
-}
-
-/** The usability pilot bar follows an active session across pages; it loads only when one can be running. */
-function pilotLoader(ctx) {
-  let pending = null;
-  return () =>
-    (pending ??= import("../research/web/components/pilot-store.js")
-      .then((m) => m.installPilotBar(ctx))
-      .catch((e) => {
-        pending = null;
-        throw e;
-      }));
 }
 
 function pilotActive() {
@@ -178,6 +113,7 @@ let routeToken = 0;
 async function route(ctx) {
   const token = ++routeToken;
   const [path, ...rest] = (location.hash.replace(/^#\/?/, "") || "").split("/");
+  if(path !== "my-specs") ctx.researchRecordsRequested = false;
   if (path === "explore") {
     location.replace(
       `#/studio/${EXPERIENCES.includes(rest[0]) ? rest[0] : "cpu"}`,
@@ -190,29 +126,22 @@ async function route(ctx) {
     location.replace("#/studio/memory");
     return;
   }
-  const service = (sub) => !sub || EXPERIENCES.includes(sub);
-  const research =
-    path in RESEARCH_VIEWS &&
-    !((path === "studio" || path === "compare") && service(rest[0]))
-      ? RESEARCH_VIEWS[path]
-      : null;
-  // The fragment is client-side only: direct old URLs and in-page navigation
-  // cross the two entry pages while keeping the query and exact fragment.
-  const atResearch = location.pathname.startsWith("/research/");
-  if (Boolean(research) !== atResearch) {
-    location.replace((research ? "/research/index.html" : "/web/") + location.search + location.hash);
+  const research = isResearchRoute(path, rest[0]);
+  const qa = new URLSearchParams(location.search).get("a11y") === "1";
+  const keepResearch = research || pilotActive() || qa ||
+    (path === "my-specs" && ctx.researchRecordsRequested);
+  if (keepResearch && !researchAdapter) {
+    toResearch();
+    return false;
+  }
+  if (!keepResearch && researchAdapter) {
+    location.replace("/web/"+location.search+location.hash);
     return false;
   }
   let researchView = null;
   if (research) {
     try {
-      const [mod] = await Promise.all([
-        import(research[0]),
-        ctx.loadResearch(),
-        loadResearchStyles(),
-        path === "usability" ? ctx.loadPilot() : null,
-      ]);
-      researchView = mod[research[1]];
+      researchView = await researchAdapter.view(ctx, path);
     } catch (e) {
       if (token !== routeToken) return;
       cleanup?.();
@@ -312,97 +241,126 @@ async function route(ctx) {
   save();
 }
 
-initTheme();
-try {
-  const ctx = await loadData();
-  ctx.state = state;
-  ctx.loadResearch = researchLoader(ctx);
-  ctx.loadPilot = pilotLoader(ctx);
-  ctx.loadLegacy = legacyLoader(ctx);
-  const legacy = hasLegacyRecords(state.service);
-  if (legacy) await ctx.loadLegacy();
-  prepareServiceState(ctx);
-  if (pilotActive()) await ctx.loadPilot();
-  const storageNotice = h("aside", {
-    class: "storage-notice",
-    role: "status",
-    hidden: true,
-  });
-  app.before(storageNotice);
-  const updateStorageNotice = () => {
-    storageNotice.hidden = !storeStatus.message;
-    storageNotice.replaceChildren(
-      h("p", {}, storeStatus.message),
-      h(
-        "button",
-        {
-          type: "button",
-          class: "btn",
-          onclick: () =>
-            download("simbly-original-recovery.json", recoveryBytes()),
-        },
-        "복구용 원본 내려받기",
-      ),
-    );
-  };
-  updateStorageNotice();
-  window.addEventListener("simbly:storage", updateStorageNotice);
-  // Preview of a fictional record: say so on every page, with the way to the other example and back out.
-  if (preview) {
-    const other = Object.entries(PREVIEW_RECORDS).filter(([id]) => id !== preview.id);
-    const withPreview = (id) => () => {
-      location.href = `${location.pathname}${id ? `?preview=${id}` : ""}${location.hash}`;
+export async function startApp(adapter = null) {
+  researchAdapter = adapter;
+  const query = new URLSearchParams(location.search);
+  const recordsRequested = query.get("researchRecords") === "1";
+  const qa = query.get("a11y") === "1";
+  const [initialPath, initialSub] = (location.hash.replace(/^#\/?/, "") || "").split("/");
+  if (!adapter && (isResearchRoute(initialPath,initialSub) || pilotActive() || qa || recordsRequested)) {
+    toResearch();
+    return;
+  }
+  initTheme();
+  try {
+    const ctx = await loadData();
+    ctx.state = state;
+    ctx.researchRecordsRequested = recordsRequested;
+    ctx.openResearchRecords = () => {
+      const q = new URLSearchParams(location.search);
+      q.set("researchRecords","1");
+      q.set("researchScroll",String(Math.max(0,window.scrollY)));
+      if(document.activeElement?.matches(".research-goals summary")) q.set("researchFocus","1");
+      toResearch("?"+q.toString(),"#/my-specs");
     };
-    app.before(
-      h(
-        "aside",
-        { class: "preview-notice", "aria-label": "예시 기록 미리보기" },
+    adapter?.prepare(ctx);
+    ctx.loadLegacy = legacyLoader(ctx);
+    const legacy = hasLegacyRecords(state.service);
+    if (legacy) await ctx.loadLegacy();
+    prepareServiceState(ctx);
+    if (adapter && pilotActive()) await ctx.loadPilot();
+    const storageNotice = h("aside", {
+      class: "storage-notice",
+      role: "status",
+      hidden: true,
+    });
+    app.before(storageNotice);
+    const updateStorageNotice = () => {
+      storageNotice.hidden = !storeStatus.message;
+      storageNotice.replaceChildren(
+        h("p", {}, storeStatus.message),
         h(
-          "p",
-          {},
-          h("strong", {}, `미리보기 · ${preview.label}`),
-          h("span", {}, "예시 기록입니다. 저장해 둔 기록은 바뀌지 않고, 새로고침하면 처음 상태로 돌아갑니다."),
+          "button",
+          {
+            type: "button",
+            class: "btn",
+            onclick: () =>
+              download("simbly-original-recovery.json", recoveryBytes()),
+          },
+          "복구용 원본 내려받기",
         ),
+      );
+    };
+    updateStorageNotice();
+    window.addEventListener("simbly:storage", updateStorageNotice);
+    // Preview of a fictional record: say so on every page, with the way to the other example and back out.
+    if (preview) {
+      const other = Object.entries(PREVIEW_RECORDS).filter(([id]) => id !== preview.id);
+      const withPreview = (id) => () => {
+        location.href = `${location.pathname}${id ? `?preview=${id}` : ""}${location.hash}`;
+      };
+      app.before(
         h(
-          "div",
-          { class: "preview-notice-actions" },
-          ...other.map(([id, r]) =>
-            h("button", { type: "button", class: "btn text", onclick: withPreview(id) }, `${r.label} 보기`),
+          "aside",
+          { class: "preview-notice", "aria-label": "예시 기록 미리보기" },
+          h(
+            "p",
+            {},
+            h("strong", {}, `미리보기 · ${preview.label}`),
+            h("span", {}, "예시 기록입니다. 저장해 둔 기록은 바뀌지 않고, 새로고침하면 처음 상태로 돌아갑니다."),
           ),
-          h("button", { type: "button", class: "btn", onclick: withPreview(null) }, "미리보기 끝내기"),
+          h(
+            "div",
+            { class: "preview-notice-actions" },
+            ...other.map(([id, r]) =>
+              h("button", { type: "button", class: "btn text", onclick: withPreview(id) }, `${r.label} 보기`),
+            ),
+            h("button", { type: "button", class: "btn", onclick: withPreview(null) }, "미리보기 끝내기"),
+          ),
         ),
+      );
+    }
+    if (legacy) {
+      ctx.activateMacModel(ctx, state.service.mac.modelId, { syncExperience: false });
+      ctx.macActive = true;
+    }
+    // Engine and data versions sit in the footer's research section: the research-only ones fill in when it opens.
+    const versions = document.getElementById("versions");
+    versions.textContent = `${SERVICE_ENGINE_VERSION} · ${EXPERIENCE_ENGINE_VERSION} · ${SIM_ENGINE_VERSION} · ${FRAME_ENGINE_VERSION}`;
+    const footerResearch = versions.closest("details");
+    footerResearch?.addEventListener("toggle", () => {
+      if (!footerResearch.open) return;
+      getJson("../data/research-versions.json")
+        .then((metadata) => {
+          versions.textContent = `${SERVICE_ENGINE_VERSION} · ${EXPERIENCE_ENGINE_VERSION} · ${SIM_ENGINE_VERSION} · ${FRAME_ENGINE_VERSION} · ${metadata.dev} · ${metadata.catalog} · ${metadata.packs}`;
+        })
+        .catch(() => {});
+    });
+    window.addEventListener("hashchange", () => route(ctx));
+    if (await route(ctx) !== false) document.documentElement.dataset.ready = "true";
+    if (recordsRequested && adapter) {
+      const scroll=Number(query.get("researchScroll"));
+      if(query.get("researchFocus")==="1") document.querySelector(".research-goals summary")?.focus({preventScroll:true});
+      if(Number.isFinite(scroll)&&scroll>=0) window.scrollTo(0,scroll);
+      query.delete("researchRecords");
+      query.delete("researchScroll");
+      query.delete("researchFocus");
+      history.replaceState(null,"",location.pathname+(query.size?"?"+query.toString():"")+location.hash);
+    }
+    if (adapter && qa) await adapter.runQA();
+  } catch (e) {
+    app.replaceChildren(
+      h(
+        "section",
+        { class: "page" },
+        h("h1", {}, "데이터를 불러오지 못했습니다"),
+        h("p", { class: "error" }, String(e.message ?? e)),
       ),
     );
+    console.error(e);
   }
-  if (legacy) {
-    ctx.activateMacModel(ctx, state.service.mac.modelId, { syncExperience: false });
-    ctx.macActive = true;
-  }
-  // Engine and data versions sit in the footer's research section: the research-only ones fill in when it opens.
-  const versions = document.getElementById("versions");
-  versions.textContent = `${SERVICE_ENGINE_VERSION} · ${EXPERIENCE_ENGINE_VERSION} · ${SIM_ENGINE_VERSION} · ${FRAME_ENGINE_VERSION}`;
-  const footerResearch = versions.closest("details");
-  footerResearch?.addEventListener("toggle", () => {
-    if (!footerResearch.open) return;
-    ctx
-      .loadResearch()
-      .then((engine) => {
-        versions.textContent = `${SERVICE_ENGINE_VERSION} · ${EXPERIENCE_ENGINE_VERSION} · ${SIM_ENGINE_VERSION} · ${FRAME_ENGINE_VERSION} · ${engine.DEV_ENGINE_VERSION} · ${engine.CATALOG_VERSION} · ${ctx.packVersion}`;
-      })
-      .catch(() => {});
-  });
-  window.addEventListener("hashchange", () => route(ctx));
-  if (await route(ctx) !== false) document.documentElement.dataset.ready = "true";
-  if (new URLSearchParams(location.search).get("a11y") === "1")
-    await import("../research/web/qa/runner.js");
-} catch (e) {
-  app.replaceChildren(
-    h(
-      "section",
-      { class: "page" },
-      h("h1", {}, "데이터를 불러오지 못했습니다"),
-      h("p", { class: "error" }, String(e.message ?? e)),
-    ),
-  );
-  console.error(e);
+
 }
+
+// A separate entry imports this module only to reuse the service shell.
+if (!location.pathname.startsWith("/research/")) await startApp();

@@ -155,7 +155,15 @@ async function extra(page,base,width,theme){
     const control=page.locator(".tool-content .seg button.on:visible").first();
     if(await control.isVisible())await control.hover();
   });
-  await doState("#/my-specs","preview",async()=>{for(const d of await page.locator("main details").all())await d.evaluate(x=>x.open=true);},"?preview=creator");
+  await doState("#/my-specs","preview",async()=>{
+    // Opening research records now uses the research entry while retaining the
+    // same record screen. Wait for the new document before sampling details.
+    await page.locator(".research-goals").evaluate(x=>x.open=true);
+    await page.waitForURL(u=>u.pathname==="/research/index.html"&&u.hash==="#/my-specs");
+    await page.locator("html[data-ready=true]").waitFor();
+    await page.locator(".spec-doc-wrap > :not(.muted)").first().waitFor();
+    for(const d of await page.locator("main details").all())await d.evaluate(x=>x.open=true);
+  },"?preview=creator");
   await doState("#/studio/storage","fill-more",async()=>{
     for(const b of await page.locator('[data-action="add-file"]').all()) if(await b.isEnabled())await b.click();
   });

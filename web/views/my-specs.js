@@ -8,20 +8,17 @@ import { h } from "../ui.js";
 import { summaryBlock as demoSummaryBlock } from "./compare.js";
 
 // 작업과 기준: the work summary and experience criteria. The research simulation records below them load
-// with the evidence registry only when their section is opened (ctx.loadResearch, app.js).
+// through the research entry when their section is explicitly opened.
 export function renderMySpecs(root, ctx) {
   const body = h("div", { class: "spec-doc-wrap" });
   let researchShown = false;
   async function showResearch() {
     if (researchShown) return;
+    if (!ctx.renderResearchRecords) { ctx.openResearchRecords(); return; }
     researchShown = true;
     body.replaceChildren(h("p", { class: "small muted" }, "연구 기록을 불러오는 중입니다."));
     try {
-      const [{ renderResearchRecords }] = await Promise.all([
-        import("../../research/web/views/my-specs-research.js"),
-        ctx.loadResearch(),
-      ]);
-      if (body.isConnected) renderResearchRecords(body, ctx);
+      await ctx.renderResearchRecords(body);
     } catch (e) {
       researchShown = false;
       // A failed module import stays failed until the page reloads, so the retry reloads the page.
@@ -105,6 +102,7 @@ export function renderMySpecs(root, ctx) {
   research.addEventListener("toggle", () => {
     if (research.open) showResearch();
   });
+  if (ctx.researchRecordsRequested) research.open = true;
   if (research.open) showResearch();
   drawWork();
 }

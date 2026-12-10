@@ -1,7 +1,7 @@
 // Determinism, task lifecycle, synchronized comparison, replay/reset, solver, catalog, server allowlist.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadAll } from "../helpers.mjs";
+import { loadAll, readJson } from "../helpers.mjs";
 import {
   synchronizedRun,
   comparable,
@@ -161,4 +161,10 @@ test("local server serves only allowlisted paths", () => {
   for (const p of ["/package.json", "/lab/v2/results/measurements-m2-run2.json", "/v3/web/../../.env", "/.runtime/releases/x", "/v3/tools/build-evidence.mjs"]) assert.equal(resolvePath(p).status, 404, p);
   assert.equal(resolvePath("/").redirect, "/web/");
   assert.equal(typeof fingerprint({ a: 1 }), "string");
+});
+
+test("service footer version metadata matches actual research engine and pack versions",async()=>{
+  const { DEV_ENGINE_VERSION, CATALOG_VERSION }=await import("../../research/engine/index.mjs");
+  const metadata=readJson("data/research-versions.json");
+  assert.deepEqual(metadata,{dev:DEV_ENGINE_VERSION,catalog:CATALOG_VERSION,packs:readJson("research/data/spec-packs.json").version});
 });
