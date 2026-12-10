@@ -12,7 +12,6 @@ jobs:
           node-version-file: .node-version
       - run: npm ci
       - run: npm test
-      - run: npm run typecheck
       - run: npm run test:research
   e2e:
     strategy:

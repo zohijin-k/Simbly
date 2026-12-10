@@ -11,12 +11,13 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "test": "node --test \"tests/engine/*.test.mjs\"",
+    "test": "npm run test:service && npm run typecheck",
     "test:v3": "npm test && npm run test:research",
     "test:e2e": "playwright test",
-    "test:research": "node --test tests/research/blender-adapter.test.mjs tests/research/blender-engine.test.mjs tests/research/blender-recorder.test.mjs tests/research/dev-engine.test.mjs tests/research/engine.test.mjs tests/research/evidence.test.mjs tests/research/insights.test.mjs tests/research/integrity.test.mjs tests/research/protocol-registration.test.mjs tests/research/queue.test.mjs tests/research/spec-intelligence.test.mjs tests/research/spec-pack-schema.test.mjs tests/research/study.test.mjs tests/research/usability-pilot.test.mjs tests/research/workload-kit-import.test.mjs tests/research/workload-kit.test.mjs",
-    "test:research:external": "node --test tests/research/external.test.mjs",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "test:research": "node tools/test-groups.mjs research",
+    "test:research:external": "node tools/test-groups.mjs external",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:service": "node tools/test-groups.mjs service"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",

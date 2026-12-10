@@ -6,7 +6,7 @@ import {
   loadServiceConfig,
   memoryComparison,
   emptyWorkspace,
-} from "../../research/engine/index.mjs";
+} from "../../engine/experience.mjs";
 import {
   validateMacCatalog,
   makeMacModel,

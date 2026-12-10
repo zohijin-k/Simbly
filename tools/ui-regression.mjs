@@ -5,7 +5,8 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
+import { sameSourceBytes, isRasterOnly } from "./ui-regression-policy.mjs";
 import { startServer } from "../server.mjs";
 
 const args = process.argv.slice(2);
@@ -45,6 +46,7 @@ const cases = [
 const root = mkdtempSync(join(tmpdir(), "simbly-ui-reference-"));
 let servers = [];
 let baselineHasNewPath = false;
+let sameSource = false;
 mkdirSync(output, { recursive: true });
 
 function unpack() {
@@ -210,12 +212,10 @@ async function auditBrowser(name) {
             const { pixels,maxChannelDelta } = await pixelDiff(pages[1], before.screenshot, after.screenshot);
             const styleNodes = before.computed.hash === after.computed.hash ? 0 :
               before.computed.nodes.filter((hash,i) => hash !== after.computed.nodes[i]).length + Math.max(0, after.computed.nodes.length-before.computed.nodes.length);
-            // Same-source control runs in WebKit and Chromium exhibit CPU text/canvas rasterization
-            // differences of one or two RGBA levels, including after export. Keep exact
-            // counts (not a zero-pixel result); only accept this bounded renderer noise
-            // when every computed style and rectangle is identical.
-            const rasterOnly = item.route==="#/studio/cpu" &&
-              ["default","finished"].includes(item.state) && styleNodes===0 && pixels>0 && maxChannelDelta<=2;
+            // Keep exact pixel counts. The observed settings-window raster noise
+            // is allowed only for WebKit and proven byte-identical served inputs;
+            // changed product code keeps the previous narrower tolerance.
+            const rasterOnly = isRasterOnly({ ...item, pixels, maxChannelDelta, styleNodes }, sameSource, name);
             const result = { width,height,colorScheme,...item,pixels,maxChannelDelta,styleNodes,rasterOnly };
             if(styleNodes)result.details=await detailDifferences(pages[0],pages[1],before.computed,after.computed);
             results.push(result);
@@ -238,10 +238,12 @@ async function auditBrowser(name) {
 try {
   unpack();
   baselineHasNewPath=existsSync(join(root,"server.mjs"));
+  sameSource = baselineHasNewPath && sameSourceBytes(root, fileURLToPath(new URL("../", import.meta.url)));
+  console.log("동일 배포 소스 바이트:", sameSource);
   const baseline = await import(pathToFileURL(join(root,baselineHasNewPath?"server.mjs":"v3/server.mjs")).href);
   servers = await Promise.all([baseline.startServer(0),startServer(0)]);
   const results = await Promise.all(names.map(auditBrowser));
-  writeFileSync(join(output,"report.json"), JSON.stringify({ref,results},null,2));
+  writeFileSync(join(output,"report.json"), JSON.stringify({ref,sameSource,results},null,2));
   for (const r of results) console.log(r.browser, JSON.stringify({
     cases:r.results.length, errors:r.results.filter(s=>s.error).length,
     pixelDifferences:r.results.filter(s=>s.pixels).length, rasterOnly:r.results.filter(s=>s.rasterOnly).length, styleDifferences:r.results.filter(s=>s.styleNodes).length,
