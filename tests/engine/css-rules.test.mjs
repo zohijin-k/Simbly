@@ -42,12 +42,11 @@ test("CSS 감사: 실제 화면에서 확인한 겹침·역할·미확인 선택
   assert.equal(record.summary.crossFilePairs,0,"서로 다른 CSS 역할 파일 간 겹침이 다시 생겼습니다.");
   assert.equal(record.summary.exactPairs,0,"동일 선택자·조건·속성 선언이 다시 겹칩니다.");
   assert.equal(record.exactCross.length,0);
-  // Research records now wait for their actual content after navigation.
-  // The unchanged .empty rule was already in the prior unmatched inventory;
-  // this one warning is a newly observed old rule, not an added CSS rule.
-  const newlyObserved=record.roles.filter(r=>r.file==="records.css"&&r.selector===".empty");
-  assert.ok(record.summary.wrongRoleRules-new Set(newlyObserved.map(r=>r.rule)).size<=369,"기존 관찰 범위의 역할 이탈이 늘었습니다.");
-  assert.ok(record.summary.unmatchedUnique<=375,"미확인 선택자가 늘었습니다.");
+  assert.ok(record.summary.overlapPairs<record.before.overlapPairs,"파일 내부 겹침을 줄이지 못했습니다.");
+  assert.ok(record.summary.wrongRoleRules<record.before.wrongRoleRules,"역할 이탈을 줄이지 못했습니다.");
+  assert.ok(record.summary.unmatchedUnique<record.before.unmatchedUnique,"미확인 선택자를 줄이지 못했습니다.");
+  assert.deepEqual(record.areaSummary.map(row=>row.file),FILE_ORDER);
+  assert.ok(record.cleanup.removed.length>0&&record.cleanup.moved.length>0&&record.cleanup.merged.length>0);
   const changed=[...readRules(),...parseStylesheet(".audit-test {color:red}","components.css")];
   assert.ok(verifyAuditRecord(record,changed).some(message=>message.includes("CSS 규칙이 바뀌었습니다")));
 });

@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { readRules, exactOverlaps, structuralHash, markupHash } from "./css-rules.mjs";
+import { readRules, exactOverlaps, structuralHash, markupHash, FILE_ORDER } from "./css-rules.mjs";
 
 const ROOT=fileURLToPath(new URL("../",import.meta.url));
 const WEB=join(ROOT,"web");
@@ -25,6 +25,11 @@ function webSources(){
 const ruleId=r=>r.file+":"+r.index;
 const exactCross=rules=>exactOverlaps(rules).filter(p=>{
   const [a,b]=p.pair.split("|");return a.split(":")[0]!==b.split(":")[0];
+});
+const areaCounts=(record,file)=>({
+  withinFile:record.withinFile.filter(r=>r.a.startsWith(file+":")).length,
+  wrongRoleRules:new Set(record.roles.filter(r=>r.file===file).map(r=>r.rule)).size,
+  unmatchedUnique:new Set(record.unmatched.filter(r=>r.file===file).map(r=>r.selector)).size,
 });
 export function makeAuditRecord(raw,previous=null){
   const rules=readRules(),hash=structuralHash(rules);
@@ -75,7 +80,7 @@ export function makeAuditRecord(raw,previous=null){
         "선택자 이름/관찰 화면 기준 소유 역할과 현재 파일이 다르다. 적용 범위 전체의 이동 검증이 아직 필요하다.",
       related:edges.slice(0,5).map(p=>p.a===r.rule?p.b:p.a)};
   });
-  return {
+  const record = {
     schema:"simbly-css-audit-1",structureSha256:hash,markupSha256:markupHash(),
     date:new Date().toISOString().slice(0,10),
     method:raw.method,summary:raw.summary,
@@ -83,6 +88,12 @@ export function makeAuditRecord(raw,previous=null){
     crossFile:cross,withinFile,roles,unmatched,exactCross:exactCross(rules),
     ...(previous?{before:previous.summary}:{}),
   };
+  if(previous?.withinFile || previous?.areaSummary) record.areaSummary=FILE_ORDER.map(file=>({
+    file,
+    before:previous.withinFile?areaCounts(previous,file):previous.areaSummary.find(r=>r.file===file).before,
+    after:areaCounts(record,file),
+  }));
+  return record;
 }
 export function verifyAuditRecord(report,rules=readRules()){
   const problems=[];
@@ -95,8 +106,13 @@ export function verifyAuditRecord(report,rules=readRules()){
   if(report.summary.unmatchedSelectors!==report.unmatched.length||report.summary.unmatchedUnique!==new Set(report.unmatched.map(r=>r.selector)).size)problems.push("미확인 선택자 수와 목록이 일치하지 않습니다.");
   if([...report.crossFile,...report.withinFile,...report.roles,...report.unmatched].some(x=>!x.reason))problems.push("남은 항목의 개별 이유가 누락됐습니다.");
   if(report.summary.errors)problems.push("크롤링 오류가 있습니다.");
+  if(report.areaSummary&&(JSON.stringify(report.areaSummary.map(r=>r.file))!==JSON.stringify(FILE_ORDER)||
+    report.areaSummary.some(r=>JSON.stringify(r.after)!==JSON.stringify(areaCounts(report,r.file)))))
+    problems.push("파일별 감사 집계와 개별 목록이 일치하지 않습니다.");
+  if(report.cleanup&&Object.values(report.cleanup).flat().some(r=>!r.reason))
+    problems.push("정리 근거가 누락됐습니다.");
   if(report.before){
-    for(const key of ["crossFilePairs","wrongRoleRules","unmatchedUnique"])
+    for(const key of ["overlapPairs","crossFilePairs","wrongRoleRules","unmatchedUnique"])
       if(report.summary[key]>report.before[key])problems.push(`정리 전보다 ${key}가 늘었습니다.`);
   }
   return problems;
@@ -106,8 +122,9 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   if(!rawPath)throw Error("사용법: node tools/css-audit-report.mjs <실제 감사 JSON> [보고서 경로] [정리 전 감사 JSON]");
   const raw=JSON.parse(readFileSync(rawPath,"utf8"));
   const old=existsSync(output)?JSON.parse(readFileSync(output,"utf8")):null;
-  const before=beforePath?JSON.parse(readFileSync(beforePath,"utf8")):old?.before?{summary:old.before}:null;
+  const before=beforePath?JSON.parse(readFileSync(beforePath,"utf8")):old?.before?{summary:old.before,areaSummary:old.areaSummary}:null;
   const record=makeAuditRecord(raw,before);
+  if(old?.cleanup&&old.structureSha256===record.structureSha256)record.cleanup=old.cleanup;
   // A committed report is an exception inventory, not a permission to add new
   // cross-file overlaps. Any structural change must be freshly audited.
   // One finding per line keeps the tracked exception inventory reviewable.

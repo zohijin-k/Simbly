@@ -103,17 +103,6 @@
   line-height: 24px;
 }
 
-.records-page .configuration-history {
-  margin: 0;
-  padding: 0;
-}
-
-.records-page .configuration-history > p {
-  margin: -8px 0 24px;
-  font-size: 14px;
-  line-height: 24px;
-  color: var(--muted);
-}
 
 :is(.service-experience, .records-page) :is(.btn, summary) {
   word-break: keep-all;
@@ -227,11 +216,7 @@
   border-top: 1px solid var(--border);
   padding: 14px 0;
 }
-.empty {
-  color: var(--muted);
-  padding: 32px 0;
-  font-size: 16px;
-}
+
 .chip {
   display: inline-block;
   margin-left: 6px;
@@ -468,10 +453,6 @@
 
 
 
-  .comparison-outcome:last-child {
-    border: 0;
-    padding: 0;
-  }
   .records-page .svc-sum-list > li {
     grid-template-columns: 1fr;
   }
@@ -484,71 +465,7 @@
   margin-top: 0;
 }
 /* Configuration Experience: extends the existing product design, without new brand tokens. */
-.configuration-editor {
-  border-top: 1px solid var(--border);
-  padding: 18px 0;
-  margin-bottom: 30px;
-}
-.configuration-workload-summary {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin: 12px 0 20px;
-}
-.configuration-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  padding-top: 6px;
-}
-.configuration-text,
-.configuration-number {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 16px;
-  line-height: 1.6;
-}
-.configuration-number-value {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.configuration-file-inputs {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 18px;
-}
-.configuration-check,
-.configuration-scenarios label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  font-size: 15px;
-  line-height: 1.7;
-}
-.configuration-scenarios {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 16px;
-  margin-top: 18px;
-}
-.configuration-input-error {
-  color: var(--red) !important;
-}
-.configuration-input-error:empty {
-  display: none;
-}
-.configuration-history {
-  padding: 36px 0 12px;
-}
 
-@media (max-width: 640px) {
-  .configuration-file-inputs {
-    gap: 14px;
-  }
-}
 
 .personal-specification {
   padding-top: 36px;
@@ -612,41 +529,7 @@
   }
 }
 
-.review-page-head p {
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--muted);
-  margin: 0;
-}
-.review-empty h2 {
-  font-size: 22px;
-  margin: 0 0 12px;
-}
-.review-empty p {
-  font-size: 16px;
-  color: var(--muted);
-  line-height: 1.7;
-}
-.pilot-intro h2,
-.pilot-explore h2,
-.pilot-limitations h2 {
-  font-size: 22px;
-  margin: 0 0 18px;
-}
-.pilot-intro p,
-.pilot-intro li,
-.pilot-explore li,
-.pilot-limitations li {
-  font-size: 16px;
-  line-height: 1.9;
-  color: var(--muted);
-}
-.pilot-explore ul {
-  padding-left: 22px;
-}
-.pilot-limitations ul {
-  padding-left: 22px;
-}
+
 .svc-compare .svc-tabs a {
   min-height: 44px;
   padding-block: 8px;
@@ -718,8 +601,7 @@
 .records-page .personal-specification {
   background: var(--surface);
 }
-.records-page :is(.purchase-profile-record, .personal-specification) > h2,
-.records-page .configuration-history > h2 {
+.records-page :is(.purchase-profile-record, .personal-specification) > h2 {
   margin: 0 0 16px;
   font: var(--ui-section) var(--ui-font);
 }
@@ -976,7 +858,8 @@
   .svc-compare .svc-cmp-body {
     gap: 12px;
   }
-  .svc-compare .comparison-outcome {
+  .comparison-outcome:last-child,
+.svc-compare .comparison-outcome {
     border: 0;
     padding: 0;
   }

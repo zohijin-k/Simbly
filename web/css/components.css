@@ -211,21 +211,8 @@ code {
   color: var(--green);
   font-weight: 600;
 }
-.sim-tabs a {
-  padding: 8px 14px;
-  text-decoration: none;
-  color: var(--muted);
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  min-height: 40px;
-  display: inline-flex;
-  align-items: center;
-}
-.sim-tabs a[aria-current="page"] {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  font-weight: 600;
-}
+
+
 .transport {
   display: flex;
   flex-wrap: wrap;
@@ -239,37 +226,10 @@ code {
   box-shadow: var(--selection-inset);
 }
 /* Study */
-.study-form fieldset {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin: 0 0 12px;
-  padding: 10px 14px;
-}
-.study-form legend {
-  font-weight: 600;
-  padding: 0 4px;
-}
-.opt {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-}
-.likert {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-}
-.study-stage {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
+
 
 @media (max-width: 640px) {
-  .sim-tabs a {
-    padding: 8px 10px;
-  }
+
   .svc-table tr {
     grid-template-columns: 1fr 1fr;
     border-bottom: 1px solid var(--border);
@@ -299,77 +259,8 @@ code {
   color: inherit;
 }
 /* Phase 5 · Blender lanes (real recorded renders) */
-.blender-stage {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-  margin: 16px 0;
-}
-.blane {
-  display: grid;
-  gap: 8px;
-}
-.bl-view {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  background: #15191a;
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.blane.unknown .bl-view {
-  background: repeating-linear-gradient(
-    135deg,
-    var(--border) 0 6px,
-    transparent 6px 12px
-    );
-}
-.bl-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.bl-overlay {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  right: 12px;
-  color: #e9eee9;
-}
-.blane.unknown .bl-overlay {
-  color: var(--muted);
-}
-.blane.running .bl-view::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--accent);
-  border-radius: var(--radius);
-}
-.bl-track {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.15);
-}
-.bl-bar {
-  display: block;
-  height: 100%;
-  width: 0;
-  background: var(--accent);
-}
-.bl-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  align-items: baseline;
-}
-.bl-clock {
-  font-size: 22px;
-}
+
+
 /* Service Phase 1 · Demo 1 screens. Uses the tokens of styles.css (light/dark come from there). */
 /* ---------------------------------------------------------------- shared */
 .svc-virtual {
@@ -909,9 +800,7 @@ input[type="checkbox"] {
   width: 1px;
   background: var(--muted);
 }
-.memory-bars .cap-row.st-ok .cap-status {
-  color: var(--muted);
-}
+
 .tool-content .btn,
 .svc-compare .btn,
 .records-page .btn {
@@ -998,6 +887,7 @@ input[type="checkbox"] {
   font-size: 12px;
   line-height: 1.8;
 }
+.memory-bars .cap-row.st-ok .cap-status,
 .tool-content .cap-row.st-ok .cap-status {
   color: var(--muted);
 }
@@ -1324,46 +1214,7 @@ input[type="checkbox"] {
   margin: 18px 0 8px;
   gap: 10px;
 }
-.configuration-editor > summary {
-  min-height: 44px;
-  padding: 10px 0;
-  cursor: pointer;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-.configuration-text input,
-.configuration-text textarea,
-.configuration-number input {
-  width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  border: 1px solid var(--product-line);
-  border-radius: 8px;
-  padding: 12px;
-  background: var(--bg);
-  color: var(--text);
-  font: inherit;
-}
-.configuration-text textarea {
-  resize: vertical;
-}
-.configuration-number-value > span {
-  font-size: 14px;
-  color: var(--muted);
-}
-.configuration-check input,
-.configuration-scenarios input {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 auto;
-  accent-color: var(--accent);
-}
-.configuration-more-work > summary {
-  font-size: 16px;
-  min-height: 44px;
-  cursor: pointer;
-}
+
 
 /* Preview of a fictional record: one calm line above every page, aligned with the page content. */
 .preview-notice {
@@ -1427,7 +1278,6 @@ input[type="checkbox"] {
   }
 }
 
-.configuration-history .btn.primary,
 .configuration-confirm .btn.primary {
   background: var(--primary-action);
   border-color: var(--primary-action);
@@ -1574,9 +1424,7 @@ input[type="checkbox"] {
   }
 }
 
-.workspace-close[hidden] {
-  display: none !important;
-}
+
 .memory-live .workspace-desktop {
   height: 180px;
 }
@@ -1628,10 +1476,7 @@ input[type="checkbox"] {
   isolation: isolate;
   position: relative;
 }
-.work-card > [hidden],
-.work-card [hidden] {
-  display: none !important;
-}
+
 
 .work-card > .experience-config,
 .work-card > .memory-input {
@@ -2755,181 +2600,19 @@ input[type="checkbox"] {
   }
 }
 
-.review-field {
-  display: grid;
-  gap: 9px;
-  min-width: 0;
-  font-size: 14px;
-}
-.review-field input,
-.review-field select,
-.pilot-start select {
-  font: inherit;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 9px;
-  min-height: 44px;
-  padding: 10px 12px;
-  width: 100%;
-}
-.review-check {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 14px;
-  line-height: 1.7;
-  cursor: pointer;
-}
-.review-check input {
-  margin-top: 5px;
-  flex: none;
-  accent-color: var(--accent);
-  width: 17px;
-  height: 17px;
-}
+
 .review-error {
   color: var(--amber);
   font-size: 14px;
   line-height: 1.6;
   min-height: 0;
 }
-.review-scope {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--muted);
-  margin: 20px 0;
-}
-.review-empty {
-  padding: 32px;
-  background: var(--soft);
-  border-radius: 16px;
-  margin: 24px 0;
-}
-.pilot-intro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  margin: 30px 0;
-}
-.pilot-intro ol {
-  padding-left: 24px;
-}
-.pilot-start {
-  display: grid;
-  gap: 20px;
-  max-width: 660px;
-  padding: 28px;
-  background: var(--soft);
-  border-radius: 16px;
-}
-.pilot-start .btn {
-  justify-self: start;
-}
-.pilot-session {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-.pilot-questions {
-  max-width: 900px;
-}
-.pilot-questions fieldset {
-  border: 0;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--border);
-  margin: 0 0 16px;
-}
-.pilot-questions legend {
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.7;
-  padding-top: 18px;
-}
-.pilot-option {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  cursor: pointer;
-  min-height: 44px;
-  font-size: 16px;
-  line-height: 1.8;
-  padding: 8px 0;
-}
-.pilot-option input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent);
-  margin-top: 6px;
-  flex: none;
-}
-.pilot-explore {
-  padding: 28px;
-  background: var(--soft);
-  border-radius: 16px;
-  margin: 24px 0;
-}
-.pilot-score {
-  font-size: 28px;
-  font-weight: 600;
-  margin: 24px 0;
-}
-.pilot-metrics {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin: 30px 0;
-  padding: 26px 0;
-  border-block: 1px solid var(--border);
-}
-.pilot-metrics > div {
-  display: grid;
-  gap: 14px;
-}
-.pilot-limitations {
-  margin: 32px 0;
-}
+
 .pilot-active-bar a {
   color: var(--surface);
   text-decoration: underline;
   font-weight: 600;
   white-space: nowrap;
-}
-.usability-page .table-scroll {
-  margin: 24px 0;
-}
-.usability-page .svc-table th,
-.usability-page .svc-table td {
-  font-size: 14px;
-  line-height: 1.6;
-  padding: 14px;
-}
-.usability-page .actions {
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.usability-page details {
-  margin: 26px 0;
-  font-size: 14px;
-  line-height: 1.8;
-}
-.usability-page > .btn.text {
-  margin-top: 24px;
-}
-
-@media (max-width: 650px) {
-  .pilot-intro {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .pilot-start {
-    padding: 20px;
-  }
-  .pilot-metrics {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-  }
 }
 
 /* Context stays beside the action; the existing teal work surfaces remain. */
@@ -3142,6 +2825,7 @@ input[type="checkbox"] {
   padding: 16px 24px;
   background: var(--surface);
 }
+
 .memory-settings-footer {
   flex: none;
   display: flex;
@@ -3462,17 +3146,7 @@ input[type="checkbox"] {
   list-style: none;
   cursor: pointer;
 }
-.foot .footer-research > summary {
-  display: flex;
-  align-items: center;
-  gap: var(--ui-space-2);
-  min-height: 44px;
-  margin: 0;
-  padding: 0;
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-}
+
 .records-page :is(.personal-scope, .research-goals) > summary::-webkit-details-marker,
 .foot .footer-research > summary::-webkit-details-marker {
   display: none;
@@ -3490,11 +3164,7 @@ input[type="checkbox"] {
   border-radius: 4px;
 }
 
-.foot .footer-research > summary {
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--muted);
-}
+
 /* "작동 원리" — the engines' own timelines shown in place of part of the CPU and GPU scenes.
    Nothing is added around the scenes: the toggle swaps content inside boxes that keep their size. */
 /* Toggle: same label and size on and off; on is shown by an accent tint behind the label. */
@@ -3811,11 +3481,11 @@ input[type="checkbox"] {
   }
 }
 
+
 .memory-settings-footer {
   justify-content: flex-end;
   border-top: 1px solid var(--border);
 }
-
 .memory-settings-dialog .btn {
   min-height: 44px;
   padding: 10px 16px;
@@ -5017,6 +4687,8 @@ input[type="checkbox"] {
   gap: 8px;
 }
 
+.workspace-close[hidden],
+.work-card [hidden],
 .gpu-scene-row > [hidden] {
   display: none !important;
 }
@@ -5723,4 +5395,11 @@ code {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+}
+
+/* Rules moved from the shared style sheet to their owning area. */
+.empty {
+  color: var(--muted);
+  padding: 32px 0;
+  font-size: 16px;
 }

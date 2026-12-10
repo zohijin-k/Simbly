@@ -19,13 +19,6 @@
   min-height: 32px;
 }
 
-.svc-studio .frame-stage .lane-status {
-  display: none;
-}
-
-.experience-gpu .lane-status:empty {
-  display: none;
-}
 
 .work-card .lane-diagnostics > summary {
   font-size: 11px;
@@ -455,6 +448,8 @@
   gap: 12px;
   padding: 10px 14px;
 }
+.svc-studio .frame-stage .lane-status,
+.experience-gpu .lane-status:empty,
 .gpu-workbench .frame-stage > .lane-status {
   display: none;
 }
@@ -787,10 +782,7 @@
   }
 }
 
-.pilot-metrics span {
-  font-size: 14px;
-  color: var(--muted);
-}
+
 .service-experience .work-card .seg {
   gap: 4px;
   padding: 4px;

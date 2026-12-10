@@ -220,10 +220,7 @@
 }
 
 @media (max-width: 640px) {
-  .tool-content .rlanes {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
+
   .tool-content .rl-time {
     font-size: 32px;
   }
@@ -277,7 +274,8 @@
 }
 
 @media (max-width: 640px) {
-  .experience-visual .rlanes {
+  .tool-content .rlanes,
+.experience-visual .rlanes {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
   }

@@ -206,7 +206,7 @@ async function auditBrowser(name) {
         await page.clock.pauseAt(new Date("2026-12-10T00:10:00Z"));
       }
       try {
-        for (const item of cases.filter(c => (!option("--route", "") || c.route.includes(option("--route", ""))) && (!option("--route-exact", "") || c.route === option("--route-exact", "")))) {
+        for (const item of cases.filter(c => (!option("--route", "") || c.route.includes(option("--route", ""))) && (!option("--route-exact", "") || c.route === option("--route-exact", "")) && (!option("--state", "") || c.state === option("--state", "")))) {
           const id = `${name}-${width}-${colorScheme}-${item.route.replace(/[^\w]+/g,"-")}-${item.state}`;
           try {
             const before = await capture(pages[0],urlFor(servers[0]),item);

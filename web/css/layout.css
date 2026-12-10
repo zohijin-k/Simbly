@@ -212,9 +212,7 @@ main {
     flex-wrap: wrap;
     gap: 8px 16px;
   }
-  .footer-line > span {
-    font-size: 12px;
-  }
+
   .footer-line > a:last-child {
     margin-left: 0;
     width: 100%;
@@ -457,6 +455,7 @@ main:has(> .records-page) {
   height: auto;
   min-height: 0;
 }
+
 
 .pilot-active-bar {
   position: fixed;
@@ -1254,4 +1253,23 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
   .service-experience .studio-experiences :is(a, button) {
     min-height: 48px;
   }
+}
+
+/* Rules moved from the shared style sheet to their owning area. */
+.foot .footer-research > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.foot .footer-research > summary {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
 }

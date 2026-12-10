@@ -170,18 +170,7 @@
   color: var(--red);
 }
 
-.satisfy h2,
-.satisfy p {
-  margin: 0;
-}
-.sim-row h2 {
-  grid-area: t;
-  margin: 0;
-}
-.sim-row p {
-  margin: 0;
-  font-size: 14px;
-}
+
 .spec p {
   margin: 6px 0;
   font-size: 14px;
@@ -200,14 +189,8 @@
   font-size: 15px;
   margin: 4px 0 6px;
 }
-.intel h2 {
-  font-size: 18px;
-  margin: 0 0 4px;
-}
-.intel h3 {
-  font-size: 15px;
-  margin: 16px 0 4px;
-}
+
+
 .sum-target h3 {
   margin: 0 0 10px;
   font-size: 17px;
@@ -399,9 +382,7 @@
   top: 0;
   bottom: 0;
 }
-.memory-bars .ev {
-  display: none;
-}
+
 .memory-bars .cap-detail {
   display: none;
   font-size: 12px;
@@ -665,6 +646,7 @@
 .memory-capacity-option .cap-status {
   font-size: 14px;
 }
+.memory-bars .ev,
 .memory-capacity-option .cap-track,
 .memory-capacity-option .ev,
 .memory-capacity-option .cap-detail {
@@ -718,27 +700,7 @@
 
 }
 
-.configuration-fields h3 {
-  font-size: 21px;
-  margin: 18px 0 0;
-}
-.configuration-fields p {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--muted);
-  margin: 0;
-}
-.configuration-history > h2 {
-  font-size: 28px;
-  font-weight: 600;
-  margin: 0 0 12px;
-}
-.configuration-history > p {
-  font-size: 16px;
-  color: var(--muted);
-  margin: 0 0 32px;
-  line-height: 1.8;
-}
+
 .configuration-confirm {
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -768,9 +730,7 @@
 }
 
 @media (max-width: 640px) {
-  .configuration-history > h2 {
-    font-size: 25px;
-  }
+
   .configuration-confirm {
     padding: 28px 24px;
   }
@@ -1104,10 +1064,6 @@
   font-weight: 600;
 }
 
-.pilot-metrics strong {
-  font-size: 28px;
-  font-variant-numeric: tabular-nums;
-}
 
 .service-experience .work-card .memory-card-meter .workspace-meter {
   height: var(--workbench-meter-height);

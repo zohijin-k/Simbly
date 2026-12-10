@@ -47,10 +47,7 @@ h3 {
 }
 
 /* ---------------------------------------------------------------- starter */
-.hero h1 {
-  font-size: 36px;
-  margin: 16px 0 6px;
-}
+
 table {
   border-collapse: collapse;
   width: 100%;
@@ -76,11 +73,6 @@ thead th {
   white-space: nowrap;
 }
 
-@media (max-width: 640px) {
-  .hero h1 {
-    font-size: 26px;
-  }
-}
 
 /* ===================================================================== Phase 2 & 3 */
 [hidden] {

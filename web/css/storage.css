@@ -323,19 +323,11 @@
   }
 }
 
-.tool-content [data-stage="storage-fill"] .cap-detail,
-.tool-content [data-stage="storage-fill"] .cap-head .ev,
-.tool-content [data-stage="storage-fill"] .cap-label::after,
-.tool-content [data-stage="storage-fill"] .cap-line {
-  display: none;
-}
+
 .tool-content [data-stage="storage-fill"] .cap-track {
   height: 8px;
 }
-.tool-content [data-stage="storage-fill"] .cap-seg {
-  top: 0;
-  bottom: 0;
-}
+
 
 /* Segments read as one control instead of a stack of equally prominent actions. */
 
@@ -572,9 +564,6 @@
     padding: 4px 9px;
     font-size: 10px;
   }
-
-
-
 
 
   .storage-capacity-label small {
@@ -935,6 +924,10 @@
   color: var(--text);
   font-weight: 600;
 }
+.tool-content [data-stage="storage-fill"] .cap-detail,
+.tool-content [data-stage="storage-fill"] .cap-head .ev,
+.tool-content [data-stage="storage-fill"] .cap-label::after,
+.tool-content [data-stage="storage-fill"] .cap-line,
 .service-experience .storage-drives :is(.cap-head .ev, .cap-detail, .cap-line, .cap-label::after) {
   display: none;
 }
@@ -942,6 +935,7 @@
   height: 8px;
   border-radius: 4px;
 }
+.tool-content [data-stage="storage-fill"] .cap-seg,
 .service-experience .storage-drives .cap-seg {
   top: 0;
   bottom: 0;
