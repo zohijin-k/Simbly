@@ -58,6 +58,7 @@ async function capture(page, base, item) {
   await page.goto("about:blank");
   await page.mouse.move(0, 0);
   await page.goto(base + (item.query ?? "") + item.route);
+  if(item.route==="#/packs") await page.waitForURL(u=>u.hash==="#/simulations");
   await page.locator("html[data-ready=true]").waitFor();
   await page.evaluate(() => document.fonts.ready);
   if (item.state === "settings") {
@@ -196,7 +197,9 @@ async function auditBrowser(name) {
       const pages = await Promise.all(servers.map(() => context.newPage()));
       for (const page of pages) {
         await page.clock.install({time:new Date("2026-12-10T00:00:00Z")});
-        await page.clock.pauseAt(new Date("2026-12-10T00:00:01Z"));
+        // The page is still blank; a generous fixed future instant avoids a
+        // slow browser host advancing past the chosen pause time.
+        await page.clock.pauseAt(new Date("2026-12-10T00:10:00Z"));
       }
       try {
         for (const item of cases.filter(c => !option("--route", "") || c.route.includes(option("--route", "")))) {

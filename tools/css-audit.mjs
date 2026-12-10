@@ -96,6 +96,7 @@ async function sample(page,route,state) {
 
 async function open(page,base,route,query=""){
   await page.goto("about:blank");await page.goto(base+query+route);
+  if(route==="#/packs")await page.waitForURL(u=>u.hash==="#/simulations");
   await page.locator("html[data-ready=true]").waitFor();
   await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(50);
 }

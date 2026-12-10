@@ -1,5 +1,5 @@
 import { confirmArchive } from "../components/confirm-archive.js";
-import { ensureMacModel } from "../store/legacy-records.js";
+import { ensureMacModel } from "../store/legacy.js";
 import { configurationState } from "../components/configuration-editor.js";
 // Service Compare: the same job under two or more conditions, recomputed from the engine for the current Studio settings
 // (never stored numbers), the user's "enough" choice, and the experience summary (linked to My Specs).
@@ -626,7 +626,7 @@ export function summaryBlock(
               type: "button",
               class: "btn",
               "data-action": "export-summary",
-              // 예전 기록 파일 형식을 유지한다: MacBook 선택(macPicks)은 내보낼 때 불러와 채운다(legacy-records.js).
+              // 예전 기록 파일 형식을 유지한다: MacBook 선택(macPicks)은 내보낼 때 불러와 채운다(legacy.js).
               onclick: async () => {
                 if (currentPage !== "my-specs") await ensureMacModel(ctx);
                 const picks =

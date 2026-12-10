@@ -1,0 +1,171 @@
+{
+  "archiveBranch": "archive/pc-platform",
+  "archiveCommit": "7bcca2f9a6ccc6f5e9d01fc84953c9815bfbb8b7",
+  "scope": "web,engine,research/web,research/engine JS/MJS/CSS; browser and declared Node test/tool entrypoints; literal local references",
+  "before": {
+    "scope": 132,
+    "browserReachable": 112,
+    "reachable": 116,
+    "unreachable": [
+      "web/archived-features.css",
+      "web/components/chip-work.js",
+      "web/components/chip-workspace.js",
+      "web/components/configuration-history.js",
+      "web/components/mac-live-preview.js",
+      "web/components/option-impact.js",
+      "web/components/purchase-preview.js",
+      "web/components/work-preview-renderer.js",
+      "web/mac-config.css",
+      "web/mac-option-impact.css",
+      "web/mac-purchase.css",
+      "web/sim-mac.css",
+      "web/views/decision.js",
+      "web/views/mac-baseline.js",
+      "web/views/mac-guide.js",
+      "web/views/mac-record.js"
+    ]
+  },
+  "after": {
+    "scope": 122,
+    "browserReachable": 112,
+    "reachable": 116,
+    "unreachable": [
+      "web/archived-features.css",
+      "web/components/configuration-history.js",
+      "web/components/mac-live-preview.js",
+      "web/views/mac-baseline.js",
+      "web/views/mac-guide.js",
+      "web/views/mac-record.js"
+    ]
+  },
+  "files": [
+    {
+      "path": "web/archived-features.css",
+      "archivePath": "v3/web/archived-features.css",
+      "currentSha256": "fc90fb4d6554af9c5888f0900005921e8980830ed874c95aab0393e08ebb62ae",
+      "archiveSha256": null,
+      "decision": "retain",
+      "reason": "보관 브랜치에 같은 경로의 파일이 없음"
+    },
+    {
+      "path": "web/components/chip-work.js",
+      "archivePath": "v3/web/components/service/chip-work.js",
+      "currentSha256": "b001050b45ad6b9cf84b1722970551b829488ba8b69bf4d02826f719cc1b664a",
+      "archiveSha256": "b001050b45ad6b9cf84b1722970551b829488ba8b69bf4d02826f719cc1b664a",
+      "decision": "remove",
+      "reason": "진입점에서 닿지 않으며 보관 브랜치 파일과 SHA256이 일치함"
+    },
+    {
+      "path": "web/components/chip-workspace.js",
+      "archivePath": "v3/web/components/service/chip-workspace.js",
+      "currentSha256": "4a6b66337611d3e015c51c3627a866fd6d4efb85245497bd1fa4837005146928",
+      "archiveSha256": "4a6b66337611d3e015c51c3627a866fd6d4efb85245497bd1fa4837005146928",
+      "decision": "remove",
+      "reason": "진입점에서 닿지 않으며 보관 브랜치 파일과 SHA256이 일치함"
+    },
+    {
+      "path": "web/components/configuration-history.js",
+      "archivePath": "v3/web/components/service/configuration-history.js",
+      "currentSha256": "3e69fb602622d2018fae54d044ee1608c5b4cf58c6a417063ccb63781f719159",
+      "archiveSha256": "e10c0cb1a00e7dafbad6bf67526fbb7d4227b7c1d79460817e3c8253970c7cdf",
+      "decision": "retain",
+      "reason": "보관 브랜치의 SHA256과 달라 보존"
+    },
+    {
+      "path": "web/components/mac-live-preview.js",
+      "archivePath": "v3/web/components/service/mac-live-preview.js",
+      "currentSha256": "76b8689566c99c463544502341525d81fdb4b29b699fef6995a1be4aab2fa1bf",
+      "archiveSha256": "2f4d4521133ba5d395d5479acd2354fa64e12f2892bb9d40821df028d7479c1d",
+      "decision": "retain",
+      "reason": "보관 브랜치의 SHA256과 달라 보존"
+    },
+    {
+      "path": "web/components/option-impact.js",
+      "archivePath": "v3/web/components/service/option-impact.js",
+      "currentSha256": "517b6b989708cf9340f04f6f893e96443ca13789c6664648c9db3e0c23e2bd6e",
+      "archiveSha256": "517b6b989708cf9340f04f6f893e96443ca13789c6664648c9db3e0c23e2bd6e",
+      "decision": "remove",
+      "reason": "진입점에서 닿지 않으며 보관 브랜치 파일과 SHA256이 일치함"
+    },
+    {
+      "path": "web/components/purchase-preview.js",
+      "archivePath": "v3/web/components/service/purchase-preview.js",
+      "currentSha256": "71ca9e94064e4d5dd074cba7d9cb3125d7ce686c35ada259db5818002f847b55",
+      "archiveSha256": "71ca9e94064e4d5dd074cba7d9cb3125d7ce686c35ada259db5818002f847b55",
+      "decision": "remove",
+      "reason": "진입점에서 닿지 않으며 보관 브랜치 파일과 SHA256이 일치함"
+    },
+    {
+      "path": "web/components/work-preview-renderer.js",
+      "archivePath": "v3/web/components/service/work-preview-renderer.js",
+      "currentSha256": "aa73c4be4b7daedbaf0cc9e82340b659868d9379484dc5618ce8d952a1211e17",
+      "archiveSha256": "aa73c4be4b7daedbaf0cc9e82340b659868d9379484dc5618ce8d952a1211e17",
+      "decision": "remove",
+      "reason": "진입점에서 닿지 않으며 보관 브랜치 파일과 SHA256이 일치함"
+    },
+    {
+      "path": "web/mac-config.css",
+      "archivePath": "v3/web/mac-config.css",
+      "currentSha256": "2db314e4eee2d560d785af60c802fd5e9687f1ffdc16c76803ad77542f215876",
+      "archiveSha256": "2db314e4eee2d560d785af60c802fd5e9687f1ffdc16c76803ad77542f215876",
+      "decision": "remove",
+      "reason": "진입점에서 닿지 않으며 보관 브랜치 파일과 SHA256이 일치함"
+    },
+    {
+      "path": "web/mac-option-impact.css",
+      "archivePath": "v3/web/mac-option-impact.css",
+      "currentSha256": "86e48e44ad0e866bead5a921e39231ef1400f11a0ab36a218a89504c79c02cb1",
+      "archiveSha256": "86e48e44ad0e866bead5a921e39231ef1400f11a0ab36a218a89504c79c02cb1",
+      "decision": "remove",
+      "reason": "진입점에서 닿지 않으며 보관 브랜치 파일과 SHA256이 일치함"
+    },
+    {
+      "path": "web/mac-purchase.css",
+      "archivePath": "v3/web/mac-purchase.css",
+      "currentSha256": "715905063eb60e3d4bd216e306e7e1820951310a2f5c289a62be7c0a4c168185",
+      "archiveSha256": "715905063eb60e3d4bd216e306e7e1820951310a2f5c289a62be7c0a4c168185",
+      "decision": "remove",
+      "reason": "진입점에서 닿지 않으며 보관 브랜치 파일과 SHA256이 일치함"
+    },
+    {
+      "path": "web/sim-mac.css",
+      "archivePath": "v3/web/sim-mac.css",
+      "currentSha256": "502d346812f4b5d76e64f061a561282163108cd235caa45c6c7c17c3c2615102",
+      "archiveSha256": "502d346812f4b5d76e64f061a561282163108cd235caa45c6c7c17c3c2615102",
+      "decision": "remove",
+      "reason": "진입점에서 닿지 않으며 보관 브랜치 파일과 SHA256이 일치함"
+    },
+    {
+      "path": "web/views/decision.js",
+      "archivePath": "v3/web/views/service/decision.js",
+      "currentSha256": "9b484e46ba9b72c206fccdc1a78a34ff28958ab7391c5955316358f056410ae5",
+      "archiveSha256": "9b484e46ba9b72c206fccdc1a78a34ff28958ab7391c5955316358f056410ae5",
+      "decision": "remove",
+      "reason": "진입점에서 닿지 않으며 보관 브랜치 파일과 SHA256이 일치함"
+    },
+    {
+      "path": "web/views/mac-baseline.js",
+      "archivePath": "v3/web/views/service/mac-baseline.js",
+      "currentSha256": "2f9b42fba0e3a667abe54f6e5a03170022040594daa0bb9c3b704c206dc0d895",
+      "archiveSha256": "81f4531746126e95a7de9d9d670ae2201de6d3652769abb72917fbe526717420",
+      "decision": "retain",
+      "reason": "보관 브랜치의 SHA256과 달라 보존"
+    },
+    {
+      "path": "web/views/mac-guide.js",
+      "archivePath": "v3/web/views/service/mac-guide.js",
+      "currentSha256": "f501f63af3518fdfd23f76eccb1b9ff416711fea1338334bca5380f5b2f115ac",
+      "archiveSha256": "265dbaa6ac197ec9004201c0745194d9a6de0d8793c6e2ef2a94e8363af9f84b",
+      "decision": "retain",
+      "reason": "보관 브랜치의 SHA256과 달라 보존"
+    },
+    {
+      "path": "web/views/mac-record.js",
+      "archivePath": "v3/web/views/service/mac-record.js",
+      "currentSha256": "eaa1075e38dbff1da021a4fb8d92dcf90c187644cf1d849e781ec200f86e8667",
+      "archiveSha256": "4bebf11d58032919f4523ca6d7864331323acc980866f3fd98727927fccfa0cb",
+      "decision": "retain",
+      "reason": "보관 브랜치의 SHA256과 달라 보존"
+    }
+  ]
+}

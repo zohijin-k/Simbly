@@ -1,7 +1,4 @@
-import {
-  decodeState,
-  validateServiceReferences,
-} from "../../engine/configuration/state-codec.mjs";
+import { createLegacyAccess } from "./legacy.js";
 import { PREVIEW_RECORDS } from "./preview-records.js";
 // Preview of a fictional record (?preview=<id>): starts from that record, keeps changes in this page only,
 // and never reads or writes the user's stored records.
@@ -63,65 +60,10 @@ const DEFAULT = {
   },
 };
 
-export const storeStatus = { message: "", recoveryKey: null, writable: true };
-let originalRaw = null,
-  backupPending = false;
-function backupOriginal() {
-  if (!backupPending) return true;
-  try {
-    const key = `${KEY}.recovery.${Date.now()}`;
-    localStorage.setItem(key, originalRaw);
-    storeStatus.recoveryKey = key;
-    backupPending = false;
-    return true;
-  } catch {
-    storeStatus.writable = false;
-    storeStatus.message =
-      "원본 기록을 보호하기 위해 자동 저장을 멈췄습니다. 복구용 원본을 내려받을 수 있습니다.";
-    return false;
-  }
-}
-function previewState() {
-  const seed = structuredClone(DEFAULT);
-  Object.assign(seed.service, structuredClone(PREVIEW_RECORDS[preview.id].service));
-  return decodeState(JSON.stringify(seed), DEFAULT).state;
-}
-function load() {
-  if (preview) return previewState();
-  try {
-    originalRaw = localStorage.getItem(KEY);
-    const result = decodeState(originalRaw, DEFAULT);
-    backupPending = result.needsBackup;
-    if (result.issues.length)
-      storeStatus.message =
-        "읽기 어려운 일부 설정은 안전한 상태로 열었습니다. 원본 기록은 복구용 사본으로 보존합니다.";
-    backupOriginal();
-    return result.state;
-  } catch {
-    storeStatus.writable = false;
-    storeStatus.message =
-      "이 브라우저의 저장 공간에 접근할 수 없어 현재 화면에서만 유지합니다.";
-    return decodeState(null, DEFAULT).state;
-  }
-}
-export const state = load();
-export function prepareServiceState(ctx) {
-  const issues = validateServiceReferences(
-    state.service,
-    ctx.svc,
-    ctx.macCatalog,
-  );
-  if (issues.length) {
-    backupPending = originalRaw !== null;
-    backupOriginal();
-    storeStatus.message =
-      "확인할 수 없는 작업 항목을 원본 사본에 보존했습니다. 현재 작업을 다시 선택할 수 있습니다.";
-  }
-  return issues;
-}
-export function recoveryBytes() {
-  return originalRaw ?? "{}";
-}
+const { state, storeStatus, backupOriginal, prepareServiceState, recoveryBytes } = createLegacyAccess({
+  key: KEY, defaults: DEFAULT, preview, previewRecords: PREVIEW_RECORDS,
+});
+export { state, storeStatus, prepareServiceState, recoveryBytes };
 export function save() {
   if (preview) return true; // a preview keeps its changes in memory only
   if (!storeStatus.writable || !backupOriginal()) return false;

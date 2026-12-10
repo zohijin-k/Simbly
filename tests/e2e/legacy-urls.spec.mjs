@@ -20,9 +20,14 @@ for (const [hash, research] of routes) {
     const errors = collectErrors(page);
     await page.goto("/v3/web/" + hash);
     const path = research ? "/research/index.html" : "/web/";
-    await page.waitForURL(u => u.pathname === path && u.hash === hash);
+    // The original packs route without a simulation has always returned to
+    // the research simulation list. Assert the settled destination, not its
+    // transient hash during startup.
+    const expectedHash = hash === "#/packs" ? "#/simulations" : hash;
+    await page.waitForURL(u => u.pathname === path && u.hash === expectedHash);
     await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
     await expect(page.locator("main h1").first()).toBeVisible();
+    if(hash==="#/packs") await expect(page.locator("main h1")).toHaveText("연구 시뮬레이션");
     await expect(page.getByRole("heading", {name: "데이터를 불러오지 못했습니다"})).toHaveCount(0);
     await expect(page.getByRole("heading", {name: "화면을 불러오지 못했습니다"})).toHaveCount(0);
     expect(errors).toEqual([]);

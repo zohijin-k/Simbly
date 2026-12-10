@@ -23,7 +23,7 @@ import { renderMySpecs } from "./views/my-specs.js?v=20261209-lazy";
 import { renderServiceStarter } from "./views/starter.js?v=20261209-lazy";
 import { renderServiceStudio } from "./views/studio.js?v=20261209-lazy";
 import { renderServiceCompare } from "./views/compare.js";
-import { hasLegacyRecords, legacyLoader } from "./store/legacy-records.js";
+import { hasLegacyRecords, legacyLoader } from "./store/legacy.js";
 
 // Route recognition does not load research modules.
 const RESEARCH_PATHS = new Set(["lab","simulations","packs","study","usability","studio","compare"]);
@@ -43,7 +43,7 @@ let cleanup = null;
 const getJson = (u) => fetch(new URL(u, import.meta.url)).then((r) => r.json());
 
 async function loadData() {
-  // MacBook 목록·옵션은 예전 기록이 있을 때만 불러온다(legacy-records.js).
+  // MacBook 목록·옵션은 예전 기록이 있을 때만 불러온다(legacy.js).
   const [validation, svcDoc, requirementsDoc] = await Promise.all(
     [
       "../data/validation-status.json",

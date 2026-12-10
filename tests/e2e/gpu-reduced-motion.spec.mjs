@@ -44,7 +44,13 @@ for (const [width, height, colorScheme] of [[1494, 948, "light"], [1280, 720, "l
           image: canvas.toDataURL(),
         };
       }), COLORS[colorScheme]);
-      await page.waitForTimeout(200);
+      // ResizeObserver delivery can wait for the first rendered layout in
+      // WebKit. Wait for the actual backing-store invariant, not wall time.
+      await expect.poll(() => scenes.evaluateAll(canvases => canvases.map(canvas =>
+        canvas.clientWidth > 0 && canvas.clientHeight > 0 &&
+        canvas.width === Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)) &&
+        canvas.height === Math.round(canvas.clientHeight * Math.min(devicePixelRatio, 2))
+      )), {timeout: 5000}).toEqual([true,true]);
       const first = await snapshot();
       // WebKit에서 Playwright page.screenshot() 자체가 CSP에 막힌 임시 스타일을 삽입한다.
       // 실제 검증 대상인 캔버스 PNG를 그대로 첨부해 페이지 CSP 검사는 유지한다.

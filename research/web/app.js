@@ -1,6 +1,6 @@
 // Research entry: only this page imports research views, engines, pilot, and QA.
 import { startApp } from "../../web/app.js";
-import { ensureMacModel } from "../../web/store/legacy-records.js";
+import { ensureMacModel } from "../../web/store/legacy.js";
 const getJson = (u) => fetch(new URL(u, import.meta.url)).then((r) => r.json());
 
 /** Research screens: [module, export], imported on first visit. */
