@@ -58,7 +58,7 @@ npm run test:research:external            # 실제 원본·도구 필요; 없으
 node research/tools/build-evidence.mjs --check  # Evidence Registry가 보존된 원본에서 재생성되는지 확인
 ```
 
-실제 DEV-1 실행 및 Windows 키트 구성에 필요한 등록 도구(TypeScript 5.9.3, @types/node 26.0.0, undici-types 8.3.0)는 `research/.external-tools/node_modules/`에 별도로 준비합니다. 루트 `npm ci`가 설치하는 TypeScript는 서비스 타입 검사(`tsc --noEmit`) 전용이며, 연구 실물 도구로 사용하지 않습니다. 기본 연구 테스트는 고정 자료로 실제 검사 함수를 실행하되 실측이나 원본 해시 확인을 대신하지 않습니다.
+실제 DEV-1 실행 및 Windows 키트 구성에 필요한 등록 도구(TypeScript 5.9.3, @types/node 26.0.0, undici-types 8.3.0)는 `research/.external-tools/node_modules/`에 별도로 준비합니다. 루트 `npm ci`가 설치하는 TypeScript는 서비스 타입 검사(`tsc --noEmit`) 전용이며, 연구 실물 도구로 사용하지 않습니다. 기본 연구 테스트는 고정 자료로 실제 검사 함수를 실행하되 실측이나 원본 해시 확인을 대신하지 않습니다. 역사적 lab 검사 중 고정 자료 33개는 기본 연구 그룹에 포함하고, 실제 하드웨어 스모크와 JSON Schema 실물 검사는 외부 그룹에 둡니다. 스키마 검사에는 외부 도구 디렉터리의 Ajv 및 ajv-formats가 필요하며, 루트 개발 의존성에 추가하지 않습니다.
 
 지금의 화면 테스트(`tests/e2e`, `npm run test:e2e`)는 네 체험 흐름·저장 기록 복구·연구 화면 불러오기를 확인합니다. Demo 1 전체 흐름·연구 Starter 회귀·디자인 캡처를 하던 예전 e2e 스크립트는 `archive/pc-platform` 브랜치에 보관했고, `docs/`의 단계 보고서에 남은 e2e 결과는 그 스크립트로 실행한 당시 기록입니다.
 
