@@ -9,10 +9,9 @@ import { evaluateDev, synchronizedDevRun, devLifecycleAt, validateDevCondition, 
 const { registry, packs, byId } = loadAll();
 const devRecords = registry.list((r) => r.kind === "measurement" && r.workload === "dev-tsc");
 const evalPath = "v3/results/dev1-evaluation.json";
-// The real tsc run needs the TypeScript compiler from the research workspace (not a service dependency).
-const noTsc = !existsSync(join(ROOT, "node_modules/typescript/bin/tsc")) && "TypeScript compiler not installed (research DEV-1 harness only)";
 
-test("D3 replay fidelity: lifecycle reconstructs every recorded phase boundary and the completion time (100%)", { skip: !devRecords.length && "no DEV-1 recording" }, () => {
+test("D3 replay fidelity: lifecycle reconstructs every recorded phase boundary and the completion time (100%)", () => {
+  assert.ok(devRecords.length, "DEV-1 recording missing");
   let checked = 0;
   for (const r of devRecords) {
     const raw = readJson(r.source.path).runs.find((x) => `${x.scenario}.${x.profile}.b${x.background}` === r.source.scenario && x.rep === r.timeline.run);
@@ -89,7 +88,8 @@ test("live run is comparable with the recording only for an identical job", () =
   assert.equal(liveComparable({ ...rec, background: 4 }, rec).comparable, false);
 });
 
-test("DEV-1 judged result is consistent with the catalog and validation status", { skip: !existsSync(join(ROOT, evalPath)) && "not evaluated" }, async () => {
+test("DEV-1 judged result is consistent with the catalog and validation status", async () => {
+  assert.ok(existsSync(join(ROOT, evalPath)), "DEV-1 evaluation missing");
   const ev = readJson(evalPath);
   const st = readJson("v3/data/validation-status.json").elements;
   const { categoryById, applyValidation } = await import("../engine/index.mjs");
@@ -105,17 +105,18 @@ test("DEV-1 judged result is consistent with the catalog and validation status",
   assert.equal(byId.has("efficiency-4"), ev.D4.pass, "D4 failure action: efficiency pack hidden");
 });
 
-test("real execution: the harness runs tsc on the frozen fixture and reproduces the recorded output hash", { skip: noTsc, timeout: 60000 }, async () => {
+test("tsc 결과 처리: 실제 harness를 고정 실행 자료로 호출한다 (실제 컴파일 아님)", async () => {
   const { runDevJob, verifyFixture } = await import("../measure/dev-harness.mjs");
   verifyFixture();
   const events = [];
-  const r = await runDevJob("full", "default", { onEvent: (e) => events.push(e.type) });
-  assert.equal(r.exitCode, 0, r.log.slice(0, 300));
-  assert.deepEqual([events[0], events.at(-1)], ["start", "exit"]);
-  assert.ok(r.phases.length === 6 && r.phases.at(-1).end >= r.phases.at(-2).end);
-  assert.ok(r.diagnostics["Total time"] > 0, "tsc reported its own timers");
-  if (existsSync(join(ROOT, evalPath))) {
-    const ev = readJson(evalPath);
-    if (ev.D2?.perScenario?.full?.outputSha256) assert.equal(r.output.sha256, ev.D2.perScenario.full.outputSha256, "same input → same emitted output as the recording");
-  }
+  const r = await runDevJob("full", "default", {
+    compilerPath: join(ROOT, "v3/tests/fixtures/research/tsc.cjs"),
+    onEvent: e => events.push(e.type),
+  });
+  assert.equal(r.exitCode, 0, r.log);
+  assert.deepEqual(events, ["start", "output", "exit"]);
+  assert.deepEqual(r.phases.map(p=>p.id), ["startup","program","bind","check","emit","exit"]);
+  assert.equal(r.diagnostics.Files, 1);
+  assert.equal(r.diagnostics["Total time"], 0.004);
+  assert.deepEqual(r.output, {files:1, sha256:"c833c9021b6fef007f01f3362947b920652948683e21aef6c7e06f24e27bada3"});
 });

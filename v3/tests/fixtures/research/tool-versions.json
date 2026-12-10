@@ -1,0 +1,5 @@
+{
+  "typescript": {"version":"5.9.3","license":"Apache-2.0","type":"commonjs"},
+  "@types/node": {"version":"26.0.0","license":"MIT"},
+  "undici-types": {"version":"8.3.0","license":"MIT"}
+}

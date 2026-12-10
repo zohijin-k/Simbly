@@ -188,10 +188,10 @@ export function cleanup(dir) {
  * Run tsc once in `dir`. onEvent receives {type:"start"|"output"|"exit", t} with t in seconds since spawn.
  * Returns the full record (never throws on a compiler error; exitCode carries it).
  */
-export function runTsc(dir, profileId = "default", { onEvent } = {}) {
+export function runTsc(dir, profileId = "default", { onEvent, compilerPath = TSC } = {}) {
   const prof = DEV_PROFILES[profileId];
   if (!prof) throw Error("unknown profile " + profileId);
-  const args = [TSC, "-p", "tsconfig.json", "--extendedDiagnostics", "--pretty", "false"];
+  const args = [compilerPath, "-p", "tsconfig.json", "--extendedDiagnostics", "--pretty", "false"];
   const [cmd, ...pre] = prof.command.length ? [...prof.command, process.execPath] : [process.execPath];
   return new Promise((resolve, reject) => {
     const t0 = performance.now();

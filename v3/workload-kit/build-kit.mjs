@@ -14,11 +14,10 @@ import { createHash } from "node:crypto";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO = resolve(HERE, "..", "..");
-const KIT = join(HERE, "kit");
 const sha256 = (b) => createHash("sha256").update(b).digest("hex");
 const sha256File = (p) => sha256(readFileSync(p));
 
-export const KIT_VERSION = /KIT_VERSION = "([^"]+)"/.exec(readFileSync(join(KIT, "node/common.mjs"), "utf8"))[1];
+export const KIT_VERSION = /KIT_VERSION = "([^"]+)"/.exec(readFileSync(join(HERE, "kit", "node/common.mjs"), "utf8"))[1];
 
 /** [kit path, repository source] — copied byte-identically and verified. */
 export const IDENTICAL = [
@@ -61,35 +60,37 @@ function walk(dir, base = dir) {
 const keep = (f) => !f.split("/").some((s) => s === ".DS_Store");
 
 /** Check every precondition; returns the file plan [{ kit, src }] or throws. */
-export function planKit() {
+export function planKit({ sourceRoot = REPO } = {}) {
+  const kitRoot = join(sourceRoot, "v3/workload-kit");
+  const kitFiles = join(kitRoot, "kit");
   const plan = [];
-  for (const f of walk(KIT).filter(keep)) plan.push({ kit: f, src: join(KIT, f) });
-  for (const [k, s] of IDENTICAL) plan.push({ kit: k, src: join(REPO, s), identical: s });
-  for (const [k, s] of TREES) for (const f of walk(join(REPO, s)).filter(keep)) plan.push({ kit: `${k}/${f}`, src: join(REPO, s, f), identical: `${s}/${f}` });
+  for (const f of walk(kitFiles).filter(keep)) plan.push({ kit: f, src: join(kitFiles, f) });
+  for (const [k, s] of IDENTICAL) plan.push({ kit: k, src: join(sourceRoot, s), identical: s });
+  for (const [k, s] of TREES) for (const f of walk(join(sourceRoot, s)).filter(keep)) plan.push({ kit: `${k}/${f}`, src: join(sourceRoot, s, f), identical: `${s}/${f}` });
   const dup = plan.map((p) => p.kit).filter((k, i, a) => a.indexOf(k) !== i);
   if (dup.length) throw Error("duplicate kit paths: " + dup.join(", "));
   // dev-tsc fixture vs its sealed manifest (same scheme as v3/measure/dev-harness.mjs buildManifest)
-  const man = JSON.parse(readFileSync(join(REPO, "v3/workloads/dev-tsc/manifest.json"), "utf8"));
-  const fx = join(REPO, "v3/workloads/dev-tsc/fixture");
+  const man = JSON.parse(readFileSync(join(sourceRoot, "v3/workloads/dev-tsc/manifest.json"), "utf8"));
+  const fx = join(sourceRoot, "v3/workloads/dev-tsc/fixture");
   const now = sha256(walk(fx).sort().map((f) => `${f}:${sha256File(join(fx, f))}`).join("\n"));
   if (now !== man.fixtureSha256) throw Error(`dev-tsc fixture ${now} differs from its manifest ${man.fixtureSha256}`);
-  const scene = JSON.parse(readFileSync(join(REPO, "v3/workloads/blender-scene/manifest.json"), "utf8"));
-  const sceneNow = sha256(scene.files.map((f) => `${f.path}:${sha256File(join(REPO, "v3/workloads/blender-scene", f.path))}`).join("\n"));
+  const scene = JSON.parse(readFileSync(join(sourceRoot, "v3/workloads/blender-scene/manifest.json"), "utf8"));
+  const sceneNow = sha256(scene.files.map((f) => `${f.path}:${sha256File(join(sourceRoot, "v3/workloads/blender-scene", f.path))}`).join("\n"));
   if (sceneNow !== scene.sceneSha256) throw Error("Blender scene differs from its manifest");
-  const proto = JSON.parse(readFileSync(join(HERE, "protocol/WK-1.protocol.json"), "utf8"));
+  const proto = JSON.parse(readFileSync(join(kitRoot, "protocol/WK-1.protocol.json"), "utf8"));
   const tw = proto.workloads.find((w) => w.id === "tsc");
   if (tw.fixtureSha256 !== man.fixtureSha256) throw Error("WK-1 fixture SHA differs from the dev-tsc manifest");
   if (proto.workloads.find((w) => w.id === "blender").sceneSha256 !== scene.sceneSha256) throw Error("WK-1 scene SHA differs from the Blender scene manifest");
   for (const t of THIRD_PARTY) {
-    const pj = JSON.parse(readFileSync(join(REPO, "node_modules", t.name, "package.json"), "utf8"));
+    const pj = JSON.parse(readFileSync(join(sourceRoot, "node_modules", t.name, "package.json"), "utf8"));
     if (pj.version !== t.version || pj.license !== t.license) throw Error(`${t.name} is ${pj.version} (${pj.license}), expected ${t.version} (${t.license})`);
   }
   if (tw.typescript !== THIRD_PARTY[0].version || tw.typesNode !== THIRD_PARTY[1].version) throw Error("WK-1 tool versions differ from the bundled ones");
-  return { plan, fixtureSha256: man.fixtureSha256, sceneSha256: scene.sceneSha256, protocolSha256: sha256File(join(HERE, "protocol/WK-1.protocol.json")) };
+  return { plan, fixtureSha256: man.fixtureSha256, sceneSha256: scene.sceneSha256, protocolSha256: sha256File(join(kitRoot, "protocol/WK-1.protocol.json")) };
 }
 
-export function buildKit({ distDir = join(HERE, "dist"), zip = true, log = console.log } = {}) {
-  const { plan, fixtureSha256, sceneSha256, protocolSha256 } = planKit();
+export function buildKit({ distDir = join(HERE, "dist"), zip = true, log = console.log, sourceRoot = REPO } = {}) {
+  const { plan, fixtureSha256, sceneSha256, protocolSha256 } = planKit({ sourceRoot });
   const OUT = join(distDir, KIT_VERSION);
   if (existsSync(OUT) || existsSync(OUT + ".zip")) throw Error(`refusing to overwrite ${OUT}; bump KIT_VERSION in kit/node/common.mjs for a new kit`);
   mkdirSync(OUT, { recursive: true });
@@ -134,7 +135,7 @@ export function buildKit({ distDir = join(HERE, "dist"), zip = true, log = conso
     status: "prepared on the Mac; not run on Windows",
     protocol: { id: "simbly-v3-wk-1", file: "protocol/WK-1.protocol.json", sha256: protocolSha256, registration: "registered on the Mac (protocol/WK-1.REGISTRATION.json) before any R2 measurement" },
     workloads: { tsc: { fixtureSha256, typescript: "5.9.3", typesNode: "26.0.0" }, tiles: { source: "lab/v2/measure (byte-identical)" }, blender: { sceneSha256, optional: true, bundled: false } },
-    runtime: JSON.parse(readFileSync(join(HERE, "protocol/WK-1.protocol.json"), "utf8")).runtime,
+    runtime: JSON.parse(readFileSync(join(sourceRoot, "v3/workload-kit/protocol/WK-1.protocol.json"), "utf8")).runtime,
     workloadEquivalence: { files: equivalence.length, allIdentical: true, sources: [...IDENTICAL.map(([k, s]) => ({ kitFile: k, source: s, sha256: sha256File(join(OUT, k)) })), ...TREES.map(([k, s]) => ({ kitDir: k, source: s, files: equivalence.filter((e) => e.kitFile.startsWith(k + "/")).length }))] },
     files: files.map((f) => ({ path: f, bytes: statSync(join(OUT, f)).size, sha256: sha256File(join(OUT, f)) })),
   };

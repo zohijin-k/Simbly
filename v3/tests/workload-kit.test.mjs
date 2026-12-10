@@ -1,20 +1,17 @@
 // v3 Windows workload kit: protocol, job equivalence with the Mac harness, kit build (temp dir), a short smoke run of the
-// runner on THIS Mac (kit self-test, not evidence, temp dir only), and the built dist. No Windows result exists.
-// CPU-heavier tests skip themselves while a registered measurement is running (v3/results/.measuring).
+// runner result processing with fixed test data (not evidence). Real tool/kit runs: npm run test:research.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, rmSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
-import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { ROOT, readJson } from "./helpers.mjs";
+import { fixedKitSource, verifyKitConstruction, verifyBlenderStepStatus } from "./research-test-support.mjs";
 
 const WK = join(ROOT, "v3/workload-kit");
 const measuring = () => existsSync(join(ROOT, "v3/results/.measuring")) && "registered measurement running (v3/results/.measuring)";
-// The kit bundles the TypeScript compiler from the research workspace; without it the build cannot run.
-const noTypescript = () => !existsSync(join(ROOT, "node_modules/typescript")) && "TypeScript not installed (research kit build only)";
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const tmp = () => mkdtempSync(join(process.env.TMPDIR ?? tmpdir(), "simbly-wk-test-"));
 
@@ -67,63 +64,30 @@ test("kit TypeScript harness defines the same job as v3/measure/dev-harness.mjs"
   assert.equal(kit.COMMAND, "node node_modules/typescript/bin/tsc -p tsconfig.json --extendedDiagnostics --pretty false");
 });
 
-test("kit build (temp dir): byte-identical copies, consistent manifest, refuses overwrite; smoke run skips absent Blender", { skip: measuring() || noTypescript(), timeout: 120000 }, async () => {
-  const { buildKit, KIT_VERSION } = await import(pathToFileURL(join(WK, "build-kit.mjs")).href);
-  const d = tmp();
-  try {
-    const r = buildKit({ distDir: d, zip: false, log: () => {} });
-    const km = JSON.parse(readFileSync(join(r.out, "KIT_MANIFEST.json"), "utf8"));
-    assert.equal(km.kitVersion, KIT_VERSION);
-    assert.equal(km.status, "prepared on the Mac; not run on Windows");
-    for (const f of km.files) assert.equal(sha(join(r.out, f.path)), f.sha256, f.path);
-    const sums = readFileSync(join(r.out, "SHA256SUMS"), "utf8").trim().split("\n");
-    assert.equal(sums.length, km.files.length + 1);
-    for (const [k, src] of [["node/worker.mjs", "lab/v2/measure/worker.mjs"], ["node/kernels.mjs", "lab/v2/measure/kernels.mjs"], ["node/harness-lib.mjs", "lab/v2/measure/harness-lib.mjs"], ["blender/adapter.mjs", "v3/measure/blender/adapter.mjs"], ["tools/node_modules/typescript/lib/_tsc.js", "node_modules/typescript/lib/_tsc.js"]])
-      assert.equal(sha(join(r.out, k)), sha(join(ROOT, src)), k);
-    for (const lic of ["tools/node_modules/typescript/LICENSE.txt", "tools/node_modules/typescript/ThirdPartyNoticeText.txt", "tools/node_modules/@types/node/LICENSE", "tools/node_modules/undici-types/LICENSE", "THIRD_PARTY_NOTICES.txt"]) assert.ok(existsSync(join(r.out, lic)), lic);
-    assert.throws(() => buildKit({ distDir: d, zip: false, log: () => {} }), /refusing to overwrite/);
-    const kitTsc = await import(pathToFileURL(join(r.out, "node/tsc-harness.mjs")).href);
-    assert.equal(kitTsc.fixtureSha256(), km.workloads.tsc.fixtureSha256);
-
-    // Smoke run of the packaged runner on this Mac (kit self-test, NOT evidence; temp dir only).
-    const out = join(d, "smoke-test");
-    const run = spawnSync(process.execPath, ["node/wk-run.mjs", "run", "--protocol", "protocol/WK-smoke.json", "--out", out, "--blender", "--allow-battery"], { cwd: r.out, encoding: "utf8", timeout: 90000, env: { ...process.env, SIMBLY_BLENDER: "", HOME: d } }); // HOME → temp: the installed ~/Applications Blender stays out of the smoke
-    assert.equal(run.status, 0, run.stdout + run.stderr);
-    const { validateResultDir } = await import(pathToFileURL(join(r.out, "node/validate-result.mjs")).href);
-    const rep = validateResultDir(out, { protocolPath: join(r.out, "protocol/WK-smoke.json") });
-    assert.ok(rep.ok, rep.errors.join("\n"));
-    const st = Object.fromEntries(rep.summary.workloads.map((w) => [w.workload, w.status]));
-    assert.equal(st.tsc, "complete");
-    assert.equal(st.tiles, "complete");
-    assert.equal(st.blender, "not-installed", "Blender absent → skipped, never a failure");
-    const tscRec = JSON.parse(readFileSync(join(out, "workload-tsc.json"), "utf8"));
-    assert.equal(tscRec.evidence, false);
-    assert.equal(tscRec.runs[0].exitCode, 0);
-    assert.equal(tscRec.runs[0].diagnostics.Files, 200, "same program input as R1");
-    const env = JSON.parse(readFileSync(join(out, "environment.json"), "utf8"));
-    assert.ok(env.needsInstall.every((n) => n.what.startsWith("Blender") || n.what.startsWith("portable Node")));
-    const all = readdirSync(out).filter((f) => /\.(json|txt)$/.test(f)).map((f) => readFileSync(join(out, f), "utf8")).join("\n");
-    assert.ok(!all.includes(process.env.HOME), "home path must not appear in results");
-    const again = spawnSync(process.execPath, ["node/wk-run.mjs", "run", "--protocol", "protocol/WK-smoke.json", "--out", out], { cwd: r.out, encoding: "utf8" });
-    assert.equal(again.status, 2, "attempt folders are never overwritten");
-    const { blenderStepStatus } = await import(pathToFileURL(join(r.out, "node/wk-run.mjs")).href);
-    assert.equal(blenderStepStatus({ requested: true, detection: { found: false } }).status, "not-installed");
-    assert.equal(blenderStepStatus({ requested: false, detection: { found: true, usable: true } }).status, "not-requested");
-    assert.equal(blenderStepStatus({ requested: true, detection: { found: true, usable: true } }).run, true);
-    assert.equal(blenderStepStatus({ requested: true, detection: { found: true, usable: true, version: "4.2.3" }, requiredVersion: "4.5.17" }).status, "version-mismatch");
-    assert.equal(blenderStepStatus({ requested: true, detection: { found: true, usable: true, version: "4.5.17" }, requiredVersion: "4.5.17" }).run, true);
-  } finally {
-    rmSync(d, { recursive: true, force: true });
-  }
+test("고정 자료로 실제 kit 구성·해시·라이선스 복사·덮어쓰기 거부·tsc 결과 처리를 검사한다", { timeout:120000 }, async () => {
+  assert.ok(!measuring(), "실제 측정이 진행 중이면 테스트를 실행하지 마세요");
+  const d=tmp();
+  try{
+    const source=join(d,"source"), dist=join(d,"dist");
+    mkdirSync(source);
+    fixedKitSource(source);
+    const {r,kitTsc}=await verifyKitConstruction(source,dist);
+    const result=await kitTsc.runDevJob("full",{timeoutMs:10000});
+    assert.equal(result.exitCode,0,result.log);
+    assert.equal(result.diagnostics.Files,1,"고정 실행 자료이며 실제 컴파일 아님");
+    assert.equal(result.output.sha256,"c833c9021b6fef007f01f3362947b920652948683e21aef6c7e06f24e27bada3");
+    await verifyBlenderStepStatus(r.out);
+  }finally{rmSync(d,{recursive:true,force:true});}
 });
 
-test("built dist (if present): zip matches its .sha256 and the extracted kit matches KIT_MANIFEST.json", { skip: measuring() }, async () => {
-  const { KIT_VERSION } = await import(pathToFileURL(join(WK, "build-kit.mjs")).href);
-  const dist = join(WK, "dist", KIT_VERSION);
-  if (!existsSync(dist + ".zip")) return;
-  const want = readFileSync(dist + ".zip.sha256", "utf8").split(/\s+/)[0];
-  assert.equal(sha(dist + ".zip"), want);
-  const km = JSON.parse(readFileSync(join(dist, "KIT_MANIFEST.json"), "utf8"));
-  for (const f of km.files) assert.equal(sha(join(dist, f.path)), f.sha256, f.path);
-  assert.ok(statSync(dist + ".zip").size > 1e6);
+test("실제 kit 계획 함수는 고정 자료의 잘못된 TypeScript 버전을 거부한다",async()=>{
+  const d=tmp();
+  try{
+    const root=fixedKitSource(d);
+    const packageFile=join(root,"node_modules/typescript/package.json");
+    const meta=JSON.parse(readFileSync(packageFile,"utf8"));
+    writeFileSync(packageFile,JSON.stringify({...meta,version:"0.0.0"}));
+    const {planKit}=await import("../workload-kit/build-kit.mjs");
+    assert.throws(()=>planKit({sourceRoot:root}),/typescript is 0.0.0/);
+  }finally{rmSync(d,{recursive:true,force:true});}
 });

@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
+import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -6,7 +7,15 @@ import { createRegistry, loadPacks } from "../engine/index.mjs";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
-export const sha256 = (p) => createHash("sha256").update(readFileSync(join(ROOT, p))).digest("hex");
+export const sha256 = (p, root = ROOT) => createHash("sha256").update(readFileSync(join(root, p))).digest("hex");
+
+// Shared by the external archive check and the fixed-file test; never substitutes archive bytes.
+export function verifyFileHashes(entries, root = ROOT) {
+  const missing = entries.filter(([path]) => !existsSync(join(root, path))).map(([path]) => path);
+  assert.deepEqual(missing, [], `필요한 원본 파일 없음: ${missing.join(", ")}`);
+  for (const [path, expected] of entries) assert.equal(sha256(path, root), expected, path);
+  return entries.length;
+}
 
 export function loadAll() {
   const regDoc = readJson("v3/data/evidence/registry.json");
