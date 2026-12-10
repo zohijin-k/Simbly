@@ -156,7 +156,7 @@ node tools/ui-regression.mjs --ref HEAD --output /tmp/simbly-ui-regression
 
 AI 코딩 도구를 활용해 기획·구현한 개인 프로젝트입니다.
 
-실행에는 외부 패키지 설치가 필요 없습니다(Node.js 26.13.1, `.node-version`). 개발용 의존성은 화면 테스트용 `@playwright/test` 1.65.2와 타입 검사 전용 `typescript` 5.9.3입니다(`npm ci` 후 `npx playwright install chromium firefox webkit`). 실행용 의존성은 0개입니다. GitHub Actions는 기본·연구 테스트와 타입 검사, 세 브라우저별 화면 테스트를 실행합니다.
+실행에는 외부 패키지 설치가 필요 없습니다(Node.js 26.13.1, `.node-version`). 개발용 의존성은 화면 테스트용 `@playwright/test` 1.65.2와 타입 검사 전용 `typescript` 5.9.3입니다(`npm ci` 후 `npx playwright install chromium firefox webkit`). 실행용 의존성은 0개입니다. GitHub Actions는 기본·연구 테스트와 타입 검사, 세 브라우저별 화면 테스트를 실행합니다. 액션 자체는 Node 24 런타임(`checkout@v5`, `setup-node@v5`, `upload-artifact@v6`)을 쓰고, 테스트 실행 Node 버전은 `.node-version`을 유지합니다.
 
 ### 테스트 명령과 범위
 
