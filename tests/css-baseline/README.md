@@ -14,3 +14,5 @@
 재생성할 때 원본의 상태별 스크롤바 모드를 브라우저 실행 옵션으로 요청하고 실제 예약 폭을 검사한다. 서로 다른 모드로 수집된 구간은 모드별로 재생한 뒤 대응하는 상태만 합친다. 연구 모듈 오류에 표시되는 포트도 원본 스크린샷에서 확인한 값을 사용한다. 사용자 macOS 전역 설정은 바꾸지 않는다.
 
 후보 캡처는 동일 크기·테마에서 `node tools/css-audit.mjs .runtime/candidate-audit.json --candidate-dir .runtime/candidate --viewport 390-dark --rare-only --server-port 60643 --gutter 15`처럼 별도로 실행한다. `node tools/css-baseline-compare.mjs .runtime/css-baseline .runtime/candidate .runtime/compare.json [동일원본재생폴더]`로 픽셀·시각 스타일·그 외 보고 항목을 구분한다. 다른 스크롤바 폭이나 확인되지 않은 래스터 차이는 불합격이다.
+
+고정 원본의 과거 계산값 목록은 그대로 유지한다. 보이는 요소의 판정을 일치시키기 위해, 원본을 재생할 때 `checkVisibility()` 결과를 별도 로컬 `visibility.json`에 저장한다. 원본 상태·요소 목록이 일치할 때만 이 판정 자료를 사용한다. 후보와의 픽셀 비교 및 원래 계산값 비교는 그대로 수행하며, 가시성 근거가 없으면 합격시키지 않는다. 추가 동일 원본 재실행 폴더를 비교 명령 뒤에 지정하면 래스터 차이의 실제 근거를 추가 확인할 수 있다.

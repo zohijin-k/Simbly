@@ -28,7 +28,7 @@ try{
   git(['worktree','add','--detach',worktree,BASELINE_COMMIT]);
   for(const name of ['css-audit.mjs','css-baseline.mjs','css-baseline-states.mjs','css-baseline-merge.mjs'])copyFileSync(join(root,'tools',name),join(worktree,'tools',name));
   symlinkSync(join(root,'node_modules'),join(worktree,'node_modules'),'dir');
-  const selected=[];
+  const selected=[], combinedVisibility={};
   for(const v of all?VIEWPORTS:[viewport])for(const k of all?['legacy','rare']:[kind]){
     const expected=original.samples.filter(s=>`${s.viewport[0]}-${s.theme}`===v&&s.coverage===k);
     const modes=[...new Set(expected.map(s=>s.scrollbarGutter))];
@@ -37,15 +37,16 @@ try{
       run('tools/css-audit.mjs',[dir+'-audit.json','--baseline-dir',dir,'--viewport',v,`--${k}-only`,'--gutter',String(gutter),...(k==='rare'?['--server-port',String(errorPorts[v])]:[])]);
       console.log(verifyBaseline(dir));
       const captured=JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
+      const visibility=JSON.parse(readFileSync(join(dir,'visibility.json'),'utf8'));
       for(const old of expected.filter(s=>s.scrollbarGutter===gutter)){
-        const next=captured.samples.find(s=>s.id===old.id);assert.ok(next,old.id);selected.push({dir,old,next});
+        const next=captured.samples.find(s=>s.id===old.id);assert.ok(next,old.id);selected.push({dir,old,next});combinedVisibility[old.id]=visibility.samples[old.id];
       }
     }
   }
   if(all){
     assert.equal(selected.length,978);const dir=join(output,'combined');mkdirSync(join(dir,'objects'),{recursive:true});
     const samples=selected.map(({dir:part,old,next})=>{for(const o of [next.screenshot,next.styles]){const dest=join(dir,'objects',o.object);if(!existsSync(dest))copyFileSync(join(part,'objects',o.object),dest);}return {...next,scrollbarGutter:old.scrollbarGutter};});
-    const m={...original,samples,errors:[],regenerated:true};writeFileSync(join(dir,'manifest.json'),JSON.stringify(m,null,2)+'\n');console.log(verifyBaseline(dir));
+    const m={...original,samples,errors:[],regenerated:true};writeFileSync(join(dir,'manifest.json'),JSON.stringify(m,null,2)+'\n');writeFileSync(join(dir,'visibility.json'),JSON.stringify({source:BASELINE_COMMIT,candidate:false,samples:combinedVisibility})+'\n');console.log(verifyBaseline(dir));
   }
   const comparisons=selected.map(({dir,old,next:s})=>{
     assert.equal(s.route,old.route);assert.equal(s.state,old.state);

@@ -25,7 +25,7 @@ export function createBaseline(dir, browser, {candidate=false,expectedGutter=nul
   assert.ok(!existsSync(join(dir, "manifest.json")), "완성된 기준은 덮어쓸 수 없습니다.");
   const objects = join(dir, "objects");
   mkdirSync(objects, { recursive: true });
-  const samples = [];
+  const samples = [], visibility = {};
   function save(bytes, ext) {
     const hash = sha(bytes);
     const name = `${hash}.${ext}`;
@@ -40,7 +40,7 @@ export function createBaseline(dir, browser, {candidate=false,expectedGutter=nul
       // A screenshot includes the actual viewport; computed styles cover the entire
       // document, including offscreen/hidden elements and generated pseudo-elements.
       const snapshot = await page.evaluate(candidate => {
-        const dictionary = [], keys = new Map(), rows = [];
+        const dictionary = [], keys = new Map(), rows = [], actualVisibility=[];
         const intern = values => {
           const key = JSON.stringify(values);
           if (!keys.has(key)) { keys.set(key, dictionary.length); dictionary.push(values); }
@@ -62,11 +62,14 @@ export function createBaseline(dir, browser, {candidate=false,expectedGutter=nul
           if (el.matches("li") && getComputedStyle(el).display === "list-item") pseudo.push(["::marker", read(el, "::marker")]);
           if (el.matches("input[placeholder],textarea[placeholder]")) pseudo.push(["::placeholder", read(el, "::placeholder")]);
           if (el.matches('input[type="file"]')) pseudo.push(["::file-selector-button", read(el, "::file-selector-button")]);
-          rows.push({ tag: el.localName, id: el.id, class: el.getAttribute("class"), metadata, rect: [rect.x,rect.y,rect.width,rect.height], style: read(el), pseudo, ...(candidate?{visible:!metadata&&el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true,contentVisibilityAuto:true})&&el.getClientRects().length>0}:{}) });
+          const visible=!metadata&&el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true,contentVisibilityAuto:true})&&el.getClientRects().length>0;
+          actualVisibility.push(visible);
+          rows.push({ tag: el.localName, id: el.id, class: el.getAttribute("class"), metadata, rect: [rect.x,rect.y,rect.width,rect.height], style: read(el), pseudo, ...(candidate?{visible}:{}) });
         }
-        return { viewport: [innerWidth,innerHeight], scroll: [scrollX,scrollY], document: [document.documentElement.scrollWidth,document.documentElement.scrollHeight], title: document.title, path: location.pathname+location.search+location.hash, theme: matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light", explicitTheme: document.documentElement.dataset.theme??null, reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, focus: nodes.indexOf(document.activeElement), dictionary, rows };
+        return { viewport: [innerWidth,innerHeight], scroll: [scrollX,scrollY], document: [document.documentElement.scrollWidth,document.documentElement.scrollHeight], title: document.title, path: location.pathname+location.search+location.hash, theme: matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light", explicitTheme: document.documentElement.dataset.theme??null, reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, focus: nodes.indexOf(document.activeElement), dictionary, rows, actualVisibility };
       }, candidate);
       if(expectedGutter!==null)assert.equal(snapshot.viewport[0]-snapshot.rows[0].rect[2],expectedGutter,"기준 스크롤바 예약 폭을 맞추지 못했습니다.");
+      const visible=snapshot.actualVisibility;delete snapshot.actualVisibility;
       const bytes = Buffer.from(JSON.stringify(snapshot));
       const styles = save(brotliCompressSync(bytes, { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } }), "json.br");
       const png=await page.screenshot({ animations: "disabled", caret: "hide" });
@@ -74,10 +77,12 @@ export function createBaseline(dir, browser, {candidate=false,expectedGutter=nul
       assert.equal(width,snapshot.rows[0].rect[2],"캡처 도중 스크롤바 예약 폭이 변경됐습니다.");
       const screenshot=save(png,"png");
       const id = `${String(samples.length+1).padStart(4,"0")}-${snapshot.viewport[0]}-${snapshot.theme}-${state.replace(/[^\w-]+/g,"-")}`;
+      visibility[id]=visible;
       samples.push({ id, route, state, coverage, viewport: snapshot.viewport, theme: snapshot.theme, explicitTheme: snapshot.explicitTheme, reducedMotion: snapshot.reducedMotion, path: snapshot.path, title: snapshot.title, scroll: snapshot.scroll, nodes: snapshot.rows.length, matches, screenshot, styles: { ...styles, rawSha256: sha(bytes), rawBytes: bytes.length } });
     },
     finish({ errors, summary, viewportFilter }) {
       const manifest = { schema: "simbly-css-baseline-1", source, ...(candidate?{candidate:true}:{}), browser: { name:"chromium", version:browser.version(), playwright:JSON.parse(readFileSync("node_modules/playwright/package.json","utf8")).version }, environment: { platform: platform(), arch: arch(), release: release() }, screenshot: "viewport PNG; caret hidden; CSS animations disabled for screenshot; all computed styles and geometry stored separately", states: samples.length, legacyStates: samples.filter(r=>r.coverage==="legacy").length, additionalStates: samples.filter(r=>r.coverage==="rare").length, viewportFilter: viewportFilter??null, errors, audit: summary, samples };
+      writeFileSync(join(dir,"visibility.json"),JSON.stringify({source,candidate,samples:visibility})+"\n",{flag:"wx"});
       writeFileSync(join(dir,"manifest.json"),JSON.stringify(manifest,null,2)+"\n",{flag:"wx"});
       assert.equal(errors.length,0,"기준 수집 오류가 남아 있습니다.");
       if (!viewportFilter) assert.equal(manifest.legacyStates,780,"기존 감사 780개 상태를 모두 수집해야 합니다.");
