@@ -1,6 +1,6 @@
 {
   "archiveBranch": "archive/pc-platform",
-  "archiveCommit": "7bcca2f9a6ccc6f5e9d01fc84953c9815bfbb8b7",
+  "archiveCommit": "e19f3f5519d6b59a6a2645d0004af51bd593e271",
   "scope": "web,engine,research/web,research/engine JS/MJS/CSS; browser and declared Node test/tool entrypoints; literal local references",
   "before": {
     "scope": 132,
@@ -41,11 +41,13 @@
   "files": [
     {
       "path": "web/archived-features.css",
-      "archivePath": "v3/web/archived-features.css",
+      "archivePath": "archive/main-2026-12-10/web/archived-features.css",
       "currentSha256": "fc90fb4d6554af9c5888f0900005921e8980830ed874c95aab0393e08ebb62ae",
-      "archiveSha256": null,
-      "decision": "retain",
-      "reason": "보관 브랜치에 같은 경로의 파일이 없음"
+      "archiveSha256": "fc90fb4d6554af9c5888f0900005921e8980830ed874c95aab0393e08ebb62ae",
+      "decision": "remove",
+      "reason": "미도달 파일의 현재 바이트를 archive 브랜치의 별도 스냅숏에 보관하고 SHA256 및 원격 커밋을 확인",
+      "previousArchivePath": "v3/web/archived-features.css",
+      "previousArchiveSha256": null
     },
     {
       "path": "web/components/chip-work.js",
@@ -65,19 +67,23 @@
     },
     {
       "path": "web/components/configuration-history.js",
-      "archivePath": "v3/web/components/service/configuration-history.js",
+      "archivePath": "archive/main-2026-12-10/web/components/configuration-history.js",
       "currentSha256": "3e69fb602622d2018fae54d044ee1608c5b4cf58c6a417063ccb63781f719159",
-      "archiveSha256": "e10c0cb1a00e7dafbad6bf67526fbb7d4227b7c1d79460817e3c8253970c7cdf",
-      "decision": "retain",
-      "reason": "보관 브랜치의 SHA256과 달라 보존"
+      "archiveSha256": "3e69fb602622d2018fae54d044ee1608c5b4cf58c6a417063ccb63781f719159",
+      "decision": "remove",
+      "reason": "미도달 파일의 현재 바이트를 archive 브랜치의 별도 스냅숏에 보관하고 SHA256 및 원격 커밋을 확인",
+      "previousArchivePath": "v3/web/components/service/configuration-history.js",
+      "previousArchiveSha256": "e10c0cb1a00e7dafbad6bf67526fbb7d4227b7c1d79460817e3c8253970c7cdf"
     },
     {
       "path": "web/components/mac-live-preview.js",
-      "archivePath": "v3/web/components/service/mac-live-preview.js",
+      "archivePath": "archive/main-2026-12-10/web/components/mac-live-preview.js",
       "currentSha256": "76b8689566c99c463544502341525d81fdb4b29b699fef6995a1be4aab2fa1bf",
-      "archiveSha256": "2f4d4521133ba5d395d5479acd2354fa64e12f2892bb9d40821df028d7479c1d",
-      "decision": "retain",
-      "reason": "보관 브랜치의 SHA256과 달라 보존"
+      "archiveSha256": "76b8689566c99c463544502341525d81fdb4b29b699fef6995a1be4aab2fa1bf",
+      "decision": "remove",
+      "reason": "미도달 파일의 현재 바이트를 archive 브랜치의 별도 스냅숏에 보관하고 SHA256 및 원격 커밋을 확인",
+      "previousArchivePath": "v3/web/components/service/mac-live-preview.js",
+      "previousArchiveSha256": "2f4d4521133ba5d395d5479acd2354fa64e12f2892bb9d40821df028d7479c1d"
     },
     {
       "path": "web/components/option-impact.js",
@@ -145,27 +151,55 @@
     },
     {
       "path": "web/views/mac-baseline.js",
-      "archivePath": "v3/web/views/service/mac-baseline.js",
+      "archivePath": "archive/main-2026-12-10/web/views/mac-baseline.js",
       "currentSha256": "2f9b42fba0e3a667abe54f6e5a03170022040594daa0bb9c3b704c206dc0d895",
-      "archiveSha256": "81f4531746126e95a7de9d9d670ae2201de6d3652769abb72917fbe526717420",
-      "decision": "retain",
-      "reason": "보관 브랜치의 SHA256과 달라 보존"
+      "archiveSha256": "2f9b42fba0e3a667abe54f6e5a03170022040594daa0bb9c3b704c206dc0d895",
+      "decision": "remove",
+      "reason": "미도달 파일의 현재 바이트를 archive 브랜치의 별도 스냅숏에 보관하고 SHA256 및 원격 커밋을 확인",
+      "previousArchivePath": "v3/web/views/service/mac-baseline.js",
+      "previousArchiveSha256": "81f4531746126e95a7de9d9d670ae2201de6d3652769abb72917fbe526717420"
     },
     {
       "path": "web/views/mac-guide.js",
-      "archivePath": "v3/web/views/service/mac-guide.js",
+      "archivePath": "archive/main-2026-12-10/web/views/mac-guide.js",
       "currentSha256": "f501f63af3518fdfd23f76eccb1b9ff416711fea1338334bca5380f5b2f115ac",
-      "archiveSha256": "265dbaa6ac197ec9004201c0745194d9a6de0d8793c6e2ef2a94e8363af9f84b",
-      "decision": "retain",
-      "reason": "보관 브랜치의 SHA256과 달라 보존"
+      "archiveSha256": "f501f63af3518fdfd23f76eccb1b9ff416711fea1338334bca5380f5b2f115ac",
+      "decision": "remove",
+      "reason": "미도달 파일의 현재 바이트를 archive 브랜치의 별도 스냅숏에 보관하고 SHA256 및 원격 커밋을 확인",
+      "previousArchivePath": "v3/web/views/service/mac-guide.js",
+      "previousArchiveSha256": "265dbaa6ac197ec9004201c0745194d9a6de0d8793c6e2ef2a94e8363af9f84b"
     },
     {
       "path": "web/views/mac-record.js",
-      "archivePath": "v3/web/views/service/mac-record.js",
+      "archivePath": "archive/main-2026-12-10/web/views/mac-record.js",
       "currentSha256": "eaa1075e38dbff1da021a4fb8d92dcf90c187644cf1d849e781ec200f86e8667",
-      "archiveSha256": "4bebf11d58032919f4523ca6d7864331323acc980866f3fd98727927fccfa0cb",
-      "decision": "retain",
-      "reason": "보관 브랜치의 SHA256과 달라 보존"
+      "archiveSha256": "eaa1075e38dbff1da021a4fb8d92dcf90c187644cf1d849e781ec200f86e8667",
+      "decision": "remove",
+      "reason": "미도달 파일의 현재 바이트를 archive 브랜치의 별도 스냅숏에 보관하고 SHA256 및 원격 커밋을 확인",
+      "previousArchivePath": "v3/web/views/service/mac-record.js",
+      "previousArchiveSha256": "4bebf11d58032919f4523ca6d7864331323acc980866f3fd98727927fccfa0cb"
     }
-  ]
+  ],
+  "previousArchiveCommit": "7bcca2f9a6ccc6f5e9d01fc84953c9815bfbb8b7",
+  "latestRemoval": {
+    "before": {
+      "scope": 145,
+      "browserReachable": 135,
+      "reachable": 139,
+      "unreachable": [
+        "web/archived-features.css",
+        "web/components/configuration-history.js",
+        "web/components/mac-live-preview.js",
+        "web/views/mac-baseline.js",
+        "web/views/mac-guide.js",
+        "web/views/mac-record.js"
+      ]
+    },
+    "after": {
+      "scope": 139,
+      "browserReachable": 135,
+      "reachable": 139,
+      "unreachable": []
+    }
+  }
 }
