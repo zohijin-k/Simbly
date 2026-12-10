@@ -20,3 +20,48 @@ export function mediaWidthViolations(rules){
   }
   return violations;
 }
+
+// During the ordered rewrite, new layered rules are strict from their first
+// commit. Legacy unlayered rules are not labelled migrated until replaced.
+export const LAYER_ORDER='@layer tokens, base, layout, components, screens, research;';
+function combinators(selector){
+  const clean=selector.replace(/\[[^\]]*\]/g,'[]').replace(/\s*([>+~])\s*/g,'$1').replace(/\s*([,(])\s*/g,'$1').replace(/\s*\)/g,')');
+  return (clean.match(/[>+~]|\s+/g)??[]).length;
+}
+export function layeredRuleViolations(rules,specificity){
+  const violations=[];
+  const defined=new Set(rules.flatMap(r=>r.declarations.filter(d=>d.property.startsWith('--')).map(d=>d.property)));
+  for(const rule of rules){
+    const layers=rule.context.filter(x=>x.startsWith('@layer '));
+    if(!layers.length){if(['tokens.css','base.css'].includes(rule.file))violations.push([rule.file,rule.line,'unlayered']);continue;}
+    const layer=layers[0].slice(7).trim(),expected=['tokens','base','layout','components','research'].includes(rule.file.replace('.css',''))?rule.file.replace('.css',''):'screens';
+    if(layers.length!==1||layer!==expected)violations.push([rule.file,rule.line,'layer']);
+    for(const selector of rule.selectors){
+      const [id,classes,types]=specificity(selector);
+      if(id||classes>3||types>1||combinators(selector)>2||/(?:#[\w-]+|\[\s*id\s*[~|^$*]?=)/i.test(selector))violations.push([rule.file,rule.line,'selector',selector]);
+    }
+    for(const decl of rule.declarations){
+      for(const match of decl.value.matchAll(/var\(\s*(--[\w-]+)/g)){
+        const name=match[1],screen=/^--(memory|cpu|gpu|storage|home|my-specs|compare)-/.exec(name)?.[1];
+        if(!defined.has(name)&&!['--memory-reload-top'].includes(name))violations.push([rule.file,rule.line,'undefined-variable',name]);
+        if(screen&&rule.file!==screen+'.css')violations.push([rule.file,rule.line,'screen-variable-reference',name]);
+      }
+      if(layer==='tokens'&&/^--(?:memory|cpu|gpu|storage|home|my-specs|compare)-/.test(decl.property))violations.push([rule.file,rule.line,'screen-variable-in-shared',decl.property]);
+      if(decl.important&&(!rule.context.includes('@media (prefers-reduced-motion: reduce)')||! /^(?:animation|transition|scroll-behavior|transform)/.test(decl.property)))violations.push([rule.file,rule.line,'important',decl.property]);
+      if(decl.property.startsWith('--')){
+        if(layer==='screens'){
+          const screen=rule.file.replace('.css','');
+          if(!decl.property.startsWith(`--${screen}-`)&&!(decl.property==='--workbench-scene-height'&&decl.value.startsWith(`var(--${screen}-`)))violations.push([rule.file,rule.line,'screen-variable',decl.property]);
+        }
+        continue;
+      }
+      if(layer==='tokens')continue;
+      if(/^(?:color|(?:background|border|outline|box-shadow|text-shadow|fill|stroke|accent-color)|(?:margin|padding|gap|row-gap|column-gap)|font|line-height|letter-spacing|word-spacing)/.test(decl.property)){
+        const stripped=decl.value.replace(/var\([^()]+\)/g,'').replace(/url\([^()]*\)/g,'');
+        const namedColor=/^(?:color|[\w-]+-color|fill|stroke)$/.test(decl.property)&&/^[a-z-]+$/i.test(stripped.trim())&&!/^(?:transparent|currentcolor|inherit|initial|unset|revert|revert-layer|none|auto)$/i.test(stripped.trim());
+        if(namedColor||/#[\da-f]{3,8}\b|\b(?:rgb|hsl|oklch|color-mix)\(|(?:^|[\s,(])-?(?:\d*\.)?[1-9]\d*(?:px|rem|em|pt)\b/i.test(stripped)&&!/^1px solid\s*$/.test(stripped.trim()))violations.push([rule.file,rule.line,'literal',decl.property,decl.value]);
+      }
+    }
+  }
+  return violations;
+}

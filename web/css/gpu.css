@@ -1,3 +1,14 @@
+@layer screens {
+/* GPU-only scene dimensions. */
+@media (min-width: 901px) and (max-height: 760px) {
+  :where(.service-experience .tool-content) > .gpu-workbench { --gpu-scene-height: 352px; --workbench-scene-height: var(--gpu-scene-height); }
+}
+@media (min-width: 901px) and (min-height: 761px) {
+  :where(.service-experience .tool-content) > .gpu-workbench { --gpu-scene-height: 380px; --workbench-scene-height: var(--gpu-scene-height); }
+}
+}
+
+
 /* GPU 체험 (#/studio/gpu): game and landscape scenes, frame timing.
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */

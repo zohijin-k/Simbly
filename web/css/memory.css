@@ -1,3 +1,11 @@
+@layer screens {
+/* Memory-only scene dimensions. */
+@media (max-width: 640px) {
+  :where(.service-experience .tool-content) > .memory-workbench { --memory-scene-height: 240px; --workbench-scene-height: var(--memory-scene-height); }
+}
+}
+
+
 /* 메모리 체험 (#/studio/memory): app windows, capacity cards and the usage settings dialog.
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */

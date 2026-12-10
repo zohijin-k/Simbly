@@ -1,3 +1,71 @@
+/* The brand and icon control are shared components, not screen rules. */
+@layer components {
+  .c-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--brand-gap);
+    color: var(--text);
+    text-decoration: none;
+    font-size: var(--font-brand);
+    font-weight: var(--font-brand-weight);
+    letter-spacing: var(--brand-tracking);
+    white-space: nowrap;
+  }
+  .c-brand--footer { font-size: var(--font-brand-footer); }
+  .c-brand__mark, .c-brand__period { color: var(--accent); }
+  .c-brand__period { margin-left: var(--brand-period-overlap); }
+  .c-icon-button {
+    border: 1px solid var(--color-transparent);
+    border-radius: var(--radius);
+    cursor: pointer;
+    min-width: var(--control-height);
+    width: var(--control-height);
+    height: var(--control-height);
+    background: transparent;
+    font-size: var(--font-icon);
+    transition: background-color var(--motion-control);
+  }
+  .c-icon-button:hover { border-color: var(--muted); }
+  .c-icon-button[aria-pressed="true"] { border-color: var(--selection-border); box-shadow: var(--selection-inset); }
+  .c-icon-button:active:not(:disabled) { filter: brightness(var(--control-active-brightness)); }
+  @media (max-width: 640px) {
+    .c-brand { gap: var(--space-1-half); }
+    .c-brand--header { font-size: var(--font-brand-mobile); }
+    .c-brand__mark { width: var(--space-5); height: var(--space-6); }
+    .c-brand__period { margin-left: var(--brand-period-overlap-mobile); }
+    .c-icon-button { min-width: var(--space-8); width: var(--space-8); }
+  }
+  @media (390px <= width <= 640px) { .c-brand--header { font-size: var(--font-brand-compact); } }
+  @media (prefers-reduced-motion: reduce) { .c-icon-button { transition: none; } }
+}
+
+/* Shared notification, independent of page and screen layout. */
+@layer components {
+  .c-toast {
+    position: fixed;
+    left: 50%;
+    bottom: var(--space-5);
+    transform: translate(-50%, var(--space-5));
+    opacity: 0;
+    color: var(--bg);
+    background: var(--text);
+    border-radius: var(--radius);
+    padding: var(--space-2-half) var(--space-3-half);
+    font-size: var(--font-table);
+    max-width: calc(100vw - var(--space-8));
+    pointer-events: none;
+    transition: var(--motion-toast);
+  }
+  .c-toast.show {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+/* Remaining legacy shared elements and screen-specific rules, pending migration.
+   Keep the old hidden guard until every legacy display rule respects HTML hidden.
+   This is not part of the new layered component rules. */
+[hidden] { display: none !important; }
 /* Shared components: buttons, segmented controls, cards, dialogs, notices, capacity bars and the experience frame used by the four experiences.
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
@@ -42,39 +110,10 @@ code {
 .muted {
   color: var(--muted);
 }
-.icon-btn {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  cursor: pointer;
-  min-width: 44px;
-  width: 44px;
-  height: 44px;
-  background: transparent;
-  border-color: transparent;
-  font-size: 21px;
-}
+
 .notice.warn {
   border-color: var(--amber);
   background: var(--amber-soft);
-}
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%) translateY(20px);
-  opacity: 0;
-  background: var(--text);
-  color: var(--bg);
-  padding: 10px 14px;
-  border-radius: var(--radius);
-  font-size: 14px;
-  pointer-events: none;
-  transition: 150ms;
-  max-width: calc(100vw - 32px);
-}
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%);
 }
 /* ---------------------------------------------------------------- controls */
 .btn {
@@ -212,7 +251,6 @@ code {
   font-weight: 600;
 }
 
-
 .transport {
   display: flex;
   flex-wrap: wrap;
@@ -227,7 +265,6 @@ code {
 }
 /* Study */
 
-
 @media (max-width: 640px) {
 
   .svc-table tr {
@@ -240,11 +277,9 @@ code {
 }
 
 @media print {
-  .top,
-  .foot,
   .actions,
-  .spec-list,
-  .section-title {
+.spec-list,
+.section-title {
     display: none !important;
   }
 }
@@ -259,7 +294,6 @@ code {
   color: inherit;
 }
 /* Phase 5 · Blender lanes (real recorded renders) */
-
 
 /* Service Phase 1 · Demo 1 screens. Uses the tokens of styles.css (light/dark come from there). */
 /* ---------------------------------------------------------------- shared */
@@ -498,11 +532,7 @@ code {
     min-width: 160px;
   }
   /* the primary experience action remains in the main panel */
-  .icon-btn {
-    height: 44px;
-    min-width: 32px;
-    width: 32px;
-  }
+
   .svc-tabs a {
     white-space: normal;
     gap: 2px;
@@ -545,9 +575,7 @@ code {
 .lane-warn {
   font-size: 14px;
 }
-.icon-btn:hover {
-  border-color: var(--muted);
-}
+
 .btn.text {
   color: var(--text);
   text-decoration: underline;
@@ -1165,7 +1193,6 @@ input[type="checkbox"] {
 
 @media (max-width: 640px) {
 
-
   .workspace-desktop {
     height: 220px;
     padding: 16px 0;
@@ -1214,7 +1241,6 @@ input[type="checkbox"] {
   margin: 18px 0 8px;
   gap: 10px;
 }
-
 
 /* Preview of a fictional record: one calm line above every page, aligned with the page content. */
 .preview-notice {
@@ -1424,7 +1450,6 @@ input[type="checkbox"] {
   }
 }
 
-
 .memory-live .workspace-desktop {
   height: 180px;
 }
@@ -1446,13 +1471,11 @@ input[type="checkbox"] {
   min-width: 44px;
   min-height: 44px;
 }
-.icon-btn,
 .configuration-confirm .btn {
   transition: background-color 140ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .icon-btn,
   .configuration-confirm .btn {
     transition: none;
   }
@@ -1476,7 +1499,6 @@ input[type="checkbox"] {
   isolation: isolate;
   position: relative;
 }
-
 
 .work-card > .experience-config,
 .work-card > .memory-input {
@@ -1676,7 +1698,6 @@ input[type="checkbox"] {
 }
 
 @media (min-width: 901px) {
-
 
   .tool-content > .studio-head h1 {
     font-size: 28px;
@@ -2388,7 +2409,6 @@ input[type="checkbox"] {
     font-size: 12px;
   }
 
-
 }
 
 .gpu-workbench .svc-axis .ctl-label {
@@ -2599,7 +2619,6 @@ input[type="checkbox"] {
     min-height: 68px;
   }
 }
-
 
 .review-error {
   color: var(--amber);
@@ -3147,23 +3166,19 @@ input[type="checkbox"] {
   cursor: pointer;
 }
 
-.records-page :is(.personal-scope, .research-goals) > summary::-webkit-details-marker,
-.foot .footer-research > summary::-webkit-details-marker {
+.records-page :is(.personal-scope, .research-goals) > summary::-webkit-details-marker {
   display: none;
 }
 
-.records-page :is(.personal-scope, .research-goals)[open] > summary::after,
-.foot .footer-research[open] > summary::after {
+.records-page :is(.personal-scope, .research-goals)[open] > summary::after {
   margin-bottom: -3px;
   transform: rotate(-135deg);
 }
-.records-page :is(.personal-scope, .research-goals) > summary:focus-visible,
-.foot .footer-research > summary:focus-visible {
+.records-page :is(.personal-scope, .research-goals) > summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 4px;
 }
-
 
 /* "작동 원리" — the engines' own timelines shown in place of part of the CPU and GPU scenes.
    Nothing is added around the scenes: the toggle swaps content inside boxes that keep their size. */
@@ -3193,12 +3208,6 @@ input[type="checkbox"] {
     align-self: start;
     justify-self: end;
   }
-
-}
-
-@media (max-width: 369px) {
-  /* Too narrow for both on one row (under 370px): the tabs keep the full row and "내 작업 선택" starts the
-     next line, under the divider, on home and every experience alike. */
 
 }
 
@@ -3480,7 +3489,6 @@ input[type="checkbox"] {
     padding: var(--ui-space-2);
   }
 }
-
 
 .memory-settings-footer {
   justify-content: flex-end;

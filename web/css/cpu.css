@@ -1,3 +1,19 @@
+@layer screens {
+/* CPU-only design values. */
+:where(.service-experience) .experience-cpu { --cpu-work-ink: #343438; }
+:root[data-theme="dark"] :where(.experience-cpu) { --cpu-work-ink: #e2e2e7; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :where(.experience-cpu) { --cpu-work-ink: #e2e2e7; }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  :where(.service-experience .tool-content) > .experience-cpu { --cpu-scene-height: 352px; --workbench-scene-height: var(--cpu-scene-height); }
+}
+@media (min-width: 901px) and (min-height: 761px) {
+  :where(.service-experience .tool-content) > .experience-cpu { --cpu-scene-height: 360px; --workbench-scene-height: var(--cpu-scene-height); }
+}
+}
+
+
 /* CPU 체험 (#/studio/cpu): photo export lanes and results.
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
@@ -423,7 +439,7 @@
   font-variant-numeric: tabular-nums;
 }
 .service-experience .experience-cpu .work-card-footer .svc-enough-opt > span {
-  color: var(--work-ink);
+  color: var(--cpu-work-ink);
 }
 
 @media (max-width: 420px), (min-width: 901px) and (max-width: 1100px) {

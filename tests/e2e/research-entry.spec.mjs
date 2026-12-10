@@ -8,8 +8,8 @@ test("연구 진입점과 서비스 바닥글 링크는 별도 연구 페이지�
   const errors=collectErrors(page);
   await page.goto("/web/#/");
   await expect(page.locator("html")).toHaveAttribute("data-ready","true");
-  await page.locator(".footer-research summary").click();
-  const link=page.locator('.footer-research a[href*="#/lab"]');
+  await page.locator(".l-footer__research summary").click();
+  const link=page.locator('.l-footer__research a[href*="#/lab"]');
   await expect(link).toHaveAttribute("href","/research/index.html#/lab");
   await link.click();
   await page.waitForURL(u=>u.pathname==="/research/index.html"&&u.hash==="#/lab");

@@ -1,3 +1,217 @@
+/* Document shell, shared by service and research. */
+@layer layout {
+  .l-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--shell-header-z);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .l-header__inner {
+    max-width: var(--service-width);
+    margin: 0 auto;
+    min-height: var(--shell-header-height);
+    padding-block: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .l-nav {
+    display: flex;
+    flex: 1;
+    margin-left: auto;
+    gap: var(--space-6);
+    justify-content: flex-end;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .l-nav__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-1);
+    border-radius: 0;
+    color: var(--muted);
+    font-size: var(--font-nav);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .l-nav__link:hover { color: var(--text); background: transparent; }
+  .l-nav__link[aria-current="page"] {
+    color: var(--accent);
+    font-weight: var(--font-weight-label);
+    background: transparent;
+    box-shadow: var(--nav-current-shadow);
+  }
+  .l-nav__link--icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--control-height);
+    min-width: var(--control-height);
+    height: var(--control-height);
+    padding: 0;
+  }
+  .l-nav__link--icon > svg { display: block; flex: none; }
+  .l-header__theme { flex-shrink: 0; margin-left: 0; }
+  .l-footer {
+    max-width: var(--service-width);
+    margin: 0 auto;
+    padding-block: var(--space-6);
+    color: var(--muted);
+    font-size: var(--font-caption);
+    border-top: 1px solid var(--border);
+  }
+  .l-footer p { margin: var(--space-4) 0 0; }
+  .l-footer__line {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4-half);
+    margin-bottom: var(--space-3);
+  }
+  .l-footer__records {
+    margin-left: auto;
+    color: var(--text);
+    font-size: var(--font-table);
+  }
+  .l-footer__research { margin: var(--ui-space-2, 0) 0 0; padding: 0; }
+  .l-footer__research p { overflow-wrap: anywhere; }
+  .l-footer__research > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-2, normal);
+    min-height: var(--control-height);
+    margin: 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: var(--font-caption);
+    font-weight: var(--font-weight-label);
+    line-height: var(--font-line-caption);
+    list-style: none;
+    cursor: pointer;
+  }
+  :where(.l-footer__research > summary)::-webkit-details-marker { display: none; }
+  .l-footer__research > :where(summary)::after {
+    content: "";
+    flex: none;
+    width: var(--disclosure-chevron-size);
+    height: var(--disclosure-chevron-size);
+    margin: 0 var(--disclosure-chevron-size) var(--disclosure-chevron-offset) 0;
+    border-right: var(--disclosure-chevron-border) solid var(--accent);
+    border-bottom: var(--disclosure-chevron-border) solid var(--accent);
+    transform: rotate(45deg);
+    transition: transform var(--motion-disclosure);
+  }
+  @media (hover: hover) { .l-footer__research > summary:hover { color: var(--accent); } }
+  .l-footer__research[open] > summary { color: var(--text); }
+  .l-footer__research[open] > :where(summary)::after {
+    margin-bottom: var(--disclosure-chevron-open-offset);
+    transform: rotate(-135deg);
+  }
+  .l-footer__research > summary:focus-visible {
+    outline: var(--disclosure-focus-width) solid var(--accent);
+    outline-offset: var(--disclosure-focus-width);
+    border-radius: var(--radius);
+  }
+  @media (prefers-reduced-motion: reduce) { .l-footer__research > :where(summary)::after { transition: none; } }
+  @media (max-width: 1360px) {
+    .l-header__inner, .l-footer { margin-inline: var(--space-10); }
+  }
+  @media (max-width: 640px) {
+    .l-header { position: relative; }
+    .l-header__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0 var(--space-5);
+      flex-wrap: wrap;
+      min-height: var(--shell-header-mobile-height);
+      padding-block: var(--space-2-half);
+      margin-inline: var(--space-5);
+    }
+    .l-header__brand { grid-column: 1; grid-row: 1; min-height: var(--control-height); }
+    .l-header__theme { grid-column: 2; grid-row: 1; justify-self: end; }
+    .l-nav {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+      margin: 0;
+      justify-content: flex-start;
+      overflow: visible;
+      gap: var(--space-7);
+    }
+    .l-nav__link { font-size: var(--font-table); padding: var(--space-1) 0; }
+    .l-nav__link--icon { padding: 0; }
+    .l-footer {
+      margin-inline: var(--space-5);
+      padding-bottom: var(--space-8);
+      line-height: var(--shell-footer-mobile-line-height);
+    }
+    .l-footer__line { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+    .l-footer__records { margin-left: 0; width: 100%; }
+  }
+  :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) :is(.l-header__inner,.l-footer) {
+    max-width: calc(var(--layout-content-max) + 2 * var(--ui-gutter));
+    margin-inline: auto;
+    padding-inline: var(--ui-gutter);
+  }
+  :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) .l-header__inner {
+    min-height: var(--space-14);
+    padding-block: var(--ui-space-2);
+  }
+  @media (390px <= width <= 640px) {
+    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) .l-header__inner {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: var(--ui-space-3);
+    }
+    .l-nav { justify-content: end; gap: var(--ui-space-3, normal); }
+    .l-nav__link { font-size: var(--font-caption); }
+  }
+  @media (min-width: 901px) {
+    body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page)) {
+      display: flex;
+      flex-direction: column;
+      min-height: 100svh;
+    }
+    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) > :is(main,.l-footer) { width: 100%; box-sizing: border-box; }
+    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) > main { flex: 1 0 auto; }
+    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) .l-footer { padding-block: var(--space-4); }
+    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) .l-footer p { margin-top: var(--space-2); }
+    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) .l-footer__line { margin-bottom: var(--space-2); }
+  }
+  @media print { .l-header, .l-footer { display: none; } }
+}
+
+/* Common document frame; components do not own page geometry. */
+@layer layout {
+  main {
+    margin-inline: auto;
+    max-width: var(--layout-main-max);
+    padding: var(--space-8) var(--space-10) var(--space-14);
+    outline: none;
+  }
+  main:focus-visible { outline: none; }
+  .l-skip {
+    position: absolute;
+    left: var(--layout-skip-offscreen);
+  }
+  .l-skip:focus {
+    left: var(--space-4);
+    top: var(--space-2);
+    z-index: var(--layer-skip);
+    background: var(--surface);
+    padding: var(--space-2);
+  }
+
+  @media (max-width: 800px) {
+    main { padding-inline: var(--space-6); }
+  }
+  @media (max-width: 640px) {
+    main { padding: var(--space-6) var(--space-5) var(--space-25); }
+  }
+}
+
+/* Remaining shared/screen legacy layout, pending migration. */
 /* Page frame shared by every screen: header, navigation, main column, footer and the 1200px content width.
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
@@ -26,101 +240,8 @@
   }
 }
 
-main:focus-visible {
-  outline: none;
-}
-
-main {
-  margin: 0 auto;
-  outline: none;
-  max-width: 1240px;
-  padding: 32px 40px 56px;
-}
-
-@media (max-width: 800px) {
-  main {
-    padding-inline: 24px;
-  }
-}
-
-@media (max-width: 640px) {
-  main {
-    padding: 24px 20px 100px;
-  }
-}
-
-.skip {
-  position: absolute;
-  left: -999px;
-}
-.skip:focus {
-  left: 16px;
-  top: 8px;
-  z-index: 10;
-  background: var(--surface);
-  padding: 8px;
-}
 /* ---------------------------------------------------------------- shell */
-.top {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
-}
-.top-inner {
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  min-height: 72px;
-  padding: 12px 40px;
-  gap: 24px;
-}
-.brand {
-  color: var(--text);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-  font-size: 23px;
-}
-.nav {
-  display: flex;
-  overflow-x: auto;
-  flex: 1;
-  scrollbar-width: none;
-  justify-content: flex-end;
-  gap: 24px;
-}
-.nav a {
-  color: var(--muted);
-  text-decoration: none;
-  white-space: nowrap;
-  font-size: 15px;
-  padding: 8px 4px;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  border-radius: 0;
-}
-.nav a:hover {
-  color: var(--text);
-}
-.nav a[aria-current="page"] {
-  color: var(--accent);
-  font-weight: 600;
-  box-shadow: inset 0 -2px var(--accent);
-}
-.foot {
-  margin: 0 auto;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  padding: 24px 0;
-  font-size: 13px;
-}
+
 .page {
   display: flex;
   flex-direction: column;
@@ -140,41 +261,6 @@ main {
   gap: 28px;
   padding: 0;
 }
-.brand-mark,
-.brand-period {
-  color: var(--accent);
-}
-.brand-period {
-  margin-left: -8px;
-}
-.nav a:hover,
-.nav a[aria-current="page"] {
-  background: transparent;
-}
-.foot p {
-  margin: 16px 0 0;
-}
-.footer-line {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  margin-bottom: 24px;
-}
-.footer-line .brand {
-  font-size: 22px;
-  color: var(--text);
-}
-.footer-line > a:last-child {
-  margin-left: auto;
-  font-size: 14px;
-  color: var(--text);
-}
-.footer-research {
-  margin-top: 14px;
-}
-.footer-research p {
-  overflow-wrap: anywhere;
-}
 
 @media (max-width: 900px) {
   .svc-tabs {
@@ -187,36 +273,11 @@ main {
 }
 
 @media (max-width: 640px) {
-  .brand-mark {
-    height: 24px;
-    width: 20px;
-  }
-  .brand-period {
-    margin-left: -5px;
-  }
-  .nav {
-    overflow: visible;
-    gap: 12px;
-  }
-  .nav a {
-    padding: 4px 0;
-  }
+
   .page {
     gap: 28px;
   }
-  .foot {
-    margin: 0 20px;
-    line-height: 1.8;
-  }
-  .footer-line {
-    flex-wrap: wrap;
-    gap: 8px 16px;
-  }
 
-  .footer-line > a:last-child {
-    margin-left: 0;
-    width: 100%;
-  }
   .svc-tabs {
     grid-template-columns: 1fr 1fr;
     width: 100%;
@@ -225,14 +286,6 @@ main {
     justify-content: space-between;
   }
 
-  .top-inner {
-    padding: 10px 16px;
-    min-height: 64px;
-  }
-  .brand {
-    font-size: 20px;
-    gap: 6px;
-  }
 }
 
 /* Visual review corrections: keep the working area in the first desktop viewport. */
@@ -245,12 +298,7 @@ main {
 main:has(> .tool-shell) {
   padding-top: 0;
 }
-.foot .footer-line {
-  margin-bottom: 12px;
-}
-.foot .footer-line .brand {
-  font-size: 19px;
-}
+
 .page.tool-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -273,12 +321,6 @@ main:has(> .tool-shell) {
 
 }
 
-@media (max-width: 360px) {
-  .nav {
-    gap: 8px;
-  }
-}
-
 main:has(> .tool-shell),
 main:has(> .service-home),
 main:has(> .svc-compare),
@@ -286,14 +328,7 @@ main:has(> .records-page) {
   max-width: 1360px;
   padding: 0 40px 80px;
 }
-.top-inner,
-.foot {
-  max-width: 1280px;
-  margin-inline: auto;
-}
-.top-inner {
-  padding-inline: 0;
-}
+
 .page.service-home,
 .page.svc-compare,
 .page.records-page {
@@ -301,36 +336,8 @@ main:has(> .records-page) {
   margin-inline: auto;
 }
 
-@media (max-width: 1360px) {
-  .top-inner,
-  .foot {
-    margin-inline: 40px;
-  }
-}
-
 @media (max-width: 640px) {
-  .top-inner {
-    margin-inline: 20px;
-    flex-wrap: wrap;
-    padding-block: 10px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0 20px;
-  }
-  .foot {
-    margin-inline: 20px;
-    padding-bottom: 32px;
-  }
-  .top-inner .brand {
-    font-size: 22px;
-    grid-column: 1;
-    grid-row: 1;
-    min-height: 44px;
-    align-items: center;
-  }
-  .top {
-    position: relative;
-  }
+
   main:has(> .tool-shell),
   main:has(> .service-home),
   main:has(> .svc-compare),
@@ -341,17 +348,6 @@ main:has(> .records-page) {
     padding: 8px 0 12px;
   }
 
-  .top-inner .icon-btn {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-  }
-  .top-inner .nav a {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    font-size: 14px;
-  }
 }
 
 .svc-compare {
@@ -418,29 +414,6 @@ main:has(> .records-page) {
   display: none;
 }
 /* One primary destination for trying specifications; theme follows all navigation. */
-.top-inner .nav {
-  margin-left: auto;
-}
-.top-inner > #theme {
-  margin-left: 0;
-  flex-shrink: 0;
-}
-
-@media (max-width: 640px) {
-  .top-inner .nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    width: 100%;
-    margin: 0;
-    justify-content: flex-start;
-    gap: 28px;
-  }
-  .top-inner > #theme {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-  }
-}
 
 /* CPU comparisons finish at their content rather than stretching to fill the screen. */
 .page.tool-shell[data-exp="cpu"] {
@@ -455,7 +428,6 @@ main:has(> .records-page) {
   height: auto;
   min-height: 0;
 }
-
 
 .pilot-active-bar {
   position: fixed;
@@ -496,14 +468,6 @@ main:has(> .records-page) {
   }
 }
 
-body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) :is(.top-inner, .foot) {
-  margin-inline: auto;
-  padding-inline: var(--ui-gutter);
-}
-body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) .top-inner {
-  min-height: 56px;
-  padding-block: var(--ui-space-2);
-}
 body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
   padding: var(--ui-space-6) var(--ui-gutter) var(--ui-space-12);
   overflow: visible;
@@ -587,12 +551,8 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
   }
 }
 
-:where(.top, #app) :is(button, .btn, summary):active:not(:disabled):not([aria-disabled="true"]) {
+:where(main) :is(button, .btn, summary):active:not(:disabled):not([aria-disabled="true"]) {
   filter: brightness(0.94);
-}
-.top .icon-btn[aria-pressed="true"] {
-  border-color: var(--selection-border);
-  box-shadow: var(--selection-inset);
 }
 
 @media (max-width: 640px) {
@@ -607,21 +567,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
   .service-experience .tool-content > .work-card,
   .page.svc-compare {
     gap: 12px;
-  }
-}
-
-@media (390px <= width <= 640px) {
-  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) .top-inner {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: var(--ui-space-3);
-  }
-  .top-inner .brand {
-    font-size: 20px;
-  }
-  .top-inner .nav {
-    justify-content: end;
-    gap: var(--ui-space-3);
   }
 }
 
@@ -642,33 +587,16 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
    Cards that sit side by side share one two-column grid, so their start and end lines meet across sections. */
 
 @media (hover: hover) {
-  .records-page :is(.personal-scope, .research-goals) > summary:hover,
-  .foot .footer-research > summary:hover {
+  .records-page :is(.personal-scope, .research-goals) > summary:hover {
     color: var(--accent);
   }
 }
 
-.foot .footer-research[open] > summary {
-  color: var(--text);
-}
 /* Header entry to 작업과 기준: a person icon in a 44px square like the theme button; the name stays as its label. */
-.top-inner .nav a.nav-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
-  padding: 0;
-}
-.top-inner .nav a.nav-icon > svg {
-  flex: none;
-  display: block;
-}
+
 /* Page width: header, content and footer share one centered column, at most 1200px of content. */
-body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) :is(.top-inner, .foot),
 body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
-  max-width: calc(1200px + 2 * var(--ui-gutter));
+  max-width: calc(var(--layout-content-max) + 2 * var(--ui-gutter));
 }
 
 @media (min-width: 901px) {
@@ -680,15 +608,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
   .page.svc-studio,
   .service-experience > .tool-content {
     gap: 16px;
-  }
-  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) .foot {
-    padding-block: 16px;
-  }
-  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) .foot p {
-    margin-top: 8px;
-  }
-  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) .footer-line {
-    margin-bottom: 8px;
   }
 
   /* Pages without the experience tabs start with their title: 16px under the header puts the title text about
@@ -721,19 +640,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
 
 .tool-content > .tool-advanced {
   margin: 0;
-}
-
-@media (max-width: 640px) {
-  .nav a {
-    font-size: 14px;
-    padding-inline: 0;
-  }
-}
-
-@media (max-width: 360px) {
-  .nav a {
-    font-size: 13px;
-  }
 }
 
 @media (max-width: 1100px) and (min-width: 901px) {
@@ -787,13 +693,6 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
 @media (max-width: 640px) {
   .service-experience .tool-content > .experience-heading {
     gap: 4px;
-  }
-}
-
-@media (390px <= width <= 640px) {
-  .top-inner .nav a {
-    padding-inline: 0;
-    font-size: 13px;
   }
 }
 
@@ -1253,23 +1152,4 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
   .service-experience .studio-experiences :is(a, button) {
     min-height: 48px;
   }
-}
-
-/* Rules moved from the shared style sheet to their owning area. */
-.foot .footer-research > summary {
-  display: flex;
-  align-items: center;
-  gap: var(--ui-space-2);
-  min-height: 44px;
-  margin: 0;
-  padding: 0;
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-}
-
-.foot .footer-research > summary {
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--muted);
 }

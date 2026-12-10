@@ -39,27 +39,6 @@
   }
 }
 
-@media (min-width: 901px) {
-  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
-    display: flex;
-    flex-direction: column;
-    min-height: 100svh;
-  }
-}
-
-@media (min-width: 901px) {
-  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) > :is(main, .foot) {
-    width: 100%;
-    box-sizing: border-box;
-  }
-}
-
-@media (min-width: 901px) {
-  body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .records-page)) > main {
-    flex: 1 0 auto;
-  }
-}
-
 .svc-compare .svc-cmp-body > .svc-stage {
   background: var(--product-canvas);
   border-radius: 18px;
@@ -103,13 +82,11 @@
   line-height: 24px;
 }
 
-
 :is(.service-experience, .records-page) :is(.btn, summary) {
   word-break: keep-all;
 }
 
-.records-page :is(.personal-scope, .research-goals) > summary::after,
-.foot .footer-research > summary::after {
+.records-page :is(.personal-scope, .research-goals) > summary::after {
   content: "";
   flex: none;
   width: 6px;
@@ -122,8 +99,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .records-page :is(.personal-scope, .research-goals) > summary::after,
-  .foot .footer-research > summary::after {
+  .records-page :is(.personal-scope, .research-goals) > summary::after {
     transition: none;
   }
 }
@@ -184,14 +160,9 @@
   line-height: 20px;
 }
 
-.records-page :is(.personal-scope, .research-goals),
-.foot .footer-research {
+.records-page :is(.personal-scope, .research-goals) {
   margin: 0;
   padding: 0;
-}
-
-.foot .footer-research {
-  margin-top: var(--ui-space-2);
 }
 
 .section-title {
@@ -451,8 +422,6 @@
     margin-bottom: 0;
   }
 
-
-
   .records-page .svc-sum-list > li {
     grid-template-columns: 1fr;
   }
@@ -465,7 +434,6 @@
   margin-top: 0;
 }
 /* Configuration Experience: extends the existing product design, without new brand tokens. */
-
 
 .personal-specification {
   padding-top: 36px;
@@ -528,7 +496,6 @@
     font-size: 25px;
   }
 }
-
 
 .svc-compare .svc-tabs a {
   min-height: 44px;
@@ -1198,10 +1165,4 @@
   color: var(--muted);
   font-size: 20px;
   font-weight: 600;
-}
-
-@media (min-width: 901px) {
-
-  /* Local tabs: 48px still clears the 44px touch target and gives the scene 8px back. */
-
 }

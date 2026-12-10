@@ -202,7 +202,7 @@ async function extra(page,base,width,theme){
   await doState("#/studio/storage","fill-more",async()=>{
     for(const b of await page.locator('[data-action="add-file"]').all()) if(await b.isEnabled())await b.click();
   });
-  await doState("#/","footer-research",async()=>{const d=page.locator(".footer-research");if(await d.count()){await d.evaluate(x=>x.open=true);await d.locator("summary").hover();}});
+  await doState("#/","footer-research",async()=>{const d=page.locator(".footer-research, .l-footer__research");if(await d.count()){await d.evaluate(x=>x.open=true);await d.locator("summary").hover();}});
   for(const route of ["#/studio/cpu","#/studio/gpu","#/studio/storage"]) {
     await doState(route,"detail-dialogs",async()=>{
       for(const button of await page.locator('button[aria-haspopup="dialog"]').all()){
@@ -235,7 +235,7 @@ async function extra(page,base,width,theme){
   await doState("#/","shell-focus-hover",async()=>{
     await page.locator(".skip, .l-skip").focus();
     await sample(page,"#/","skip-focus");
-    for(const link of await page.locator(".nav a:visible").all()){
+    for(const link of await page.locator(".nav a:visible, .l-nav a:visible").all()){
       await link.hover();
       await sample(page,"#/","nav-hover");
     }
@@ -277,8 +277,14 @@ function owner(b,areas) {
     const owner=["memory","cpu","gpu","storage","home","my-specs","compare","research"].find(name=>rule.declarations.some(d=>d.property.startsWith(`--${name}-`)));
     return owner?owner+".css":"tokens.css";
   }
-  if(/^\.l-/.test(selector))return "layout.css";
-  if(/^\.c-/.test(selector))return "components.css";
+  // A service-frame condition is an ancestor scope, not ownership of the
+  // selected header, footer or main element. Component and layout prefixes
+  // assign ownership to the actual target even in :where()/ :is().
+  const frameScope=/^:where\(body:has\(:is\([^()]+\)\)\)\s*(?:>\s*)?/;
+  const target=selector.replace(frameScope,"");
+  if(/^(?::(?:where|is)\()?\.l-/.test(target)||frameScope.test(selector)&&/^(?:main\b|:is\(main,\.l-footer\))/.test(target))return "layout.css";
+  if(/^(?::(?:where|is)\()?\.c-/.test(target))return "components.css";
+  if(/^body:has\(:is\([^()]+\)\)$/.test(selector)&&rule.declarations.every(d=>/^(?:display|flex-direction|min-height)$/.test(d.property)))return "layout.css";
   if(/^body\s+main(?:\b|:)/.test(selector)||/^body:has\(.*\)\s+(?::is\(\.top-inner,\s*\.foot\)|\.(?:top-inner|foot))/.test(selector))return "layout.css";
   if(/^(?:\.skip|\.top(?:-inner)?|\.brand(?:-mark|-period)?|\.nav(?:-icon)?|\.foot(?:er(?:-[\w-]+)?)?|\.page)(?=[\s.:#[>+~]|$)/.test(selector)||/^main(?:\b|:)/.test(selector)) {
     // .page.svc-studio is a shared page frame; .page.records-page is records-specific.

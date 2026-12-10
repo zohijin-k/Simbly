@@ -21,12 +21,12 @@
     <script type="module" src="/research/web/app.js?v=20261210"></script>
   </head>
   <body>
-    <a class="skip" href="#app">본문으로 건너뛰기</a>
-    <header class="top">
-      <div class="top-inner">
-        <a class="brand" href="#/" aria-label="Simbly 홈"
+    <a class="l-skip" href="#app">본문으로 건너뛰기</a>
+    <header class="l-header">
+      <div class="l-header__inner">
+        <a class="c-brand c-brand--header l-header__brand" href="#/" aria-label="Simbly 홈"
           ><svg
-            class="brand-mark"
+            class="c-brand__mark"
             width="25"
             height="28"
             viewBox="0 0 25 28"
@@ -37,12 +37,12 @@
               d="M7 4h16v5H7zM2 12h16v5H2zM7 20h16v5H7z"
               fill="currentColor"
             /></svg
-          >Simbly<span class="brand-period">.</span></a
+          >Simbly<span class="c-brand__period">.</span></a
         >
-        <nav class="nav" aria-label="주 메뉴">
-          <a href="#/studio/memory" data-nav="studio">사양 체험</a>
+        <nav class="l-nav" aria-label="주 메뉴">
+          <a class="l-nav__link" href="#/studio/memory" data-nav="studio">사양 체험</a>
           <a
-            class="nav-icon"
+            class="l-nav__link l-nav__link--icon"
             href="#/my-specs"
             data-nav="my-specs"
             aria-label="작업과 기준"
@@ -62,7 +62,7 @@
           ></a>
         </nav>
         <button
-          class="icon-btn"
+          class="c-icon-button l-header__theme"
           id="theme"
           type="button"
           aria-label="테마 전환"
@@ -73,16 +73,16 @@
       </div>
     </header>
     <main id="app" tabindex="-1"><p class="loading">불러오는 중…</p></main>
-    <footer class="foot">
-      <div class="footer-line">
-        <a class="brand" href="#/">Simbly<span class="brand-period">.</span></a
-        ><a href="#/my-specs">작업과 기준</a>
+    <footer class="l-footer">
+      <div class="l-footer__line">
+        <a class="c-brand c-brand--footer" href="#/">Simbly<span class="c-brand__period">.</span></a
+        ><a class="l-footer__records" href="#/my-specs">작업과 기준</a>
       </div>
       <p>
         체험으로 사양의 차이를 이해하고, 내 작업에 맞는 기준을 남기세요. 체험
         수치로 실제 제품 성능을 예측하지 않습니다.
       </p>
-      <details class="footer-research">
+      <details class="l-footer__research">
         <summary>연구 자료와 버전 정보</summary>
         <p>
           <a href="/research/index.html#/simulations">연구 시뮬레이션·지원 범위</a> ·
@@ -93,6 +93,6 @@
         <p class="mono" id="versions"></p>
       </details>
     </footer>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="c-toast" id="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
