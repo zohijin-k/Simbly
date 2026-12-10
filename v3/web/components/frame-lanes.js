@@ -8,6 +8,8 @@ import {
   assessBrowser,
   representability,
   inputFingerprint,
+  CAMERA_START,
+  worldAt,
 } from "../../engine/experience.mjs";
 import { h, evTag, fmtMs, fmtPct, cssVar } from "../ui.js";
 import { quantile } from "../../engine/core.mjs";
@@ -84,6 +86,7 @@ export function createFrameLanes(
   root.append(grid, status);
 
   function buildViews() {
+    resizeObserver?.disconnect();
     grid.replaceChildren();
     views.length = 0;
     conditions.forEach((c, i) => {
@@ -129,6 +132,7 @@ export function createFrameLanes(
         warn,
       );
       grid.append(fig);
+      resizeObserver?.observe(canvas);
       views.push({
         canvas,
         statLine,
@@ -460,10 +464,14 @@ export function createFrameLanes(
   const redrawPaused = () => {
     if (!paused) return;
     views.forEach((v) => {
+      // The route builds its canvases before inserting them into the document.
+      // Do not paint a 1×1 backing canvas that will be stretched after mount.
+      if (!v.canvas.clientWidth || !v.canvas.clientHeight) return;
       const { ctx, w, h: hh } = fitCanvas(v.canvas);
       drawScene(ctx, w, hh, v.lastState, sceneStyle);
     });
   };
+  const resizeObserver = new ResizeObserver(redrawPaused);
   const onTheme = () => {
     refreshPalette();
     redrawPaused();
@@ -503,8 +511,12 @@ export function createFrameLanes(
   else {
     start();
     pause();
-    lanes.forEach((lane, i) => {
-      views[i].lastState = lane.present(0).state;
+    // A preview is not a measured frame. Use an identical complete still in every
+    // lane, with the game drone halfway across the screen instead of off-screen.
+    const sampleT = sceneStyle === "game" ? 1200 : 0;
+    const still = { sampleT, cam: { ...CAMERA_START }, world: worldAt(sampleT) };
+    views.forEach((v) => {
+      v.lastState = still;
     });
     redrawPaused();
     status.textContent =
@@ -544,6 +556,7 @@ export function createFrameLanes(
     destroy() {
       destroyed = true;
       visibilityObserver?.disconnect();
+      resizeObserver.disconnect();
       root.dataset.activity = "destroyed";
       cancelAnimationFrame(raf);
       window.removeEventListener("keydown", onKey);
