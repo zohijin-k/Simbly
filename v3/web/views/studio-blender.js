@@ -66,7 +66,7 @@ export function blenderStudio(page, ctx) {
     note.textContent =
       st.mode === "background"
         ? "같은 기기(R1)에서 다른 CPU 작업 4개를 함께 돌렸을 때와 비교합니다. 동시 작업은 자체 CPU 부하이며 실제 프로그램 부하가 아닙니다."
-        : "Blender를 측정한 기기는 R1뿐입니다. 다른 사양팩은 기록이 없어 실행하지 않습니다(Unknown). 타일 렌더 작업 결과로 Blender 시간을 추정하지 않습니다.";
+        : "Blender를 측정한 기기는 R1뿐입니다. 다른 사양팩은 기록이 없어 미확인 상태이므로 실행하지 않습니다. 타일 렌더 작업 결과로 Blender 시간을 추정하지 않습니다.";
     ctx.state.lastBlender = { preset: st.preset, mode: st.mode, background: st.background };
     save();
   }

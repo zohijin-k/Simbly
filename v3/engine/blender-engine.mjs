@@ -251,7 +251,7 @@ export const SUGGESTED_BLENDER_CATALOG_ENTRY = Object.freeze({
     kind: "blender",
     status: "pending",
     workload: BLENDER_WORKLOAD_ID,
-    evidenceSummary: "실제 Blender 실행의 실측 기록(Measured)만 사용합니다. 기록이 없는 구성·조건은 미확인(Unknown)입니다.",
+    evidenceSummary: "실제 Blender 실행의 실측 기록만 사용합니다. 기록이 없는 구성·조건은 미확인입니다.",
     packBinding: "packs",
     unsupported: BLENDER_WORKLOAD.unsupported,
   },

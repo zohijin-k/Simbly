@@ -40,3 +40,16 @@ test("연구 화면 스타일을 받지 못해도 다시 시도 화면이 뜬다
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await expect(page.getByRole("heading", { level: 1, name: "화면을 불러오지 못했습니다" })).toHaveCount(0);
 });
+
+test("연구 시뮬레이션의 근거 설명은 한국어로 표시하고 근거 분류는 유지한다", async ({ page }) => {
+  await open(page, "#/simulations");
+  const summaries = page.locator(".sim-row");
+  await expect(summaries).toHaveCount(4);
+  await expect(page.locator(".sim-table")).not.toContainText(/\((Illustrative|Measured|Modeled|Unknown)\)/);
+  await expect(page.locator('[data-sim="frame-experience"]')).toContainText("조건은 예시");
+  await expect(page.locator('[data-sim="render-job"]')).toContainText("기준 기기 실측, 검증된 모델, 예시 사양팩, 미확인");
+  for (const cls of ["Illustrative", "Measured", "Modeled", "Unknown"])
+    await expect(page.locator(`[aria-label="근거 표시"] [data-class="${cls}"]`)).toBeVisible();
+  await open(page, "#/studio/render-job");
+  await expect(page.locator("main")).not.toContainText(/\((Illustrative|Measured|Modeled|Unknown)\)/);
+});
