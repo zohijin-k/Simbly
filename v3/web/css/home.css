@@ -2,6 +2,32 @@
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
 
+.page.service-home {
+  display: block;
+}
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .service-home.service-experience > .tool-content {
+    gap: 8px;
+  }
+}
+
+.home-experience-toolbar > .studio-experiences {
+  align-self: stretch;
+}
+
+@media (max-width: 369px) {
+  .service-home > .home-experience-toolbar > .studio-experiences {
+    flex: 1 0 100%;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+.home-experience > .svc-next,
+.home-experience > .explain {
+  margin-top: 24px;
+}
+
 .cap-sw.c5 {
   background: var(--amber);
 }

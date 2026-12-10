@@ -3,107 +3,7 @@
    can style the same element with the same property and specificity in its original order. */
 
 /* Simbly Demo 1 · consumer experience system. Legacy token names stay compatible with research views. */
-:root {
-  color-scheme: light;
-  --surface: #ffffff;
-  --soft: #f0f2f6;
-  --border: #dfe3ea;
-  --border-strong: #a5adbb;
-  --text: #20242e;
-  --muted: #5b6474;
-  --accent-on-light: #2f6b52;
-  --accent-on-dark: #b0c9bb;
-  --accent: var(--accent-on-light);
-  --accent-soft: #eff4f1;
-  --selection-border: var(--accent);
-  --selection-inset: inset 0 0 0 1px var(--selection-border);
-  --on-accent: #fff;
-  --primary-action: var(--accent);
-  --primary-action-hover: #275840;
-  --on-primary-action: var(--on-accent);
-  --blue: var(--accent);
-  --blue-soft: var(--accent-soft);
-  --focus: var(--accent);
-  --green: #356647;
-  --green-soft: #edf4ef;
-  --red: #b12d40;
-  --amber: #78531c;
-  --amber-soft: #f8f2e8;
-  --unknown: #596477;
-  --unknown-soft: #f0f2f6;
-  --job-1: var(--accent);
-  --job-2: #638a70;
-  --job-3: #91af98;
-  --job-4: #bfd0c2;
-  --idle: #e8ecf3;
-  --scene-sky: #eaf0fa;
-  --scene-ground: #f5f7fc;
-  --scene-grid: #cbd5e7;
-  --font-title: clamp(2rem, 3.2vw, 2.75rem);
-  --font-section: 1.5rem;
-  --font-body: 1rem;
-  --space-8: 32px;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #121419;
-    --surface: #1a1d24;
-    --soft: #222630;
-    --border: #333946;
-    --border-strong: #69758b;
-    --text: #f1f3f8;
-    --muted: #adb6c7;
-    --accent: var(--accent-on-dark);
-    --accent-soft: #293c32;
-    --on-accent: #182c22;
-    --primary-action-hover: #c4d9cd;
-    --green: #a4cdb1;
-    --green-soft: #23392e;
-    --red: #ffa3af;
-    --amber: #e4c18b;
-    --amber-soft: #383126;
-    --unknown: #bdc6d8;
-    --unknown-soft: #292e39;
-    --job-2: #80ad8b;
-    --job-3: #638b6d;
-    --job-4: #4b6e54;
-    --idle: #2d3443;
-    --scene-sky: #202c42;
-    --scene-ground: #182131;
-    --scene-grid: #394863;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #121419;
-  --surface: #1a1d24;
-  --soft: #222630;
-  --border: #333946;
-  --border-strong: #69758b;
-  --text: #f1f3f8;
-  --muted: #adb6c7;
-  --accent: var(--accent-on-dark);
-  --accent-soft: #293c32;
-  --on-accent: #182c22;
-  --primary-action-hover: #c4d9cd;
-  --green: #a4cdb1;
-  --green-soft: #23392e;
-  --red: #ffa3af;
-  --amber: #e4c18b;
-  --amber-soft: #383126;
-  --unknown: #bdc6d8;
-  --unknown-soft: #292e39;
-  --job-2: #80ad8b;
-  --job-3: #638b6d;
-  --job-4: #4b6e54;
-  --idle: #2d3443;
-  --scene-sky: #202c42;
-  --scene-ground: #182131;
-  --scene-grid: #394863;
-}
 * {
   box-sizing: border-box;
 }
@@ -145,15 +45,7 @@ h3 {
   font-size: 18px;
   line-height: 1.5;
 }
-main:focus-visible {
-  outline: none;
-}
-main {
-  margin: 0 auto;
-  outline: none;
-  max-width: 1240px;
-  padding: 32px 40px 56px;
-}
+
 /* ---------------------------------------------------------------- starter */
 .hero h1 {
   font-size: 36px;
@@ -185,7 +77,6 @@ thead th {
 }
 
 @media (max-width: 640px) {
-  h1,
   .hero h1 {
     font-size: 26px;
   }
@@ -229,18 +120,6 @@ summary {
   }
   h2 {
     font-size: 22px;
-  }
-}
-
-@media (max-width: 800px) {
-  main {
-    padding-inline: 24px;
-  }
-}
-
-@media (max-width: 640px) {
-  main {
-    padding: 24px 20px 100px;
   }
 }
 

@@ -776,9 +776,7 @@ input[type="checkbox"] {
   line-height: 1.7;
   max-width: 90ch;
 }
-.svc-studio .svc-tabbar {
-  margin-bottom: 4px;
-}
+
 .studio-control-deck .transport {
   margin: 0;
 }
@@ -808,9 +806,7 @@ input[type="checkbox"] {
     white-space: nowrap;
     padding: 10px 0 14px;
   }
-  .svc-studio .svc-tab-k {
-    display: none;
-  }
+
   .svc-studio .svc-tab-t {
     font-size: 14px;
   }
@@ -914,12 +910,7 @@ input[type="checkbox"] {
 .tool-content .svc-next {
   margin-top: 0;
 }
-.tool-content > .explain {
-  margin: 0;
-}
-.tool-content > .tool-advanced {
-  margin: 0;
-}
+
 .svc-sum-text a {
   display: inline-block;
   font-size: 14px;
@@ -927,10 +918,7 @@ input[type="checkbox"] {
 }
 
 @media (max-width: 640px) {
-  .nav a {
-    font-size: 14px;
-    padding-inline: 0;
-  }
+
   .task-nav a {
     flex-direction: column;
     text-align: center;
@@ -944,12 +932,6 @@ input[type="checkbox"] {
   }
   .tool-content .studio-control-deck {
     gap: 16px;
-  }
-}
-
-@media (max-width: 360px) {
-  .nav a {
-    font-size: 13px;
   }
 }
 
@@ -1376,10 +1358,7 @@ input[type="checkbox"] {
 .home-experience > .experience-layout {
   margin-top: 0;
 }
-.home-experience > .svc-next,
-.home-experience > .explain {
-  margin-top: 24px;
-}
+
 .service-home .btn {
   min-height: 44px;
   border-radius: 980px;
@@ -2202,9 +2181,7 @@ input[type="checkbox"] {
   .work-card .memory-number {
     font-size: 27px;
   }
-  .service-experience .tool-content > .work-card {
-    grid-template-columns: minmax(0, 1fr) 288px;
-  }
+
 }
 
 @media (max-width: 900px) {
@@ -3329,10 +3306,7 @@ input[type="checkbox"] {
   background: var(--surface);
   padding: 12px 0 0;
 }
-.svc-studio > .journey-studio-actions {
-  grid-column: 2;
-  grid-row: 1;
-}
+
 :is(.studio-experiences, .experience-switch) :is(a, button) {
   position: relative;
   isolation: isolate;
@@ -3375,12 +3349,7 @@ input[type="checkbox"] {
   background: var(--accent-on-light);
   box-shadow: inset 0 0 0 2px var(--selection-border);
 }
-.service-experience .journey-studio-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
+
 .service-experience .journey-studio-actions .btn {
   min-height: 40px;
   padding: 8px 16px;
@@ -3394,13 +3363,7 @@ input[type="checkbox"] {
   color: var(--accent);
   background: transparent;
 }
-.service-experience .tool-content > .experience-heading {
-  display: grid;
-  justify-items: start;
-  gap: var(--ui-space-1);
-  padding: 0;
-  margin: 0;
-}
+
 .service-experience .experience-heading .experience-title,
 .records-page .records-heading h1,
 .svc-compare .studio-head h1 {
@@ -3574,10 +3537,7 @@ input[type="checkbox"] {
     min-height: 44px;
     padding-inline: 12px;
   }
-  .service-experience .tool-content > .experience-heading {
-    flex-direction: column;
-    gap: 8px;
-  }
+
   .service-experience .work-card > :is(.experience-visual, .memory-live) {
     padding: 16px;
     border-radius: 20px;
@@ -3628,12 +3588,7 @@ input[type="checkbox"] {
 .service-experience .storage-capacity-choice .svc-enough-row:has(> :nth-child(4)) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.service-experience .svc-enough-opt {
-  gap: 8px;
-}
-.service-experience .work-card .svc-enough {
-  gap: 8px;
-}
+
 :is(.memory-settings-dialog, .experience-dialog)[open] {
   display: flex;
   flex-direction: column;
@@ -3802,13 +3757,7 @@ input[type="checkbox"] {
 }
 
 @media (max-width: 640px) {
-  .svc-studio > .journey-studio-actions {
-    grid-column: 1;
-    grid-row: auto;
-  }
-  .service-experience .tool-content > .experience-heading {
-    gap: 4px;
-  }
+
   .service-experience .work-card > :is(.experience-visual, .memory-live) {
     padding: 12px;
   }
@@ -3873,18 +3822,8 @@ input[type="checkbox"] {
   outline-offset: -3px;
 }
 
-@media (390px <= width <= 640px) {
-  .top-inner .nav a {
-    padding-inline: 0;
-    font-size: 13px;
-  }
-}
-
 /* Result choices share one card size, type and spacing across CPU, GPU and storage. */
-.service-experience .work-card-footer .svc-enough:is([data-enough="cpu"], [data-enough="gpu"]),
-.service-experience .work-card-footer .svc-enough:is([data-enough="cpu"], [data-enough="gpu"]) > .svc-enough-row {
-  gap: var(--ui-space-2);
-}
+
 .service-experience .work-card-footer .svc-enough:is([data-enough="cpu"], [data-enough="gpu"]) legend {
   margin-block-end: var(--ui-space-2);
   color: var(--text);
@@ -3900,13 +3839,9 @@ input[type="checkbox"] {
   font-weight: 650;
   line-height: 24px;
 }
-.service-experience .work-card .experience-switch :is(a, button)::after {
-  inset: 4px 0;
-}
+
 /* A control label sits 8px above its own choices (the gap alone, no extra margin). */
-.service-experience .work-card .ctl > .ctl-label {
-  margin: 0;
-}
+
 .service-experience .experience-storage .storage-capacity-choice .decision-outcome {
   position: absolute;
   top: 0;
@@ -3946,10 +3881,6 @@ input[type="checkbox"] {
   outline: 2px solid var(--focus);
   outline-offset: -2px;
   text-decoration: none;
-}
-.page.svc-studio > .journey-studio-actions {
-  align-self: center;
-  z-index: 1;
 }
 
 @media (max-width: 600px) {
@@ -4076,9 +4007,7 @@ input[type="checkbox"] {
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .service-experience .tool-content > .experience-heading {
-    gap: 0;
-  }
+
   /* "작동 원리" shares the scene's note line (left column, row 2), at its right end. */
   .service-experience :is(.experience-cpu, .gpu-workbench) > .how-toggle {
     grid-column: 1;
@@ -4091,24 +4020,10 @@ input[type="checkbox"] {
   }
 }
 
-@media (max-width: 900px) {
-  .page.svc-studio > * {
-    grid-column: 1 / -1;
-  }
-  .page.svc-studio > .journey-studio-actions {
-    grid-column: 2;
-    grid-row: 1;
-  }
-}
-
 @media (max-width: 369px) {
   /* Too narrow for both on one row (under 370px): the tabs keep the full row and "내 작업 선택" starts the
      next line, under the divider, on home and every experience alike. */
-  .page.svc-studio > .journey-studio-actions {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: start;
-  }
+
 }
 
 @keyframes workspace-arrive {
