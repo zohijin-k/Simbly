@@ -1,43 +1,16 @@
+import { createGpuResults } from "./gpu-results.js";
+import { createGpuControls, L } from "./gpu-controls.js";
 import { experienceHeading } from "./experience-heading.js";
-import { experienceDialog, experienceTable } from "./experience-dialog.js";
+import { experienceDialog } from "./experience-dialog.js";
 import { specGuide } from "../components/spec-guide.js";
 import { createGpuDemoLog } from "../components/gpu-demo.js";
 // GPU Experience Studio: frame rate, frame pacing and added input latency set independently per lane,
 // run on the v3 Frame Experience Engine with one shared input log (synchronized). Side-by-side or one at a time.
-import {
-  gpuCondition,
-  gpuComparison,
-  gpuLaneLabel,
-  inputFingerprint,
-} from "../../engine/experience.mjs";
-import {
-  h,
-  segmented,
-  toast,
-  evTag,
-  viewToggle,
-  fmtMs,
-  fmtPct,
-} from "../ui.js";
-import { save } from "../store/index.js";
+import { gpuCondition } from "../../engine/experience.mjs";
+import { h } from "../ui.js";
 import { createFrameLanes } from "../components/frame-lanes.js";
-import {
-  sv,
-  virtualBanner,
-  enoughPicker,
-  nextLinks,
-  evidenceList,
-  num,
-  howItWorksToggle,
-} from "./common.js";
+import { sv, virtualBanner, nextLinks, evidenceList, howItWorksToggle } from "./common.js";
 
-const L = ["A", "B", "C"];
-// The scene is a viewing choice, not a saved preference: it stays for this session only,
-// so the stored GPU state keeps its existing shape.
-const SCENES = [
-  { value: "game", label: "게임" },
-  { value: "landscape", label: "풍경" },
-];
 let sceneChoice = "game";
 // "작동 원리" (refresh timeline under each scene): session-only, like the scene choice.
 let howOn = false;
@@ -154,163 +127,15 @@ export function gpuStudio(page, ctx) {
     if (performance.now() - lastNumbersAt > 900) renderNumbers();
   }
 
-  function renderNumbers() {
-    lastNumbersAt = performance.now();
-    const hz = lastStats?.display?.hz ?? null;
-    const shown = st.view === "side" ? st.lanes : [st.lanes[cur]];
-    const cmp = gpuComparison(
-      ctx.svc,
-      st.lanes.length >= 2 ? st.lanes : [...st.lanes, st.lanes[0]],
-      { displayHz: hz },
-    );
-    const live = (i) => {
-      if (!lastStats) return null;
-      const idx = st.view === "side" ? i : i === cur ? 0 : -1;
-      return idx >= 0 ? lastStats.lanes[idx]?.stats : null;
-    };
-    numbers.replaceChildren(
-      h("h3", {}, "프레임 간격 비교"),
-      experienceTable(
-        "화면별 프레임 간격",
-        h(
-          "table",
-          { class: "svc-table", "data-table": "gpu" },
-          h(
-            "thead",
-            {},
-            h(
-              "tr",
-              {},
-              h("th", { scope: "col" }, "조건"),
-              h("th", { scope: "col" }, "평균 프레임 간격"),
-              h("th", { scope: "col" }, "간격 흔들림"),
-              h("th", { scope: "col" }, "긴 프레임 (10초)"),
-              h("th", { scope: "col" }, "입력→프레임 (엔진)"),
-              h("th", { scope: "col" }, "표시 간격 (이 브라우저)"),
-            ),
-          ),
-          h(
-            "tbody",
-            {},
-            st.lanes.map((l, i) => {
-              const r = cmp.rows[i];
-              const m = live(i);
-              return h(
-                "tr",
-                {
-                  "data-lane": String(i),
-                  "data-interval": r.intervalMeanMs.value.toFixed(1),
-                },
-                h(
-                  "th",
-                  { scope: "row" },
-                  `${L[i]} 화면`,
-                  r.representable === false
-                    ? h(
-                        "span",
-                        { class: "svc-warn-chip" },
-                        " 이 화면에서 볼 수 없음",
-                      )
-                    : null,
-                ),
-                h(
-                  "td",
-                  { class: "mono" },
-                  fmtMs(r.intervalMeanMs.value),
-                  " ",
-                  evTag("Illustrative"),
-                ),
-                h("td", { class: "mono" }, `±${num(r.intervalSdMs.value, 1)} ms`),
-                h("td", { class: "mono" }, `${r.longFrames}회`),
-                h(
-                  "td",
-                  {
-                    class: "mono",
-                    "data-input-ms": r.inputToFrameMedianMs.value.toFixed(0),
-                  },
-                  `${r.inputToFrameMedianMs.value.toFixed(0)} ms`,
-                ),
-                h(
-                  "td",
-                  { class: "mono" },
-                  m
-                    ? [
-                        fmtMs(m.presentedIntervalMedianMs),
-                        ` · 반복 ${fmtPct(m.repeatFraction, 0)} `,
-                        evTag("Measured"),
-                      ]
-                    : shown.includes(l)
-                      ? "측정 중"
-                      : "이 조건을 보는 중이 아님",
-                ),
-              );
-            }),
-          ),
-        ),
-      ),
-      h(
-        "p",
-        { class: "small muted" },
-        "평균 간격·흔들림·긴 프레임·입력→프레임은 같은 조건과 같은 시드로 엔진이 계산한 값(예시)입니다. 입력→프레임은 입력이 반영된 첫 프레임이 완성되기까지의 엔진 시간이며 모니터·운영체제 지연은 포함하지 않습니다. 표시 간격은 이 브라우저의 화면 갱신 시각으로 잰 값(실측)이며 이 브라우저·이 화면에만 해당합니다.",
-      ),
-    );
-  }
-
-  function laneDescription(lane) {
-    const varies = (key) => new Set(st.lanes.map((l) => l[key])).size > 1;
-    const axis =
-      st.pair === "custom"
-        ? varies("fps")
-          ? "fps"
-          : varies("latencyMs")
-            ? "latency"
-            : "pacing"
-        : st.pair;
-    const pace = lane.pacing === "irregular" ? "간격 불규칙" : "간격 일정";
-    const delay = lane.latencyMs
-      ? `${lane.latencyMs / 1000}초 추가 지연`
-      : "추가 지연 없음";
-    return axis === "latency"
-      ? { title: delay, detail: `초당 ${lane.fps}장 · ${pace}` }
-      : axis === "pacing"
-        ? {
-            title:
-              lane.pacing === "irregular" ? "불규칙한 간격" : "일정한 간격",
-            detail: `초당 ${lane.fps}장 · ${delay}`,
-          }
-        : { title: `초당 ${lane.fps}장`, detail: `${pace} · ${delay}` };
-  }
-
-  function renderEnough() {
-    const choice = sv(ctx).choices.gpu;
-    enoughSlot.replaceChildren(
-      enoughPicker({
-        name: "gpu",
-        legend: "편한 쪽 선택",
-        options: st.lanes.map((l, i) => ({
-          value: l,
-          label: `${L[i]} · ${laneDescription(l).title}`,
-        })),
-        value: choice?.lane ?? null,
-        onPick: (lane) => {
-          sv(ctx).choices.gpu = {
-            lane,
-            compared: st.lanes.map((x) => ({ ...x })),
-          };
-          save();
-          stage
-            .querySelectorAll(".lane")
-            .forEach(
-              (node, i) =>
-                (node.dataset.chosen = String(
-                  JSON.stringify(st.lanes[i]) === JSON.stringify(lane),
-                )),
-            );
-        },
-        journey: { ctx, exp: "gpu" },
-      }),
-    );
-  }
+  const { renderNumbers, laneDescription, renderEnough } = createGpuResults({
+    ctx, st, numbers, enoughSlot, stage,
+    state: {
+      get lastNumbersAt() { return lastNumbersAt; },
+      set lastNumbersAt(value) { lastNumbersAt = value; },
+      get lastStats() { return lastStats; },
+      get cur() { return cur; },
+    },
+  });
 
   function mount(initialLog = null) {
     if (!initialLog) demoRunning = false;
@@ -409,244 +234,20 @@ export function gpuStudio(page, ctx) {
     renderEnough();
   }
 
-  function renderSeq() {
-    seqBar.replaceChildren(
-      h(
-        "div",
-        { class: "seq-tabs", role: "group", "aria-label": "조건 순서" },
-        st.lanes.map((l, i) =>
-          h(
-            "button",
-            {
-              type: "button",
-              class: `btn ${i === cur ? "on" : ""}`,
-              "aria-pressed": String(i === cur),
-              "data-seq": String(i),
-              onclick: () => {
-                if (i === cur) return;
-                const log = seqLog ?? lanes.getLog();
-                if (!seqLog && log.events.length) seqLog = log;
-                cur = i;
-                demoRunning = Boolean(seqLog);
-                mount(seqLog);
-                seqBar.querySelector(`[data-seq="${i}"]`)?.focus({ preventScroll: true });
-              },
-            },
-            `${L[i]} 화면`,
-          ),
-        ),
-      ),
-      h(
-        "button",
-        {
-          type: "button",
-          class: "btn text",
-          "data-action": "seq-new",
-          onclick: () => (
-            (seqLog = null),
-            (demoRunning = false),
-            mount(),
-            toast("새로 직접 조작합니다.")
-          ),
-        },
-        "새로 조작",
-      ),
-    );
-  }
-
-  function applyPair(key) {
-    st.pair = key;
-    if (key !== "custom") st.lanes = g.pairs[key].lanes.map((l) => ({ ...l }));
-    demoRunning = false;
-    seqLog = null;
-    cur = 0;
-    save();
-    renderEditors();
-    mount();
-  }
-
-  function renderPair() {
-    pairSlot.replaceChildren(
-      h("span", { class: "ctl-label" }, "비교 항목"),
-      segmented({
-        label: "비교할 차이",
-        name: "pair",
-        className: "experience-switch",
-        value: st.pair,
-        options: [
-          ...Object.entries(g.pairs).map(([value, p]) => ({
-            value,
-            label:
-              { fps: "부드러움", latency: "반응 속도", pacing: "끊김" }[
-                value
-              ] ?? p.label,
-          })),
-        ],
-        onChange: applyPair,
-      }),
-    );
-  }
-
-  function editor(i) {
-    const l = st.lanes[i];
-    const set = (patch) => {
-      st.lanes[i] = { ...st.lanes[i], ...patch };
-      st.pair = "custom";
-      demoRunning = false;
-      seqLog = null;
-      save();
-      renderPair();
-      mount();
-    };
-    return h(
-      "section",
-      {
-        class: "svc-lane-editor",
-        "data-lane-editor": String(i),
-        role: "group",
-        "aria-labelledby": `gpu-editor-heading-${i}`,
-      },
-      h(
-        "h2",
-        { id: `gpu-editor-heading-${i}`, class: "gpu-editor-heading" },
-        `${L[i]} 조건`,
-      ),
-      h(
-        "div",
-        { class: "svc-axis" },
-        h("span", { class: "ctl-label" }, "초당 프레임"),
-        segmented({
-          label: `${L[i]} 초당 프레임`,
-          name: `fps-${i}`,
-          value: l.fps,
-          options: g.fps.map((v) => ({ value: v, label: `${v} fps` })),
-          onChange: (v) => set({ fps: v }),
-        }),
-      ),
-      h(
-        "div",
-        { class: "svc-axis" },
-        h("span", { class: "ctl-label" }, "추가 입력 지연"),
-        segmented({
-          label: `${L[i]} 추가 입력 지연`,
-          name: `lat-${i}`,
-          value: l.latencyMs,
-          options: g.latencyMs.map((v) => ({ value: v, label: `${v} ms` })),
-          onChange: (v) => set({ latencyMs: v }),
-        }),
-      ),
-      h(
-        "div",
-        { class: "svc-axis" },
-        h("span", { class: "ctl-label" }, "프레임 간격"),
-        segmented({
-          label: `${L[i]} 프레임 간격`,
-          name: `pace-${i}`,
-          value: l.pacing,
-          options: Object.entries(g.pacing).map(([value, p]) => ({
-            value,
-            label:
-              { fps: "부드러움", latency: "반응 속도", pacing: "끊김" }[
-                value
-              ] ?? p.label,
-          })),
-          onChange: (v) => set({ pacing: v }),
-        }),
-      ),
-      st.lanes.length > 2
-        ? h(
-            "button",
-            {
-              type: "button",
-              class: "btn text",
-              "data-action": "remove-lane",
-              onclick: () => (
-                (st.lanes = st.lanes.filter((_, k) => k !== i)),
-                (cur = 0),
-                save(),
-                renderEditors(),
-                mount(),
-                editors
-                  .querySelector('[data-action="add-lane"]')
-                  ?.focus({ preventScroll: true })
-              ),
-            },
-            "이 조건 빼기",
-          )
-        : null,
-    );
-  }
-
-  function renderEditors() {
-    editors.replaceChildren(
-      ...st.lanes.map((_, i) => editor(i)),
-      st.lanes.length < 3
-        ? h(
-            "button",
-            {
-              type: "button",
-              class: "btn svc-add-lane",
-              "data-action": "add-lane",
-              onclick: () => (
-                (st.lanes = [
-                  ...st.lanes,
-                  { fps: 45, latencyMs: 60, pacing: "steady" },
-                ]),
-                (st.pair = "custom"),
-                save(),
-                renderPair(),
-                renderEditors(),
-                mount(),
-                editors
-                  .querySelector('[data-lane-editor="2"] [role="radio"]')
-                  ?.focus({ preventScroll: true })
-              ),
-            },
-            "+ 조건 추가 (최대 3개)",
-          )
-        : null,
-    );
-  }
-
-  function renderScene() {
-    sceneSlot.replaceChildren(
-      segmented({
-        label: "장면",
-        name: "gpu-scene",
-        className: "experience-switch",
-        value: sceneChoice,
-        options: SCENES,
-        onChange: (v) => {
-          sceneChoice = v;
-          demoRunning = false;
-          seqLog = null;
-          mount();
-        },
-      }),
-    );
-  }
-
-  function renderView() {
-    viewSlot.replaceChildren(
-      h("span", { class: "ctl-label" }, "보기"),
-      viewToggle({
-        value: st.view,
-        className: "experience-switch",
-        options: [
-          { value: "side", label: "나란히" },
-          { value: "sequential", label: "하나씩" },
-        ],
-        onChange: (v) => {
-          st.view = v;
-          demoRunning = false;
-          cur = 0;
-          seqLog = null;
-          save();
-          mount();
-        },
-      }),
-    );
-  }
+  const { renderSeq, renderPair, renderEditors, renderScene, renderView } = createGpuControls({
+    st, g, seqBar, pairSlot, editors, sceneSlot, viewSlot, mount,
+    state: {
+      get cur() { return cur; },
+      set cur(value) { cur = value; },
+      get seqLog() { return seqLog; },
+      set seqLog(value) { seqLog = value; },
+      get demoRunning() { return demoRunning; },
+      set demoRunning(value) { demoRunning = value; },
+      get sceneChoice() { return sceneChoice; },
+      set sceneChoice(value) { sceneChoice = value; },
+      get lanes() { return lanes; },
+    },
+  });
 
   const transport = h(
     "div",

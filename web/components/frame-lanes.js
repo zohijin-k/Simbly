@@ -1,32 +1,11 @@
+import { createFrameInput } from "./frame-input.js";
+import { createFrameTimeline } from "./frame-timeline.js";
+import { createFrameStatus } from "./frame-status.js";
+import { buildFrameViews } from "./frame-views.js";
 // Synchronized frame comparison: N lanes, one input log, one display clock.
-import {
-  createInputLog,
-  logInput,
-  createLane,
-  createLaneStats,
-  estimateDisplay,
-  assessBrowser,
-  representability,
-  inputFingerprint,
-  CAMERA_START,
-  worldAt,
-} from "../../engine/experience.mjs";
-import { h, evTag, fmtMs, fmtPct, cssVar } from "../ui.js";
-import { quantile } from "../../engine/core.mjs";
+import { createInputLog, logInput, createLane, createLaneStats, representability, inputFingerprint, CAMERA_START, worldAt } from "../../engine/experience.mjs";
+import { h } from "../ui.js";
 import { drawScene, fitCanvas, refreshPalette } from "./scene.js";
-
-const KEYMAP = {
-  KeyW: ["forward", 1],
-  ArrowUp: ["forward", 1],
-  KeyS: ["forward", -1],
-  ArrowDown: ["forward", -1],
-  KeyA: ["turn", -1],
-  ArrowLeft: ["turn", -1],
-  KeyD: ["turn", 1],
-  ArrowRight: ["turn", 1],
-  KeyQ: ["strafe", -1],
-  KeyE: ["strafe", 1],
-};
 
 export function laneLabel(c) {
   const parts = [`${c.pacing ? "평균 " : ""}${c.targetFps} fps`];
@@ -86,67 +65,7 @@ export function createFrameLanes(
   root.append(grid, status);
 
   function buildViews() {
-    resizeObserver?.disconnect();
-    grid.replaceChildren();
-    views.length = 0;
-    conditions.forEach((c, i) => {
-      const canvas = h("canvas", {
-        class: "scene",
-        tabindex: 0,
-        "aria-label": `장면 ${i + 1}: ${laneLabel(c)}. 드래그 또는 W A S D와 방향키로 움직이기`,
-        role: "img",
-      });
-      const statLine = h("p", { class: "lane-stats mono" }, "측정 중…");
-      const warn = h("p", { class: "lane-warn", hidden: true });
-      // "How it works": one mark per display refresh, newest on the right (filled: a new frame; outline: the
-      // previous frame repeated), and each input linked to the first frame that reflects it.
-      const tlCanvas = h("canvas", { class: "lane-timeline", "aria-hidden": "true" });
-      const tlNote = h("span", { class: "lane-timeline-note" }, "측정 중");
-      const timingEl = h("div", { class: "lane-timing" }, tlCanvas, tlNote);
-      const fig = h(
-        "figure",
-        { class: "lane", "data-lane": String(i) },
-        h(
-          "div",
-          { class: "lane-media" },
-          canvas,
-          h(
-            "figcaption",
-            { class: "lane-cap" },
-            h("strong", {}, c.label ?? `조건 ${i + 1}`),
-            h("span", {}, laneLabel(c)),
-            evTag("Illustrative"),
-            timingEl,
-          ),
-        ),
-        compact
-          ? null
-          : detailsStats
-            ? h(
-                "section",
-                { class: "lane-diagnostics" },
-                h("h4", {}, c.label ?? `조건 ${i + 1}`),
-                statLine,
-              )
-            : statLine,
-        warn,
-      );
-      grid.append(fig);
-      resizeObserver?.observe(canvas);
-      views.push({
-        canvas,
-        statLine,
-        warn,
-        lastState: null,
-        timingEl,
-        tlCanvas,
-        tlNote,
-        hist: [],
-        pending: [],
-        markInput: null,
-        lastMarkT: -Infinity,
-      });
-    });
+    buildFrameViews({resizeObserver, grid, views, conditions, laneLabel, compact, detailsStats});
   }
 
   function start(prefilledLog = null) {
@@ -193,7 +112,7 @@ export function createFrameLanes(
         const { ctx, w, h: hh } = fitCanvas(views[i].canvas);
         drawScene(ctx, w, hh, r.state, sceneStyle);
       }
-      recordRefresh(views[i], lane, r);
+      recordRefresh(views[i], lane, r, timing);
     });
     drawCosts.push(performance.now() - c0);
     if (drawCosts.length > 600) drawCosts.shift();
@@ -206,80 +125,7 @@ export function createFrameLanes(
     raf = requestAnimationFrame(tick);
   }
 
-  const HISTORY = 48;
-  function recordRefresh(view, lane, r) {
-    const entry = { changed: r.changed, input: false, applied: null };
-    if (view.markInput !== null) {
-      entry.input = true;
-      view.pending.push({ t: view.markInput, entry });
-      view.markInput = null;
-    }
-    // The first new frame whose world time reaches input + configured delay is the one that shows the input.
-    while (
-      r.changed &&
-      view.pending.length &&
-      r.state.sampleT >= view.pending[0].t + lane.condition.latencyMs
-    )
-      view.pending.shift().entry.applied = entry;
-    view.hist.push(entry);
-    if (view.hist.length > HISTORY) view.hist.shift();
-    if (timing) drawTimeline(view);
-  }
-
-  function drawTimeline(view) {
-    const { ctx, w, h: hh } = fitCanvas(view.tlCanvas);
-    ctx.clearRect(0, 0, w, hh);
-    const text = cssVar("--text"),
-      accent = cssVar("--accent");
-    // At least 6 px per refresh: a narrow caption shows fewer, still readable, recent refreshes.
-    const count = Math.max(12, Math.min(HISTORY, Math.floor(w / 6)));
-    const slot = w / count,
-      top = 8,
-      barH = Math.max(4, hh - top);
-    const xOf = (k) => w - (view.hist.length - k) * slot;
-    view.hist.forEach((e, k) => {
-      if (k < view.hist.length - count) return;
-      const x = xOf(k) + 1;
-      if (e.changed) {
-        ctx.fillStyle = accent;
-        ctx.fillRect(x, top, slot - 2, barH);
-      } else {
-        ctx.strokeStyle = text;
-        ctx.globalAlpha = 0.28;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(x + 0.5, top + 0.5, slot - 3, barH - 1);
-        ctx.globalAlpha = 1;
-      }
-    });
-    // Input → the frame that reflects it: a line over the refreshes in between.
-    ctx.strokeStyle = text;
-    ctx.fillStyle = text;
-    ctx.lineWidth = 1.5;
-    view.hist.forEach((e, k) => {
-      if (!e.input || k < view.hist.length - count) return;
-      const x0 = xOf(k) + slot / 2;
-      ctx.beginPath();
-      ctx.moveTo(x0 - 3.5, 0);
-      ctx.lineTo(x0 + 3.5, 0);
-      ctx.lineTo(x0, 5);
-      ctx.closePath();
-      ctx.fill();
-      const j = e.applied ? view.hist.indexOf(e.applied) : -1;
-      const x1 = j >= 0 ? xOf(j) + slot / 2 : e.applied ? w : null;
-      const end = x1 ?? w;
-      if (end - x0 > 2) {
-        ctx.beginPath();
-        ctx.moveTo(x0, 2.5);
-        ctx.lineTo(end, 2.5);
-        ctx.stroke();
-      }
-      if (x1 !== null && j >= 0) {
-        ctx.beginPath();
-        ctx.arc(x1, 2.5, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    });
-  }
+  const { recordRefresh, drawTimeline } = createFrameTimeline();
 
   function setTiming(on) {
     timing = on;
@@ -290,56 +136,21 @@ export function createFrameLanes(
     if (lanes && rafDeltas?.length) refreshStatus();
   }
 
-  function refreshStatus() {
-    display = estimateDisplay(rafDeltas) ?? display;
-    browser = assessBrowser(rafDeltas, display?.intervalMs);
-    selfLoad =
-      drawCosts.length >= 30 && display
-        ? {
-            lanes: lanes.length,
-            drawMsP50: quantile(drawCosts, 0.5),
-            drawMsP95: quantile(drawCosts, 0.95),
-            fractionOfInterval: quantile(drawCosts, 0.95) / display.intervalMs,
-          }
-        : selfLoad;
-    const snapshot = getStats();
-    snapshot.lanes.forEach((l, i) => {
-      const s = l.stats;
-      views[i].statLine.textContent =
-        `표시 간격 ${fmtMs(s.presentedIntervalMedianMs)} · 간격 편차 ${fmtMs(s.presentedIntervalSdMs)} · 반복 표시 ${fmtPct(s.repeatFraction, 0)} · 브라우저 입력→화면 갱신 ${fmtMs(s.inputLatencyMedianMs, 0)}${s.inputLatencySamples ? ` (n=${s.inputLatencySamples})` : ""}${latencyValidated ? "" : " (미검증)"} · 실제 입력→빛: 미확인`;
-      const cond = lanes[i].condition;
-      // Narrow captions (phones) keep the numbers and drop the words.
-      const short = views[i].tlCanvas.clientWidth > 0 && views[i].tlCanvas.clientWidth < 220;
-      views[i].tlNote.textContent = [
-        s.presentedIntervalMedianMs != null
-          ? short
-            ? fmtMs(s.presentedIntervalMedianMs)
-            : `${fmtMs(s.presentedIntervalMedianMs)}마다 새 장면`
-          : "측정 중",
-        s.repeatFraction != null ? `반복 ${fmtPct(s.repeatFraction, 0)}` : null,
-        cond.latencyMs ? (short ? `+${cond.latencyMs} ms` : `입력 반영 +${cond.latencyMs} ms`) : null,
-      ]
-        .filter(Boolean)
-        .join(" · ");
-      const msg = l.representability?.message;
-      views[i].warn.hidden = !msg;
-      views[i].warn.textContent = msg ?? "";
-    });
-    status.textContent = [
-      display
-        ? `화면 갱신 약 ${Math.round(display.hz)} Hz (이 브라우저에서 측정)`
-        : "화면 갱신 속도 측정 중",
-      browser.degraded ? browser.message : null,
-      selfLoadWarning(),
-      replaying
-        ? "기록한 입력을 다시 재생 중 — 직접 입력은 잠시 무시됩니다"
-        : null,
-    ]
-      .filter(Boolean)
-      .join(" · ");
-    root.classList.toggle("degraded", Boolean(browser.degraded));
-    onUpdate?.(snapshot);
-  }
+  const { refreshStatus } = createFrameStatus({
+    views, latencyValidated, status, getStats, selfLoadWarning, root, onUpdate,
+    state: {
+      get rafDeltas() { return rafDeltas; },
+      get drawCosts() { return drawCosts; },
+      get lanes() { return lanes; },
+      get replaying() { return replaying; },
+      get display() { return display; },
+      set display(value) { display = value; },
+      get browser() { return browser; },
+      set browser(value) { browser = value; },
+      get selfLoad() { return selfLoad; },
+      set selfLoad(value) { selfLoad = value; },
+    },
+  });
 
   function selfLoadWarning() {
     if (!selfLoad || selfLoad.lanes < 2 || selfLoad.fractionOfInterval < 0.5)
@@ -389,44 +200,14 @@ export function createFrameLanes(
     onInput?.(e);
   }
 
-  function onKey(e) {
-    const m = KEYMAP[e.code];
-    if (!m || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (!grid.contains(document.activeElement)) return;
-    if (
-      e.target instanceof HTMLInputElement ||
-      e.target instanceof HTMLSelectElement
-    )
-      return;
-    e.preventDefault();
-    if (paused) resume();
-    const val = e.type === "keydown" ? m[1] : 0;
-    if (e.repeat || held[m[0]] === val) return;
-    held = { ...held, [m[0]]: val };
-    push({ kind: "axes", ...held }, e.timeStamp);
-  }
-  let drag = null;
-  function onPointerDown(e) {
-    if (!(e.target instanceof HTMLCanvasElement)) return;
-    e.target.focus({ preventScroll: true });
-    if (paused) resume();
-    grid.dataset.dragging = "true";
-    drag = { x: e.clientX, y: e.clientY };
-    e.target.setPointerCapture?.(e.pointerId);
-    push({ kind: "manual" }, e.timeStamp);
-  }
-  function onPointerMove(e) {
-    if (!drag) return;
-    const dx = e.clientX - drag.x,
-      dy = e.clientY - drag.y;
-    if (Math.abs(dx) + Math.abs(dy) < 1) return;
-    drag = { x: e.clientX, y: e.clientY };
-    push({ kind: "look", dyaw: dx * 0.006, dmove: -dy * 0.02 }, e.timeStamp);
-  }
-  const onPointerUp = () => {
-    drag = null;
-    delete grid.dataset.dragging;
-  };
+  const { onKey, onPointerDown, onPointerMove, onPointerUp } = createFrameInput({
+    grid, resume, push,
+    state: {
+      get paused() { return paused; },
+      get held() { return held; },
+      set held(value) { held = value; },
+    },
+  });
   function updateActivity() {
     if (!ambientScene) return;
     const hidden = document.hidden || !visible;
