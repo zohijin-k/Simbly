@@ -1,7 +1,7 @@
 # Simbly 2.0 · Screen Specification
 
 2026-11-29 KST. 구현 상태: **W** = 와이어프레임에서 실제 동작 · **S** = 명세만.
-와이어프레임: [`prototypes/v2-wireframe/`](../../prototypes/v2-wireframe/) · 캡처: [`lab/v2/results/screenshots/`](../../lab/v2/results/screenshots/).
+와이어프레임: `prototypes/v2-wireframe/` (원본 보관본 없음) · 캡처: `lab/v2/results/screenshots/` (원본 보관본 없음).
 
 ## 공통
 

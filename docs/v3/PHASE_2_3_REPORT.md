@@ -17,7 +17,7 @@
 
 ## 1. Starter 개선 전후
 
-| | 전 (Phase 1, [`starter.png`](../../v3/archive/phase1-prototype.tar.gz) 보존본) | 후 ([`starter.png`](../../v3/results/screenshots/starter.png), [`starter-mobile.png`](../../v3/results/screenshots/starter-mobile.png), [`starter-dark.png`](../../v3/results/screenshots/starter-dark.png)) |
+| | 전 (Phase 1, `starter.png` (원본 보관본 없음) 보존본) | 후 (`starter.png` (원본 보관본 없음), `starter-mobile.png` (원본 보관본 없음), `starter-dark.png` (원본 보관본 없음)) |
 |---|---|---|
 | 첫 화면 | 프레임 프리뷰 1종 + 6개 카테고리 카드 | 작업 탭(게임·3D 렌더링·멀티태스킹, 개발은 검증 후) 아래 **바로 조작·재생되는 프리뷰**. 탭마다 실측 재생 또는 직접 조작 |
 | 카테고리 정보 | 질문 + 범위 설명 | **프로그램·작업 / 체험 / 확인할 수 있는 차이 / 지원 상태·근거(등급 태그)** 4칸 |
@@ -99,13 +99,13 @@ FX-1 실행 공개: 러너 첫 호출은 러너 버그(상태 덮어쓰기)로 �
 
 시뮬레이션 탭 · 근거 우선 추천 팩 · 2–3개 동기화 비교(같은 시작 신호, 작업 지문 동일 불변식) · 하나씩 집중 · 같은 조건을 모든 레인에 적용 · 실행/일시정지·계속/초기화/재생 속도(공유 시계) · 이 기기 실제 실행 1회·3회 반복 · 레인별 사양 바꾸기 → **변경 전후 패널**: `judgeChange`가 다른 시뮬레이션·작업·엔진 버전은 “비교할 수 없음”, 한쪽 미확인은 “판단 불가”, 예시 포함은 “예시 값 차이 — 실제 성능 변화가 아님”, 다른 기기·세션·등급은 “주의 사항 있음”, 같은 기기·세션 실측은 “비교 가능”으로 판정 · 측정 근거와 지원 범위(출처 경로·SHA256·적용 범위·미지원 목록) · 무대가 가장 큰 요소(팩 선택은 레인 머리글의 작은 선택 상자).
 
-스크린샷: [`studio-render.png`](../../v3/results/screenshots/studio-render.png), [`studio-frame.png`](../../v3/results/screenshots/studio-frame.png), [`studio-frame-sequential.png`](../../v3/results/screenshots/studio-frame-sequential.png), [`studio-dark.png`](../../v3/results/screenshots/studio-dark.png), [`studio-mobile.png`](../../v3/results/screenshots/studio-mobile.png).
+스크린샷: `studio-render.png` (원본 보관본 없음), `studio-frame.png` (원본 보관본 없음), `studio-frame-sequential.png` (원본 보관본 없음), `studio-dark.png` (원본 보관본 없음), `studio-mobile.png` (원본 보관본 없음).
 
 ## 7. Compare 및 My Specs
 
 - Compare는 시뮬레이션마다 의미 있는 지표만: 렌더(완료 시간·근거·가장 빠른 팩 대비·측정 범위·모델 상태·출처·다른 세션) / 빌드(빌드 시간·범위·CV·단계별 시간·이 기기 실행) / 프레임(목표·예상·측정 표시 간격, 간격 편차, 반복 표시, 브라우저 입력→화면 갱신, 실제 입력→빛 Unknown, 표현 가능).
 - “어디부터 충분했나”를 사용자가 직접 선택(슬라이더 / 조건 선택) → 요구조건 + 팩별 충족·미충족·판단 불가 + **실측으로 확인된 것**(실측 판정만).
-- My Specs = **개인 성능 목표 명세서**: ① 선택한 기준과 작업별 목표(“내가 정한 목표”) ② 확인된 자원 요구조건(실측만) ③ 추가 여유(목표 대비 가장 빠른 실측 구성, 반복 중 최대값 기준) ④ 실측·모델 근거 ID ⑤ 판단할 수 없는 항목(GPU, 메모리 용량, 저장장치, 특정 CPU 모델, 가격). “구매 권장 사양 아님” 고정. 저장 시점 엔진 버전이 다르면 재확인 경고. JSON 내보내기·인쇄. [`my-specs.png`](../../v3/results/screenshots/my-specs.png)
+- My Specs = **개인 성능 목표 명세서**: ① 선택한 기준과 작업별 목표(“내가 정한 목표”) ② 확인된 자원 요구조건(실측만) ③ 추가 여유(목표 대비 가장 빠른 실측 구성, 반복 중 최대값 기준) ④ 실측·모델 근거 ID ⑤ 판단할 수 없는 항목(GPU, 메모리 용량, 저장장치, 특정 CPU 모델, 가격). “구매 권장 사양 아님” 고정. 저장 시점 엔진 버전이 다르면 재확인 경고. JSON 내보내기·인쇄. `my-specs.png` (원본 보관본 없음)
 
 ## 8. 사용자 전체 흐름 스크린샷 (실제 Chromium, `v3/results/screenshots/`)
 

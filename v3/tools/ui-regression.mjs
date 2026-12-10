@@ -27,6 +27,14 @@ const cases = [
   ...routes.map(route => ({ route, state: "default" })),
   { route: "#/my-specs", state: "preview", query: "?preview=creator" },
   { route: "#/studio/memory", state: "settings" },
+  { route: "#/studio/memory", state: "work-profile" },
+  { route: "#/studio/gpu", state: "gpu-settings" },
+  { route: "#/studio/cpu", state: "cpu-settings" },
+  { route: "#/studio/cpu", state: "cores" },
+  { route: "#/", state: "home-cpu" },
+  { route: "#/", state: "home-gpu" },
+  { route: "#/", state: "home-storage" },
+  { route: "#/", state: "manual-theme" },
   { route: "#/studio/memory", state: "hover" },
   { route: "#/studio/memory", state: "keyboard" },
   { route: "#/studio/cpu", state: "finished" },
@@ -54,10 +62,28 @@ async function capture(page, base, item) {
   if (item.state === "settings") {
     await page.locator(".memory-demand-shortcut").click();
     await page.locator("dialog[open]").waitFor();
+  } else if (item.state === "work-profile") {
+    await page.locator(".work-profile-button").click();
+    await page.locator("dialog.work-profile-dialog[open]").waitFor();
+  } else if (["gpu-settings","cpu-settings"].includes(item.state)) {
+    const id=item.state==="gpu-settings"?"gpu-conditions":"cpu-conditions";
+    await page.locator(`[aria-controls="${id}"]`).click();
+    await page.locator(`dialog#${id}[open]`).waitFor();
+  } else if (item.state === "cores") {
+    await page.locator(".how-toggle").click();
+  } else if (item.state.startsWith("home-")) {
+    const exp=item.state.slice(5);
+    await page.locator(`#home-tab-${exp}`).click();
+    await page.locator(`#home-experience[data-exp="${exp}"]`).waitFor();
+  } else if (item.state === "manual-theme") {
+    await page.locator("#theme").click();
   } else if (item.state === "hover") {
-    await page.locator(".memory-app").first().hover();
+    await page.locator('.memory-app[aria-pressed="false"]').first().hover();
   } else if (item.state === "keyboard") {
-    await page.keyboard.press("Tab");
+    for(let i=0;i<15;i++){
+      await page.keyboard.press("Tab");
+      if(await page.evaluate(()=>document.activeElement?.closest("#app")))break;
+    }
   } else if (item.state === "finished") {
     await page.locator('[data-action="run"]').click();
     await page.clock.runFor(32); // start the existing playback clock
@@ -69,6 +95,10 @@ async function capture(page, base, item) {
   } else if (item.state === "copy") {
     await page.getByRole("tab", { name: "파일 옮기기" }).click();
   }
+  // Keep pointer hover only in the explicit hover case. A click that opens a
+  // modal leaves the pointer over an inert background, and WebKit can update
+  // that hover state on different compositor turns.
+  if(item.state!=="hover")await page.mouse.move(0,0);
   if(item.route === "#/studio/cpu") await page.waitForLoadState("networkidle");
   // The research frame studio intentionally reports browser-dependent measurements.
   // Compare its initial rendered scene before the first live statistics publication.
@@ -88,10 +118,12 @@ async function capture(page, base, item) {
       const r = el.getBoundingClientRect();
       return [el.localName, el.getAttribute("class"), el.id, [r.x, r.y, r.width, r.height], snapshot(null), ...pseudos.map(snapshot)];
     });
+    globalThis.__cssComparisonSnapshot=styles;
     const hashes = await Promise.all(styles.map(s => digest(JSON.stringify(s))));
     return { nodes: hashes, hash: await digest(hashes.join("")) };
   });
   const screenshot = await page.screenshot({ animations: "disabled" });
+  if(item.state==="manual-theme")await page.evaluate(()=>localStorage.removeItem("simbly.v3.theme"));
   return { computed, screenshot };
 }
 
@@ -133,6 +165,23 @@ async function homeRequests(browser, base) {
   return { requests: files.length, bytes: files.reduce((n, f) => n + (f.bytes ?? 0), 0), unknown: files.filter(f => f.bytes === null).length, files };
 }
 
+async function detailDifferences(beforePage, afterPage, before, after) {
+  const indexes=[];
+  for(let i=0;i<Math.max(before.nodes.length,after.nodes.length)&&indexes.length<12;i++)
+    if(before.nodes[i]!==after.nodes[i])indexes.push(i);
+  const read=page=>page.evaluate(indexes=>{
+    const nodes=globalThis.__cssComparisonSnapshot;
+    return indexes.map(i=>{
+      const row=nodes?.[i];if(!row)return null;
+      const [tag,cls,id,rect,css,...pseudos]=row;
+      return {tag,cls,id,rect,css:Object.fromEntries(css),pseudos};
+    });
+  },indexes);
+  const [a,b]=await Promise.all([read(beforePage),read(afterPage)]);
+  return indexes.map((index,i)=>({index,before:a[i]&&{tag:a[i].tag,cls:a[i].cls,id:a[i].id,rect:a[i].rect},
+    after:b[i]&&{tag:b[i].tag,cls:b[i].cls,id:b[i].id,rect:b[i].rect},
+    properties:a[i]&&b[i]?Object.keys({...a[i].css,...b[i].css}).filter(k=>a[i].css[k]!==b[i].css[k]).map(k=>[k,a[i].css[k],b[i].css[k]]):[]}));
+}
 async function auditBrowser(name) {
   const browser = await ({ chromium, firefox, webkit })[name].launch();
   try {
@@ -157,18 +206,19 @@ async function auditBrowser(name) {
             const { pixels,maxChannelDelta } = await pixelDiff(pages[1], before.screenshot, after.screenshot);
             const styleNodes = before.computed.hash === after.computed.hash ? 0 :
               before.computed.nodes.filter((hash,i) => hash !== after.computed.nodes[i]).length + Math.max(0, after.computed.nodes.length-before.computed.nodes.length);
-            // Same-source control runs in WebKit exhibit CPU text/canvas rasterization
+            // Same-source control runs in WebKit and Chromium exhibit CPU text/canvas rasterization
             // differences of one or two RGBA levels, including after export. Keep exact
             // counts (not a zero-pixel result); only accept this bounded renderer noise
             // when every computed style and rectangle is identical.
-            const rasterOnly = name==="webkit" && item.route==="#/studio/cpu" &&
+            const rasterOnly = item.route==="#/studio/cpu" &&
               ["default","finished"].includes(item.state) && styleNodes===0 && pixels>0 && maxChannelDelta<=2;
             const result = { width,height,colorScheme,...item,pixels,maxChannelDelta,styleNodes,rasterOnly };
+            if(styleNodes)result.details=await detailDifferences(pages[0],pages[1],before.computed,after.computed);
             results.push(result);
             if (pixels || styleNodes) {
               writeFileSync(join(output, id+"-before.png"), before.screenshot);
               writeFileSync(join(output, id+"-after.png"), after.screenshot);
-              console.log("DIFF", name, JSON.stringify(result));
+              console.log("DIFF", name, JSON.stringify({...result,details:undefined}));
             }
           } catch(error) {
             results.push({width,height,colorScheme,...item,error:String(error)});

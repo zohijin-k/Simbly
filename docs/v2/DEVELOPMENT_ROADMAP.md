@@ -1,7 +1,7 @@
 # Simbly 2.0 · Development Roadmap
 
 2026-11-29 KST. 날짜·완료 보장은 붙이지 않는다. **Feasibility Gate 미통과 → 제품 개발(P 단계) 차단.**
-기존 0.2.0-rc.3 출시 차단 항목은 이 로드맵과 별개로 유지된다 ([ROADMAP](../../ROADMAP.md)).
+기존 0.2.0-rc.3 출시 차단 항목은 이 로드맵과 별개로 유지된다 (ROADMAP (원본 보관본 없음)).
 
 ## 0. 현재 위치
 

@@ -1,6 +1,6 @@
 # Simbly 3.0 · Starter UX
 
-2026-11-30 KST · 구현 [`v3/web/`](../../v3/web/) · 실제 화면 [`v3/results/screenshots/`](../../v3/results/screenshots/).
+2026-11-30 KST · 구현 [`v3/web/`](../../v3/web/) · 실제 화면 `v3/results/screenshots/` (원본 보관본 없음).
 
 ## 1. 원칙
 

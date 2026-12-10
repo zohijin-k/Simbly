@@ -1,6 +1,6 @@
 # Simbly 3.0 · Development Roadmap
 
-2026-11-30 KST. 날짜와 완료를 보장하지 않는다. 기존 0.2.0-rc.3 출시 차단 항목(DATA-01/02/03, CI-01, STAGE-01, SEC-01/02, LEGAL-01, OPS-01/02, QA-01, REL-03)은 이 로드맵과 별개로 그대로 유지된다 ([ROADMAP](../../ROADMAP.md)).
+2026-11-30 KST. 날짜와 완료를 보장하지 않는다. 기존 0.2.0-rc.3 출시 차단 항목(DATA-01/02/03, CI-01, STAGE-01, SEC-01/02, LEGAL-01, OPS-01/02, QA-01, REL-03)은 이 로드맵과 별개로 그대로 유지된다 (ROADMAP (원본 보관본 없음)).
 
 ## 0. 현재 위치
 

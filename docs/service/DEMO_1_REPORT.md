@@ -113,7 +113,7 @@
 
 ## 10. 후속 — Service Phase 2
 
-[SERVICE_ROADMAP](SERVICE_ROADMAP.md#service-phase-2--사용자-검증과-근거-연결-계획) 참고. 우선순위:
+[SERVICE_ROADMAP](SERVICE_ROADMAP.md#다음-우선순위) 참고. 우선순위:
 
 1. 입문자 사용성 검증을 사전 등록하고 실행한다(이해도, 과제 완료, 시연 시간).
 2. 시연 피드백으로 문구와 흐름을 다듬는다.
