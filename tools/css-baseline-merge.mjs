@@ -16,7 +16,7 @@ export function mergeBaseline(output, partitions) {
   const first=manifests[0].m;
   for(const {dir,m} of manifests){
     assert.equal(m.source,BASELINE_COMMIT);assert.equal(m.errors.length,0);
-    assert.deepEqual(m.browser,first.browser);assert.deepEqual(m.environment,first.environment);
+    assert.deepEqual(m.browser,first.browser);assert.deepEqual(m.environment,first.environment);assert.deepEqual(m.captureEnvironment,first.captureEnvironment);
     assert.ok(VIEWPORTS.includes(m.viewportFilter));
     assert.ok(m.samples.every(s=>`${s.viewport[0]}-${s.theme}`===m.viewportFilter));
     parts.push({viewport:m.viewportFilter,legacy:m.legacyStates,rare:m.additionalStates,audit:m.audit});
@@ -53,7 +53,7 @@ export function mergeBaseline(output, partitions) {
   }
   const expandedAudit={states:samples.length,overlapPairs:pairs.size,crossFilePairs:[...pairs.values()].filter(p=>p.crossFile).length,unmatchedSelectors:unmatched.size,unmatchedUnique:new Set([...unmatched.values()].map(x=>x.selector)).size,roleMethod:"역할은 상태별 렌더 영역의 전체 결합이 필요하므로 기존 780개 감사 수치를 별도로 유지한다.",historical:JSON.parse(readFileSync("tools/CSS_AUDIT.json","utf8")).summary};
   writeFileSync(join(output,"coverage-audit.json"),JSON.stringify({summary:expandedAudit,pairs:[...pairs.values()],unmatched:[...unmatched.values()]},null,2)+"\n");
-  const manifest={schema:first.schema,source:BASELINE_COMMIT,browser:first.browser,environment:first.environment,screenshot:first.screenshot,
+  const manifest={schema:first.schema,source:BASELINE_COMMIT,browser:first.browser,environment:first.environment,...(first.captureEnvironment?{captureEnvironment:first.captureEnvironment}:{}),screenshot:first.screenshot,
     clock:"2026-12-10T00:00:00Z install, pause at 00:10:00Z; 200ms per open, 32ms per sample; explicit playback advancement",
     states:samples.length,legacyStates:780,additionalStates:samples.length-780,viewportFilter:null,errors:[],
     firstScreenCSS:{files:css.length,bytes:css.reduce((n,f)=>n+f.bytes,0),resources:css,method:"web/index.html stylesheet links, raw response source bytes"},

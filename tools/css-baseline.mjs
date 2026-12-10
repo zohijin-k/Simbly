@@ -19,7 +19,16 @@ export function verifyBaselineSource() {
   assert.equal(execFileSync("git", ["status", "--porcelain", "--", ...served], { encoding: "utf8" }).trim(), "", "배포 소스에 변경이 있습니다.");
 }
 
-export function createBaseline(dir, browser, {candidate=false,expectedGutter=null,motionReference=null,motionPhase=null}={}) {
+export function captureEnvironment(browser,{gutter=15,stable=true}={}){
+  return {os:platform(),architecture:arch(),kernel:release(),osVersion:platform()==='darwin'?execFileSync('sw_vers',['-productVersion'],{encoding:'utf8'}).trim():release(),chromium:browser.version(),playwright:JSON.parse(readFileSync("node_modules/playwright/package.json","utf8")).version,scrollbarGutter:gutter,deviceScaleFactor:1,visualViewportScale:1,animationPolicy:stable?'finite-end-infinite-zero':'legacy'};
+}
+export function requireSameCaptureEnvironment(expected,actual){
+  assert.ok(expected&&actual,'캡처 환경 정보가 없습니다.');
+  assert.deepEqual(actual,expected,'캡처 환경이 다릅니다. 비교를 시작하지 않습니다.');
+}
+export function createBaseline(dir, browser, {candidate=false,expectedGutter=null,motionReference=null,motionPhase=null,stable=false,expectedEnvironment=null}={}) {
+  const environmentRecord=stable?captureEnvironment(browser,{gutter:expectedGutter,stable}):null;
+  if(expectedEnvironment)requireSameCaptureEnvironment(expectedEnvironment,environmentRecord);
   if(!candidate)verifyBaselineSource();
   const source=candidate?execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim():BASELINE_COMMIT;
   assert.ok(!existsSync(join(dir, "manifest.json")), "완성된 기준은 덮어쓸 수 없습니다.");
@@ -117,6 +126,13 @@ export function createBaseline(dir, browser, {candidate=false,expectedGutter=nul
   return {
     async prepare(page,{route,state,ordinal}){await matchMotion(page,route,state,ordinal);},
     async capture(page, { route, state, matches, coverage, ordinal }) {
+      if(stable){
+        const actual=await page.evaluate(()=>({gutter:innerWidth-document.documentElement.getBoundingClientRect().width,dpr:devicePixelRatio,scale:visualViewport.scale}));
+        assert.equal(actual.gutter,expectedGutter,'기준 스크롤바 예약 폭 불일치');assert.equal(actual.dpr,1);assert.equal(actual.scale,1);
+        // Freeze only the browser's real animations at a documented common phase.
+        // The source CSS, media preference and application state are not changed.
+        await page.evaluate(()=>{for(const a of document.getAnimations()){const end=a.effect?.getComputedTiming().endTime;if(Number.isFinite(end)){try{a.finish();}catch{}}else{a.pause();a.currentTime=0;}}});
+      }
       // The same clock schedule and capture code are used for subsequent comparisons.
       // A screenshot includes the actual viewport; computed styles cover the entire
       // document, including offscreen/hidden elements and generated pseudo-elements.
@@ -154,7 +170,8 @@ export function createBaseline(dir, browser, {candidate=false,expectedGutter=nul
       const bytes = Buffer.from(JSON.stringify(snapshot));
       const styles = save(brotliCompressSync(bytes, { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } }), "json.br");
       if(phaseApplied)await page.evaluate(()=>document.getAnimations().filter(a=>a.animationName==="workspace-arrive"||a.effect?.target?.classList.contains("memory-demand-shortcut")).forEach(a=>a.play()));
-      const png=await page.screenshot({ animations: "disabled", caret: "hide" });
+      const png=await page.screenshot({ animations: stable?"allow":"disabled", caret: "hide" });
+      if(stable)await page.evaluate(()=>document.getAnimations().filter(a=>!Number.isFinite(a.effect?.getComputedTiming().endTime)).forEach(a=>a.play()));
       const width=await page.evaluate(()=>document.documentElement.getBoundingClientRect().width);
       assert.equal(width,snapshot.rows[0].rect[2],"캡처 도중 스크롤바 예약 폭이 변경됐습니다.");
       const screenshot=save(png,"png");
@@ -163,7 +180,7 @@ export function createBaseline(dir, browser, {candidate=false,expectedGutter=nul
       samples.push({ id, route, state, coverage, viewport: snapshot.viewport, theme: snapshot.theme, explicitTheme: snapshot.explicitTheme, reducedMotion: snapshot.reducedMotion, path: snapshot.path, title: snapshot.title, scroll: snapshot.scroll, nodes: snapshot.rows.length, matches, screenshot, styles: { ...styles, rawSha256: sha(bytes), rawBytes: bytes.length } });
     },
     finish({ errors, summary, viewportFilter }) {
-      const manifest = { schema: "simbly-css-baseline-1", source, ...(candidate?{candidate:true}:{}), browser: { name:"chromium", version:browser.version(), playwright:JSON.parse(readFileSync("node_modules/playwright/package.json","utf8")).version }, environment: { platform: platform(), arch: arch(), release: release() }, screenshot: "viewport PNG; caret hidden; CSS animations disabled for screenshot; all computed styles and geometry stored separately", states: samples.length, legacyStates: samples.filter(r=>r.coverage==="legacy").length, additionalStates: samples.filter(r=>r.coverage==="rare").length, viewportFilter: viewportFilter??null, errors, audit: summary, samples };
+      const manifest = { schema: "simbly-css-baseline-1", source, ...(environmentRecord?{captureEnvironment:environmentRecord}:{}), ...(candidate?{candidate:true}:{}), browser: { name:"chromium", version:browser.version(), playwright:JSON.parse(readFileSync("node_modules/playwright/package.json","utf8")).version }, environment: { platform: platform(), arch: arch(), release: release() }, screenshot: stable?"viewport PNG; caret hidden; finite animations at end, infinite animations paused at zero for screenshot and computed styles; source CSS unchanged":"viewport PNG; caret hidden; CSS animations disabled for screenshot; all computed styles and geometry stored separately", states: samples.length, legacyStates: samples.filter(r=>r.coverage==="legacy").length, additionalStates: samples.filter(r=>r.coverage==="rare").length, viewportFilter: viewportFilter??null, errors, audit: summary, samples };
       if(Object.keys(calibrated).length)writeFileSync(join(dir,"motion-phase.json"),JSON.stringify({source:BASELINE_COMMIT,samples:calibrated},null,2)+"\n",{flag:"wx"});
       writeFileSync(join(dir,"visibility.json"),JSON.stringify({source,candidate,samples:visibility})+"\n",{flag:"wx"});
       writeFileSync(join(dir,"manifest.json"),JSON.stringify(manifest,null,2)+"\n",{flag:"wx"});
@@ -190,6 +207,11 @@ export function verifyBaseline(dir) {
       assert.equal(rows.filter(s=>s.coverage==="legacy").length,130);
       assert.ok(rows.some(s=>s.coverage==="rare"));
     }
+  }
+  if(m.visibilitySha256){
+    const bytes=readFileSync(join(dir,"visibility.json"));assert.equal(sha(bytes),m.visibilitySha256);
+    const visible=JSON.parse(bytes);assert.equal(visible.source,BASELINE_COMMIT);assert.equal(visible.candidate,false);
+    assert.equal(Object.keys(visible.samples).length,m.states);for(const sample of m.samples)assert.equal(visible.samples[sample.id].length,sample.nodes);
   }
   const checked=new Set();
   for(const sample of m.samples)for(const object of [sample.screenshot,sample.styles]){

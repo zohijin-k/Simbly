@@ -22,8 +22,16 @@ const gutter=option("--gutter");
 if(gutter!==null&&!['0','15'].includes(gutter))throw Error("--gutter는 0 또는 15여야 합니다.");
 const rareOnly=args.includes("--rare-only");
 const captureOnly=option("--capture-only");
+const captureOrdinals=option("--capture-ordinals")?new Set(option("--capture-ordinals").split(",").map(Number)):null;
+if(captureOrdinals&&(!baselineDir||!viewportFilter||[...captureOrdinals].some(n=>!Number.isInteger(n)||n<1)))throw Error("--capture-ordinals는 단일 viewport의 양의 정수 목록이어야 합니다.");
+const shouldCapture=(state,ordinal)=>(!captureOnly||captureOnly===state)&&(!captureOrdinals||captureOrdinals.has(ordinal));
 const motionReference=option("--motion-reference");
 const motionPhase=option("--motion-phase");
+const expectedEnvironmentPath=option("--capture-environment");
+const expectedEnvironment=expectedEnvironmentPath?JSON.parse(readFileSync(expectedEnvironmentPath,"utf8")).captureEnvironment:null;
+if(expectedEnvironmentPath&&!expectedEnvironment)throw Error("기준 캡처 환경 정보가 없습니다.");
+const stable=args.includes("--stable")||Boolean(expectedEnvironment);
+if(stable&&gutter!=="15")throw Error("고정 환경 캡처에는 --gutter 15가 필요합니다.");
 if(captureOnly&&(!baselineDir||!viewportFilter))throw Error("--capture-only는 한 viewport의 캡처가 필요합니다.");
 const legacyOnly=args.includes("--legacy-only");
 if(rareOnly&&legacyOnly)throw Error("수집 범위 옵션이 충돌합니다.");
@@ -48,7 +56,7 @@ const ruleMap=new Map(rules.map(r=>[`${r.file}:${r.index}`,r]));
 
 async function sample(page,route,state,coverage="legacy") {
   if(baseline)await page.clock.runFor(32);
-  if(baseline&&(!captureOnly||captureOnly===state))await baseline.prepare(page,{route,state,ordinal:samples.length+1});
+  if(baseline&&shouldCapture(state,samples.length+1))await baseline.prepare(page,{route,state,ordinal:samples.length+1});
   const result=await page.evaluate(()=>{
     const branches=globalThis.__cssAuditBranches;
     const activeSheets=new Set(Array.from(document.styleSheets).map(s=>{try{return new URL(s.href).pathname.split("/").at(-1)}catch{return null}}));
@@ -114,7 +122,7 @@ async function sample(page,route,state,coverage="legacy") {
   for(const [id,properties] of result.pairs){if(!overlaps.has(id))overlaps.set(id,new Set());properties.forEach(p=>overlaps.get(id).add(p));}
   errors.push(...result.errors.map(error=>({route,state,error})));
   samples.push({route,state,viewport:page.viewportSize(),matches:result.matched.length});
-  if(baseline&&(!captureOnly||captureOnly===state))await baseline.capture(page,{route,state,matches:result.matched.length,coverage,ordinal:samples.length});
+  if(baseline&&shouldCapture(state,samples.length))await baseline.capture(page,{route,state,matches:result.matched.length,coverage,ordinal:samples.length});
 }
 
 async function open(page,base,route,query=""){
@@ -302,7 +310,7 @@ function owner(b,areas) {
 const server=await startServer(Number(option("--server-port")??0));
 const browser=await chromium.launch({args:gutter==="15"?["--disable-features=OverlayScrollbar"]:gutter==="0"?["--enable-features=OverlayScrollbar","--force-overlay-scrollbars"]:[]});
 try{
-  if(baselineDir)baseline=createBaseline(resolve(baselineDir),browser,{candidate:Boolean(candidateDir),expectedGutter:gutter===null?null:Number(gutter),motionReference:motionReference?resolve(motionReference):null,motionPhase:motionPhase?resolve(motionPhase):null});
+  if(baselineDir)baseline=createBaseline(resolve(baselineDir),browser,{candidate:Boolean(candidateDir),expectedGutter:gutter===null?null:Number(gutter),motionReference:motionReference?resolve(motionReference):null,motionPhase:motionPhase?resolve(motionPhase):null,stable,expectedEnvironment});
   const base=`http://127.0.0.1:${server.address().port}/v3/web/`;
   const prep=await browser.newPage();
   const props=await prep.evaluate(bodies=>{
@@ -317,7 +325,7 @@ try{
   branches.forEach((b,i)=>{b.props=props[i].map(([property,importance])=>[modes.map(([wm,dir])=>effectiveProperty(property,wm,dir)),importance]);delete b.body;});
   for(const [width,height,theme] of sizes){
     if(viewportFilter&&viewportFilter!==`${width}-${theme}`)continue;
-    const context=await browser.newContext({viewport:{width,height},colorScheme:theme,reducedMotion:"reduce"});
+    const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,colorScheme:theme,reducedMotion:"reduce"});
     await context.addInitScript(value=>{globalThis.__cssAuditBranches=value;},branches);
     const page=await context.newPage();
     page.setDefaultTimeout(baseline?10000:4000);
