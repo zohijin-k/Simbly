@@ -83,7 +83,7 @@ DEV-1 시도 a1 (2026-11-30 02:16–02:21 KST, R1, AC, 저전력 모드 꺼짐) 
 | 입력→광자 구분 | “브라우저 입력→화면 갱신”(측정·미검증)과 “실제 입력→빛”(장비 없음, Unknown)을 Studio·Compare에서 분리 | FX-1 F5 **PASS** |
 | 예측 금지 | 조건은 모두 Illustrative, 특정 게임·GPU·구매 PC 예측 없음 | 문구·테스트 |
 
-FX-1 실행 공개: 러너 첫 호출은 러너 버그(상태 덮어쓰기)로 결과 없이 중단됐다([`fx1-runner-crash-1.log`](../../v3/results/fx1-runner-crash-1.log)). 수정 후 호출이 판정 실행 run 1이며([`fx1-browser-run1.json`](../../v3/results/fx1-browser-run1.json)), 그 안에서 F2만 단일 화면 설정 오류로 평가되지 못했다. 판정 전 개발 중에 같은 기능을 E2E 회귀로 돌려 본 적이 있다.
+FX-1 실행 공개: 러너 첫 호출은 러너 버그(상태 덮어쓰기)로 결과 없이 중단됐다([`fx1-runner-crash-1.log`](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/results/fx1-runner-crash-1.log)). 수정 후 호출이 판정 실행 run 1이며([`fx1-browser-run1.json`](../../v3/results/fx1-browser-run1.json)), 그 안에서 F2만 단일 화면 설정 오류로 평가되지 못했다. 판정 전 개발 중에 같은 기능을 E2E 회귀로 돌려 본 적이 있다.
 
 ## 5. 사양팩 생성 및 추천 조건
 

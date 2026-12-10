@@ -12,7 +12,7 @@
 | 소스 fingerprint | 작업 시작 시 `scripts/release-source.mjs` 재계산 `727ae8e4…20b8` = rc.3 기록 |
 | v2 작업 위치 | `lab/v2/`, `prototypes/v2-wireframe/`, `docs/v2/`. 모두 fingerprint 범위(`apps packages scripts tests datasets/schemas deploy .github` + 루트 설정 파일) **밖**. rc.3 소스 바인딩과 release gate 결과에 영향 없음 |
 | 기존 테스트·데이터 | 수정·삭제하지 않음. `package.json` 스크립트도 바꾸지 않음 |
-| 출시 차단 항목 | [Release Blocker Register](../release/RELEASE_BLOCKERS.md)의 DATA-01/02/03, CI-01, STAGE-01, SEC-01/02, LEGAL-01, OPS-01/02, QA-01, REL-03 모두 **유지** |
+| 출시 차단 항목 | [Release Blocker Register](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/docs/release/RELEASE_BLOCKERS.md)의 DATA-01/02/03, CI-01, STAGE-01, SEC-01/02, LEGAL-01, OPS-01/02, QA-01, REL-03 모두 **유지** |
 
 ## 2. 실제 구현 목록 (코드 기준)
 

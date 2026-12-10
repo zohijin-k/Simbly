@@ -25,4 +25,4 @@
 
 ## 구현과 검증
 
-순수 계산은 `v3/engine/configuration/`, 화면은 기존 MacBook 페이지와 `components/service/configuration-*`를 사용한다. 기록은 현재 작업을 공유하는 비교 목록과 달리 저장 당시 작업의 복사본이다. 자세한 검증 로그는 [갤러리](../../v3/web/master-review/index.html)에 있다.
+순수 계산은 `v3/engine/configuration/`, 화면은 기존 MacBook 페이지와 `components/service/configuration-*`를 사용한다. 기록은 현재 작업을 공유하는 비교 목록과 달리 저장 당시 작업의 복사본이다. 자세한 검증 로그는 [갤러리](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/web/master-review/index.html)에 있다.

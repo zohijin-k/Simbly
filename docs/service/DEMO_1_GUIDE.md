@@ -1,6 +1,6 @@
 # Demo 1 시연 순서 및 실행 가이드
 
-2026-11-30 UI/UX 개편 반영 · [디자인 검수 결과](DESIGN_REFACTOR_REPORT.md) · [전후 비교 갤러리](../../v3/results/design/index.html)
+2026-11-30 UI/UX 개편 반영 · [디자인 검수 결과](DESIGN_REFACTOR_REPORT.md) · [전후 비교 갤러리](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/results/design/index.html)
 
 ## 실행
 

@@ -1,6 +1,6 @@
 # Simbly 2.0 · Data Strategy
 
-2026-11-29 KST. 기존 데이터 사용권·공개 카탈로그 문제는 **해결되지 않았다.** DATA-01/02/03, REL-03은 [Release Blocker Register](../release/RELEASE_BLOCKERS.md) 그대로다.
+2026-11-29 KST. 기존 데이터 사용권·공개 카탈로그 문제는 **해결되지 않았다.** DATA-01/02/03, REL-03은 [Release Blocker Register](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/docs/release/RELEASE_BLOCKERS.md) 그대로다.
 
 ## 1. 데이터 유형
 
@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | **Self-authored Synthetic** | 프로젝트가 직접 만든 가상 값 | fixture 19 SKU, synthetic 9종, 2.0 가상 CPU A–D와 가상 가격 | 알고리즘 검증, UI 동작, 개념 테스트 | “가상 데이터” 배지. 실제 제품·가격처럼 보이는 이름 금지 |
 | **Directly Measured** | 프로젝트가 통제된 프로토콜로 직접 측정 | Apple M2 1대 × 프로토콜 2종 × 140회 (`lab/v2/results/measurements-*`) | 그 기기·그 커널의 모델 보정과 검증 | “실측 보정 · 1대”. 기기·조건·오차 함께 표시 |
-| **Approved External** | 권리 근거가 확인된 외부 자료 | Blender Open Data 보존 아카이브(CC0 근거, [감사](../release/DATA_LICENSE_AUDIT.md)) | 내부 분석. 공개 후보에는 측정값을 포함하지 않는 기존 결정 유지 | 출처·버전·조건 |
+| **Approved External** | 권리 근거가 확인된 외부 자료 | Blender Open Data 보존 아카이브(CC0 근거, [감사](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/docs/release/DATA_LICENSE_AUDIT.md)) | 내부 분석. 공개 후보에는 측정값을 포함하지 않는 기존 결정 유지 | 출처·버전·조건 |
 | **Restricted Internal** | 개발용이며 공개권 미확인 | RealUnverified 97부품(TechFuelHQ/제조사 기반), raw HTML, 기존 CPU 프로파일-카탈로그 매핑 | 내부 개발만 | 공개 화면에 사용 금지 |
 | **User-provided** | 사용자가 입력 | 가격, 보유 부품, (향후) 자기 PC 측정 | 그 사용자의 실험 | “사용자 입력” |
 

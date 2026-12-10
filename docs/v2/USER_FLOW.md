@@ -55,4 +55,4 @@ flowchart LR
 - ◻︎ 저장·공유 (기존 Revision/Branch/Share 확장)
 - ◻︎ 보유 부품을 Configuration에 반영
 - ◻︎ 실제 부품 선택 → 호환성 검사 (`constraints-1.0.0`) → Hardware Profile 연결
-- ◻︎ 비개발자 과제 테스트 (기존 [사용자 테스트 계획](../testing/phase7/USER_TEST_PLAN.md) 방식 재사용)
+- ◻︎ 비개발자 과제 테스트 (기존 [사용자 테스트 계획](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/docs/testing/phase7/USER_TEST_PLAN.md) 방식 재사용)

@@ -6,7 +6,7 @@ Demo 1의 첫 화면을 그래픽 체험 하나로 시작하는 소비자용 흐
 
 ## 구현과 실행
 
-[로컬 서비스](http://127.0.0.1:4317/v3/web/) · [변경 전후 비교 갤러리](../../v3/results/design/index.html) · [디자인 시스템](DESIGN_SYSTEM_DEMO_1.md)
+[로컬 서비스](http://127.0.0.1:4317/v3/web/) · [변경 전후 비교 갤러리](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/results/design/index.html) · [디자인 시스템](DESIGN_SYSTEM_DEMO_1.md)
 
 저장소 루트에서 `node v3/server.mjs`로 실행한다. 갤러리는 로컬 HTML 파일로 열어 화면·테마·해상도·Starter 첫 화면과 전체 페이지를 선택할 수 있다. 새 패키지 설치나 외부 이미지·폰트 의존성은 추가하지 않았다.
 
@@ -28,14 +28,14 @@ Demo 1의 첫 화면을 그래픽 체험 하나로 시작하는 소비자용 흐
 
 | 화면 | 변경 전 | 변경 후 |
 | --- | --- | --- |
-| Starter 첫 화면 1440 | [라이트](../../v3/results/design/before/starter-light-1440-viewport.png) | [라이트](../../v3/results/design/after/starter-light-1440-viewport.png) |
-| Starter 전체 1440 | [라이트](../../v3/results/design/before/starter-light-1440.png) | [라이트](../../v3/results/design/after/starter-light-1440.png) |
-| Starter 전체 390 | [모바일](../../v3/results/design/before/starter-light-390.png) | [모바일](../../v3/results/design/after/starter-light-390.png) |
-| GPU Studio 1440 | [다크](../../v3/results/design/before/gpu-dark-1440.png) | [다크](../../v3/results/design/after/gpu-dark-1440.png) |
-| Compare 390 | [모바일](../../v3/results/design/before/compare-light-390.png) | [모바일](../../v3/results/design/after/compare-light-390.png) |
-| MacBook Guide 1440 | [라이트](../../v3/results/design/before/mac-light-1440.png) | [라이트](../../v3/results/design/after/mac-light-1440.png) |
+| Starter 첫 화면 1440 | 라이트: `before/starter-light-1440-viewport.png` | 라이트: `after/starter-light-1440-viewport.png` |
+| Starter 전체 1440 | 라이트: `before/starter-light-1440.png` | 라이트: `after/starter-light-1440.png` |
+| Starter 전체 390 | 모바일: `before/starter-light-390.png` | 모바일: `after/starter-light-390.png` |
+| GPU Studio 1440 | 다크: `before/gpu-dark-1440.png` | 다크: `after/gpu-dark-1440.png` |
+| Compare 390 | 모바일: `before/compare-light-390.png` | 모바일: `after/compare-light-390.png` |
+| MacBook Guide 1440 | 라이트: `before/mac-light-1440.png` | 라이트: `after/mac-light-1440.png` |
 
-전체 화면별 자료는 갤러리에 있다. `sheets/`에는 해상도·테마별 첫 화면 개요도 함께 제공한다. 원본 PNG는 전체 페이지 캡처이며, 개요 이미지는 첫 화면의 배치와 밀도를 비교하기 위한 자료다.
+전체 화면별 자료는 갤러리에 있다. **보관 안내(2026-12-10):** 위 PNG 파일은 main과 보관 브랜치 모두에 없어 파일명만 남겼다. 갤러리 HTML·소스·검수 기록은 [보관 브랜치의 비교 모음](https://github.com/zohijin-k/Simbly/tree/archive/pc-platform/v3/results/design)에서 확인할 수 있다. `sheets/`에는 해상도·테마별 첫 화면 개요도 함께 제공한다. 원본 PNG는 전체 페이지 캡처이며, 개요 이미지는 첫 화면의 배치와 밀도를 비교하기 위한 자료다.
 
 ## 발견한 문제와 수정
 
@@ -67,10 +67,10 @@ Demo 1의 첫 화면을 그래픽 체험 하나로 시작하는 소비자용 흐
 
 | 검사 | 결과와 기록 |
 | --- | --- |
-| 전체 엔진·스키마·근거·보존 단위 검사 | 169개 통과, [로그](../../v3/results/design/unit-tests.log) |
-| Demo 1 전체 기능 E2E | 15개 통과, [결과](../../v3/results/service-e2e-results.json) |
-| 기존 연구 화면 E2E | 25개 통과, [결과](../../v3/results/e2e-results.json) |
-| 홈·키보드·터치·모션·테마·비교 갤러리 | 11개 통과, [결과](../../v3/results/design/interactions.json) |
+| 전체 엔진·스키마·근거·보존 단위 검사 | 169개 통과, [로그](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/results/design/unit-tests.log) |
+| Demo 1 전체 기능 E2E | 15개 통과, [결과](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/results/service-e2e-results.json) |
+| 기존 연구 화면 E2E | 25개 통과, [결과](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/results/e2e-results.json) |
+| 홈·키보드·터치·모션·테마·비교 갤러리 | 11개 통과, [결과](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/results/design/interactions.json) |
 | Evidence Registry 재생성 일치 | `node v3/tools/build-evidence.mjs --check` 통과 |
 | 보존 대상 해시 | 엔진·데이터·검증·기존 DES 파일 76개, 변경 전과 동일 |
 
@@ -78,7 +78,7 @@ Demo 1 E2E는 여전히 CPU 완료 시간, GPU 조건 독립성·동기 입력, 
 
 기존 연구 회귀의 브라우저 worker·로컬 tsc 실행 검사는 기존 기능을 확인하는 테스트로 실행했다. 그 출력을 새 성능 근거나 제품 예측에 사용하지 않았으며 등록 실측·측정 큐·판정·모델 연구는 실행하거나 변경하지 않았다. 사양팩, 공식 제품 옵션 데이터, 측정 원본, 지원 범위와 구매 추천 차단 조건은 그대로다.
 
-작업 폴더에는 Git 메타데이터가 없어, 변경 전 웹 소스는 [before-source](../../v3/results/design/before-source)에 보관하고 보존 대상은 [해시 목록](../../v3/results/design/before-manifest.json)으로 확인했다. 이전 E2E JSON도 `v3/results/design/before-service-e2e-results.json`과 `before-e2e-results.json`에 별도 보관했다.
+작업 폴더에는 Git 메타데이터가 없어, 변경 전 웹 소스는 [before-source](https://github.com/zohijin-k/Simbly/tree/archive/pc-platform/v3/results/design/before-source)에 보관하고 보존 대상은 [해시 목록](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/results/design/before-manifest.json)으로 확인했다. 이전 E2E JSON도 `v3/results/design/before-service-e2e-results.json`과 `before-e2e-results.json`에 별도 보관했다.
 
 ## 반응형과 접근성 검수
 
@@ -94,7 +94,7 @@ Demo 1 E2E는 여전히 CPU 완료 시간, GPU 조건 독립성·동기 입력, 
 
 최종 결과: 120개 화면 검사에서 페이지 가로 넘침·버튼 글자 잘림·메뉴 또는 조작부 축소 0건, 모든 화면에 h1 하나, axe 48회 검사에서 위반 0건이다. 기존 heading-order 2건도 해소됐다.
 
-변경 전 9개 화면의 전체 페이지 캡처는 90개다. 최종 변경 후에는 기본 9개 화면에 Compare GPU·Memory·Storage를 추가한 12개 화면을 각 크기와 테마에서 검사한다. Starter 첫 화면 캡처는 변경 전후 각각 10개다. 가로 넘침, 버튼 글자 잘림, h1 개수, 시뮬레이션 영역의 위치·크기를 [최종 검사 JSON](../../v3/results/design/after/review.json)에 기록한다.
+변경 전 9개 화면의 전체 페이지 캡처는 90개다. 최종 변경 후에는 기본 9개 화면에 Compare GPU·Memory·Storage를 추가한 12개 화면을 각 크기와 테마에서 검사한다. Starter 첫 화면 캡처는 변경 전후 각각 10개다. 가로 넘침, 버튼 글자 잘림, h1 개수, 시뮬레이션 영역의 위치·크기를 [최종 검사 JSON](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/results/design/after/review.json)에 기록한다.
 
 본 검수는 화면의 배치·가독성·조작·자동 접근성 검사다. 실제 입문자의 과제 완료율·이해도 향상을 입증한 사용자 실험은 아니다. 실제 스크린리더 사용성, 다른 브라우저, 120Hz 물리 디스플레이는 이번 검수 범위에 포함하지 않았다.
 

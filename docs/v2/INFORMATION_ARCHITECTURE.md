@@ -1,6 +1,6 @@
 # Simbly 2.0 · Information Architecture
 
-2026-11-29 KST. 기존 IA([docs/product/INFORMATION_ARCHITECTURE.md](../product/INFORMATION_ARCHITECTURE.md))는 견적 Studio 중심이며 이력으로 보존한다.
+2026-11-29 KST. 기존 IA([docs/product/INFORMATION_ARCHITECTURE.md](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/docs/product/INFORMATION_ARCHITECTURE.md))는 견적 Studio 중심이며 이력으로 보존한다.
 
 ## 1. 최상위 구조
 

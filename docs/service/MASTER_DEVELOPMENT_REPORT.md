@@ -31,7 +31,7 @@ MacBook의 같은 작업·파일을 서로 다른 공식 구성에 담아 보고
 - 보관 확인창은 취소에 첫 초점을 두고 Escape로 취소한 뒤 원래 버튼으로 돌아간다.
 - 기존 한글 103% 자간(0.03em), 영문·숫자 처리, Simbly 심볼·블루·제품 사진 분위기를 유지한다.
 
-전체 비교는 [새 검수 갤러리](../../v3/web/master-review/index.html), 기존 자료는 [이전 갤러리](../../v3/web/design-review/index.html)에 있다.
+전체 비교는 [새 검수 갤러리](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/web/master-review/index.html), 기존 자료는 [이전 갤러리](https://github.com/zohijin-k/Simbly/blob/archive/pc-platform/v3/web/design-review/index.html)에 있다.
 
 ## Configuration Experience
 
