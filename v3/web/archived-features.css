@@ -3414,3 +3414,205 @@ body:has(> main > :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .
 body main:has(> :is(.service-home, .svc-studio, .svc-compare, .mac-purchase, .records-page, .decision-page)) {
   max-width: calc(1200px + 2 * var(--ui-gutter));
 }
+
+/* 2026-12-10: 현재 DOM 생성 코드에서 더 이상 만들지 않는 선택자 (원복용, 활성 시트 아님). */
+
+/* layout.css:229 — service studio는 taskNav()의 studio-experiences를 사용한다. svc-tabs/탭바는 service compare에서만 생성되므로 svc-studio 내부에는 없다. */
+@media (max-width: 640px) {
+  .svc-studio .svc-tabs {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+    }
+}
+
+/* layout.css:270 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+.task-nav {
+  display: flex;
+  flex-direction: row;
+  border-bottom: 1px solid var(--border);
+  gap: 32px;
+}
+
+/* layout.css:284 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 640px) {
+  .task-nav {
+      padding: 0;
+      gap: 0;
+      justify-content: space-between;
+    }
+}
+
+/* layout.css:393 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (min-width: 901px) {
+  .tool-shell > .task-nav {
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0;
+      gap: 24px;
+      min-height: 36px;
+    }
+}
+
+/* layout.css:433 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 900px) {
+  .tool-shell .task-nav {
+      margin: 0;
+      padding: 0;
+      min-height: 36px;
+      gap: 16px;
+    }
+}
+
+/* layout.css:772 — service studio는 taskNav()의 studio-experiences를 사용한다. svc-tabs/탭바는 service compare에서만 생성되므로 svc-studio 내부에는 없다. */
+.svc-studio .svc-tabbar {
+  margin-bottom: 4px;
+}
+
+/* layout.css:777 — service studio는 taskNav()의 studio-experiences를 사용한다. svc-tabs/탭바는 service compare에서만 생성되므로 svc-studio 내부에는 없다. */
+@media (max-width: 640px) {
+  .svc-studio .svc-tab-k {
+      display: none;
+    }
+}
+
+/* components.css:390 — studio-storage.js의 두 svc-step 제목은 experience-layout.js의 arrangeExperience()에서 화면을 완성하기 전에 제거된다(홈·studio 공통). */
+.svc-step {
+  margin-top: 8px;
+}
+
+/* components.css:799 — service studio는 taskNav()의 studio-experiences를 사용한다. svc-tabs/탭바는 service compare에서만 생성되므로 svc-studio 내부에는 없다. */
+@media (max-width: 640px) {
+  .svc-studio .svc-tabs a {
+      white-space: nowrap;
+      padding: 10px 0 14px;
+    }
+}
+
+/* components.css:804 — service studio는 taskNav()의 studio-experiences를 사용한다. svc-tabs/탭바는 service compare에서만 생성되므로 svc-studio 내부에는 없다. */
+@media (max-width: 640px) {
+  .svc-studio .svc-tab-t {
+      font-size: 14px;
+    }
+}
+
+/* components.css:828 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+.task-nav a {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 2px;
+  min-height: 60px;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-weight: 500;
+}
+
+/* components.css:840 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+.task-nav a:hover {
+  color: var(--text);
+}
+
+/* components.css:843 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+.task-nav a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+/* components.css:898 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 640px) {
+  .task-nav a {
+      flex-direction: column;
+      text-align: center;
+      gap: 8px;
+      justify-content: center;
+      min-height: 52px;
+    }
+}
+
+/* components.css:914 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+.task-nav .task-icon {
+  width: 19px;
+  height: 19px;
+}
+
+/* components.css:984 — 서비스 CPU createRenderLanes는 headingLevel:2를 넘기고 연구 h3는 service tool-content 밖에 위치한다. */
+.tool-content .rl-head h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* components.css:1056 — studio-storage.js의 두 svc-step 제목은 experience-layout.js의 arrangeExperience()에서 화면을 완성하기 전에 제거된다(홈·studio 공통). */
+.tool-content .svc-step {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 16px 0 0;
+}
+
+/* components.css:1305 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 640px) {
+  .task-nav a {
+      min-width: 0;
+      padding: 16px 0;
+      font-size: 14px;
+    }
+}
+
+/* components.css:1310 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 640px) {
+  .task-nav .task-icon {
+      display: none;
+    }
+}
+
+/* components.css:1893 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (min-width: 901px) {
+  .tool-shell .task-nav a {
+      min-height: 36px;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+}
+
+/* components.css:2005 — task-nav.js의 taskNav()는 studio-experiences만 생성한다. task-nav는 파일명 외에 DOM 클래스 생성 코드가 없다. */
+@media (max-width: 900px) {
+  .tool-shell .task-nav a {
+      padding: 8px 0;
+      min-height: 36px;
+      font-size: 12px;
+    }
+}
+
+/* components.css:2670 — studio-storage.js에서 이전 조작 버튼을 querySelector로 찾는 참조만 남아 있고 생성 코드가 없다. */
+@media (max-width: 900px) {
+  .work-card-config-toggle::after {
+      content: "열기";
+    }
+}
+
+/* components.css:2673 — studio-storage.js에서 이전 조작 버튼을 querySelector로 찾는 참조만 남아 있고 생성 코드가 없다. */
+@media (max-width: 900px) {
+  .work-card-config-toggle[aria-expanded="true"]::after {
+      content: "닫기";
+    }
+}
+
+/* memory.css:30 — studio-memory.js는 memory-program-details를 section으로 만들고 app 버튼만 넣는다. 더 이상 summary/펼침 상태가 없다. */
+.memory-program-details summary {
+  font-size: 16px;
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+/* memory.css:37 — studio-memory.js의 작업 파일 section 제목은 h3이다. */
+.memory-file-section > h2 {
+  display: none;
+}
+
+/* memory.css:41 — studio-memory.js는 memory-program-details를 section으로 만들고 app 버튼만 넣는다. 더 이상 summary/펼침 상태가 없다. */
+.memory-program-details[open] summary {
+  margin-bottom: 12px;
+}

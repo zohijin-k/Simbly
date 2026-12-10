@@ -537,8 +537,3 @@
     min-height: 544px;
   }
 }
-
-.service-experience .how-toggle[aria-pressed="true"] {
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-}

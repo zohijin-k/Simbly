@@ -2,6 +2,151 @@
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
 
+.stor-file .btn + .btn {
+  min-width: 36px;
+  padding: 8px 10px;
+}
+
+.copy-head strong {
+  font-size: 18px;
+}
+
+.storage-layout > [aria-label="파일 추가"] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.stor-file-name strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stor-file-name > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.storage-legend summary {
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.experience-storage [aria-label="파일 추가"] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.storage-file-scene strong {
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.storage-file-scene > p > span {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+  .storage-file-scene strong {
+    font-size: 36px;
+  }
+}
+
+.storage-notice {
+  max-width: 1280px;
+  margin: 20px auto;
+  padding: 20px 24px;
+  border: 1px solid var(--product-line);
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.storage-notice[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .storage-notice {
+    margin: 16px 20px;
+  }
+}
+
+.work-card.experience-storage > .work-card-footer {
+  grid-row: 3;
+}
+
+.work-card .storage-file-scene > p > span {
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .work-card.experience-storage > .work-card-footer {
+    grid-row: 4;
+  }
+}
+
+.service-experience .storage-capacity-choice .svc-enough-row:has(> :nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.service-experience .experience-storage .storage-capacity-choice .decision-outcome {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 28px;
+  margin: 0;
+  align-items: center;
+}
+
+.service-experience .storage-drives .cap-seg.kind-move {
+  background: var(--accent);
+}
+
+.storage-file-scene > p {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.storage-notice p {
+  margin: 0 0 12px;
+}
+
+.storage-capacity-label strong {
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .storage-capacity-label strong {
+    font-size: 14px;
+  }
+}
+
+.tool-content .copy-head strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.experience-storage .copy-head strong {
+  font-size: 16px;
+}
+
+.experience-storage .stor-file-name strong {
+  font-size: 16px;
+}
+
+.work-card .storage-file-scene strong {
+  font-size: 30px;
+}
+
 .ctl > .seg {
   align-self: flex-start;
 }
@@ -101,9 +246,7 @@
 .copy-lane[data-state="done"] .copy-fill {
   background: var(--accent);
 }
-.memory-bars .cap-rows {
-  gap: 20px;
-}
+
 .storage-layout {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
@@ -205,19 +348,7 @@
   font-weight: 600;
 }
 /* Segments read as one control instead of a stack of equally prominent actions. */
-.experience-config .seg {
-  flex-direction: column;
-  align-items: stretch;
-  display: flex;
-  flex-flow: row wrap;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 13px;
-  background: var(--interaction-track);
-}
-.experience-config .seg button {
-  color: var(--text);
-}
+
 .experience-storage .copy-lanes {
   display: flex;
   flex-direction: column;
@@ -246,58 +377,7 @@
   line-height: 1.7;
   color: var(--muted);
 }
-.compare-selection .svc-enough {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.compare-selection .svc-enough legend {
-  font-size: 21px;
-  margin-bottom: 16px;
-}
 
-@media (max-width: 900px) {
-  .experience-config .seg {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .experience-config .seg {
-    grid-template-columns: 1fr;
-  }
-}
-
-.storage-file-scene {
-  padding: 4px 0 28px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-}
-
-@media (max-width: 640px) {
-  .storage-file-scene {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-  }
-}
-
-.experience-config .seg button.on {
-  color: var(--text);
-  border-color: var(--selection-border) !important;
-  box-shadow: var(--selection-inset);
-}
-.experience-visual .svc-enough,
-.inline-decision .svc-enough {
-  border: 0;
-  padding: 22px 0;
-  margin: 0;
-  background: transparent;
-}
 .experience-visual .svc-enough legend,
 .inline-decision .svc-enough legend {
   font-size: 20px;
@@ -329,17 +409,9 @@
   .inline-decision .svc-enough legend {
     font-size: 18px;
   }
-  .memory-live .memory-capacity-option .cap-status {
-    font-size: 11px;
-  }
-  .memory-live .cap-label {
-    font-size: 21px !important;
-  }
-  .memory-live .cap-status {
-    font-size: 11px !important;
-    white-space: normal !important;
-    line-height: 1.5;
-  }
+
+
+
   .service-experience .experience-storage > .experience-visual {
     gap: 8px;
   }
@@ -351,22 +423,6 @@
   }
 }
 
-.work-card .seg {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  padding: 4px;
-  border-radius: 10px;
-  margin: 0;
-}
-.work-card-footer .svc-enough,
-.work-card-footer .inline-decision {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
 .work-card-footer .svc-enough legend {
   font-size: 13px;
   font-weight: 550;
@@ -438,10 +494,7 @@
   width: 100%;
   min-width: 0;
 }
-.storage-mode-footer > .inline-decision {
-  flex: 1;
-  min-width: 0;
-}
+
 .work-card .cap-rows {
   gap: 12px;
 }
@@ -453,9 +506,7 @@
 .work-card [data-stage="storage-fill"] .cap-label {
   font-size: 21px !important;
 }
-.work-card [data-stage="storage-fill"] .cap-status {
-  font-size: 12px;
-}
+
 .work-card [data-stage="storage-fill"] .cap-track {
   height: 12px;
 }
@@ -518,19 +569,12 @@
   .work-card.experience-storage > .work-card-scope {
     grid-row: 5;
   }
-  .work-card .storage-file-scene {
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 4px;
-  }
+
   .storage-mode-footer {
     gap: 12px;
     flex-wrap: wrap;
   }
-  .storage-mode-footer > .inline-decision {
-    flex-basis: 100%;
-  }
+
   .work-card [data-stage="storage-fill"] .cap-head {
     line-height: 1.35;
   }
@@ -549,26 +593,14 @@
   align-items: stretch;
   gap: 0;
 }
-.work-card [data-action="clear-files"] {
-  min-height: 32px;
-  padding: 5px 0;
-  font-size: 12px;
-  align-self: flex-start;
-}
+
 .work-card .storage-legend {
   margin: 0;
 }
 /* Storage uses the same stacked work surface as memory. */
 /* Simulation layer for the storage experience: what the user should feel, on top of service-surfaces.css. */
 /* Fill tab: when a file no longer fits, the scene answers the way a full computer does. */
-.work-card [data-stage="storage-fill"] {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 12px;
-  min-height: 0;
-  position: relative;
-}
+
 .work-card .storage-file-caption {
   flex: none;
   padding: 6px 12px;
@@ -586,9 +618,7 @@
 .work-card [data-stage="storage-fill"][data-status="over"] .storage-verdict {
   color: var(--red);
 }
-.work-card .app-surface-files {
-  flex-direction: column;
-}
+
 .file-preview-toolbar {
   display: flex;
   align-items: center;
@@ -647,18 +677,7 @@
   background: #fff1ce;
   border-radius: 50%;
 }
-.work-card .file-photo > span {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 3px 6px;
-  background: var(--bg);
-  color: var(--muted);
-  font:
-    9px/1.4 ui-monospace,
-    monospace;
-}
+
 .file-preview-apps .file-preview-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-content: center;
@@ -779,30 +798,7 @@
   font-size: 14px;
   line-height: 24px;
 }
-.records-page .personal-scope {
-  margin: 16px 0 0;
-  padding: 12px 0 0;
-}
-.records-page .svc-summary > :is(.notice, [data-missing]) {
-  margin: 16px 0 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 20px;
-}
-.records-page > .research-goals {
-  margin: 0;
-  padding: 16px 0;
-}
-.records-page .personal-specification-footer > .btn,
-.records-page .personal-specification-footer .personal-scope > summary {
-  min-height: 44px;
-  padding: 12px 0;
-  font-size: 14px;
-  line-height: 20px;
-}
+
 /* Storage mode tabs use the same switch as the experience menu: one track, filled selection, white text. */
 .service-experience .work-card-tabs.storage-mode-switch {
   display: flex;
@@ -858,12 +854,7 @@
   }
   /* The fill/move switch opens the right column like the CPU and GPU switches (2026-12-09), so every
      experience card starts on the same line; the panes keep sharing one cell below it. */
-  .service-experience .experience-storage > .experience-config {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--ui-space-4);
-    grid-template-rows: auto auto 1fr;
-  }
+
   /* Both mode footers share one cell (so switching tabs never resizes the card); each starts at the top. */
   .service-experience .experience-storage > .experience-config > .work-card-footer {
     align-self: end;
@@ -923,18 +914,7 @@
   font-size: 12px;
   line-height: 16px;
 }
-.service-experience .storage-config-pane [data-action="clear-files"] {
-  position: absolute;
-  right: 0;
-  top: -8px;
-  min-height: 44px;
-  padding: 12px 0;
-  border: 0;
-  box-shadow: none;
-  background: transparent;
-  font-size: 12px;
-  line-height: 20px;
-}
+
 .service-experience .storage-config-pane [data-action="clear-files"]:focus {
   outline: none;
 }
@@ -975,9 +955,7 @@
   display: grid;
   gap: var(--ui-space-3);
 }
-.experience-dialog-body .storage-capacity-detail h3 {
-  margin: 0;
-}
+
 .experience-dialog-body .storage-capacity-detail .cap-row {
   margin: 0;
   gap: var(--ui-space-1);
@@ -1040,25 +1018,7 @@
   background: transparent;
   grid-template-columns: minmax(0, 1fr);
 }
-.service-experience .experience-storage .storage-config-pane .seg button {
-  display: flex;
-  border: 1px solid;
-  border-color: var(--border) !important;
-  border-radius: 12px;
-  background: var(--bg);
-  box-shadow: none;
-  color: var(--text);
-  text-align: left;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 24px;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--ui-space-4);
-  min-height: 48px;
-  padding: var(--ui-space-2) var(--ui-space-4);
-}
+
 .service-experience .experience-storage .storage-config-pane .seg button strong {
   font-weight: 600;
   font-size: 16px;
@@ -1115,9 +1075,7 @@
   .service-experience .experience-storage .storage-config-pane > .controls {
     gap: var(--ui-space-4);
   }
-  .service-experience .experience-storage > .experience-config {
-    row-gap: 8px;
-  }
+
 }
 
 /* The save confirmation sits on the title row, so choosing a capacity never changes the card height. */
@@ -1133,13 +1091,7 @@
   white-space: nowrap;
 }
 /* Storage scenes: the file scene, the amount, then the rows (capacity rows when filling, speed lanes when moving). */
-.work-card [data-stage="storage-move"] {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 12px;
-  min-height: 0;
-}
+
 .work-card [data-stage="storage-move"][data-status="over"] .storage-verdict,
 .service-experience .storage-drives .cap-row.st-full .cap-status {
   color: var(--red);
@@ -1170,11 +1122,7 @@
 .service-experience .work-card .storage-drives .cap-row.hl .cap-label {
   color: var(--text);
 }
-.service-experience .storage-drives .cap-status {
-  font-size: 13px;
-  line-height: 20px;
-  color: var(--muted);
-}
+
 .service-experience .storage-drives .cap-row.hl .cap-status {
   color: var(--text);
   font-weight: 600;
@@ -1190,11 +1138,7 @@
   top: 0;
   bottom: 0;
 }
-.service-experience .storage-move-scene .storage-window {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
+
 /* Copy tab: the file choices fill the column down to the capacity card, each showing name over size like the fill rows. */
 .service-experience .experience-storage .storage-config-pane .seg[aria-label="옮길 파일"] button {
   flex-direction: column;
@@ -1203,10 +1147,7 @@
   gap: 0;
 }
 /* Move tab: the file being copied, whether it fits, then one lane per transfer speed on a shared clock. */
-.work-card [data-stage="storage-move"] > .storage-move-scene {
-  flex: 1 1 0;
-  min-height: 136px;
-}
+
 .work-card [data-stage="storage-move"] > [data-stage="storage-copy"] {
   display: flex;
   flex-direction: column;
@@ -1291,10 +1232,7 @@
   background: transparent;
   align-items: center;
 }
-.work-card [data-stage="storage-move"] > .transport .btn {
-  min-height: 44px;
-  margin: 0;
-}
+
 .service-experience .work-card [data-stage="storage-move"] > .transport .copy-clock {
   margin: 0 0 0 auto;
   color: var(--muted);
@@ -1303,20 +1241,13 @@
 }
 
 @media (max-width: 900px) {
-  .work-card [data-stage="storage-move"] > .storage-move-scene {
-    flex: 0 0 auto;
-    height: 180px;
-  }
+
   .work-card [data-stage="storage-move"] > .transport .copy-clock {
     flex-basis: 100%;
     margin: 0;
   }
 }
 
-.work-card [data-stage="storage-move"] .storage-verdict {
-  text-wrap: balance;
-  word-break: keep-all;
-}
 .work-card [data-stage="storage-move"] .storage-verdict > span {
   white-space: nowrap;
 }
@@ -1412,9 +1343,7 @@
   .service-experience .experience-storage > :is(.experience-visual, .experience-config) {
     min-height: 544px;
   }
-  .service-experience .experience-storage > .experience-config {
-    grid-template-rows: auto minmax(0, 1fr) auto;
-  }
+
 }
 
 /* Capacity and copy-time choices: three columns like the memory capacity cards (value above, outcome below),
@@ -1460,15 +1389,8 @@
 /* Fold menus: one summary pattern — 15px title, accent chevron, 44px target — matching 공식 조건 대조 on the MacBook page.
    Section folds (보관함, 연구 시뮬레이션 기록) run the full width under a 1px rule with the chevron at the end;
    the fold inside the criteria card sits beside its link with the chevron right after the words. */
-.records-page :is(.personal-scope, .research-goals),
-.foot .footer-research {
-  margin: 0;
-  padding: 0;
-}
+
 /* Site footer fold: the same summary, smaller since it closes every page. */
-.foot .footer-research {
-  margin-top: var(--ui-space-2);
-}
 
 @media (min-width: 901px) {
   /* Same lines on every experience: the link row under each card is 44px like the memory card's, and the
@@ -1477,4 +1399,26 @@
     min-height: 44px;
     height: 44px;
   }
+}
+
+.compact .copy-lane {
+  grid-template-columns: 96px 1fr;
+}
+
+@media (max-width: 640px) {
+  .compact .copy-lane {
+    grid-template-columns: 1fr;
+  }
+}
+
+.work-card .storage-full-body strong {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.work-card .storage-full-body p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
 }

@@ -31,9 +31,7 @@
 .cap-sw.c5 {
   background: var(--amber);
 }
-.memory-verdict[data-status="over"] {
-  color: var(--red);
-}
+
 .tool-content .cap-seg.c5,
 .tool-content .cap-sw.c5 {
   background: #97979d;
@@ -83,9 +81,6 @@
   margin-bottom: var(--ui-space-6);
   align-items: center;
   border-bottom: 1px solid var(--border);
-}
-.memory-verdict[data-status="over"] .memory-balance {
-  color: var(--red);
 }
 
 @media (min-width: 901px) and (max-height: 760px) {
