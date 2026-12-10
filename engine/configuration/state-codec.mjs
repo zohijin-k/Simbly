@@ -12,9 +12,12 @@ import {
 } from "./app-requirements.mjs";
 import { preferences } from "./demand.mjs";
 import { validateConfigurationRecord } from "./records.mjs";
+/** @param {unknown} x @returns {x is Record<string,unknown>} */
 const object = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
+/** @param {unknown} x @returns {x is number} */
 const positive = (x) =>
   typeof x === "number" && Number.isFinite(x) && x > 0 && x <= 1000000;
+/** @param {unknown} x @returns {x is string[]} */
 const ids = (x) => Array.isArray(x) && x.every((id) => typeof id === "string");
 const lane = validLane;
 /**
@@ -24,6 +27,7 @@ const lane = validLane;
  */
 export function decodeState(raw, defaults) {
   const issues = [];
+  /** @type {Record<string,unknown>} */
   let input;
   try {
     input = raw == null ? {} : JSON.parse(raw);
@@ -32,22 +36,24 @@ export function decodeState(raw, defaults) {
     input = {};
     issues.push("저장 파일 형식을 읽을 수 없습니다.");
   }
-  const state = { ...structuredClone(defaults), ...input };
+  // Raw storage fields are validated and repaired below before returning.
+  const state = /** @type {import("../service/types.d.ts").PersistedState} */ ({ ...structuredClone(defaults), ...input });
   if (input.service !== undefined && !object(input.service))
     issues.push("서비스 설정 형식");
+  /** @template T @param {boolean} ok @param {unknown} value @param {T} fallback @param {string} label @returns {T} */
   const take = (ok, value, fallback, label) => {
-    if (ok) return structuredClone(value);
+    if (ok) return /** @type {T} */ (structuredClone(value));
     if (value !== undefined) issues.push(label);
     return structuredClone(fallback);
   };
-  for (const [key, valid] of /** @type {[string, boolean][]} */ ([
+  for (const [key, valid] of /** @type {["frameConditions"|"expert"|"frameView", boolean][]} */ ([
     ["frameConditions", ids(input.frameConditions)],
     ["expert", typeof input.expert === "boolean"],
-    ["frameView", ["side", "sequential"].includes(input.frameView)],
+    ["frameView", ["side", "sequential"].includes(/** @type {string} */ (input.frameView))],
   ])) {
     if (input[key] !== undefined && !valid) {
       issues.push(`${key} 형식`);
-      state[key] = structuredClone(defaults[key]);
+      /** @type {Record<string,unknown>} */ (/** @type {unknown} */ (state))[key] = structuredClone(defaults[key]);
     }
   }
   state.specs = Array.isArray(input.specs)
@@ -68,26 +74,26 @@ export function decodeState(raw, defaults) {
     defaults.experienced,
     "방문 기록 형식",
   );
-  for (const key of ["goals", "packSel", "conditions", "sessions"]) {
+  for (const key of /** @type {const} */ (["goals", "packSel", "conditions", "sessions"])) {
     if (input[key] !== undefined && !object(input[key]))
       issues.push(`${key} 형식`);
-    state[key] = object(input[key])
+    /** @type {Record<string,unknown>} */ (/** @type {unknown} */ (state))[key] = object(input[key])
       ? { ...structuredClone(defaults[key]), ...input[key] }
       : structuredClone(defaults[key]);
   }
   const d = structuredClone(defaults.service),
     s = object(input.service) ? input.service : {};
-  const out = { ...d, ...s };
+  const out = /** @type {import("../service/types.d.ts").ServiceState} */ ({ ...d, ...s });
   out.selectionProfile = take(
     validSelectionProfile(s.selectionProfile),
     s.selectionProfile,
     EMPTY_SELECTION_PROFILE,
     "작업 선택 형식",
   );
-  for (const key of ["cpu", "gpu", "memory", "storage", "choices", "mac"]) {
+  for (const key of /** @type {const} */ (["cpu", "gpu", "memory", "storage", "choices", "mac"])) {
     if (s[key] !== undefined && !object(s[key]))
       issues.push(`${key} 설정 형식`);
-    out[key] = object(s[key]) ? { ...d[key], ...s[key] } : d[key];
+    /** @type {Record<string,unknown>} */ (/** @type {unknown} */ (out))[key] = object(s[key]) ? { ...d[key], ...s[key] } : d[key];
   }
   const cpu = out.cpu;
   cpu.complexity = take(
@@ -167,7 +173,7 @@ export function decodeState(raw, defaults) {
     "복사 파일 형식",
   );
   out.visited = Array.isArray(s.visited)
-    ? s.visited.filter((v) => ["cpu", "gpu", "memory", "storage"].includes(v))
+    ? /** @type {import("../service/types.d.ts").ExperienceId[]} */ (s.visited.filter((v) => ["cpu", "gpu", "memory", "storage"].includes(v)))
     : [];
   if (
     s.visited !== undefined &&
@@ -191,10 +197,11 @@ export function decodeState(raw, defaults) {
         (r) => object(r) && typeof r.modelId === "string" && object(r.picks),
       )
     : [];
+  const rawMac = /** @type {{compared?:unknown}|null|undefined} */ (s.mac);
   if (
-    s.mac?.compared !== undefined &&
-    (!Array.isArray(s.mac.compared) ||
-      out.mac.compared.length !== s.mac.compared.length ||
+    rawMac?.compared !== undefined &&
+    (!Array.isArray(rawMac.compared) ||
+      out.mac.compared.length !== rawMac.compared.length ||
       out.mac.compared.length > 3)
   )
     issues.push("제품 비교 목록 형식");
@@ -207,7 +214,7 @@ export function decodeState(raw, defaults) {
   for (const [id, c] of Object.entries(choices)) {
     const valid = validChoice(id, c);
     if (!valid) {
-      delete choices[id];
+      delete choices[/** @type {keyof typeof choices} */ (id)];
       issues.push(`${id} 체험 기록 형식`);
     }
   }
@@ -238,7 +245,7 @@ export function decodeState(raw, defaults) {
     issues.push("지원하지 않는 개인 조건 필드");
   let pref;
   try {
-    pref = preferences(cf.preferences);
+    pref = preferences(/** @type {import("../service/types.d.ts").PreferenceInput|undefined} */ (cf.preferences));
   } catch {
     pref = preferences();
     issues.push("개인 용량 조건 형식");
@@ -275,18 +282,22 @@ export function decodeState(raw, defaults) {
   state.liveDev = [];
   return { state, issues, needsBackup: raw != null && issues.length > 0 };
 }
-export function validateServiceReferences(service, config, catalog) {
+/** @param {import("../service/types.d.ts").ServiceState} decoded @param {import("../service/types.d.ts").ServiceConfig} config @param {{models:import("./catalog.mjs").MacEntry[]}} catalog */
+export function validateServiceReferences(decoded, config, catalog) {
+  // This pass follows decodeState, which normalizes the optional legacy arrays.
+  const service = /** @type {import("../service/types.d.ts").ServiceState & {mac:{modelPicks:Record<string,Record<string,string>>,compared:{modelId:string,picks:Record<string,string>}[]},configuration:{preferences:ReturnType<typeof preferences>,archive:{kind:string,snapshot:unknown}[],records:import("./records.mjs").ConfigurationRecord[]}}} */ (decoded);
   const issues = [];
   const programs = new Set(config.memory.programs.map((x) => x.id)),
     data = new Map(config.memory.data.map((x) => [x.id, x])),
     files = new Set(config.storage.files.map((x) => x.id));
+  /** @param {import("../service/types.d.ts").Workspace} w */
   const ws = (w) =>
     validWorkspace(w) &&
     w.open.every((id) => programs.has(id)) &&
     Object.keys(w.overrides ?? {}).every((id) =>
       programs.has(id) || data.has(id),
     ) &&
-    w.data.every((id) => data.has(id) && w.open.includes(data.get(id).program));
+    w.data.every((id) => data.has(id) && w.open.includes(/** @type {import("../service/types.d.ts").ServiceConfig["memory"]["data"][number]} */ (data.get(id)).program));
   if (!ws(service.memory.workspace)) {
     issues.push("알 수 없는 작업 항목");
     service.memory.workspace = { open: [], data: [], overrides: {} };
@@ -303,6 +314,7 @@ export function validateServiceReferences(service, config, catalog) {
     delete service.choices.storage;
     issues.push("알 수 없는 저장 공간 기록");
   }
+  /** @param {{modelId?:string,picks?:Record<string,string>}} r */
   const selectionValid = (r) => {
     const m = catalog.models.find((m) => m.id === r.modelId);
     if (!m) return false;
@@ -341,14 +353,14 @@ export function validateServiceReferences(service, config, catalog) {
   });
   cf.archive = cf.archive.filter((item) => {
     if (item.kind !== "service-choices") return true;
-    const c = item.snapshot,
+    const c = /** @type {import("../service/types.d.ts").ExperienceChoices} */ (item.snapshot),
       ok =
         (!c.memory || ws(c.memory.workspace)) &&
-        (!c.storage || c.storage.lib.every((id) => files.has(id)));
+        (!c.storage || /** @type {string[]} */ (c.storage.lib).every((id) => files.has(id)));
     if (!ok) issues.push("알 수 없는 보관 작업");
     return ok;
   });
-  cf.records = cf.records.filter((r) => {
+  cf.records = /** @type {import("./records.mjs").ConfigurationRecord[]} */ (cf.records).filter((r) => {
     if (
       ws(r.workload.memory.workspace) &&
       r.workload.storage.lib.every((id) => files.has(id))

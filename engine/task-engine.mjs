@@ -2,22 +2,27 @@
 // reconstructed from either a DES trace (model) or a recorded tile timeline (measurement).
 import { desFrameAt } from "./core.mjs";
 
+/** @typedef {{tile:number,worker:number,start:number,end:number|null}} TileTiming */
+/** @typedef {{mode:"none",end:null}|{mode:"measured-completion",end:number|null}|{mode:"measured-replay",end:number|null,tiles:TileTiming[]}|{mode:"model",end:number|null,tiles:TileTiming[],trace:import("./shared/des.mjs").Trace}} Timeline */
 export const JOB_STATES = ["waiting", "running", "completed"];
 
 /** Per-tile start/end from DES events (tile-start / tile-end, thread id "job#w"). */
 /** @param {import("./shared/des.mjs").Trace} trace */
 export function tilesFromTrace(trace) {
+  /** @type {Map<number, TileTiming>} */
   const tiles = new Map();
   for (const e of trace.events) {
     if (e.job !== "job") continue;
     if (e.type === "tile-start") tiles.set(e.tile, { tile: e.tile, worker: Number(e.thread.split("#")[1]), start: e.t, end: null });
-    if (e.type === "tile-end") tiles.get(e.tile).end = e.t;
+    if (e.type === "tile-end") /** @type {TileTiming} */ (tiles.get(e.tile)).end = e.t;
   }
   return [...tiles.values()].sort((a, b) => a.tile - b.tile);
 }
 
 /**
  * State of a timeline at time t (seconds since the shared start signal).
+ * @param {Timeline} timeline
+ * @param {number} t
  * timeline.mode: "model" | "measured-replay" | "measured-completion" | "none"
  */
 export function lifecycleAt(timeline, t, tileCount = 32) {
@@ -43,7 +48,7 @@ export function lifecycleAt(timeline, t, tileCount = 32) {
     const fr = desFrameAt(timeline.trace, t);
     const running = new Map(fr.threads.filter((th) => th.owner === "job").map((th) => [th.tile, th]));
     tiles = timeline.tiles.map((x) => {
-      if (t >= x.end) return { state: "done", progress: 1 };
+      if (t >= /** @type {number} */ (x.end)) return { state: "done", progress: 1 };
       const th = running.get(x.tile);
       if (th && t >= x.start) return { state: "running", progress: th.progress ?? 0 };
       return { state: "queued", progress: 0 };
@@ -56,8 +61,8 @@ export function lifecycleAt(timeline, t, tileCount = 32) {
       .slice()
       .sort((a, b) => a.tile - b.tile)
       .map((x) => {
-        if (t >= x.end) return { state: "done", progress: 1 };
-        if (t >= x.start) return { state: "running", progress: (t - x.start) / (x.end - x.start) };
+        if (t >= /** @type {number} */ (x.end)) return { state: "done", progress: 1 };
+        if (t >= x.start) return { state: "running", progress: (t - x.start) / (/** @type {number} */ (x.end) - x.start) };
         return { state: "queued", progress: 0 };
       });
     notes.push("타일 시작·종료는 실측. 타일 내부 진행 막대는 표시용 보간.");

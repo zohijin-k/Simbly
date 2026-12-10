@@ -1,4 +1,11 @@
 // Official product facts only. No benchmark, speed multiplier or frame rate is inferred.
+/** @typedef {{url:string,publisher:string,checkedAt:string,title?:string}} ProductSource */
+/** @typedef {{id:string,label:string,gb?:number,cpuCores?:number,gpuCores?:number,detail?:string,base?:boolean,requires?:Record<string,string>,allowedMemoryGb?:number[],allowedStorageGb?:number[]}} MacOption */
+/** @typedef {{id:string,family:string,size:number,year:number,chip:string,memoryGb:number[],storageGb:number[],cpuCores:number,gpuCores:number,weightKg:number,displayInches:number,display:string,chipOptions:MacOption[],memoryRequirements?:Record<number,string>,storageRequirements?:Record<number,string>,source:ProductSource}} MacEntry */
+/** @typedef {{id:string,label:string,meaning:string,facts:string[],options:MacOption[],experiences:{id:string}[],notLinked:string}} MacGroup */
+/** @typedef {{model:{id:string,label:string,displayName:string,sizeLabel:string,chipLabel:string,yearIntroduced:number,weightKg?:number,displayInches?:number,displayLabel:string},source:ProductSource,storeSource?:ProductSource,catalogEntry?:MacEntry,groups:MacGroup[]}} MacModel */
+/** @typedef {Record<string,string>} MacPicks */
+/** @template {{models:MacEntry[]}} T @param {T} doc */
 export function validateMacCatalog(doc) {
   const ids = new Set();
   for (const m of doc.models ?? []) {
@@ -12,7 +19,7 @@ export function validateMacCatalog(doc) {
     ids.add(m.id);
     if (!/^https:\/\/(support|www)\.apple\.com\//.test(m.source?.url ?? ""))
       throw Error("Official Apple source required");
-    for (const k of ["memoryGb", "storageGb"])
+    for (const k of /** @type {const} */ (["memoryGb", "storageGb"]))
       if (!m[k].every((v) => Number.isFinite(v) && v > 0))
         throw Error("Invalid capacity");
     for (const id of Object.values({
@@ -22,10 +29,10 @@ export function validateMacCatalog(doc) {
       if (!m.chipOptions.some((o) => o.id === id))
         throw Error("Unknown required chip");
     for (const chip of m.chipOptions) {
-      for (const [field, capacities] of [
+      for (const [field, capacities] of /** @type {["allowedMemoryGb"|"allowedStorageGb",number[]][]} */ ([
         ["allowedMemoryGb", m.memoryGb],
         ["allowedStorageGb", m.storageGb],
-      ]) {
+      ])) {
         if (
           chip[field] &&
           (!Array.isArray(chip[field]) ||
@@ -45,8 +52,9 @@ export function validateMacCatalog(doc) {
   if (!ids.size) throw Error("Empty MacBook catalog");
   return doc;
 }
+/** @template {object} T @param {T} template @param {MacEntry} entry */
 export function makeMacModel(template, entry) {
-  const doc = structuredClone(template);
+  const doc = /** @type {T & MacModel} */ (structuredClone(template));
   doc.model = {
     id: entry.id,
     label: `MacBook ${entry.family} ${entry.size} · ${entry.chip} (${entry.year})`,
@@ -99,7 +107,7 @@ export function makeMacModel(template, entry) {
             : entry.storageRequirements)?.[gb]
             ? {
                 requires: {
-                  chip: (id === "memory"
+                  chip: /** @type {Record<number,string>} */ (id === "memory"
                     ? entry.memoryRequirements
                     : entry.storageRequirements)[gb],
                 },
@@ -114,20 +122,23 @@ export function makeMacModel(template, entry) {
   ];
   return doc;
 }
+/** @param {MacModel} mac @param {MacPicks} picks @param {MacModel|null} previous */
 export function normalizeMacPicks(mac, picks = {}, previous = null) {
+  /** @type {MacPicks} */
   const out = {};
   for (const g of mac.groups) {
     const valid = g.options.find((o) => o.id === picks[g.id]);
     const old = previous?.groups
       .find((x) => x.id === g.id)
       ?.options.find((o) => o.id === picks[g.id]);
+    const oldGb = old?.gb;
     out[g.id] = (
       valid ??
-      (old?.gb
+      (oldGb
         ? [...g.options]
             .filter((o) => o.gb)
             .sort(
-              (a, b) => Math.abs(a.gb - old.gb) - Math.abs(b.gb - old.gb),
+              (a, b) => Math.abs(/** @type {number} */ (a.gb) - oldGb) - Math.abs(/** @type {number} */ (b.gb) - oldGb),
             )[0]
         : null) ??
       g.options[0]
@@ -136,12 +147,15 @@ export function normalizeMacPicks(mac, picks = {}, previous = null) {
   return nearestConfiguration(mac, out);
 }
 
+/** @param {MacModel} mac @param {MacPicks} picks */
 export function isMacConfigurationSupported(mac, picks) {
   const options = Object.fromEntries(
     mac.groups.map((g) => [g.id, g.options.find((o) => o.id === picks[g.id])]),
   );
   if (Object.values(options).some((o) => !o)) return false;
-  for (const option of Object.values(options))
+  // The preceding check establishes that each requested group resolved.
+  const selected = /** @type {Record<string,MacOption>} */ (options);
+  for (const option of Object.values(selected))
     if (
       Object.entries(option.requires ?? {}).some(
         ([id, required]) => picks[id] !== required,
@@ -149,13 +163,15 @@ export function isMacConfigurationSupported(mac, picks) {
     )
       return false;
   return (
-    (!options.chip.allowedMemoryGb ||
-      options.chip.allowedMemoryGb.includes(options.memory.gb)) &&
-    (!options.chip.allowedStorageGb ||
-      options.chip.allowedStorageGb.includes(options.storage.gb))
+    (!selected.chip.allowedMemoryGb ||
+      selected.chip.allowedMemoryGb.includes(/** @type {number} */ (selected.memory.gb))) &&
+    (!selected.chip.allowedStorageGb ||
+      selected.chip.allowedStorageGb.includes(/** @type {number} */ (selected.storage.gb)))
   );
 }
+/** @param {MacModel} mac @param {MacPicks} picks @param {string|null} fixedGroup */
 function nearestConfiguration(mac, picks, fixedGroup = null) {
+  /** @type {MacPicks[]} */
   let candidates = [{}];
   for (const g of mac.groups)
     candidates = candidates.flatMap((c) =>
@@ -163,11 +179,12 @@ function nearestConfiguration(mac, picks, fixedGroup = null) {
         .filter((o) => g.id !== fixedGroup || o.id === picks[g.id])
         .map((o) => ({ ...c, [g.id]: o.id })),
     );
+  /** @param {MacPicks} candidate */
   const distance = (candidate) =>
     mac.groups.reduce((score, g) => {
       if (candidate[g.id] === picks[g.id]) return score;
       const from = g.options.find((o) => o.id === picks[g.id]);
-      const to = g.options.find((o) => o.id === candidate[g.id]);
+      const to = /** @type {MacOption} */ (g.options.find((o) => o.id === candidate[g.id]));
       return (
         score +
         (g.id === "chip"
@@ -184,6 +201,7 @@ function nearestConfiguration(mac, picks, fixedGroup = null) {
   return result;
 }
 // The explicitly selected option wins; dependent capacities/chip follow a supported combination.
+/** @param {MacModel} mac @param {MacPicks} picks @param {string} groupId @param {string} optionId */
 export function selectMacOption(mac, picks, groupId, optionId) {
   if (
     !mac.groups

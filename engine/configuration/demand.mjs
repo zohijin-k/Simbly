@@ -12,7 +12,9 @@ export const FILE_CATEGORIES = Object.freeze({
   development: "개발 프로젝트",
   other: "기타 파일",
 });
+/** @param {number} x */
 export const round = (x) => Math.round(x * 100) / 100;
+/** @param {unknown} x @param {string} label */
 const amount = (x, label) => {
   if (typeof x !== "number" || !Number.isFinite(x) || x < 0 || x > 1000000)
     throw Error(`${label}: 0–1,000,000GB 범위의 숫자를 입력하세요.`);
@@ -43,6 +45,7 @@ export function preferences(input = {}) {
       typeof storage.includeLibrary !== "boolean")
   )
     throw Error("파일 조건 형식을 확인하세요.");
+  /** @type {Record<string,number>} */
   const extras = {};
   for (const id of Object.keys(FILE_CATEGORIES))
     extras[id] = amount(storage.customGb?.[id] ?? 0, id);
@@ -72,6 +75,7 @@ export function preferences(input = {}) {
     scenarios: structuredClone(scenarios),
   };
 }
+/** @param {import("../service/types.d.ts").ServiceConfig} config @param {import("../service/types.d.ts").ServiceState} service */
 export function configurationDemand(config, service) {
   const p = preferences(service.configuration?.preferences);
   const workloads = [
@@ -87,7 +91,7 @@ export function configurationDemand(config, service) {
   const library = p.storage.includeLibrary ? [...service.storage.lib] : [];
   const extraFiles = Object.entries(p.storage.customGb)
     .filter(([, gb]) => gb > 0)
-    .map(([id, gb]) => ({ id: `user-${id}`, label: FILE_CATEGORIES[id], gb }));
+    .map(([id, gb]) => ({ id: `user-${id}`, label: FILE_CATEGORIES[/** @type {keyof typeof FILE_CATEGORIES} */ (id)], gb }));
   const extended = {
     ...config,
     storage: {
@@ -114,6 +118,7 @@ export function configurationDemand(config, service) {
         : round(filesGb + p.storage.reserveGb),
   };
 }
+/** @param {import("../service/types.d.ts").ServiceConfig} config @param {import("../service/types.d.ts").ServiceState} service @param {{modelId?:string,picks:Record<string,string>}|null|undefined} selected */
 export function personalSpecification(config, service, selected) {
   const demand = configurationDemand(config, service);
   return {

@@ -14,6 +14,13 @@ export const REASONS = {
   weight: "휴대할 무게",
   review: "추가 확인 후 결정",
 };
+/** @typedef {{modelId:string,picks:import("../configuration/catalog.mjs").MacPicks}} Selection */
+/** @typedef {{amountKrw:number,channel:"regular"|"education",taxIncluded:true,checkedAt:string,sourceUrl:string}} Quote */
+/** @typedef {Selection & {id:string,quote:Quote|null}} Candidate */
+/** @typedef {{version:string,candidates:Candidate[],budgetKrw:number|null,selectedId:string|null,reasons:(keyof typeof REASONS)[],acknowledged:string[]}} Decision */
+/** @typedef {{models:import("../configuration/catalog.mjs").MacEntry[],checkedAt:string}} Catalog */
+/** @typedef {{catalog:Catalog,template:object,requirements:import("../configuration/app-requirements.mjs").AppRequirements,profile:import("../configuration/app-requirements.mjs").SelectionProfile,asOf?:string}} ReviewInput */
+/** @type {Decision} */
 export const EMPTY_DECISION = {
   version: DECISION_VERSION,
   candidates: [],
@@ -22,13 +29,17 @@ export const EMPTY_DECISION = {
   reasons: [],
   acknowledged: [],
 };
+/** @param {unknown} x @returns {x is Record<string,unknown>} */
 const obj = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
+/** @param {number} x @param {number} max */
 const bounded = (x, max) => Number.isSafeInteger(x) && x > 0 && x <= max;
+/** @param {unknown} x */
 export function validDate(x) {
   if (typeof x !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(x)) return false;
   const d = new Date(x + "T00:00:00Z");
   return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === x;
 }
+/** @param {string} url */
 export function safeSource(url) {
   if (url === "") return true;
   try {
@@ -43,7 +54,9 @@ export function safeSource(url) {
     return false;
   }
 }
-export function validQuote(q) {
+/** @param {unknown} value */
+export function validQuote(value) {
+  const q = /** @type {Quote|null} */ (value);
   return (
     q === null ||
     (obj(q) &&
@@ -54,32 +67,37 @@ export function validQuote(q) {
       safeSource(q.sourceUrl))
   );
 }
+/** @param {Selection} selection */
 export function candidateKey(selection) {
   return [
     selection.modelId,
     ...["chip", "memory", "storage"].map((k) => selection.picks[k]),
   ].join("/");
 }
+/** @param {Selection} c @param {Catalog} catalog @param {object} template */
 export function candidateFacts(c, catalog, template) {
   const entry = catalog.models.find((m) => m.id === c.modelId);
   if (!entry) throw Error("목록에 없는 모델입니다.");
   const mac = makeMacModel(template, entry);
   if (!isMacConfigurationSupported(mac, c.picks))
     throw Error("지원하지 않는 칩·용량 조합입니다.");
+  /** @param {string} id */
   const option = (id) =>
-    mac.groups
-      .find((g) => g.id === id)
-      .options.find((o) => o.id === c.picks[id]);
+    /** @type {import("../configuration/catalog.mjs").MacOption} */ (/** @type {import("../configuration/catalog.mjs").MacGroup} */ (mac.groups
+      .find((g) => g.id === id))
+      .options.find((o) => o.id === c.picks[id]));
   return {
     entry,
     mac,
-    memoryGb: option("memory").gb,
-    storageGb: option("storage").gb,
+    memoryGb: /** @type {number} */ (option("memory").gb),
+    storageGb: /** @type {number} */ (option("storage").gb),
     chip: option("chip").label,
     label: mac.model.label,
   };
 }
-export function validDecision(d, catalog, template) {
+/** @param {unknown} value @param {Catalog} catalog @param {object} template @returns {value is Decision} */
+export function validDecision(value, catalog, template) {
+  const d = /** @type {Decision} */ (value);
   if (
     !obj(d) ||
     d.version !== DECISION_VERSION ||
@@ -112,6 +130,7 @@ export function validDecision(d, catalog, template) {
   }
   return d.selectedId === null || keys.has(d.selectedId);
 }
+/** @param {Decision} d @param {Selection} selection @param {Catalog} catalog @param {object} template */
 export function addCandidate(d, selection, catalog, template) {
   candidateFacts(selection, catalog, template);
   const id = candidateKey(selection);
@@ -131,6 +150,7 @@ export function addCandidate(d, selection, catalog, template) {
     ],
   };
 }
+/** @param {Decision} d @param {string} previousId @param {Selection} selection @param {Catalog} catalog @param {object} template */
 export function updateCandidate(d, previousId, selection, catalog, template) {
   candidateFacts(selection, catalog, template);
   const old = d.candidates.find((c) => c.id === previousId);
@@ -145,6 +165,7 @@ export function updateCandidate(d, previousId, selection, catalog, template) {
   }
   return merged;
 }
+/** @param {Decision} d @param {string} id */
 export function removeCandidate(d, id) {
   return {
     ...structuredClone(d),
@@ -155,8 +176,9 @@ export function removeCandidate(d, id) {
     reasons: d.selectedId === id ? [] : [...d.reasons],
   };
 }
+/** @param {Candidate[]} candidates @param {number|null} budgetKrw */
 export function compareQuotes(candidates, budgetKrw) {
-  const priced = candidates.filter((c) => c.quote !== null);
+  const priced = /** @type {(Candidate & {quote:Quote})[]} */ (candidates.filter((c) => c.quote !== null));
   const comparable =
     priced.length >= 2 &&
     priced.every(
@@ -179,12 +201,13 @@ export function compareQuotes(candidates, budgetKrw) {
     rows: candidates.map((c) => ({
       id: c.id,
       amountKrw: c.quote?.amountKrw ?? null,
-      deltaKrw: comparable && c.quote ? c.quote.amountKrw - base : null,
+      deltaKrw: comparable && c.quote ? c.quote.amountKrw - /** @type {number} */ (base) : null,
       budgetDifferenceKrw:
         c.quote && budgetKrw !== null ? budgetKrw - c.quote.amountKrw : null,
     })),
   };
 }
+/** @param {Decision} d @param {ReviewInput} args */
 export function reviewDecision(
   d,
   { catalog, template, requirements, profile, asOf },
@@ -241,6 +264,7 @@ export function reviewDecision(
     ],
   };
 }
+/** @param {Decision} d @param {ReviewInput} args @param {string} createdAt */
 export function createDecisionReport(d, args, createdAt) {
   if (!validDate(createdAt.slice(0, 10)))
     throw Error("보고서 날짜를 확인하세요.");
@@ -283,15 +307,18 @@ export function createDecisionReport(d, args, createdAt) {
     unverified: review.unknown,
   };
 }
+/** @param {unknown} s */
 const escape = (s) =>
   String(s).replace(
     /[&<>"']/g,
     (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
+        /** @type {"&"|"<"|">"|'"'|"'"} */ (c)
       ],
   );
+/** @param {ReturnType<typeof createDecisionReport>} report */
 export function decisionReportHtml(report) {
+  /** @type {Record<string,string>} */
   const memoryText = {
     "below-minimum": "공식 최소 RAM 미만",
     "below-recommended": "공식 권장 RAM 미만",
@@ -299,6 +326,7 @@ export function decisionReportHtml(report) {
     "at-minimum": "공식 최소 RAM 수치 이상",
     unknown: "RAM 요구량 미확인",
   };
+  /** @type {Record<string,string>} */
   const platformText = {
     unsupported: "공식 지원 환경 불일치",
     "os-check-needed": "OS 버전 등 나머지 조건 추가 확인",

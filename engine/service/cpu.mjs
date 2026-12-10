@@ -7,7 +7,7 @@ import { tilesFromTrace } from "../task-engine.mjs";
 
 /**
  * @param {import("./types.d.ts").ServiceConfig} config
- * @param {import("./types.d.ts").Complexity} id
+ * @param {import("./types.d.ts").Complexity|undefined} id
  */
 export function cpuComplexity(config, id) {
   const c = config.cpu.complexity.find((x) => x.id === (id ?? config.cpu.defaultComplexity));
@@ -39,7 +39,7 @@ export function cpuHardware(config, multiplier) {
 /** The job is identical for every lane (this is what makes the comparison fair). */
 /**
  * @param {import("./types.d.ts").ServiceConfig} config
- * @param {import("./types.d.ts").Complexity} complexityId
+ * @param {import("./types.d.ts").Complexity|undefined} complexityId
  */
 export function cpuJob(config, complexityId) {
   const c = cpuComplexity(config, complexityId);
@@ -73,14 +73,15 @@ export function cpuComparison(config, { complexity, multipliers = config.cpu.mul
   if (!multipliers?.length || multipliers.length < 2) throw Error("compare at least two conditions");
   const lanes = multipliers.map((m) => runCpuLane(config, { multiplier: m, complexity }));
   if (new Set(lanes.map((l) => l.jobFingerprint)).size !== 1) throw Error("lanes are not running the same job");
-  const slowest = Math.max(...lanes.map((l) => l.completion.value));
-  const fastest = Math.min(...lanes.map((l) => l.completion.value));
+  // Positive, validated processor and workload parameters yield numeric completion time.
+  const slowest = Math.max(...lanes.map((l) => /** @type {number} */ (l.completion.value)));
+  const fastest = Math.min(...lanes.map((l) => /** @type {number} */ (l.completion.value)));
   const rows = lanes.map((l) => ({
     multiplier: l.multiplier,
-    seconds: l.completion.value,
+    seconds: /** @type {number} */ (l.completion.value),
     class: l.completion.class,
-    savedVsSlowest: slowest - l.completion.value,
-    speedupVsSlowest: slowest / l.completion.value,
+    savedVsSlowest: slowest - /** @type {number} */ (l.completion.value),
+    speedupVsSlowest: slowest / /** @type {number} */ (l.completion.value),
     isFastest: l.completion.value === fastest,
   }));
   return { job: lanes[0].job, jobFingerprint: lanes[0].jobFingerprint, lanes, rows, fingerprint: fingerprint(rows.map((r) => [r.multiplier, r.seconds])) };

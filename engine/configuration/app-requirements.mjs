@@ -1,10 +1,18 @@
 // 지금 화면이 쓰는 작업(app) 선택 형식과 app별 공식 요구 사항 데이터 검사. MacBook 구성 판단(purchase-guidance.mjs)과 분리했다.
+/** @typedef {{apps:string[],filesGb:number|null,otherApp:string}} SelectionProfile */
+/** @typedef {{publisher:string,url:string,checkedAt:string,section:string}} RequirementSource */
+/** @typedef {{id:string,label:string,task:string,version:string,platforms:string[],unsupportedArchitectures?:string[],memory:{minGb:number|null,recommendedGb:number|null},diskFreeGb:number|null,os:string,note:string,experiences:string[],source:RequirementSource}} AppRequirement */
+/** @typedef {{version:string,checkedAt:string,scope:string,apps:AppRequirement[]}} AppRequirements */
+/** @type {Readonly<SelectionProfile>} */
 export const EMPTY_SELECTION_PROFILE = Object.freeze({
   apps: [],
   filesGb: null,
   otherApp: "",
 });
-export function validSelectionProfile(value) {
+/** @param {unknown} candidate @returns {candidate is SelectionProfile} */
+export function validSelectionProfile(candidate) {
+  // Property reads are checked below; only their names, not values, are asserted.
+  const value = /** @type {{apps?:unknown,filesGb?:unknown,otherApp?:unknown}|null} */ (candidate);
   return !!(
     value &&
     typeof value === "object" &&
@@ -25,6 +33,7 @@ export function validSelectionProfile(value) {
     value.otherApp.length <= 100
   );
 }
+/** @param {AppRequirements} doc @returns {AppRequirements} */
 export function validateAppRequirements(doc) {
   const ids = new Set();
   const publishers = new Set([

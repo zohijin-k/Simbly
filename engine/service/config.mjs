@@ -6,6 +6,7 @@ import { createRegistry } from "../evidence.mjs";
 export const SERVICE_ENGINE_VERSION = "simbly-service-0.1.0";
 export const EXPERIENCES = Object.freeze(["cpu", "gpu", "memory", "storage"]);
 
+/** @param {unknown} x */
 const pos = (x) => typeof x === "number" && Number.isFinite(x) && x > 0;
 
 /**
@@ -16,8 +17,9 @@ export function loadServiceConfig(doc) {
   const errs = [];
   const registry = createRegistry({ records: doc?.records ?? [] }); // throws on invalid records
   for (const r of registry.list()) if (r.class !== "Illustrative") errs.push(`${r.id}: Demo 1 records must be Illustrative`);
+  /** @param {import("./types.d.ts").ExperienceId} sec */
   const needIds = (sec) => (doc?.[sec]?.evidence ?? []).forEach((id) => registry.get(id) || errs.push(`${sec}: evidence ${id} missing`));
-  for (const sec of EXPERIENCES) {
+  for (const sec of /** @type {readonly import("./types.d.ts").ExperienceId[]} */ (EXPERIENCES)) {
     if (!doc?.[sec]) errs.push(`${sec} section missing`);
     else if (!doc[sec].evidence?.length) errs.push(`${sec}: evidence ids required`);
     else needIds(sec);
@@ -53,6 +55,7 @@ export function loadServiceConfig(doc) {
 }
 
 /** MacBook option facts: product specs with an official source and a check date. Never performance evidence. */
+/** @template {import("../configuration/catalog.mjs").MacModel} T @param {T} doc */
 export function loadMacOptions(doc) {
   const errs = [];
   const s = doc?.source;

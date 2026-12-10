@@ -6,6 +6,7 @@ export const EXAMPLE_FILES = Object.freeze([
   "notes.txt",
 ]);
 
+/** @param {unknown} extension */
 export function selectExampleFiles(extension) {
   const ext = String(extension).trim().toLowerCase();
   if (!/^\.[a-z0-9]{1,8}$/.test(ext))
@@ -17,7 +18,9 @@ export function selectExampleFiles(extension) {
   };
 }
 
-/** CPU-side pixel calculations for this web example, not a model of Photoshop internals. */
+/** CPU-side pixel calculations for this web example, not a model of Photoshop internals.
+ * @param {unknown} input
+ */
 export function correctPhotoPixels(
   input,
   { brightness = 0, contrast = 0, warmth = 0 } = {},

@@ -3,6 +3,7 @@
 // and nothing is predicted about compression, swap or slowdown when demand exceeds capacity.
 import { evidenced, unknown } from "../evidence.mjs";
 
+/** @param {number} x */
 const r2 = (x) => Math.round(x * 100) / 100;
 
 /** Workspace: { open: [programId], data: [dataId], overrides: { [id]: gb } } */
@@ -95,7 +96,8 @@ export function memoryDemand(config, ws) {
   const counts = {};
   for (const id of ws.data) counts[id] = (counts[id] ?? 0) + 1;
   for (const [id, n] of Object.entries(counts)) {
-    const d = config.memory.data.find((x) => x.id === id);
+    // Stored selections are validated against the input catalogue.
+    const d = /** @type {import("./types.d.ts").ServiceConfig["memory"]["data"][number]} */ (config.memory.data.find((x) => x.id === id));
     if (!ws.open.includes(d.program)) throw Error(`${id} requires ${d.program} to be open`);
     items.push({ id, label: n > 1 ? `${d.label} ×${n}` : d.label, gb: r2(demandOf(config, id, ws.overrides) * n), kind: "data", program: d.program, count: n });
   }

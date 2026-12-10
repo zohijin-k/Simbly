@@ -59,7 +59,7 @@ export function gpuLaneStats(config, lane, { seed = 11, horizonMs = 10000, displ
     if (f) lat.push(f.end - t);
   }
   const rep = displayHz ? representability(condition, displayHz) : null;
-  /** @param {number} v */
+  /** @param {number|null} v */
   const ev = (v) => evidenced(v, "Illustrative", config.gpu.evidence);
   return {
     lane: { ...lane },

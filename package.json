@@ -16,8 +16,10 @@
     "test:e2e": "playwright test",
     "test:research": "node tools/test-groups.mjs research",
     "test:research:external": "node tools/test-groups.mjs external",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test:service": "node tools/test-groups.mjs service"
+    "typecheck": "npm run typecheck:engine && npm run typecheck:web",
+    "test:service": "node tools/test-groups.mjs service",
+    "typecheck:engine": "tsc --noEmit -p tsconfig.engine.json",
+    "typecheck:web": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",

@@ -9,6 +9,8 @@
 
 export const CLASSES = Object.freeze(["Measured", "Modeled", "Illustrative", "Unknown"]);
 
+/** @typedef {{id:string,kind:string,class:import("./service/types.d.ts").EvidenceClass,source?:{sha256?:string,protocol?:string},stats?:{n?:number},validation?:{status?:string},device?:string,workload?:string,condition?:Record<string,unknown>,preference?:number,deviation?:unknown,calibration?:{source?:unknown},scope?:unknown,rights?:unknown} & Record<string,unknown>} EvidenceRecord */
+/** @type {Record<string,string[]>} */
 const REQUIRED = {
   measurement: ["device", "workload", "condition", "stats", "source", "scope", "rights", "uncertainty"],
   model: ["engine", "device", "hardware", "work", "policy", "calibration", "validation", "scope", "rights"],
@@ -16,6 +18,7 @@ const REQUIRED = {
   illustrative: ["description", "scope"],
 };
 
+/** @param {EvidenceRecord} r */
 export function validateRecord(r) {
   const errs = [];
   if (!r || typeof r !== "object") return ["record is not an object"];
@@ -28,11 +31,11 @@ export function validateRecord(r) {
     if (r.class !== "Measured") errs.push(`${r.id}: measurement must be class Measured`);
     if (!/^[0-9a-f]{64}$/.test(r.source?.sha256 ?? "")) errs.push(`${r.id}: source.sha256 required`);
     if (!r.source?.protocol) errs.push(`${r.id}: source.protocol required`);
-    if (!(r.stats?.n >= 1)) errs.push(`${r.id}: stats.n >= 1 required`);
+    if (!(/** @type {number} */ (r.stats?.n) >= 1)) errs.push(`${r.id}: stats.n >= 1 required`);
   }
   if (r.kind === "model") {
     const st = r.validation?.status;
-    if (!["preregistered-pass", "preregistered-fail", "not-validated"].includes(st))
+    if (!/** @type {(string|undefined)[]} */ (["preregistered-pass", "preregistered-fail", "not-validated"]).includes(st))
       errs.push(`${r.id}: validation.status invalid`);
     if (r.class === "Modeled" && st !== "preregistered-pass")
       errs.push(`${r.id}: class Modeled requires a pre-registered PASS`);
@@ -41,9 +44,11 @@ export function validateRecord(r) {
   return errs;
 }
 
+/** @param {{records?:EvidenceRecord[]}} doc */
 export function createRegistry(doc) {
   const records = doc?.records ?? [];
   const errors = records.flatMap(validateRecord);
+  /** @type {Map<string,EvidenceRecord>} */
   const byId = new Map();
   for (const r of records) {
     if (byId.has(r.id)) errors.push(`duplicate id ${r.id}`);
@@ -52,17 +57,21 @@ export function createRegistry(doc) {
   if (errors.length) throw Error("Invalid evidence registry:\n" + errors.join("\n"));
   return {
     doc,
-    get: (id) => byId.get(id) ?? null,
+    get: (/** @type {string} */ id) => byId.get(id) ?? null,
+    /** @param {string} id */
     require(id) {
       const r = byId.get(id);
       if (!r) throw Error(`evidence ${id} not found`);
       return r;
     },
+    /** @param {(record:EvidenceRecord)=>boolean} [pred] */
     list: (pred = () => true) => records.filter(pred),
     /** Measurement for device + workload + exact condition (highest evidence preference first). */
+    /** @param {string} device @param {string} workload @param {Record<string,unknown>} condition */
     findMeasurement(device, workload, condition) {
       return this.findMeasurements(device, workload, condition)[0] ?? null;
     },
+    /** @param {string} device @param {string} workload @param {Record<string,unknown>} condition */
     findMeasurements(device, workload, condition) {
       const hits = records.filter(
         (r) =>
@@ -95,9 +104,11 @@ export function evidenced(value, cls, evidence = [], extra = {}) {
   return { value, class: cls, evidence, ...extra };
 }
 
+/** @param {string} reason @param {string[]} [evidence] */
 export const unknown = (reason, evidence = []) => ({ value: null, class: "Unknown", evidence, reason });
 
 /** Follow every evidence id of an evidenced value back to its records (provenance trace). */
+/** @param {ReturnType<typeof createRegistry>} registry @param {{evidence?:string[]}|null} ev */
 export function traceProvenance(registry, ev) {
   return (ev?.evidence ?? []).map((id) => {
     const r = registry.require(id);

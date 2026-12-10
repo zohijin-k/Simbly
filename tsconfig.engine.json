@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "strict": true
+  },
+  "include": [
+    "engine/**/*.mjs",
+    "engine/**/*.d.ts",
+    "engine/**/*.d.mts",
+    "tests/typecheck-engine/**/*.ts"
+  ],
+  "exclude": [
+    "engine/shared/des.mjs"
+  ]
+}

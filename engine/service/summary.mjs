@@ -32,7 +32,7 @@ export function experienceSummary(config, choices = {}) {
   const g = choices.gpu;
   if (g?.lane) {
     const s = gpuLaneStats(config, g.lane);
-    out.push({ id: "gpu", class: "Illustrative", condition: gpuLaneLabel(g.lane), value: s.intervalMeanMs.value, text: `프레임 간격 평균 ${s.intervalMeanMs.value.toFixed(1)} ms · 입력→프레임 ${s.inputToFrameMedianMs.value.toFixed(0)} ms 정도의 움직임이면 충분` });
+    out.push({ id: "gpu", class: "Illustrative", condition: gpuLaneLabel(g.lane), value: /** @type {number} */ (s.intervalMeanMs.value), text: `프레임 간격 평균 ${/** @type {number} */ (s.intervalMeanMs.value).toFixed(1)} ms · 입력→프레임 ${/** @type {number} */ (s.inputToFrameMedianMs.value).toFixed(0)} ms 정도의 움직임이면 충분` });
   }
   const m = choices.memory;
   if (m?.workspace) {
@@ -45,16 +45,18 @@ export function experienceSummary(config, choices = {}) {
     const u = storageUsage(config, s.lib ?? [], s.capacityGb);
     let copyText = "";
     if (s.copy) {
+      const copy = s.copy;
       const cmp = copyComparison(config, { sizeGb: s.copy.sizeGb, speeds: s.copy.compared, capacityGb: s.capacityGb, lib: s.lib ?? [] });
-      const row = cmp.rows.find((r) => r.speedMBps === s.copy.speedMBps);
-      if (row) copyText = row.refused ? ` · ${s.copy.sizeGb}GB 복사는 용량 부족` : ` · ${s.copy.sizeGb}GB 복사 ${row.seconds.toFixed(1)}초(가상 ${s.copy.speedMBps.toLocaleString("en-US")} MB/s)면 충분`;
+      const row = cmp.rows.find((r) => r.speedMBps === copy.speedMBps);
+      if (row) copyText = row.refused ? ` · ${s.copy.sizeGb}GB 복사는 용량 부족` : ` · ${s.copy.sizeGb}GB 복사 ${/** @type {number} */ (row.seconds).toFixed(1)}초(가상 ${s.copy.speedMBps.toLocaleString("en-US")} MB/s)면 충분`;
     }
-    out.push({ id: "storage", class: "Illustrative", condition: `${capacityLabel(s.capacityGb)}${s.copy ? ` · ${s.copy.speedMBps} MB/s` : ""}`, value: u.freeGb.value, text: `내 파일 ${u.filesGb.value}GB를 넣고 ${u.freeGb.value}GB 남음${u.full ? ` (들어가지 않은 파일 ${u.refused.length}개)` : ""}${copyText}` });
+    out.push({ id: "storage", class: "Illustrative", condition: `${capacityLabel(s.capacityGb)}${s.copy ? ` · ${s.copy.speedMBps} MB/s` : ""}`, value: /** @type {number} */ (u.freeGb.value), text: `내 파일 ${u.filesGb.value}GB를 넣고 ${u.freeGb.value}GB 남음${u.full ? ` (들어가지 않은 파일 ${u.refused.length}개)` : ""}${copyText}` });
   }
   return { items: out, notPurchaseRecommendation: true, note: "가상 조건에서 내가 충분하다고 느낀 기준입니다. 실제 제품의 성능이나 구매 추천이 아닙니다." };
 }
 
 /** MacBook options picked in the guide, with the related experience — no performance value is attached. */
+/** @param {import("../configuration/catalog.mjs").MacModel} mac @param {import("../configuration/catalog.mjs").MacPicks} picks */
 export function macSelections(mac, picks = {}) {
   return mac.groups
     .filter((g) => picks[g.id])

@@ -1,16 +1,20 @@
 import { isMacConfigurationSupported, normalizeMacPicks } from "./catalog.mjs";
 import { assessPurchase, validSelectionProfile } from "./purchase-guidance.mjs";
 
+/** @typedef {import("./catalog.mjs").MacOption} MacOption */
+/** @typedef {{chip:MacOption & {cpuCores:number,gpuCores:number},memory:MacOption & {gb:number},storage:MacOption & {gb:number}}} SelectedFacts */
+/** @param {import("./catalog.mjs").MacModel} mac @param {import("./catalog.mjs").MacPicks} picks */
 const facts = (mac, picks) =>
-  Object.fromEntries(
+  /** @type {SelectedFacts} */ (Object.fromEntries(
     mac.groups.map((g) => [g.id, g.options.find((o) => o.id === picks[g.id])]),
-  );
+  ));
+/** @param {number} gb @param {import("./purchase-guidance.mjs").PurchaseRow|null} row */
 const stateAt = (gb, row) =>
   !row || row.compatibility === "unsupported"
     ? "unknown"
-    : Number.isFinite(row.minGb) && gb < row.minGb
+    : Number.isFinite(row.minGb) && gb < /** @type {number} */ (row.minGb)
       ? "below-minimum"
-      : Number.isFinite(row.recommendedGb) && gb < row.recommendedGb
+      : Number.isFinite(row.recommendedGb) && gb < /** @type {number} */ (row.recommendedGb)
         ? "below-recommended"
         : Number.isFinite(row.recommendedGb)
           ? "at-recommended"
@@ -25,6 +29,7 @@ const stateAt = (gb, row) =>
  * fallbackApps ({ apps, unmatched, mode }) stands in when the user picked no app: official entries that represent
  * the experience apps, plus how many experience apps have no official entry. Without it the Android example remains.
  */
+/** @param {{mac:import("./catalog.mjs").MacModel,picks:import("./catalog.mjs").MacPicks,profile:unknown,requirements:import("./app-requirements.mjs").AppRequirements,fallbackFiles?:{gb:number,mode:string}|null,fallbackApps?:{apps:string[],unmatched:number,mode:string}|null}} options */
 export function optionImpact({
   mac,
   picks,
@@ -72,13 +77,14 @@ export function optionImpact({
           (r.minGb != null || r.recommendedGb != null),
       )
       .sort(
-        (x, y) => (y.recommendedGb ?? y.minGb) - (x.recommendedGb ?? x.minGb),
+        (x, y) => /** @type {number} */ (y.recommendedGb ?? y.minGb) - /** @type {number} */ (x.recommendedGb ?? x.minGb),
       )[0] ??
     a.rows[0] ??
     null;
   const fallback =
-    Number.isFinite(fallbackFiles?.gb) && fallbackFiles.gb >= 0 ? fallbackFiles : null;
+    fallbackFiles && Number.isFinite(fallbackFiles.gb) && fallbackFiles.gb >= 0 ? fallbackFiles : null;
   const filesGb = profile.filesGb ?? fallback?.gb ?? 200;
+  /** @param {number} capacity */
   const occupied = (capacity) => Math.min(1, filesGb / capacity);
   return {
     chip: {
@@ -89,8 +95,8 @@ export function optionImpact({
         gpu: selected.chip.gpuCores - base.chip.gpuCores,
       },
       max: {
-        cpu: Math.max(...mac.groups[0].options.map((o) => o.cpuCores)),
-        gpu: Math.max(...mac.groups[0].options.map((o) => o.gpuCores)),
+        cpu: Math.max(...mac.groups[0].options.map((o) => /** @type {number} */ (o.cpuCores))),
+        gpu: Math.max(...mac.groups[0].options.map((o) => /** @type {number} */ (o.gpuCores))),
       },
       source: mac.source,
     },
@@ -99,7 +105,7 @@ export function optionImpact({
       selectedGb: selected.memory.gb,
       deltaGb: selected.memory.gb - base.memory.gb,
       scaleGb: Math.max(
-        ...mac.groups[1].options.map((o) => o.gb),
+        ...mac.groups[1].options.map((o) => /** @type {number} */ (o.gb)),
         primary?.minGb ?? 0,
         primary?.recommendedGb ?? 0,
       ),

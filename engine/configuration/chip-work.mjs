@@ -1,4 +1,5 @@
 // Educational role examples. These are not workload measurements or upgrade recommendations.
+/** @param {string} publisher @param {string} url @param {string} section */
 const source = (publisher, url, section) => ({
   publisher,
   url,
@@ -26,6 +27,8 @@ const adobeSource = source(
   "Multithreaded compositing / Use Graphics Processor",
 );
 
+/** @typedef {{id:string,label:string,app:string,scene:string,note:string,sources:ReturnType<typeof source>[]} & ({unsupported:true,cpu?:never,gpu?:never}|{unsupported?:false,cpu:{label:string,detail:string},gpu:{label:string,detail:string}})} ChipWork */
+/** @type {Record<string,ChipWork>} */
 export const CHIP_WORK = {
   chrome: {
     id: "chrome",
@@ -116,6 +119,7 @@ export const CHIP_WORK = {
 };
 
 /** Keep unknown tools distinct from a documented personal task. Never persist examples. */
+/** @param {Pick<import("./app-requirements.mjs").SelectionProfile,"apps"|"otherApp">} profile */
 export function chipWorkChoices(profile) {
   const known = profile.apps.filter((id) => Object.hasOwn(CHIP_WORK, id));
   const unknown =
@@ -137,12 +141,14 @@ export function chipWorkChoices(profile) {
   };
 }
 
+/** @param {{cpu:number,gpu:number}} delta */
 export function chipRoleFocus(delta, current = "cpu") {
   if (delta.cpu !== 0 && delta.gpu === 0) return "cpu";
   if (delta.gpu !== 0 && delta.cpu === 0) return "gpu";
   return current;
 }
 
+/** @param {{delta:{cpu:number,gpu:number},base:{cpu:number,gpu:number},selected:{cpu:number,gpu:number}}} chip @param {ChipWork} task */
 export function chipRoleChange(chip, task) {
   if (task.unsupported)
     return "코어를 늘려도 실행 환경 차이는 해결되지 않습니다.";

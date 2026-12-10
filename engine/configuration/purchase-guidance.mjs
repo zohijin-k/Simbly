@@ -8,6 +8,8 @@ export {
 } from "./app-requirements.mjs";
 
 /** Official per-app checks only. This function deliberately has no demo/workspace input. */
+/** @typedef {Omit<Partial<import("./app-requirements.mjs").AppRequirement>,"memory"|"source"> & {id:string,label:string,compatibility:string,memory:string,source:import("./app-requirements.mjs").RequirementSource|null,minGb?:number|null,recommendedGb?:number|null}} PurchaseRow */
+/** @param {{requirements:import("./app-requirements.mjs").AppRequirements,profile:unknown,memoryGb?:number|null,storageGb?:number|null,platform?:string,architecture?:string}} options */
 export function assessPurchase({
   requirements,
   profile,
@@ -18,6 +20,7 @@ export function assessPurchase({
 }) {
   const p = validSelectionProfile(profile) ? profile : EMPTY_SELECTION_PROFILE;
   const byId = new Map(requirements.apps.map((app) => [app.id, app]));
+  /** @type {PurchaseRow[]} */
   const rows = p.apps.map((id) => {
     const app = byId.get(id);
     if (!app)
@@ -122,10 +125,11 @@ export function assessPurchase({
 }
 
 /** All supported memory variants for the current model/SSD, keeping the selected chip if possible. */
+/** @param {import("./catalog.mjs").MacModel} mac @param {import("./catalog.mjs").MacPicks} picks */
 export function memoryCandidates(mac, picks) {
-  const chipGroup = mac.groups.find((g) => g.id === "chip");
-  return mac.groups
-    .find((g) => g.id === "memory")
+  const chipGroup = /** @type {import("./catalog.mjs").MacGroup} */ (mac.groups.find((g) => g.id === "chip"));
+  return /** @type {import("./catalog.mjs").MacGroup} */ (mac.groups
+    .find((g) => g.id === "memory"))
     .options.flatMap((memory) => {
       const chips = [...chipGroup.options].sort(
         (a, b) => Number(b.id === picks.chip) - Number(a.id === picks.chip),

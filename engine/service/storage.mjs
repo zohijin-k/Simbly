@@ -3,6 +3,7 @@
 // Capacity is NEVER an input of the transfer-time function, so a larger drive cannot make a copy faster.
 import { evidenced } from "../evidence.mjs";
 
+/** @param {number} x */
 const r2 = (x) => Math.round(x * 100) / 100;
 export const BYTES_PER_GB = 1e9; // decimal, as printed on the box (1GB = 10^9 bytes)
 export const BYTES_PER_GIB = 2 ** 30;
@@ -82,6 +83,7 @@ export function storageUsage(config, lib, capacityGb) {
   }
   /** @param {number} v */
   const ev = (v) => evidenced(v, "Illustrative", config.storage.evidence);
+  /** @type {Record<string,number>} */
   const byId = {};
   for (const id of stored) byId[id] = (byId[id] ?? 0) + fileSize(config, id);
   return {
@@ -109,7 +111,7 @@ export function copyJob(config, { sizeGb, speedMBps, capacityGb = null, lib = []
   let refusedReason = null;
   if (capacityGb !== null) {
     const u = storageUsage(config, lib, capacityGb);
-    if (u.freeGb.value + 1e-9 < sizeGb) refusedReason = `남은 공간 ${u.freeGb.value}GB < 복사할 크기 ${sizeGb}GB — 용량 부족으로 복사할 수 없습니다.`;
+    if (/** @type {number} */ (u.freeGb.value) + 1e-9 < sizeGb) refusedReason = `남은 공간 ${u.freeGb.value}GB < 복사할 크기 ${sizeGb}GB — 용량 부족으로 복사할 수 없습니다.`;
   }
   return {
     sizeGb,
@@ -138,7 +140,7 @@ export function transferSeconds(sizeGb, speedMBps) {
 export function copyProgress(job, t) {
   if (job.refused) return { state: "refused", fraction: 0, copiedGb: 0 };
   if (t < 0) return { state: "waiting", fraction: 0, copiedGb: 0 };
-  const f = Math.min(1, t / job.seconds.value);
+  const f = Math.min(1, t / /** @type {number} */ (/** @type {NonNullable<typeof job.seconds>} */ (job.seconds).value));
   return { state: f >= 1 ? "done" : "copying", fraction: f, copiedGb: r2(job.sizeGb * f) };
 }
 
@@ -149,7 +151,7 @@ export function copyProgress(job, t) {
 export function copyComparison(config, { sizeGb, speeds = config.storage.speedsMBps, capacityGb = null, lib = [] }) {
   if (!speeds?.length || speeds.length < 2) throw Error("compare at least two speeds");
   const jobs = speeds.map((s) => copyJob(config, { sizeGb, speedMBps: s, capacityGb, lib }));
-  const done = jobs.filter((j) => !j.refused).map((j) => j.seconds.value);
+  const done = jobs.filter((j) => !j.refused).map((j) => /** @type {number} */ (/** @type {NonNullable<typeof j.seconds>} */ (j.seconds).value));
   const slowest = done.length ? Math.max(...done) : null;
-  return { sizeGb, capacityGb, jobs, rows: jobs.map((j) => ({ speedMBps: j.speedMBps, seconds: j.seconds?.value ?? null, refused: j.refused, savedVsSlowest: j.refused || slowest === null ? null : slowest - j.seconds.value })) };
+  return { sizeGb, capacityGb, jobs, rows: jobs.map((j) => ({ speedMBps: j.speedMBps, seconds: j.seconds?.value ?? null, refused: j.refused, savedVsSlowest: j.refused || slowest === null ? null : slowest - /** @type {number} */ (/** @type {NonNullable<typeof j.seconds>} */ (j.seconds).value) })) };
 }

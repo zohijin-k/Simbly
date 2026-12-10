@@ -1,7 +1,9 @@
 import { validWorkspace, validChoices } from "./validation.mjs";
 import { SERVICE_ENGINE_VERSION } from "../service/config.mjs";
 import { CONFIGURATION_VERSION, preferences } from "./demand.mjs";
+/** @template T @param {T} x */
 const clone = (x) => structuredClone(x);
+/** @param {import("../service/types.d.ts").ServiceState} service @param {{id:string,createdAt:string,parentId?:string|null}} options */
 export function makeConfigurationRecord(
   service,
   { id, createdAt, parentId = null },
@@ -32,6 +34,8 @@ export function makeConfigurationRecord(
     notPurchaseRecommendation: true,
   };
 }
+/** @typedef {ReturnType<typeof makeConfigurationRecord>} ConfigurationRecord */
+/** @param {ConfigurationRecord} record */
 export function validateConfigurationRecord(record) {
   if (
     record?.schema !== CONFIGURATION_VERSION ||
@@ -50,6 +54,7 @@ export function validateConfigurationRecord(record) {
   preferences(record.workload.preferences);
   return record;
 }
+/** @param {import("../service/types.d.ts").ServiceState} service @param {ConfigurationRecord} record */
 export function restoreConfigurationRecord(service, record) {
   validateConfigurationRecord(record);
   return {
@@ -63,7 +68,7 @@ export function restoreConfigurationRecord(service, record) {
       picks: clone(record.selection.picks),
       modelPicks: {
         ...service.mac.modelPicks,
-        [record.selection.modelId]: clone(record.selection.picks),
+        [/** @type {string} */ (record.selection.modelId)]: clone(record.selection.picks),
       },
     },
     configuration: {
@@ -83,6 +88,7 @@ export function restoreConfigurationRecord(service, record) {
     },
   };
 }
+/** @param {ConfigurationRecord} a @param {ConfigurationRecord} b */
 export function recordDifferences(a, b) {
   validateConfigurationRecord(a);
   validateConfigurationRecord(b);
@@ -122,9 +128,11 @@ export function recordDifferences(a, b) {
     .filter(([, before, after]) => before !== after)
     .map(([label, before, after]) => ({ label, before, after }));
 }
+/** @template {{id:string}} T @param {T[]} records @param {string} id */
 export function archiveRecord(records, id) {
   return records.map((r) => (r.id === id ? { ...r, status: "archived" } : r));
 }
+/** @template {{id:string}} T @param {T[]} records @param {string} id */
 export function recoverRecord(records, id) {
   return records.map((r) => (r.id === id ? { ...r, status: "active" } : r));
 }

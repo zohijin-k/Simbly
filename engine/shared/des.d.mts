@@ -10,7 +10,11 @@ export interface Job {
 }
 export interface Background { id:string;label?:string;kind:"compute"|"stream";threads:number;arrival?:number }
 export interface Scenario { jobs:Job[];background?:Background[];horizon?:number }
-export interface TraceEvent { t:number;type:string;job:string;thread?:string;tile?:number }
+export type TraceEvent =
+  | {t:number;type:"tile-start"|"tile-end";job:string;thread:string;tile:number}
+  | {t:number;type:"job-arrival";job:string;tiles:number}
+  | {t:number;type:"background-start";job:string;threads:number}
+  | {t:number;type:"job-end"|"background-stop";job:string};
 export interface Thread {
   id:string;owner:string;kind:string;background:boolean;tile:number|null;
   remaining0:number;total:number;rate:number;

@@ -1,3 +1,5 @@
+import type { FrameCondition, FrameStatsSnapshot } from "../frame-types.d.ts";
+export type * from "../frame-types.d.ts";
 // The data contract shared by the experience engine, UI and saved records.
 // These are types only; no change to the browser's persisted JSON format.
 export type ExperienceId = "memory" | "cpu" | "gpu" | "storage";
@@ -8,10 +10,6 @@ export type Pacing = "steady" | "irregular";
 export interface GpuLane { fps: number; latencyMs: number; pacing: Pacing }
 export type GpuPair = "fps" | "latency" | "pacing" | "custom";
 export type LaneView = "side" | "sequential";
-export interface FrameCondition {
-  id: string; label: string; targetFps: number; jitter: number; spikeMs: number;
-  spikeEverySec: number; latencyMs: number; pacing?: number;
-}
 export interface MemoryPresetSelection { ids: string[]; addedOpen: string[]; addedData: string[] }
 export interface Workspace {
   open: string[]; data: string[]; overrides?: Record<string, number>;
@@ -110,24 +108,4 @@ export interface PersistedState {
   experienced: string[];
   goals: Record<string,unknown>;
   service: ServiceState;
-}
-
-export type FrameConditionInput = Omit<FrameCondition,"id"|"label"> & Partial<Pick<FrameCondition,"id"|"label">>;
-export type FrameAction =
-  | {kind:"axes";forward:number;strafe:number;turn:number}
-  | {kind:"look";dyaw:number;dmove:number}
-  | {kind:"manual"|"reset"};
-export type FrameInput = FrameAction & { t:number;inputTs?:number };
-export interface InputLog { events: FrameInput[] }
-export interface CameraState { x:number; z:number; yaw:number; t?:number }
-export interface WorldState { beacon:number; sweep:number }
-export interface FrameState { k?:number; sampleT:number; completeT?:number; cam:CameraState;world:WorldState }
-export interface FramePresentation { changed:boolean;k:number;state:FrameState|null;skipped?:number }
-export interface FrameStatsSnapshot {
-  t:number; display:ReturnType<typeof import("../frame-engine.mjs").estimateDisplay>;
-  browser:ReturnType<typeof import("../frame-engine.mjs").assessBrowser>;
-  selfLoad:{lanes:number;drawMsP50:number;drawMsP95:number;fractionOfInterval:number}|null;
-  selfLoadWarning:string|null; replaying:boolean;inputEvents:number;rafSamples:number;inputFingerprint:string;
-  lanes:{id:string;condition:FrameCondition;representability:ReturnType<typeof import("../frame-engine.mjs").representability>|null;
-    stats:ReturnType<ReturnType<typeof import("../frame-engine.mjs").createLaneStats>["summary"]>;inputFingerprint:string}[];
 }

@@ -10,6 +10,9 @@ export {
   configurationDemand,
   personalSpecification,
 } from "./demand.mjs";
+/** @typedef {{modelId?:string,picks:import("./catalog.mjs").MacPicks}} Selection */
+/** @typedef {{config:import("../service/types.d.ts").ServiceConfig,service:import("../service/types.d.ts").ServiceState,catalog:{models:import("./catalog.mjs").MacEntry[]},template:object}} ConfigurationInput */
+/** @param {ConfigurationInput & {selection:Selection}} options */
 export function evaluateConfiguration({
   config,
   service,
@@ -44,8 +47,9 @@ export function evaluateConfiguration({
       reason: "이 모델에서 지원하지 않는 옵션 조합입니다.",
       purchaseRecommendation: null,
     };
-  const memoryGb = mac.groups[1].options.find((o) => o.id === picks.memory).gb,
-    storageGb = mac.groups[2].options.find((o) => o.id === picks.storage).gb;
+  // normalizeMacPicks and valid above establish a supported capacity option.
+  const memoryGb = /** @type {{gb:number}} */ (mac.groups[1].options.find((o) => o.id === picks.memory)).gb,
+    storageGb = /** @type {{gb:number}} */ (mac.groups[2].options.find((o) => o.id === picks.storage)).gb;
   const demand = configurationDemand(config, service),
     p = demand.preferences;
   const requiredMemoryGb = round(demand.peakMemoryGb + p.memoryHeadroomGb),
@@ -112,6 +116,7 @@ export function evaluateConfiguration({
     purchaseRecommendation: null,
   };
 }
+/** @param {ConfigurationInput & {modelId?:string|null}} args */
 export function findCapacityConfigurations(args) {
   const models = args.modelId
     ? args.catalog.models.filter((m) => m.id === args.modelId)
@@ -133,7 +138,7 @@ export function findCapacityConfigurations(args) {
         );
       }
   }
-  const matches = rows.filter((r) => r.status === "capacity-only");
+  const matches = /** @type {(ReturnType<typeof evaluateConfiguration> & {memoryGb:number, storageGb:number})[]} */ (rows.filter((r) => r.status === "capacity-only"));
   const minimal = paretoMinimal(matches, ["memoryGb", "storageGb"]);
   return {
     mode: "capacity-only",
@@ -147,6 +152,7 @@ export function findCapacityConfigurations(args) {
       : "조건을 충족하는 용량 구성이 없거나 시스템 공간이 미설정입니다.",
   };
 }
+/** @param {ConfigurationInput} args @param {Selection[]} selections */
 export function compareConfigurations(args, selections) {
   const rows = selections.map((selection) =>
     evaluateConfiguration({ ...args, selection }),
