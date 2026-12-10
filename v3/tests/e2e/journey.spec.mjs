@@ -139,11 +139,23 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
     await waitRoute(page, "#/my-specs");
   };
 
-  // 메모리는 저장된 작업 조합으로 되돌린다: 다시 열기 전에 앱 하나를 더 열어 지금 조합을 바꿔 둔다.
+  // 네 체험 모두 저장된 조건으로 되돌린다: 다시 열기 전에 각 체험의 지금 조건을 저장된 것과 다르게 바꿔 둔다.
+  // 메모리는 앱 하나를 더 열고, CPU는 보정 수준을 기본(simple)으로 바꾸고 1.5배를 비교에서 빼고,
+  // GPU는 입력 지연 비교로 바꾸고, 저장 공간은 담은 파일 · 용량 · 옮길 파일을 바꾼다.
   await page.evaluate((key) => {
     const s = JSON.parse(localStorage.getItem(key));
     s.service.memory.workspace.open.push("music");
     s.service.memory.focusCap = 32;
+    s.service.cpu.complexity = "simple";
+    s.service.cpu.multipliers = [1, 2];
+    s.service.gpu.pair = "latency";
+    s.service.gpu.lanes = [
+      { fps: 60, latencyMs: 0, pacing: "steady" },
+      { fps: 60, latencyMs: 150, pacing: "steady" },
+    ];
+    s.service.storage.lib = ["apps", "photos", "game"];
+    s.service.storage.capacityGb = 512;
+    s.service.storage.copy = "photos";
     localStorage.setItem(key, JSON.stringify(s));
   }, "simbly.v3.state.2");
   await page.reload();
@@ -158,7 +170,12 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
   await backToRecords();
   await reopen("cpu");
   await expect(page.locator('[name="complexity"][data-value="normal"]')).toHaveClass(/\bon\b/);
+  for (const m of CPU.multipliers) await expect(page.locator(`input[data-mult="${m}"]`)).toBeChecked();
   await expect(page.locator('input[name="enough-cpu"][data-value="1.5"]')).toBeChecked();
+  expect(await page.evaluate(() => window.__simbly.cpu())).toMatchObject({
+    complexity: CPU.complexity,
+    multipliers: CPU.multipliers,
+  });
 
   await backToRecords();
   await reopen("gpu");
@@ -169,6 +186,10 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
   await reopen("storage");
   await expect(page.locator('input[name="enough-storage-cap"][data-value="1000"]')).toBeChecked();
   await expect(page.locator('input[name="enough-storage-speed"][data-value="1500"]')).toBeChecked();
+  const reopened = (await stored(page)).service;
+  expect(reopened.storage).toMatchObject({ lib: STORAGE.lib, capacityGb: 1000, copy: "video" });
+  // 다시 열기는 저장된 기준을 바꾸지 않는다.
+  expect(reopened.choices).toEqual(choices);
 
   expect(errors).toEqual([]);
 });

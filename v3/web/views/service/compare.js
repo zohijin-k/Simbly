@@ -416,6 +416,47 @@ const TABS = {
   storage: storageTab,
 };
 
+const sameLane = (a, b) =>
+  a.fps === b.fps && a.latencyMs === b.latencyMs && a.pacing === b.pacing;
+
+// 작업과 기준의 '체험으로 돌아가기': 기준을 고른 그때의 조건과 비교 대상으로 체험을 되돌린다.
+// 저장된 기준(choices)은 바꾸지 않고, 예전 기록에 없는 값은 지금 조건을 그대로 둔다.
+function reopenChoice(ctx, id) {
+  const s = sv(ctx);
+  const choice = s.choices[id];
+  if (!choice) return;
+  if (id === "memory" && choice.workspace) {
+    s.memory.workspace = structuredClone(choice.workspace);
+    s.memory.focusCap = choice.capacityGb;
+  } else if (id === "cpu") {
+    const cfg = ctx.svc.cpu;
+    if (cfg.complexity.some((c) => c.id === choice.complexity))
+      s.cpu.complexity = choice.complexity;
+    const compared = cfg.multipliers.filter((m) => choice.compared?.includes(m));
+    if (compared.length >= 2) s.cpu.multipliers = compared;
+    else if (cfg.multipliers.includes(choice.multiplier) && !s.cpu.multipliers.includes(choice.multiplier))
+      s.cpu.multipliers = [...s.cpu.multipliers, choice.multiplier];
+  } else if (id === "gpu" && Array.isArray(choice.compared) && choice.compared.length >= 2) {
+    s.gpu.lanes = choice.compared.map((l) => ({ ...l }));
+    s.gpu.pair =
+      Object.entries(ctx.svc.gpu.pairs).find(
+        ([, p]) =>
+          p.lanes.length === s.gpu.lanes.length &&
+          p.lanes.every((l, i) => sameLane(l, s.gpu.lanes[i])),
+      )?.[0] ?? "custom";
+  } else if (id === "storage") {
+    const cfg = ctx.svc.storage;
+    if (Array.isArray(choice.lib)) s.storage.lib = [...choice.lib];
+    if (choice.capacityGb > 0) {
+      s.storage.capacityGb = choice.capacityGb;
+      if (!cfg.capacitiesGb.includes(choice.capacityGb)) s.storage.extraCap = choice.capacityGb;
+    }
+    const copy = cfg.copySizes.find((c) => c.gb === choice.copy?.sizeGb);
+    if (copy) s.storage.copy = copy.id;
+  }
+  save();
+}
+
 /** An experience not chosen yet keeps its card, so the grid stays whole. */
 function pendingCriterion(id) {
   const name = { cpu: "CPU", gpu: "GPU", memory: "메모리", storage: "저장 공간" }[id];
@@ -532,17 +573,7 @@ export function summaryBlock(
                   "a",
                   {
                     href: `#/studio/${x.id}`,
-                    onclick:
-                      x.id === "memory"
-                        ? () => {
-                            const record = sv(ctx).choices.memory;
-                            sv(ctx).memory.workspace = structuredClone(
-                              record.workspace,
-                            );
-                            sv(ctx).memory.focusCap = record.capacityGb;
-                            save();
-                          }
-                        : null,
+                    onclick: () => reopenChoice(ctx, x.id),
                   },
                   "체험으로 돌아가기",
                 ),
