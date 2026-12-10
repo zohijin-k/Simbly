@@ -8,7 +8,7 @@
 
 ## Service Phase 1 · Demo 1 (Interactive Performance Experience)
 
-**UI/UX 개편 (2026-11-30):** 그래픽 체험 하나로 시작하고 탭으로 체험을 전환합니다. 전체 화면 구성·디자인 시스템·반응형 검수는 [개편 보고서](../docs/service/DESIGN_REFACTOR_REPORT.md), 전후 캡처는 `v3/results/design/index.html`에서 확인할 수 있습니다. Service Phase 2 신규 기능은 보류합니다.
+**UI/UX 개편 (2026-11-30):** 그래픽 체험 하나로 시작하고 탭으로 체험을 전환합니다. 전체 화면 구성·디자인 시스템·반응형 검수는 [개편 보고서](../docs/service/DESIGN_REFACTOR_REPORT.md), 전후 비교 모음(`v3/results/design/`)은 `archive/pc-platform` 브랜치에 보관했습니다. Service Phase 2 신규 기능은 보류합니다.
 
 컴퓨터 구매 입문자가 CPU · GPU · Memory · Storage의 차이를 직접 조작해 비교하는 시연용 MVP입니다. 모든 성능 조건은 가상(Illustrative) 값이며 실제 제품의 성능이나 구매 추천이 아닙니다. 문서: [DEMO_1_REPORT](../docs/service/DEMO_1_REPORT.md) · [시연 가이드](../docs/service/DEMO_1_GUIDE.md) · [범위](../docs/service/DEMO_1_SCOPE.md) · [로드맵](../docs/service/SERVICE_ROADMAP.md).
 
