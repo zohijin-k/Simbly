@@ -116,24 +116,51 @@ GPU 체험은 매 화면 갱신마다 엔진에 현재 시각을 넘기고, 엔�
 
 **이전 구현** · 처음 만든 PC 구성 플랫폼(Next.js·Spring·PostgreSQL)과 단계별 보고서·테스트 기록은 [`archive/pc-platform`](https://github.com/zohijin-k/Simbly/tree/archive/pc-platform) 브랜치와 `archive-2026-12-09` 태그에 보관했습니다.
 
+### CSS 구성과 감사
+
+- `tokens.css`: 색·글꼴·간격 등 토큰, `base.css`: 기본 요소, `layout.css`: 머리글·바닥글·페이지와 체험 공통 배치.
+- `components.css`: 여러 화면에서 쓰는 버튼·카드·대화 상자·작업 창과 함께 움직여야 하는 변형 규칙. `home.css`, `memory.css`, `cpu.css`, `gpu.css`, `storage.css`, `records.css`: 각 화면 고유 규칙.
+- `research.css`는 연구 진입 시에만 불러옵니다. 화면이 만들지 않는 것이 코드에서 확인된 선택자는 `archived-features.css`에 이유와 함께 두고 어떤 화면에서도 불러오지 않습니다.
+
+[CSS 감사 결과](v3/validation/CSS_AUDIT.json)는 실제 Chromium 화면 768개 상태에서 같은 요소·의사 요소, 같은 실효 CSS 속성, 우선순위, 중요도와 활성 조건을 비교한 기록입니다. 정리 전후를 같은 방법으로 재측정했습니다.
+
+| 항목 | 정리 전 | 정리 후 |
+| :--- | ---: | ---: |
+| 파일 간 겹침 쌍 | 149 | 0 |
+| 동일 선택자·조건·속성 겹침 쌍 | 17 | 0 |
+| 전체 겹침 쌍 | 1,185 | 1,171 |
+| 역할 경고 규칙 | 695 | 369 |
+| 크롤링 미확인 고유 선택자 | 397 | 375 |
+
+역할 경고에는 공통 요소로 함께 유지한 화면별 변형이 포함됩니다. 파일 안의 조건부 덮어쓰기, 역할 경고와 미확인 선택자는 감사 결과에 개별 이유·조건·파일과 줄 번호를 남겼습니다. 생성 불가능을 입증하지 못한 선택자는 삭제하지 않았습니다. 따라서 역할 경고와 미확인 선택자를 0으로 정리한 것은 아닙니다. 기본 검사에서 규칙이나 화면 코드가 바뀌면 감사 결과를 다시 생성해야 하며, 파일 간 겹침과 동일 선택자·조건·속성 중복이 다시 생기면 실패합니다.
+
+감사와 직전 커밋 화면 비교는 기존 Playwright로 실행합니다.
+
+```sh
+node v3/tools/css-audit.mjs /tmp/simbly-css-audit.json
+node v3/tools/css-audit-report.mjs /tmp/simbly-css-audit.json
+node v3/tools/ui-regression.mjs --ref HEAD --output /tmp/simbly-ui-regression
+```
+
 ## 개발
 
 AI 코딩 도구를 활용해 기획·구현한 개인 프로젝트입니다.
 
-실행에는 외부 패키지 설치가 필요 없습니다(Node.js 26.13.1, `.node-version`). 화면 테스트만 개발용 의존성 `@playwright/test`를 씁니다(`npm ci` 후 `npx playwright install chromium`). GitHub Actions는 두 테스트를 별도 작업으로 실행합니다.
+실행에는 외부 패키지 설치가 필요 없습니다(Node.js 26.13.1, `.node-version`). 화면 테스트에만 개발용 의존성 `@playwright/test`를 씁니다(`npm ci` 후 `npx playwright install chromium firefox webkit`). GitHub Actions는 기본 테스트와 세 브라우저별 화면 테스트를 별도 작업으로 실행합니다.
 
 ### 엔진 테스트 (`npm run test:v3`)
 
-`v3/tests`의 29개 파일, 295개 테스트입니다(2026-12-10 실행: 통과 295, 건너뜀 0). Node 내장 테스트 러너로 계산 엔진·데이터·저장 기록을 확인합니다.
+`v3/tests`의 31개 파일, 301개 테스트입니다(2026-12-10 실행: 통과 301, 건너뜀 0). Node 내장 테스트 러너로 계산 엔진·데이터·저장 기록·문서 링크·CSS 구조를 확인합니다.
 
 - **지금 화면 47개** · 네 체험의 설정과 계산 20개, GPU 프레임 엔진 12개, GPU 예시 입력 1개, 저장된 기록을 읽고 복구하는 동작 14개
 - **보관된 기능·연구 도구 248개** · MacBook 구성·결정·구매 안내·카탈로그와 연구용 실측·근거 기록·측정 도구. 기본 테스트는 작은 고정 자료로 실제 해시 비교·키트 구성·tsc 결과 처리 함수를 호출해 검사 로직만 확인합니다. 원본 압축본과 실제 tsc를 대신했다는 뜻은 아닙니다.
+- **저장소 회귀 6개** · 상대 문서 링크와 이미지 경로 검사 2개, CSS 규칙 파서·실제 로딩 순서·감사 결과 보호 4개.
 
 **외부 실물 연구 검증 (`npm run test:research`)** · 실제 v2 ZIP·RC 압축본 해시, 실제 TypeScript 실행과 키트 자체 검사는 이 명령에서만 확인합니다. 필요한 원본이나 도구가 없으면 파일명을 출력하고 실패하며, CI에서는 실행하지 않습니다.
 
 ### 화면 테스트 (`npm run test:e2e`)
 
-`v3/tests/e2e`의 6개 파일, 46개 테스트를 Chromium에서 실행합니다(2026-12-10 실행: 46개 통과).
+`v3/tests/e2e`의 6개 파일, 46개 테스트를 Chromium·Firefox·WebKit에서 각각 실행합니다(2026-12-10 실행: 총 138개 통과).
 
 - **네 체험 흐름** · 메모리·CPU·GPU·저장 공간을 끝까지 하고 기준을 고른 뒤, 작업과 기준에서 다시 열어 같은 조건으로 돌아오는지 확인합니다. 화면의 핵심 숫자는 같은 엔진 함수로 다시 계산해 대조합니다.
 - **배치** · 1494 라이트와 390 다크에서 서비스·연구 화면 15곳의 콘솔 오류와 가로 넘침이 없는지, 설정 dialog가 Esc로 닫히고 초점이 돌아오는지 확인합니다.
@@ -144,7 +171,7 @@ AI 코딩 도구를 활용해 기획·구현한 개인 프로젝트입니다.
 ```sh
 npm run dev       # http://127.0.0.1:4317/v3/web/
 npm run test:v3
-npm run test:e2e  # 처음 한 번: npx playwright install chromium
+npm run test:e2e  # 처음 한 번: npx playwright install chromium firefox webkit
 ```
 
 ## 사진 출처
