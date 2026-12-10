@@ -1,0 +1,34 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "strict": false,
+    "skipLibCheck": false,
+    "types": []
+  },
+  "include": [
+    "web/**/*.js",
+    "web/**/*.d.ts",
+    "engine/**/*.mjs",
+    "engine/**/*.d.ts",
+    "engine/**/*.d.mts",
+    "tests/typecheck/**/*.ts"
+  ],
+  "exclude": [
+    "web/views/mac-guide.js",
+    "web/views/mac-record.js",
+    "web/views/mac-baseline.js",
+    "web/components/configuration-history.js",
+    "web/components/mac-live-preview.js",
+    "engine/shared/des.mjs"
+  ]
+}

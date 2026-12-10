@@ -7,4 +7,3 @@ export const storageCapacities = (ctx) =>
       ...(sv(ctx).storage.extraCap ? [sv(ctx).storage.extraCap] : []),
     ]),
   ].sort((a, b) => a - b);
-

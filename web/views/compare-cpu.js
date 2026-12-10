@@ -103,4 +103,3 @@ export function cpuTab(el, ctx, refresh) {
   );
   return () => lanes.destroy();
 }
-

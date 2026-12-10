@@ -74,7 +74,7 @@ GIF는 초당 15장이라 실제 부드러움 차이는 담기지 않습니다. 
 
 ## 기술 구성과 데이터 흐름
 
-빌드 도구 없이 브라우저 ES 모듈로 동작합니다. 실행에는 외부 패키지가 없고, 화면 테스트에만 Playwright를 씁니다. 계산 엔진은 DOM에 의존하지 않아 브라우저와 Node 테스트가 같은 코드를 씁니다.
+빌드 도구 없이 브라우저 ES 모듈로 동작합니다. 실행에는 외부 패키지가 없고, 개발용 화면 테스트에는 Playwright, 타입 검사에는 TypeScript를 씁니다. 계산 엔진은 DOM에 의존하지 않아 브라우저와 Node 테스트가 같은 코드를 씁니다.
 
 | 역할 | 구현 |
 | :--- | :--- |
@@ -150,17 +150,19 @@ node tools/ui-regression.mjs --ref HEAD --output /tmp/simbly-ui-regression
 
 AI 코딩 도구를 활용해 기획·구현한 개인 프로젝트입니다.
 
-실행에는 외부 패키지 설치가 필요 없습니다(Node.js 26.13.1, `.node-version`). 화면 테스트에만 개발용 의존성 `@playwright/test`를 씁니다(`npm ci` 후 `npx playwright install chromium firefox webkit`). GitHub Actions는 기본 테스트와 세 브라우저별 화면 테스트를 별도 작업으로 실행합니다.
+실행에는 외부 패키지 설치가 필요 없습니다(Node.js 26.13.1, `.node-version`). 개발용 의존성은 화면 테스트용 `@playwright/test` 1.65.2와 타입 검사 전용 `typescript` 5.9.3입니다(`npm ci` 후 `npx playwright install chromium firefox webkit`). 실행용 의존성은 0개입니다. GitHub Actions는 기본·연구 테스트와 타입 검사, 세 브라우저별 화면 테스트를 실행합니다.
 
 ### 기본 검사 (`npm test`, `npm run test:research`)
 
-`tests/engine`과 `tests/research`의 기본 검사 36개 파일, 308개 테스트(서비스 및 구조 157개, 연구 151개)입니다(2026-12-10 실행: 통과 308, 건너뜀 0). Node 내장 테스트 러너로 계산 엔진·데이터·저장 기록·문서 링크·CSS 구조를 확인합니다.
+`tests/engine`과 `tests/research`의 기본 검사 36개 파일, 310개 테스트(서비스 및 구조 157개, 연구 153개)입니다(2026-12-10 실행: 통과 310, 건너뜀 0). Node 내장 테스트 러너로 계산 엔진·데이터·저장 기록·문서 링크·CSS 구조를 확인합니다.
 
 - **지금 화면 47개** · 네 체험의 설정과 계산 20개, GPU 프레임 엔진 12개, GPU 예시 입력 1개, 저장된 기록을 읽고 복구하는 동작 14개
-- **보관된 기능·연구 도구 248개** · MacBook 구성·결정·구매 안내·카탈로그와 연구용 실측·근거 기록·측정 도구. 기본 테스트는 작은 고정 자료로 실제 해시 비교·키트 구성·tsc 결과 처리 함수를 호출해 검사 로직만 확인합니다. 원본 압축본과 실제 tsc를 대신했다는 뜻은 아닙니다.
+- **보관된 기능·연구 도구 250개** · MacBook 구성·결정·구매 안내·카탈로그와 연구용 실측·근거 기록·측정 도구. 기본 테스트는 작은 고정 자료로 실제 해시 비교·키트 구성·tsc 결과 처리 함수를 호출해 검사 로직만 확인하며, 고정 자료가 실제 도구 폴더에 쓰이지 않는지도 검사합니다. 원본 압축본과 실제 tsc를 대신했다는 뜻은 아닙니다.
 - **저장소 회귀 13개** · 상대 문서 링크와 이미지 경로 검사 2개, CSS 규칙 파서·실제 로딩 순서·감사 결과 보호 4개, 서비스의 연구 모듈 참조 방지와 연구 버전 메타데이터 대조 2개, 통합 기록 호환 2개, 보관 코드 도달 검사 1개, 배포 코드의 테스트 전용 연결 고리 금지 검사 1개, 실제 사용 서비스 JS의 400줄 제한 검사 1개.
 
-**외부 실물 연구 검증 (`npm run test:research:external`)** · 실제 v2 ZIP·RC 압축본 해시, 실제 TypeScript 실행과 키트 자체 검사는 이 명령에서만 확인합니다. 필요한 원본이나 도구가 없으면 파일명을 출력하고 실패하며, CI에서는 실행하지 않습니다.
+**타입 검사 (`npm run typecheck`)** · 서비스 화면 및 엔진 JS/MJS 89개, 타입 선언 3개, 컴파일 전용 계약 검사 1개를 `checkJs: true`와 `tsc --noEmit`으로 검사합니다. 현재 0개 오류이며, 점진적 JS 타입 검사(`strict: false`)입니다. 타입 계약은 체험 조건·결과·저장 형식·프레임 기록을 포함합니다. 연구 소스와 해시 보존 대상 5개 보관 JS, SHA256 고정 DES 본문은 범위 밖이고 DES 호출은 타입 선언으로 검사합니다.
+
+**외부 실물 연구 검증 (`npm run test:research:external`)** · 실제 v2 ZIP·RC 압축본 해시, 실제 TypeScript 실행과 키트 자체 검사는 이 명령에서만 확인합니다. 실제 측정 도구는 `research/.external-tools/node_modules/`에 별도로 준비해야 하며, 서비스 타입 검사 의존성을 실측 도구로 쓰지 않습니다. 필요한 원본이나 도구가 없으면 파일명을 출력하고 실패하며, CI에서는 실행하지 않습니다.
 
 ### 화면 테스트 (`npm run test:e2e`)
 
@@ -177,6 +179,7 @@ AI 코딩 도구를 활용해 기획·구현한 개인 프로젝트입니다.
 npm run dev       # http://127.0.0.1:4317/web/
 npm test
 npm run test:research
+npm run typecheck
 npm run test:e2e  # 처음 한 번: npx playwright install chromium firefox webkit
 ```
 

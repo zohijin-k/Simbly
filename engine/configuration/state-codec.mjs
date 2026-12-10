@@ -17,6 +17,11 @@ const positive = (x) =>
   typeof x === "number" && Number.isFinite(x) && x > 0 && x <= 1000000;
 const ids = (x) => Array.isArray(x) && x.every((id) => typeof id === "string");
 const lane = validLane;
+/**
+ * @param {string|null} raw
+ * @param {import("../service/types.d.ts").PersistedState} defaults
+ * @returns {{state:import("../service/types.d.ts").PersistedState,issues:string[],needsBackup:boolean}}
+ */
 export function decodeState(raw, defaults) {
   const issues = [];
   let input;
@@ -35,11 +40,11 @@ export function decodeState(raw, defaults) {
     if (value !== undefined) issues.push(label);
     return structuredClone(fallback);
   };
-  for (const [key, valid] of [
+  for (const [key, valid] of /** @type {[string, boolean][]} */ ([
     ["frameConditions", ids(input.frameConditions)],
     ["expert", typeof input.expert === "boolean"],
     ["frameView", ["side", "sequential"].includes(input.frameView)],
-  ]) {
+  ])) {
     if (input[key] !== undefined && !valid) {
       issues.push(`${key} 형식`);
       state[key] = structuredClone(defaults[key]);

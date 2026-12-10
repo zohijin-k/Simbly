@@ -16,7 +16,12 @@ const CPU_DEPTH = { simple: "기본", normal: "보통", detailed: "정밀" };
  *   storage?: { lib, capacityGb, copy: { sizeGb, speedMBps, compared: [speeds] } },
  * }
  */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {import("./types.d.ts").ExperienceChoices} [choices]
+ */
 export function experienceSummary(config, choices = {}) {
+  /** @type {import("./types.d.ts").SummaryItem[]} */
   const out = [];
   const c = choices.cpu;
   if (c) {

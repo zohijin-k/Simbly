@@ -78,6 +78,14 @@ export function createRegistry(doc) {
 }
 
 /** An evidenced value. Unknown always carries value null; any other class needs evidence ids. */
+/**
+ * @template T
+ * @param {T} value
+ * @param {import("./service/types.d.ts").EvidenceClass} cls
+ * @param {string[]} [evidence]
+ * @param {Record<string,unknown>} [extra]
+ * @returns {import("./service/types.d.ts").EvidenceValue<T> & Record<string,unknown>}
+ */
 export function evidenced(value, cls, evidence = [], extra = {}) {
   if (!CLASSES.includes(cls)) throw Error("invalid class " + cls);
   if (cls === "Unknown") return { value: null, class: "Unknown", evidence, ...extra };

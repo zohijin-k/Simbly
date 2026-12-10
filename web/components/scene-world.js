@@ -13,4 +13,3 @@ export const PILLARS = (() => {
   }
   return out;
 })();
-

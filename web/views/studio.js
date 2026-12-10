@@ -44,7 +44,7 @@ export function renderServiceStudio(root, ctx, [id]) {
     controls.before(deck);
     deck.append(controls, transport);
   }
-  const layoutDestroy = arrangeExperience(page, exp);
+  arrangeExperience(page, exp);
   // The "작동 원리" switch belongs to the scene, so it sits on the scene's own line and the
   // right-hand action row stays one line high on a laptop screen.
   const actions = page.querySelector(".experience-detail-actions");
@@ -53,7 +53,6 @@ export function renderServiceStudio(root, ctx, [id]) {
   if (how && scope) scope.after(how);
   return () => {
     work.destroy();
-    layoutDestroy?.();
     destroy?.();
   };
 }

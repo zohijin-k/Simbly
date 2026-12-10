@@ -52,7 +52,7 @@ export async function ensureMacModel(ctx) {
 
 // Browser record compatibility: decode legacy data, keep the original bytes
 // before repair, and expose one recovery path to the persistence store.
-export function createLegacyAccess({ key: KEY, defaults: DEFAULT, preview, previewRecords: PREVIEW_RECORDS, storage, now = Date.now }) {
+export function createLegacyAccess({ key: KEY, defaults: DEFAULT, preview, previewRecords: PREVIEW_RECORDS, storage = undefined, now = Date.now }) {
   const getStorage = () => storage ?? localStorage;
   const storeStatus = { message: "", recoveryKey: null, writable: true };
   let originalRaw = null,

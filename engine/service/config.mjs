@@ -8,6 +8,10 @@ export const EXPERIENCES = Object.freeze(["cpu", "gpu", "memory", "storage"]);
 
 const pos = (x) => typeof x === "number" && Number.isFinite(x) && x > 0;
 
+/**
+ * @param {import("./types.d.ts").ServiceConfig} doc
+ * @returns {import("./types.d.ts").ServiceConfig}
+ */
 export function loadServiceConfig(doc) {
   const errs = [];
   const registry = createRegistry({ records: doc?.records ?? [] }); // throws on invalid records

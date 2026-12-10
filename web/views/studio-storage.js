@@ -15,6 +15,7 @@ import { sv, virtualBanner, nextLinks, evidenceList, gb } from "./common.js";
 
 import { storageCapacities } from "./storage-model.js";
 export { storageCapacities } from "./storage-model.js";
+/** @param {HTMLElement} page @param {import("../../engine/service/types.d.ts").ServiceContext} ctx */
 export function storageStudio(page, ctx) {
   const st = sv(ctx).storage;
   const s = ctx.svc.storage;
@@ -183,8 +184,8 @@ export function storageStudio(page, ctx) {
   });
 
   function setLib(lib) {
-    const focus = document.activeElement;
-    const id = focus?.closest("[data-file]")?.dataset.file;
+    const focus = /** @type {HTMLElement} */ (document.activeElement);
+    const id = /** @type {HTMLElement} */ (focus?.closest("[data-file]"))?.dataset.file;
     const action = focus?.dataset.action;
     const beforeGb = st.lib.reduce(
       (sum, id) => sum + s.files.find((f) => f.id === id).gb,
@@ -211,16 +212,15 @@ export function storageStudio(page, ctx) {
     fileChange.textContent =
       delta === 0 ? "" : `${delta > 0 ? "+" : ""}${delta}GB`;
     if (id && action) {
-      const next = fileBar.querySelector(
+      const next = /** @type {HTMLButtonElement} */ (fileBar.querySelector(
         `[data-file="${id}"] [data-action="${action}"]`,
-      );
+      ));
       (next?.disabled
-        ? fileBar.querySelector(`[data-file="${id}"] [data-action="add-file"]`)
+        ? /** @type {HTMLButtonElement} */ (fileBar.querySelector(`[data-file="${id}"] [data-action="add-file"]`))
         : next
       )?.focus({ preventScroll: true });
     } else if (action === "clear-files") {
-      fileBar
-        .querySelector('[data-action="clear-files"]')
+      /** @type {HTMLButtonElement} */ (fileBar.querySelector('[data-action="clear-files"]'))
         ?.focus({ preventScroll: true });
     }
   }

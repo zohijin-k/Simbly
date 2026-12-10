@@ -33,6 +33,7 @@ export const EXP = {
   },
 };
 
+/** @param {{state:{service:import("../../engine/service/types.d.ts").ServiceState}}} ctx */
 export const sv = (ctx) => ctx.state.service;
 
 // The experience journey: memory → CPU → GPU → storage → 작업과 기준. Every experience saves the moment the user
@@ -49,7 +50,7 @@ function nextStep(ctx, current) {
     : { href: "#/my-specs", label: "작업과 기준 보기 →" };
 }
 export function journeyStep(ctx, exp) {
-  const el = h("p", { class: "journey-step", role: "status", "data-saved": "false" });
+  const el = /** @type {HTMLParagraphElement & {update:(saved:boolean)=>void}} */ (h("p", { class: "journey-step", role: "status", "data-saved": "false" }));
   el.update = (saved) => {
     el.dataset.saved = String(Boolean(saved));
     // Before a pick the line stays empty at its full height, so nothing moves when "저장됨" · next step appear.
@@ -116,7 +117,7 @@ export function enoughPicker({
   legend = "체험에서 선호한 기준",
   options,
   value,
-  confirmed,
+  confirmed = undefined,
   onPick,
   journey = null,
   same = (a, b) => JSON.stringify(a) === JSON.stringify(b),
@@ -142,7 +143,7 @@ export function enoughPicker({
           .find((x) => x.dataset.value === JSON.stringify(o.value))
           ?.focus({ preventScroll: true });
       current?.querySelector(".decision-outcome")?.removeAttribute("hidden");
-      current?.querySelector(".journey-step")?.update?.(true);
+      /** @type {HTMLElement & {update?:(saved:boolean)=>void}} */ (current?.querySelector(".journey-step"))?.update?.(true);
     });
     row.append(
       h(

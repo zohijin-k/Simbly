@@ -1,6 +1,6 @@
 import { h } from "../ui.js";
 
-export function experienceDialog({ id, title, label = title, compact }, ...content) {
+export function experienceDialog({ id, title, label = title, compact = undefined }, ...content) {
   const heading = h("h2", { id: `${id}-title` }, title);
   const body = h("div", { class: "experience-dialog-body" }, content);
   const dialog = h(

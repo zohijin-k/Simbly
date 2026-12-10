@@ -120,3 +120,15 @@ test("tsc 결과 처리: 실제 harness를 고정 실행 자료로 호출한다 
   assert.equal(r.diagnostics["Total time"], 0.004);
   assert.deepEqual(r.output, {files:1, sha256:"c833c9021b6fef007f01f3362947b920652948683e21aef6c7e06f24e27bada3"});
 });
+
+test("실제 연구 도구는 서비스 타입 검사 패키지와 별도 경로에 있다", async () => {
+  const { RESEARCH_TOOL_DIR } = await import("../../research/tools/external-toolchain.mjs");
+  const { DEV_SCENARIOS, tsconfigFor } = await import("../../research/measure/dev-harness.mjs");
+  const { TREES } = await import("../../research/workload-kit/build-kit.mjs");
+  assert.notEqual(RESEARCH_TOOL_DIR, "node_modules");
+  assert.equal(tsconfigFor(DEV_SCENARIOS.full).compilerOptions.typeRoots[0],
+    join(ROOT, RESEARCH_TOOL_DIR, "@types"));
+  for (const name of ["typescript", "@types/node", "undici-types"])
+    assert.ok(TREES.some(([target, source]) =>
+      target === `tools/node_modules/${name}` && source === `${RESEARCH_TOOL_DIR}/${name}`));
+});

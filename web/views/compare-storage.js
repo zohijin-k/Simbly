@@ -111,4 +111,3 @@ export function storageTab(el, ctx, refresh) {
   );
   return () => lanes.destroy();
 }
-

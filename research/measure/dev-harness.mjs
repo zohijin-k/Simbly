@@ -1,4 +1,4 @@
-// Development task harness: runs the REAL TypeScript compiler (tsc, installed in this repository's node_modules)
+// Development task harness: runs the REAL TypeScript compiler (tsc from the separately provisioned research toolchain)
 // on a frozen copy of this repository's own TypeScript sources and records start / progress / completion events.
 //
 // Used by: research/measure/record-dev.mjs (registered measurement), server.mjs (local "run on this device"),
@@ -15,12 +15,13 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join, relative } from "node:path";
 import os from "node:os";
+import { RESEARCH_TOOL_DIR } from "../tools/external-toolchain.mjs";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const FIXTURE = join(ROOT, "research/workloads/dev-tsc/fixture");
 export const MANIFEST = join(ROOT, "research/workloads/dev-tsc/manifest.json");
-const TSC = join(ROOT, "node_modules/typescript/bin/tsc");
-const TYPES = join(ROOT, "node_modules/@types");
+const TSC = join(ROOT, RESEARCH_TOOL_DIR, "typescript/bin/tsc");
+const TYPES = join(ROOT, RESEARCH_TOOL_DIR, "@types");
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 
 export const DEV_HARNESS_VERSION = "simbly-dev-harness-0.1.0";
@@ -101,8 +102,8 @@ export function buildManifest() {
 }
 
 export function toolVersions() {
-  const v = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8")).version;
-  return { node: process.version, typescript: v("node_modules/typescript/package.json"), typesNode: v("node_modules/@types/node/package.json") };
+  const v = (p) => JSON.parse(readFileSync(join(ROOT, RESEARCH_TOOL_DIR, p), "utf8")).version;
+  return { node: process.version, typescript: v("typescript/package.json"), typesNode: v("@types/node/package.json") };
 }
 
 /** Verify the fixture on disk equals the sealed manifest (refuse to run on a changed input). */

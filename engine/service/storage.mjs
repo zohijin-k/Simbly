@@ -8,6 +8,10 @@ export const BYTES_PER_GB = 1e9; // decimal, as printed on the box (1GB = 10^9 b
 export const BYTES_PER_GIB = 2 ** 30;
 
 /** How a capacity label maps to bytes and to what different systems display. */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {number} capacityGb
+ */
 export function capacityUnits(config, capacityGb) {
   const bytes = capacityGb * BYTES_PER_GB;
   return {
@@ -21,28 +25,49 @@ export function capacityUnits(config, capacityGb) {
   };
 }
 
+/**
+ * @param {number} gb
+ */
 export function capacityLabel(gb) {
   return gb >= 1000 ? `${+(gb / 1000).toFixed(1)}TB` : `${gb}GB`;
 }
 
 /** Library: ordered list of added file ids (the same list is placed on every compared drive). */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {string} id
+ */
 export function fileSize(config, id) {
   const f = config.storage.files.find((x) => x.id === id) ?? config.storage.copySizes?.find((x) => x.id === id);
   if (!f) throw Error("unknown file " + id);
   return f.gb;
 }
 
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {string[]} lib
+ * @param {string} id
+ */
 export function addFile(config, lib, id) {
   fileSize(config, id);
   return [...lib, id];
 }
 
+/**
+ * @param {string[]} lib
+ * @param {string} id
+ */
 export function removeFile(lib, id) {
   const i = lib.lastIndexOf(id);
   return i < 0 ? lib : lib.filter((_, k) => k !== i);
 }
 
 /** Place the library on a drive in order; an item that does not fit is refused (storage full), later smaller items may still fit. */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {string[]} lib
+ * @param {number} capacityGb
+ */
 export function storageUsage(config, lib, capacityGb) {
   const u = capacityUnits(config, capacityGb);
   let used = 0;
@@ -55,6 +80,7 @@ export function storageUsage(config, lib, capacityGb) {
       stored.push(id);
     } else refused.push(id);
   }
+  /** @param {number} v */
   const ev = (v) => evidenced(v, "Illustrative", config.storage.evidence);
   const byId = {};
   for (const id of stored) byId[id] = (byId[id] ?? 0) + fileSize(config, id);
@@ -72,6 +98,10 @@ export function storageUsage(config, lib, capacityGb) {
 }
 
 /** Virtual copy: same size, given speed. Requires free space for the duplicate on that drive. */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {{sizeGb:number,speedMBps:number,capacityGb?:number|null,lib?:string[]}} options
+ */
 export function copyJob(config, { sizeGb, speedMBps, capacityGb = null, lib = [] }) {
   if (!(sizeGb > 0)) throw Error("sizeGb must be > 0");
   if (!(speedMBps > 0)) throw Error("speedMBps must be > 0");
@@ -92,11 +122,19 @@ export function copyJob(config, { sizeGb, speedMBps, capacityGb = null, lib = []
 }
 
 /** Pure size/speed relation. Capacity is deliberately not a parameter. */
+/**
+ * @param {number} sizeGb
+ * @param {number} speedMBps
+ */
 export function transferSeconds(sizeGb, speedMBps) {
   return (sizeGb * 1000) / speedMBps;
 }
 
 /** Progress of a copy at virtual time t (seconds). */
+/**
+ * @param {import("./types.d.ts").CopyJob} job
+ * @param {number} t
+ */
 export function copyProgress(job, t) {
   if (job.refused) return { state: "refused", fraction: 0, copiedGb: 0 };
   if (t < 0) return { state: "waiting", fraction: 0, copiedGb: 0 };
@@ -104,6 +142,10 @@ export function copyProgress(job, t) {
   return { state: f >= 1 ? "done" : "copying", fraction: f, copiedGb: r2(job.sizeGb * f) };
 }
 
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {{sizeGb:number,speeds?:number[],capacityGb?:number|null,lib?:string[]}} options
+ */
 export function copyComparison(config, { sizeGb, speeds = config.storage.speedsMBps, capacityGb = null, lib = [] }) {
   if (!speeds?.length || speeds.length < 2) throw Error("compare at least two speeds");
   const jobs = speeds.map((s) => copyJob(config, { sizeGb, speedMBps: s, capacityGb, lib }));

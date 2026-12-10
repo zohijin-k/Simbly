@@ -15,6 +15,7 @@ let sceneChoice = "game";
 // "작동 원리" (refresh timeline under each scene): session-only, like the scene choice.
 let howOn = false;
 
+/** @param {HTMLElement} page @param {import("../../engine/service/types.d.ts").ServiceContext} ctx */
 export function gpuStudio(page, ctx) {
   const st = sv(ctx).gpu;
   const g = ctx.svc.gpu;
@@ -188,7 +189,7 @@ export function gpuStudio(page, ctx) {
       icon.append(path);
       return icon;
     };
-    stage.querySelectorAll(".lane").forEach((node, i) => {
+    /** @type {NodeListOf<HTMLElement>} */ (stage.querySelectorAll(".lane")).forEach((node, i) => {
       const index = st.view === "side" ? i : cur;
       const description = laneDescription(st.lanes[index]);
       node

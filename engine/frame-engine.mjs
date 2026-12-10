@@ -28,6 +28,7 @@ export const FRAME_PRESETS = [
 const LIMITS = { targetFps: [5, 240], jitter: [0, 0.9], spikeMs: [0, 500], spikeEverySec: [0, 60], latencyMs: [0, 500] };
 const PACING_LIMIT = [0, 0.9];
 
+/** @param {import("./service/types.d.ts").FrameConditionInput} c @returns {import("./service/types.d.ts").FrameCondition} */
 export function validateFrameCondition(c) {
   const errs = [];
   for (const [k, [lo, hi]] of Object.entries(LIMITS))
@@ -35,18 +36,21 @@ export function validateFrameCondition(c) {
   const pacing = c?.pacing ?? 0;
   if (!(typeof pacing === "number" && pacing >= PACING_LIMIT[0] && pacing <= PACING_LIMIT[1])) errs.push(`pacing must be within [${PACING_LIMIT.join(", ")}]`);
   if (errs.length) throw Error("invalid frame condition: " + errs.join(", "));
+  /** @type {import("./service/types.d.ts").FrameCondition} */
   const out = { id: c.id ?? "custom", label: c.label ?? "사용자 조건", targetFps: c.targetFps, jitter: c.jitter, spikeMs: c.spikeMs, spikeEverySec: c.spikeEverySec, latencyMs: c.latencyMs };
   if (pacing > 0) out.pacing = pacing; // absent when 0: plans of 0.1.0 conditions stay byte-identical
   return out;
 }
 
 /** Mean frame duration of a condition (jitter and alternating pacing are zero-mean; spikes add spikeMs with probability T/spikeEvery). */
+/** @param {import("./service/types.d.ts").FrameCondition} c */
 export function meanFrameMs(c) {
   const T = 1000 / c.targetFps;
   const p = c.spikeEverySec > 0 ? Math.min(1, T / (c.spikeEverySec * 1000)) : 0;
   return T + p * c.spikeMs;
 }
 
+/** @param {import("./service/types.d.ts").FrameConditionInput} condition @param {number} [seed] */
 export function createFramePlanner(condition, seed = 1) {
   const c = validateFrameCondition(condition);
   const { id: _id, label: _label, ...timing } = c;
@@ -97,11 +101,13 @@ export function createFramePlanner(condition, seed = 1) {
 
 // ------------------------------------------------------------------ input + world
 
+/** @returns {import("./service/types.d.ts").InputLog} */
 export function createInputLog() {
   return { events: [] };
 }
 
 /** Append an input. `t` is the logical time (handling time); `inputTs` the device timestamp for latency metrics. */
+/** @param {import("./service/types.d.ts").InputLog} log @param {import("./service/types.d.ts").FrameInput} ev */
 export function logInput(log, ev) {
   const last = log.events.at(-1);
   const t = last ? Math.max(ev.t, last.t) : ev.t;
@@ -110,6 +116,7 @@ export function logInput(log, ev) {
   return e;
 }
 
+/** @param {import("./service/types.d.ts").InputLog} log @param {number} [until] */
 export function inputFingerprint(log, until = Infinity) {
   return fingerprint(log.events.filter((e) => e.t <= until).map(({ inputTs: _ignored, ...e }) => e));
 }
@@ -134,11 +141,13 @@ function clamp(st) {
 const TURN = 1.6 / 1000; // radians per ms at full axis
 
 /** Fixed-step camera integrator for one lane. Monotonic: advanceTo() must be called with non-decreasing times. */
+/** @param {import("./service/types.d.ts").InputLog} log @param {number} [latencyMs] @param {{autopilot?:boolean}} [options] */
 export function createIntegrator(log, latencyMs = 0, { autopilot = false } = {}) {
   const st = { ...CAMERA_START, t: 0 };
   let axes = { forward: 0, strafe: 0, turn: 0 };
   let manual = !autopilot;
   let i = 0;
+  /** @param {import("./service/types.d.ts").FrameInput} e */
   function apply(e) {
     if (e.kind === "axes") {
       axes = { forward: e.forward, strafe: e.strafe, turn: e.turn };
@@ -180,6 +189,7 @@ export function worldAt(t) {
 
 // ------------------------------------------------------------------ lanes
 
+/** @param {{id:string,condition:import("./service/types.d.ts").FrameConditionInput,seed?:number,log:import("./service/types.d.ts").InputLog,autopilot?:boolean}} options */
 export function createLane({ id, condition, seed = 1, log, autopilot = false }) {
   const planner = createFramePlanner(condition, seed);
   const integ = createIntegrator(log, planner.condition.latencyMs, { autopilot });
@@ -190,6 +200,7 @@ export function createLane({ id, condition, seed = 1, log, autopilot = false }) 
     planner,
     condition: planner.condition,
     /** Called once per display refresh with the shared experiment time. Returns the frame to show. */
+    /** @param {number} v @returns {import("./service/types.d.ts").FramePresentation} */
     present(v) {
       const k = planner.latestCompleted(v);
       if (k < 0) return { changed: false, k: -1, state: null };
@@ -219,6 +230,7 @@ export function replayLane({ condition, seed = 1, log, until, autopilot = false 
 
 // ------------------------------------------------------------------ display + measurement
 
+/** @param {import("./service/types.d.ts").FrameCondition} condition @param {number} displayHz */
 export function representability(condition, displayHz) {
   const meanMs = meanFrameMs(condition);
   const displayMs = 1000 / displayHz;
@@ -235,6 +247,7 @@ export function representability(condition, displayHz) {
 }
 
 /** Estimate refresh interval from rAF deltas: fast sustained interval (20th percentile). */
+/** @param {number[]} rafDeltas */
 export function estimateDisplay(rafDeltas) {
   const xs = rafDeltas.filter((d) => d > 2 && d < 200);
   if (xs.length < 10) return null;
@@ -243,6 +256,7 @@ export function estimateDisplay(rafDeltas) {
 }
 
 /** Browser cannot keep up when many refreshes take much longer than the display interval. */
+/** @param {number[]} rafDeltas @param {number|null|undefined} displayIntervalMs */
 export function assessBrowser(rafDeltas, displayIntervalMs) {
   if (!displayIntervalMs || rafDeltas.length < 20) return { degraded: false, slowFraction: 0 };
   const recent = rafDeltas.slice(-120);
@@ -270,6 +284,7 @@ export function createLaneStats() {
     repeats = 0,
     skipped = 0;
   return {
+    /** @param {number} v @param {import("./service/types.d.ts").FramePresentation} r */
     onRefresh(v, r) {
       refreshes++;
       if (!r.changed) {

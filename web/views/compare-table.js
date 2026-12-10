@@ -15,4 +15,3 @@ export const table = (name, head, rows) =>
     ),
     h("tbody", {}, rows),
   );
-

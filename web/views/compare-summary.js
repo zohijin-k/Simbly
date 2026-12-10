@@ -29,12 +29,12 @@ function reopenChoice(ctx, id) {
       s.cpu.multipliers = [...s.cpu.multipliers, choice.multiplier];
   } else if (id === "gpu" && Array.isArray(choice.compared) && choice.compared.length >= 2) {
     s.gpu.lanes = choice.compared.map((l) => ({ ...l }));
-    s.gpu.pair =
+    s.gpu.pair = /** @type {import("../../engine/service/types.d.ts").GpuPair} */ (
       Object.entries(ctx.svc.gpu.pairs).find(
         ([, p]) =>
           p.lanes.length === s.gpu.lanes.length &&
           p.lanes.every((l, i) => sameLane(l, s.gpu.lanes[i])),
-      )?.[0] ?? "custom";
+      )?.[0] ?? "custom");
   } else if (id === "storage") {
     const cfg = ctx.svc.storage;
     if (Array.isArray(choice.lib)) s.storage.lib = [...choice.lib];
@@ -120,7 +120,7 @@ export function summaryBlock(
               )
             : s.items
           ).map((x) =>
-            x.pending
+            "pending" in x
               ? pendingCriterion(x.id)
               : h(
               "li",
@@ -269,4 +269,3 @@ export function summaryBlock(
         ),
   );
 }
-

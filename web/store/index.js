@@ -11,6 +11,7 @@ const KEY =
   new URLSearchParams(location.search).get("qaStore") === "isolated"
     ? "simbly.v3.qa.isolated"
     : "simbly.v3.state.2";
+/** @type {import("../../engine/service/types.d.ts").PersistedState} */
 const DEFAULT = {
   simulation: null,
   packSel: {

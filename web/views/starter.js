@@ -6,6 +6,7 @@ import { gpuStudio } from "./studio-gpu.js";
 import { memoryStudio } from "./studio-memory.js?v=20261209-journey";
 import { storageStudio } from "./studio-storage.js";
 import { arrangeExperience } from "./experience-layout.js?v=20261209-unify";
+/** @type {Record<string,[string,(page:HTMLElement,ctx:import("../../engine/service/types.d.ts").ServiceContext)=>()=>void]>} */
 const EXPERIENCES = {
   memory: ["메모리", memoryStudio],
   cpu: ["CPU", cpuStudio],
@@ -39,9 +40,8 @@ export function renderServiceStarter(root, ctx) {
     panel.setAttribute("aria-labelledby", `home-tab-${id}`);
     markVisited(ctx, id);
     const coreDispose = EXPERIENCES[id][1](panel, ctx);
-    const layoutDispose = arrangeExperience(panel, id);
+    arrangeExperience(panel, id);
     dispose = () => {
-      layoutDispose?.();
       coreDispose?.();
     };
   }

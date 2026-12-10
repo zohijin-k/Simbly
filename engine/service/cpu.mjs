@@ -5,12 +5,20 @@ import { simulate, fingerprint } from "../core.mjs";
 import { evidenced } from "../evidence.mjs";
 import { tilesFromTrace } from "../task-engine.mjs";
 
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {import("./types.d.ts").Complexity} id
+ */
 export function cpuComplexity(config, id) {
   const c = config.cpu.complexity.find((x) => x.id === (id ?? config.cpu.defaultComplexity));
   if (!c) throw Error("unknown complexity " + id);
   return c;
 }
 
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {number} m
+ */
 export function validateMultiplier(config, m) {
   const [lo, hi] = config.cpu.multiplierRange ?? [0.5, 3];
   if (!(typeof m === "number" && Number.isFinite(m) && m >= lo && m <= hi)) throw Error(`multiplier must be within [${lo}, ${hi}]`);
@@ -18,6 +26,10 @@ export function validateMultiplier(config, m) {
 }
 
 /** Virtual processor for a multiplier (DES hardware shape). Flat per-core speed: no turbo table, no E cores. */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {number} multiplier
+ */
 export function cpuHardware(config, multiplier) {
   validateMultiplier(config, multiplier);
   const { cores, speedPerCore } = config.cpu.baseline;
@@ -25,11 +37,19 @@ export function cpuHardware(config, multiplier) {
 }
 
 /** The job is identical for every lane (this is what makes the comparison fair). */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {import("./types.d.ts").Complexity} complexityId
+ */
 export function cpuJob(config, complexityId) {
   const c = cpuComplexity(config, complexityId);
   return { workload: "svc-image-render", tiles: config.cpu.tiles, workers: config.cpu.baseline.cores, tileWork: c.tileWork, complexity: c.id };
 }
 
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {{multiplier:number,complexity?:import("./types.d.ts").Complexity}} options
+ */
 export function runCpuLane(config, { multiplier, complexity }) {
   const job = cpuJob(config, complexity);
   const hw = cpuHardware(config, multiplier);
@@ -45,6 +65,10 @@ export function runCpuLane(config, { multiplier, complexity }) {
 }
 
 /** Synchronized comparison: same job, several multipliers. Rows are derived from the simulated traces only. */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {{complexity?:import("./types.d.ts").Complexity,multipliers?:number[]}} [options]
+ */
 export function cpuComparison(config, { complexity, multipliers = config.cpu.multipliers } = {}) {
   if (!multipliers?.length || multipliers.length < 2) throw Error("compare at least two conditions");
   const lanes = multipliers.map((m) => runCpuLane(config, { multiplier: m, complexity }));

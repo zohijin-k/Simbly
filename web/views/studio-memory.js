@@ -11,6 +11,7 @@ import { save } from "../store/index.js";
 import { createCapacityBars } from "../components/capacity-bars.js";
 import { sv, evidenceList, memoryCapacities } from "./common.js";
 import { memoryPresetSelection } from "../components/memory-presets.js";
+/** @param {HTMLElement} page @param {import("../../engine/service/types.d.ts").ServiceContext} ctx */
 export function memoryStudio(page, ctx) {
   const st = sv(ctx).memory,
     cfg = ctx.svc.memory;

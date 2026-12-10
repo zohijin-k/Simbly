@@ -20,6 +20,7 @@ export const DES_SOURCE = Object.freeze({
 });
 
 /** Seeded PRNG (mulberry32). Same algorithm as the v2 measurement order shuffle. */
+/** @param {number} seed */
 export function createRng(seed) {
   let s = seed >>> 0;
   return () => {
@@ -32,6 +33,7 @@ export function createRng(seed) {
 }
 
 /** 32-bit FNV-1a of a string — used to derive per-lane seeds deterministically. */
+/** @param {string} str */
 export function hash32(str) {
   let h = 0x811c9dc5;
   for (let i = 0; i < str.length; i++) {
@@ -41,6 +43,7 @@ export function hash32(str) {
   return h >>> 0;
 }
 
+/** @param {number[]} xs */
 export function median(xs) {
   if (!xs.length) return null;
   const a = [...xs].sort((x, y) => x - y);
@@ -48,6 +51,7 @@ export function median(xs) {
   return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
 }
 
+/** @param {number[]} xs @param {number} q */
 export function quantile(xs, q) {
   if (!xs.length) return null;
   const a = [...xs].sort((x, y) => x - y);
@@ -57,6 +61,7 @@ export function quantile(xs, q) {
   return a[lo] + (a[hi] - a[lo]) * (pos - lo);
 }
 
+/** @param {number[]} xs */
 export function cv(xs) {
   if (xs.length < 2) return null;
   const m = xs.reduce((a, b) => a + b, 0) / xs.length;

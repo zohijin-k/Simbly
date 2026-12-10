@@ -4,11 +4,19 @@ import { validateFrameCondition, createFramePlanner, representability, expectedP
 import { median, quantile } from "../core.mjs";
 import { evidenced } from "../evidence.mjs";
 
+/**
+ * @param {import("./types.d.ts").GpuLane} l
+ */
 export function gpuLaneLabel(l) {
   return `${l.fps} fps · ${l.pacing === "irregular" ? "불규칙" : "일정"} · 지연 +${l.latencyMs} ms`;
 }
 
 /** lane setting {fps, latencyMs, pacing} → frame-engine condition. Each axis is set independently. */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {import("./types.d.ts").GpuLane} lane
+ * @param {number} [index]
+ */
 export function gpuCondition(config, lane, index = 0) {
   const g = config.gpu;
   if (!g.fps.includes(lane?.fps)) throw Error(`fps must be one of ${g.fps.join(", ")}`);
@@ -31,6 +39,11 @@ export function gpuCondition(config, lane, index = 0) {
  * inputToFrameMs: for inputs spread evenly over the horizon, time until the first frame that sampled the input
  * (after the added latency) is complete — the engine's own input→frame time, display and OS excluded.
  */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {import("./types.d.ts").GpuLane} lane
+ * @param {{seed?:number,horizonMs?:number,displayHz?:number|null}} [options]
+ */
 export function gpuLaneStats(config, lane, { seed = 11, horizonMs = 10000, displayHz = null } = {}) {
   const condition = gpuCondition(config, lane);
   const planner = createFramePlanner(condition, seed);
@@ -46,6 +59,7 @@ export function gpuLaneStats(config, lane, { seed = 11, horizonMs = 10000, displ
     if (f) lat.push(f.end - t);
   }
   const rep = displayHz ? representability(condition, displayHz) : null;
+  /** @param {number} v */
   const ev = (v) => evidenced(v, "Illustrative", config.gpu.evidence);
   return {
     lane: { ...lane },
@@ -64,6 +78,11 @@ export function gpuLaneStats(config, lane, { seed = 11, horizonMs = 10000, displ
   };
 }
 
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {import("./types.d.ts").GpuLane[]} lanes
+ * @param {{seed?:number,horizonMs?:number,displayHz?:number|null}} [opts]
+ */
 export function gpuComparison(config, lanes, opts = {}) {
   if (!lanes?.length || lanes.length < 2) throw Error("compare at least two conditions");
   const rows = lanes.map((l) => gpuLaneStats(config, l, opts));

@@ -5,6 +5,7 @@ import { desFrameAt } from "./core.mjs";
 export const JOB_STATES = ["waiting", "running", "completed"];
 
 /** Per-tile start/end from DES events (tile-start / tile-end, thread id "job#w"). */
+/** @param {import("./shared/des.mjs").Trace} trace */
 export function tilesFromTrace(trace) {
   const tiles = new Map();
   for (const e of trace.events) {

@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { ROOT, readJson, verifyFileHashes } from "../helpers.mjs";
+import { RESEARCH_TOOL_DIR } from "../../research/tools/external-toolchain.mjs";
 import { verifyKitConstruction, verifyBlenderStepStatus } from "./research-test-support.mjs";
 
 const baseline=readJson("research/validation/PRESERVATION_BASELINE.json");
@@ -18,7 +19,7 @@ function requireFiles(paths){
 test("외부 실물 v2 결과 ZIP 원본 SHA256",()=>verifyFileHashes(Object.entries(baseline.preservedFiles).filter(([p])=>p.endsWith(".zip"))));
 test("외부 실물 rc.1–rc.3 출시 압축본 SHA256",()=>verifyFileHashes(Object.entries(baseline.archives)));
 test("실제 TypeScript 실행: 기존 DEV-1 결과 해시와 비교", {timeout:60000}, async()=>{
-  requireFiles(["node_modules/typescript/bin/tsc","node_modules/@types/node/package.json","research/results/dev1-evaluation.json"]);
+  requireFiles([`${RESEARCH_TOOL_DIR}/typescript/bin/tsc`,`${RESEARCH_TOOL_DIR}/@types/node/package.json`,"research/results/dev1-evaluation.json"]);
   const {runDevJob,verifyFixture,toolVersions}=await import("../../research/measure/dev-harness.mjs");
   const pinned=readJson("research/workload-kit/protocol/WK-1.protocol.json").workloads.find(w=>w.id==="tsc");
   const actual=toolVersions();
@@ -36,7 +37,7 @@ test("실제 TypeScript 실행: 기존 DEV-1 결과 해시와 비교", {timeout:
     assert.equal(r.output.sha256,ev.D2.perScenario.full.outputSha256,"same input → recorded output hash");
 });
 test("실제 TypeScript 포함 Windows 키트 구축과 자기 검사 (실측 근거 아님)", {timeout:120000}, async()=>{
-  requireFiles(["node_modules/typescript/bin/tsc","node_modules/typescript/lib/_tsc.js","node_modules/@types/node/package.json","node_modules/undici-types/package.json"]);
+  requireFiles([`${RESEARCH_TOOL_DIR}/typescript/bin/tsc`,`${RESEARCH_TOOL_DIR}/typescript/lib/_tsc.js`,`${RESEARCH_TOOL_DIR}/@types/node/package.json`,`${RESEARCH_TOOL_DIR}/undici-types/package.json`]);
   assert.ok(!existsSync(join(ROOT,"research/results/.measuring")),"실제 측정이 진행 중입니다. 연구 검증을 중지합니다.");
   const d=mkdtempSync(join(tmpdir(),"simbly-research-kit-"));
   try{

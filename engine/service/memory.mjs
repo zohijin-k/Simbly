@@ -6,10 +6,18 @@ import { evidenced, unknown } from "../evidence.mjs";
 const r2 = (x) => Math.round(x * 100) / 100;
 
 /** Workspace: { open: [programId], data: [dataId], overrides: { [id]: gb } } */
+/**
+ * @returns {import("./types.d.ts").Workspace}
+ */
 export function emptyWorkspace() {
   return { open: [], data: [], overrides: {} };
 }
 
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {string} id
+ * @param {Record<string,number>} [overrides]
+ */
 export function demandOf(config, id, overrides = {}) {
   const [lo, hi] = config.memory.demandRange ?? [0, 64];
   const item = config.memory.programs.find((p) => p.id === id) ?? config.memory.data.find((d) => d.id === id);
@@ -19,41 +27,71 @@ export function demandOf(config, id, overrides = {}) {
   return v;
 }
 
+/**
+ * @param {import("./types.d.ts").Workspace} ws
+ * @param {string} id
+ */
 export function openProgram(ws, id) {
   return ws.open.includes(id) ? ws : { ...ws, open: [...ws.open, id] };
 }
 
 /** Closing a program also discards its work data (the data lived inside that program). */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {import("./types.d.ts").Workspace} ws
+ * @param {string} id
+ */
 export function closeProgram(config, ws, id) {
   const drop = new Set(config.memory.data.filter((d) => d.program === id).map((d) => d.id));
   return { ...ws, open: ws.open.filter((x) => x !== id), data: ws.data.filter((d) => !drop.has(d)) };
 }
 
 /** Adding data opens its program first (you cannot hold photos in a photo editor that is not running). Data can be added repeatedly. */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {import("./types.d.ts").Workspace} ws
+ * @param {string} dataId
+ */
 export function addData(config, ws, dataId) {
   const d = config.memory.data.find((x) => x.id === dataId);
   if (!d) throw Error("unknown data " + dataId);
   return { ...openProgram(ws, d.program), data: [...ws.data, dataId] };
 }
 
+/**
+ * @param {import("./types.d.ts").Workspace} ws
+ * @param {string} dataId
+ */
 export function removeData(ws, dataId) {
   const i = ws.data.lastIndexOf(dataId);
   return i < 0 ? ws : { ...ws, data: ws.data.filter((_, k) => k !== i) };
 }
 
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {import("./types.d.ts").Workspace} ws
+ * @param {string} id
+ * @param {number} gb
+ */
 export function setDemand(config, ws, id, gb) {
   const overrides = { ...ws.overrides, [id]: gb };
   demandOf(config, id, overrides); // validate
   return { ...ws, overrides };
 }
 
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {import("./types.d.ts").Workspace} ws
+ */
 export function memoryDemand(config, ws) {
+  /** @type {{id:string,label:string,gb:number,kind:"system"|"program"|"data",program?:string,count?:number}[]} */
   const items = [{ id: "system", label: config.memory.systemLabel, gb: config.memory.systemGb, kind: "system" }];
   for (const id of ws.open) {
     const p = config.memory.programs.find((x) => x.id === id);
     if (!p) throw Error("unknown program " + id);
     items.push({ id, label: p.label, gb: demandOf(config, id, ws.overrides), kind: "program" });
   }
+  /** @type {Record<string, number>} */
   const counts = {};
   for (const id of ws.data) counts[id] = (counts[id] ?? 0) + 1;
   for (const [id, n] of Object.entries(counts)) {
@@ -66,9 +104,15 @@ export function memoryDemand(config, ws) {
 }
 
 /** Same workspace against several capacities. */
+/**
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {import("./types.d.ts").Workspace} ws
+ * @param {number[]} [capacities]
+ */
 export function memoryComparison(config, ws, capacities = config.memory.capacities) {
   if (!capacities?.length) throw Error("at least one capacity");
   const { items, total } = memoryDemand(config, ws);
+  /** @param {number} v */
   const ev = (v) => evidenced(v, "Illustrative", config.memory.evidence);
   const rows = capacities.map((cap) => {
     const fits = total <= cap;

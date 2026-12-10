@@ -15,6 +15,14 @@ export function laneLabel(c) {
   return parts.join(" · ");
 }
 
+/**
+ * @param {HTMLElement} root
+ * @param {{conditions:import("../../engine/service/types.d.ts").FrameCondition[], seed?:number,
+ * autopilot?:boolean, compact?:boolean, onUpdate?:(stats:import("../../engine/service/types.d.ts").FrameStatsSnapshot)=>void,
+ * onInput?:(event:import("../../engine/service/types.d.ts").FrameInput)=>void,onReplayEnd?:()=>void,latencyValidated?:boolean,
+ * initialLog?:ReturnType<typeof createInputLog>|null,big?:boolean,detailsStats?:boolean,
+ * sceneStyle?:string,timing?:boolean}} options
+ */
 export function createFrameLanes(
   root,
   {
@@ -31,7 +39,7 @@ export function createFrameLanes(
     detailsStats = false,
     sceneStyle = "research",
     timing = false,
-  } = {},
+  } = /** @type {{conditions:import("../../engine/service/types.d.ts").FrameCondition[]}} */ ({}),
 ) {
   refreshPalette();
   // Service scenes (landscape, game) pause off-screen and respect reduced motion the same way.
@@ -158,6 +166,7 @@ export function createFrameLanes(
     return `여러 화면을 함께 그리는 부하(갱신당 ${selfLoad.drawMsP95.toFixed(1)} ms)가 커서 표시가 조건과 달라질 수 있습니다. ‘하나씩 보기’를 권장합니다.`;
   }
 
+  /** @returns {import("../../engine/service/types.d.ts").FrameStatsSnapshot} */
   function getStats() {
     const now = (suspendedAt ?? performance.now()) - t0;
     return {
@@ -182,6 +191,7 @@ export function createFrameLanes(
     };
   }
 
+  /** @param {import("../../engine/service/types.d.ts").FrameAction} ev @param {number} inputTs */
   function push(ev, inputTs) {
     if (replaying || suspendedAt !== null) return;
     const t = performance.now() - t0;

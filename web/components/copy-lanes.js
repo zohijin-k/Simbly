@@ -13,7 +13,7 @@ export function createCopyLanes(
     jobs,
     playbackSpeed = 10,
     compact = false,
-    onFinish,
+    onFinish = undefined,
     labelOf = (j) => `${j.speedMBps.toLocaleString("en-US")} MB/s`,
   },
 ) {

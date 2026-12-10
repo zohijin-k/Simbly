@@ -167,10 +167,10 @@ export function drawGameScene(ctx, w, h, st, dark = false) {
     }
   }
   ctx.globalAlpha = 1;
-  for (const [depth, base, amp, color] of [
+  for (const [depth, base, amp, color] of /** @type {[number,number,number,string][]} */ ([
     [0.25, 0.5, 0.13, P.far],
     [0.5, 0.64, 0.08, P.hill],
-  ]) {
+  ])) {
     ctx.fillStyle = color;
     ctx.beginPath();
     ctx.moveTo(0, groundY);
@@ -195,10 +195,10 @@ export function drawGameScene(ctx, w, h, st, dark = false) {
     ctx.fillStyle = P.trunk;
     ctx.fillRect(x - U * 0.08, groundY - U * 0.7, U * 0.16, U * 0.7);
     // Two tiers, the lower one wider: reads as a fir rather than a flat triangle.
-    for (const [tierTop, tierBottom, half, color] of [
+    for (const [tierTop, tierBottom, half, color] of /** @type {[number,number,number,string][]} */ ([
       [top + th * 0.38, groundY - U * 0.45, 0.62, P.tree],
       [top, groundY - U * 0.45 - th * 0.42, 0.46, P.treeLight],
-    ]) {
+    ])) {
       ctx.fillStyle = color;
       ctx.beginPath();
       ctx.moveTo(x - U * half, tierBottom);

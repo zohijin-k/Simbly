@@ -22,6 +22,7 @@ function artwork(w, h) {
   g.beginPath();
   g.arc(w * 0.72, h * 0.34, h * 0.13, 0, Math.PI * 2);
   g.fill();
+  /** @type {[string,number,number,number][]} */
   const layers = [
     ["#9bb8a4", 0.58, 0.07, 1.7],
     ["#6f957f", 0.68, 0.06, 2.6],
@@ -133,6 +134,7 @@ function photoImage(onReady) {
   return photo;
 }
 // Deterministic crops so the 32 photos read as different shots of one trip.
+/** @returns {[number,number,number,number]} */
 function photoCrop(i, img, aspect) {
   const r = (n) => {
     const x = Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453;

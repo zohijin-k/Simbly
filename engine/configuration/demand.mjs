@@ -18,13 +18,14 @@ const amount = (x, label) => {
     throw Error(`${label}: 0–1,000,000GB 범위의 숫자를 입력하세요.`);
   return round(x);
 };
+/** @param {import("../service/types.d.ts").PreferenceInput} [input] */
 export function preferences(input = {}) {
   if (!input || typeof input !== "object" || Array.isArray(input))
     throw Error("작업 조건 형식을 확인하세요.");
-  for (const [key, max] of [
+  for (const [key, max] of /** @type {["purpose"|"reason", number][]} */ ([
     ["purpose", 120],
     ["reason", 600],
-  ])
+  ]))
     if (
       input[key] !== undefined &&
       (typeof input[key] !== "string" || input[key].length > max)

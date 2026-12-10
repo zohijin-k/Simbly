@@ -25,3 +25,7 @@
 /web/views/mac-record.js
 /web/components/mac-live-preview.js
 /web/components/configuration-history.js
+
+# Type-only declarations are not browser runtime files.
+**/*.d.ts
+**/*.d.mts

@@ -11,6 +11,7 @@ import { join, dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { RESEARCH_TOOL_DIR } from "../tools/external-toolchain.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO = resolve(HERE, "..", "..");
@@ -41,9 +42,9 @@ export const IDENTICAL = [
 /** [kit dir, repository dir] — whole trees copied byte-identically. */
 export const TREES = [
   ["workloads/dev-tsc", "research/workloads/dev-tsc"],
-  ["tools/node_modules/typescript", "node_modules/typescript"],
-  ["tools/node_modules/@types/node", "node_modules/@types/node"],
-  ["tools/node_modules/undici-types", "node_modules/undici-types"],
+  ["tools/node_modules/typescript", `${RESEARCH_TOOL_DIR}/typescript`],
+  ["tools/node_modules/@types/node", `${RESEARCH_TOOL_DIR}/@types/node`],
+  ["tools/node_modules/undici-types", `${RESEARCH_TOOL_DIR}/undici-types`],
 ];
 export const THIRD_PARTY = [
   { name: "typescript", version: "5.9.3", license: "Apache-2.0", files: ["tools/node_modules/typescript/LICENSE.txt", "tools/node_modules/typescript/ThirdPartyNoticeText.txt"] },
@@ -82,7 +83,7 @@ export function planKit({ sourceRoot = REPO } = {}) {
   if (tw.fixtureSha256 !== man.fixtureSha256) throw Error("WK-1 fixture SHA differs from the dev-tsc manifest");
   if (proto.workloads.find((w) => w.id === "blender").sceneSha256 !== scene.sceneSha256) throw Error("WK-1 scene SHA differs from the Blender scene manifest");
   for (const t of THIRD_PARTY) {
-    const pj = JSON.parse(readFileSync(join(sourceRoot, "node_modules", t.name, "package.json"), "utf8"));
+    const pj = JSON.parse(readFileSync(join(sourceRoot, RESEARCH_TOOL_DIR, t.name, "package.json"), "utf8"));
     if (pj.version !== t.version || pj.license !== t.license) throw Error(`${t.name} is ${pj.version} (${pj.license}), expected ${t.version} (${t.license})`);
   }
   if (tw.typescript !== THIRD_PARTY[0].version || tw.typesNode !== THIRD_PARTY[1].version) throw Error("WK-1 tool versions differ from the bundled ones");
@@ -119,7 +120,7 @@ export function buildKit({ distDir = join(HERE, "dist"), zip = true, log = conso
   writeFileSync(
     join(OUT, "THIRD_PARTY_NOTICES.txt"),
     [
-      "Bundled third-party software (unmodified copies of this repository's node_modules):",
+      "Bundled third-party software (unmodified copies of the registered research toolchain):",
       "",
       ...THIRD_PARTY.map((t) => `- ${t.name} ${t.version} (${t.license})${t.note ? " - " + t.note : ""}\r\n  license text: ${t.files.join(", ")}`),
       "",

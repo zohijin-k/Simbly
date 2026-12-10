@@ -22,6 +22,7 @@ import { cpuLaneSpecs, CPU_MODE_TEXT } from "./rows.js";
 // "작동 원리" stays on for this session only, like the GPU scene choice; it is not part of the saved state.
 let howOn = false;
 
+/** @param {HTMLElement} page @param {import("../../engine/service/types.d.ts").ServiceContext} ctx */
 export function cpuStudio(page, ctx) {
   const st = sv(ctx).cpu;
   const cfg = ctx.svc.cpu;

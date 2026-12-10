@@ -1,16 +1,23 @@
 // Small DOM helpers. No inline style attributes (CSP style-src 'self').
 
+/**
+ * @template {keyof HTMLElementTagNameMap} K
+ * @param {K} tag
+ * @param {Record<string, string|number|boolean|Record<string,string>|EventListener|null|undefined> & {onkeydown?:(event:KeyboardEvent)=>void}} [attrs]
+ * @param {...(Node|string|number|boolean|null|undefined|Array<unknown>)} children
+ * @returns {HTMLElementTagNameMap[K]}
+ */
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs ?? {})) {
     if (v === null || v === undefined || v === false) continue;
-    if (k === "class") el.className = v;
+    if (k === "class") el.className = /** @type {string} */ (v);
     else if (k === "dataset") Object.assign(el.dataset, v);
     else if (k.startsWith("on") && typeof v === "function")
       el.addEventListener(k.slice(2), v);
-    else if (k === "text") el.textContent = v;
+    else if (k === "text") el.textContent = /** @type {string} */ (v);
     else if (v === true) el.setAttribute(k, "");
-    else el.setAttribute(k, v);
+    else el.setAttribute(k, /** @type {string} */ (v));
   }
   for (const c of children.flat(Infinity)) {
     if (c === null || c === undefined || c === false) continue;
@@ -54,15 +61,16 @@ export const signedPct = (x) =>
     ? "—"
     : `${x >= 0 ? "+" : ""}${(x * 100).toFixed(1)}%`;
 
+let toastTimer;
 export function toast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg;
   t.classList.add("show");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove("show"), 2600);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
-export function segmented({ label, options, value, onChange, name, className = "seg" }) {
+export function segmented({ label, options, value, onChange, name = undefined, className = "seg" }) {
   const wrap = h("div", {
     class: className,
     role: "radiogroup",

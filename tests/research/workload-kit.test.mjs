@@ -2,12 +2,13 @@
 // runner result processing with fixed test data (not evidence). Real tool/kit runs: npm run test:research.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, rmSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, readFileSync, mkdirSync, writeFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { ROOT, readJson } from "../helpers.mjs";
+import { RESEARCH_TOOL_DIR } from "../../research/tools/external-toolchain.mjs";
 import { fixedKitSource, verifyKitConstruction, verifyBlenderStepStatus } from "./research-test-support.mjs";
 
 const WK = join(ROOT, "research/workload-kit");
@@ -84,10 +85,22 @@ test("실제 kit 계획 함수는 고정 자료의 잘못된 TypeScript 버전�
   const d=tmp();
   try{
     const root=fixedKitSource(d);
-    const packageFile=join(root,"node_modules/typescript/package.json");
+    const packageFile=join(root,RESEARCH_TOOL_DIR,"typescript/package.json");
     const meta=JSON.parse(readFileSync(packageFile,"utf8"));
     writeFileSync(packageFile,JSON.stringify({...meta,version:"0.0.0"}));
     const {planKit}=await import("../../research/workload-kit/build-kit.mjs");
     assert.throws(()=>planKit({sourceRoot:root}),/typescript is 0.0.0/);
   }finally{rmSync(d,{recursive:true,force:true});}
+});
+
+
+test("고정 도구 자료는 임시 폴더 밖의 연구 도구를 변경하지 않는다", () => {
+  const d = tmp();
+  try {
+    fixedKitSource(d);
+    assert.equal(realpathSync(join(d, RESEARCH_TOOL_DIR)),
+      join(realpathSync(d), RESEARCH_TOOL_DIR));
+  } finally {
+    rmSync(d, { recursive: true, force: true });
+  }
 });

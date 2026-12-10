@@ -17,7 +17,7 @@ export function createRenderLanes(
   {
     lanes,
     speed = 1,
-    onFinish,
+    onFinish = undefined,
     compact = false,
     focus = null,
     modeText = null,
@@ -80,7 +80,7 @@ export function createRenderLanes(
           h(
             "div",
             {},
-            h(`h${headingLevel}`, {}, l.title),
+            h(/** @type {keyof HTMLElementTagNameMap} */ (`h${headingLevel}`), {}, l.title),
             compact ? null : h("p", { class: "muted" }, l.subtitle),
             l.control ?? null,
           ),
