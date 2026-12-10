@@ -18,7 +18,11 @@ export default defineConfig({
     trace: "retain-on-failure",
     actionTimeout: 10_000,
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    { name: "webkit", use: { ...devices["Desktop Safari"] } },
+  ],
   webServer: {
     command: `node v3/server.mjs --port ${PORT}`,
     url: `http://127.0.0.1:${PORT}/v3/web/`,

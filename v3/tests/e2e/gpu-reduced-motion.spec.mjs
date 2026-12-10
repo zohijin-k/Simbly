@@ -45,8 +45,13 @@ for (const [width, height, colorScheme] of [[1494, 948, "light"], [1280, 720, "l
         };
       }), COLORS[colorScheme]);
       await page.waitForTimeout(200);
-      await testInfo.attach("GPU 모션 줄이기 화면", { body: await page.screenshot(), contentType: "image/png" });
       const first = await snapshot();
+      // WebKit에서 Playwright page.screenshot() 자체가 CSP에 막힌 임시 스타일을 삽입한다.
+      // 실제 검증 대상인 캔버스 PNG를 그대로 첨부해 페이지 CSP 검사는 유지한다.
+      for (const [index, frame] of first.entries())
+        await testInfo.attach(`GPU 모션 줄이기 장면 ${index + 1}`, {
+          body: Buffer.from(frame.image.split(",")[1], "base64"), contentType: "image/png",
+        });
       for (const frame of first) {
         expect(frame.correctSize).toBe(true);
         for (const [object, count] of Object.entries(frame.counts))
