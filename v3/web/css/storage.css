@@ -147,15 +147,8 @@
   font-size: 30px;
 }
 
-.ctl > .seg {
-  align-self: flex-start;
-}
 /* ---------------------------------------------------------------- capacity rows */
-.cap-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
+
 /* ---------------------------------------------------------------- copy lanes */
 .copy-lanes {
   display: flex;
@@ -343,10 +336,7 @@
   top: 0;
   bottom: 0;
 }
-.tool-content [data-stage="storage-fill"] .cap-label {
-  font-size: 24px;
-  font-weight: 600;
-}
+
 /* Segments read as one control instead of a stack of equally prominent actions. */
 
 .experience-storage .copy-lanes {
@@ -386,20 +376,7 @@
   margin: 0 0 14px;
   padding: 0;
 }
-.workload-feedback {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--muted);
-  margin: 0 0 22px;
-}
-.workspace-window-bar > span {
-  flex: 1;
-  min-width: 0;
-}
-.inline-decision {
-  border-bottom: 1px solid var(--border);
-  margin: 0 0 24px;
-}
+
 .storage-decisions:empty {
   display: none;
 }
@@ -410,11 +387,6 @@
     font-size: 18px;
   }
 
-
-
-  .service-experience .experience-storage > .experience-visual {
-    gap: 8px;
-  }
   .service-experience .experience-storage .copy-lanes {
     gap: 4px;
   }
@@ -430,15 +402,7 @@
   margin: 0 0 6px;
   padding: 0;
 }
-.work-card .workspace-window-bar > span {
-  flex: 1;
-}
-.work-card .workload-feedback {
-  font-size: 12px;
-  line-height: 1.4;
-  margin: 0;
-  flex-shrink: 0;
-}
+
 /* Storage modes occupy the same bounded surface. */
 .work-card.experience-storage {
   grid-template-rows: 42px minmax(0, 1fr) auto auto;
@@ -447,32 +411,7 @@
 .work-card.experience-storage > .experience-config {
   grid-row: 2;
 }
-.work-card-tabs {
-  grid-column: 1/-1;
-  grid-row: 1;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 18px;
-  border-bottom: 1px solid var(--product-line);
-  background: var(--bg);
-}
-.work-card-tabs button {
-  font: inherit;
-  font-size: 13px;
-  border: 0;
-  border-radius: 7px;
-  padding: 6px 14px;
-  background: transparent;
-  color: var(--muted);
-  min-height: 30px;
-  cursor: pointer;
-}
-.work-card-tabs button[aria-selected="true"] {
-  color: var(--text);
-  font-weight: 600;
-  box-shadow: inset 0 0 0 2px var(--selection-border);
-}
+
 .storage-mode-pane {
   display: flex;
   flex-direction: column;
@@ -495,16 +434,10 @@
   min-width: 0;
 }
 
-.work-card .cap-rows {
-  gap: 12px;
-}
 .work-card [data-stage="storage-fill"] .cap-head {
   flex-direction: row;
   align-items: baseline;
   gap: 14px;
-}
-.work-card [data-stage="storage-fill"] .cap-label {
-  font-size: 21px !important;
 }
 
 .work-card [data-stage="storage-fill"] .cap-track {
@@ -566,21 +499,13 @@
   .work-card.experience-storage > .experience-config {
     grid-row: 3;
   }
-  .work-card.experience-storage > .work-card-scope {
-    grid-row: 5;
-  }
 
   .storage-mode-footer {
     gap: 12px;
     flex-wrap: wrap;
   }
 
-  .work-card [data-stage="storage-fill"] .cap-head {
-    line-height: 1.35;
-  }
-  .work-card [data-stage="storage-fill"] .cap-label {
-    line-height: 1.35;
-  }
+
   .work-card .storage-verdict {
     text-align: right;
   }
@@ -619,101 +544,6 @@
   color: var(--red);
 }
 
-.file-preview-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 10px 16px;
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 11px;
-}
-.file-preview-grid {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding: 16px;
-  overflow: hidden;
-}
-.file-photo {
-  position: relative;
-  min-height: 30px;
-  border-radius: 5px;
-  background: linear-gradient(
-    145deg,
-    #d5e1dd 30%,
-    #8eac9e 31%,
-    #5f7d6e 65%,
-    #d3d5c1 66%
-    );
-  overflow: hidden;
-}
-.file-photo:nth-child(2n) {
-  background: linear-gradient(
-    165deg,
-    #e6ccad 40%,
-    #b99b85 41%,
-    #827e72 70%,
-    #b3bda6 71%
-    );
-}
-.file-photo:nth-child(3n) {
-  background: linear-gradient(
-    140deg,
-    #bacbd3 45%,
-    #6e9292 46%,
-    #3c6f73 72%,
-    #abbdba 73%
-    );
-}
-.file-photo > i {
-  position: absolute;
-  top: 15%;
-  right: 15%;
-  width: 12%;
-  aspect-ratio: 1;
-  background: #fff1ce;
-  border-radius: 50%;
-}
-
-.file-preview-apps .file-preview-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-content: center;
-}
-.file-application {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  font-size: 11px;
-}
-.file-app-icon {
-  width: clamp(30px, 5vw, 58px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 22%;
-  color: #fff;
-  font: 26px/1 system-ui;
-  font-style: normal;
-  box-shadow:
-    inset 0 1px #ffffff50,
-    0 4px 10px #00000015;
-}
-.icon-blue {
-  background: #3a679c;
-}
-.icon-pink {
-  background: #a67187;
-}
-.icon-purple {
-  background: #746395;
-}
-.icon-green {
-  background: #56847c;
-}
 .storage-capacity-label {
   display: flex;
   flex-direction: column;
@@ -742,25 +572,11 @@
     padding: 4px 9px;
     font-size: 10px;
   }
-  .file-preview-toolbar {
-    padding: 5px 9px;
-    font-size: 9px;
-    gap: 12px;
-  }
-  .file-preview-grid {
-    padding: 8px;
-    gap: 6px;
-  }
-  .file-preview-apps .file-preview-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .file-application {
-    font-size: 8px;
-    gap: 6px;
-  }
-  .file-app-icon {
-    font-size: 18px;
-  }
+
+
+
+
+
   .storage-capacity-label small {
     font-size: 10px;
   }
@@ -772,14 +588,6 @@
   }
 }
 
-.file-preview-photos .file-preview-grid {
-  grid-template-rows: minmax(0, 1fr);
-  padding: 10px 12px;
-  gap: 10px;
-}
-.file-preview-photos .file-photo:nth-child(n + 4) {
-  display: none;
-}
 .service-experience .work-card .storage-config-pane > h2 {
   margin-bottom: 16px;
   font-size: 20px;
@@ -1148,16 +956,6 @@
 }
 /* Move tab: the file being copied, whether it fits, then one lane per transfer speed on a shared clock. */
 
-.work-card [data-stage="storage-move"] > [data-stage="storage-copy"] {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ui-space-2);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  min-height: 0;
-}
 .service-experience .work-card [data-stage="storage-copy"] .copy-lanes {
   display: flex;
   flex-direction: column;
@@ -1221,16 +1019,6 @@
 }
 .service-experience .work-card [data-stage="storage-copy"] .copy-lane[data-refused="true"] .copy-state {
   color: var(--red);
-}
-.work-card [data-stage="storage-move"] > .transport {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ui-space-2);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  align-items: center;
 }
 
 .service-experience .work-card [data-stage="storage-move"] > .transport .copy-clock {
@@ -1395,10 +1183,7 @@
 @media (min-width: 901px) {
   /* Same lines on every experience: the link row under each card is 44px like the memory card's, and the
      shared card height (544px, sim-memory/cpu/gpu/storage.css) holds the tallest scene, GPU (2026-12-09). */
-  .service-experience :is(.experience-cpu, .gpu-workbench) > .how-toggle {
-    min-height: 44px;
-    height: 44px;
-  }
+
 }
 
 .compact .copy-lane {

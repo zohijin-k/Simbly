@@ -28,43 +28,8 @@
   margin-top: 24px;
 }
 
-.cap-sw.c5 {
-  background: var(--amber);
-}
-
-.tool-content .cap-seg.c5,
-.tool-content .cap-sw.c5 {
-  background: #97979d;
-}
-
-@media (max-width: 640px) {
-  .home-experience .experience-visual .rlanes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .home-experience .experience-visual .rlane:last-child:nth-child(3) {
-    grid-column: 1/-1;
-  }
-  .home-experience .experience-visual .tiles {
-    height: 130px;
-  }
-  .home-experience .experience-visual .rl-time {
-    font-size: 28px;
-  }
-  .home-experience .experience-visual .rl-head h2 {
-    font-size: 14px;
-  }
-  .home-experience .experience-visual .rlane {
-    padding: 0 !important;
-    border: 0 !important;
-  }
-}
-
 @media (min-width: 901px) {
-  .home-experience > .work-card {
-    height: calc(100dvh - 280px);
-    min-height: 450px;
-    margin: 0;
-  }
+
   /* Home shows the memory experience under the same tabs: the same 16px gap below them as the experience pages.
      Short pages (records, comparison tables) keep the footer at the window bottom, so its rule sits on one line
      on every page that fits the window (2026-12-09). */

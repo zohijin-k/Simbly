@@ -39,4 +39,11 @@ test("CSS 감사: 실제 화면에서 확인한 겹침·역할·미확인 선택
   const { verifyAuditRecord }=await import("../tools/css-audit-report.mjs");
   const record=JSON.parse(readFileSync(join(ROOT,"v3/validation/CSS_AUDIT.json"),"utf8"));
   assert.deepEqual(verifyAuditRecord(record),[]);
+  assert.equal(record.summary.crossFilePairs,0,"서로 다른 CSS 역할 파일 간 겹침이 다시 생겼습니다.");
+  assert.equal(record.summary.exactPairs,0,"동일 선택자·조건·속성 선언이 다시 겹칩니다.");
+  assert.equal(record.exactCross.length,0);
+  assert.ok(record.summary.wrongRoleRules<=369,"역할 이탈이 늘었습니다.");
+  assert.ok(record.summary.unmatchedUnique<=375,"미확인 선택자가 늘었습니다.");
+  const changed=[...readRules(),...parseStylesheet(".audit-test {color:red}","components.css")];
+  assert.ok(verifyAuditRecord(record,changed).some(message=>message.includes("CSS 규칙이 바뀌었습니다")));
 });

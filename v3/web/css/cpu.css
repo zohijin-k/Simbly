@@ -2,6 +2,69 @@
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
 
+.tool-content .rl-head h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.experience-cpu .decision-outcome,
+.experience-cpu .decision-outcome[hidden] {
+  display: flex;
+  min-height: 24px;
+  margin-top: 4px;
+}
+
+.experience-cpu .decision-outcome a {
+  min-height: 24px;
+  padding-block: 0;
+}
+
+.experience-cpu .decision-outcome[hidden],
+.experience-cpu [data-ready="false"] .decision-outcome {
+  visibility: hidden;
+}
+
+.experience-cpu .decision-outcome[hidden] {
+  display: flex !important;
+}
+
+@media (max-width: 640px) {
+  .home-experience .experience-visual .rlanes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home-experience .experience-visual .rlane:last-child:nth-child(3) {
+    grid-column: 1/-1;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-experience .experience-visual .tiles {
+    height: 130px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-experience .experience-visual .rl-time {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-experience .experience-visual .rl-head h2 {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-experience .experience-visual .rlane {
+    padding: 0 !important;
+    border: 0 !important;
+  }
+}
+
 .rlanes {
   display: flex;
   flex-direction: column;
@@ -37,10 +100,7 @@
   gap: 2px;
   font-size: 13px;
 }
-.rl-time {
-  font-size: 22px;
-  font-variant-numeric: tabular-nums;
-}
+
 .rl-mode {
   color: var(--muted);
 }
@@ -68,11 +128,7 @@
   grid-template-areas: "head canvas foot";
   padding: 8px 0;
 }
-.svc-checks {
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-}
+
 /* the adjacent live limits line contains the same assessment */
 .svc-stage .rlanes {
   display: grid;
@@ -116,27 +172,13 @@
   }
 }
 
-.studio-control-deck {
-  display: flex;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 20px 32px;
-}
-.studio-control-deck .controls {
-  flex: 1;
-}
 .svc-studio .rl-note:empty {
   display: none;
 }
 
 @media (max-width: 640px) {
-  .studio-control-deck {
-    gap: 20px;
-  }
-  .studio-control-deck .controls {
-    flex: 1 0 100%;
-    width: 100%;
-  }
+
+
   .tool-content .svc-checks {
     gap: 8px;
   }
@@ -276,11 +318,7 @@
   margin: 0;
   background: transparent;
 }
-.svc-check {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
+
 .rlane[data-phase="ready"] .rl-time {
   font-size: 17px;
   color: var(--muted);
@@ -356,13 +394,7 @@
   padding: 0;
   margin: 0;
 }
-.tool-content > .experience-cpu,
-.home-experience > .experience-cpu {
-  flex: none;
-  height: auto;
-  min-height: 0;
-  grid-template-rows: auto auto auto;
-}
+
 .experience-cpu .rlane {
   gap: 12px;
 }
@@ -490,9 +522,7 @@
   padding-inline: var(--ui-space-2);
   font-variant-numeric: tabular-nums;
 }
-.experience-dialog-body .svc-result:not([hidden]) + .experience-result-placeholder {
-  display: none;
-}
+
 .service-experience .experience-cpu .work-card-footer > .experience-criterion {
   margin-block-start: 0;
 }
@@ -535,5 +565,16 @@
 @media (min-width: 901px) and (min-height: 761px) {
   .service-experience .tool-content > .work-card.experience-cpu > :is(.experience-visual, .experience-config) {
     min-height: 544px;
+  }
+}
+
+.rlanes.compact .tiles {
+  aspect-ratio: 16 / 4;
+}
+
+@media (max-width: 900px) {
+  .rlanes.compact .rlane {
+    grid-template-columns: minmax(0, 1fr) 110px;
+    grid-template-areas: "head foot" "canvas canvas";
   }
 }

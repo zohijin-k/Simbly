@@ -176,6 +176,36 @@ async function extra(page,base,width,theme){
     await page.evaluate(()=>localStorage.removeItem("simbly.v3.theme"));
   },"?preview=creator");
   await doState("#/my-specs","print",async()=>{await page.emulateMedia({media:"print"});await sample(page,"#/my-specs","print");await page.emulateMedia({media:"screen"});},"?preview=creator");
+  // Focus, pointer and transient UI states must be matched as real DOM states,
+  // not inferred from the presence of class names in source.
+  await doState("#/","shell-focus-hover",async()=>{
+    await page.locator(".skip").focus();
+    await sample(page,"#/","skip-focus");
+    for(const link of await page.locator(".nav a:visible").all()){
+      await link.hover();
+      await sample(page,"#/","nav-hover");
+    }
+    const themeButton=page.locator("#theme");
+    await themeButton.hover();
+    await page.mouse.down();
+    try{await sample(page,"#/","button-active");}
+    finally{await page.mouse.move(0,0);await page.mouse.up();}
+  });
+  await doState("#/my-specs","records-summary-hover",async()=>{
+    for(const summary of await page.locator("main summary:visible").all()){
+      await summary.hover();
+      await sample(page,"#/my-specs","summary-hover");
+    }
+  },"?preview=creator");
+  await doState("#/studio/frame-experience","reset-toast",async()=>{
+    const reset=page.locator('[data-action="reset"]');
+    if(await reset.isVisible())await reset.click();
+  });
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  for(const route of ["#/studio/memory","#/studio/cpu","#/studio/gpu","#/studio/storage","#/studio/frame-experience"]){
+    await doState(route,"motion-allowed",async()=>{});
+  }
+  await page.emulateMedia({reducedMotion:"reduce"});
   await doState("#/","hero-tabs",async()=>{
     for(const tab of await page.locator(".studio-experiences :is(a,button)").all()){
       if(await tab.isVisible()){await tab.hover();await sample(page,"#/","hover-tab");}

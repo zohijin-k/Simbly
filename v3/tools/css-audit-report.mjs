@@ -1,6 +1,6 @@
 // Publish a real crawl's compact, reproducible findings for the dependency-free test:v3 guard.
 // No guessed results; the raw report must match the current CSS structure and contain no crawl errors.
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readRules, exactOverlaps, structuralHash, markupHash } from "./css-rules.mjs";
@@ -67,7 +67,7 @@ export function makeAuditRecord(raw,previous=null){
   });
   const roles=raw.roles.map(r=>{
     const rule=map.get(r.rule),edges=raw.pairs.filter(p=>p.a===r.rule||p.b===r.rule);
-    return {...r,reason:rule.selectors.length>1?
+    return {...r,context:rule.context,properties:rule.declarations.map(d=>d.property),reason:rule.selectors.length>1?
       "이 규칙은 여러 선택자에 선언을 공유한다. 선택자 일부의 역할은 다른 파일이지만, 공유 컴포넌트 또는 동일 우선순위 관계를 보존해야 한다.":
       edges.length?
         `같은 요소의 속성을 덮어쓰는 관계 ${edges.length}개가 있어 역할 이동 시 우선순위 재검증이 필요하다.`:
@@ -104,10 +104,19 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const [rawPath,output=DEFAULT,beforePath]=process.argv.slice(2);
   if(!rawPath)throw Error("사용법: node v3/tools/css-audit-report.mjs <실제 감사 JSON> [보고서 경로] [정리 전 감사 JSON]");
   const raw=JSON.parse(readFileSync(rawPath,"utf8"));
-  const before=beforePath?JSON.parse(readFileSync(beforePath,"utf8")):null;
+  const old=existsSync(output)?JSON.parse(readFileSync(output,"utf8")):null;
+  const before=beforePath?JSON.parse(readFileSync(beforePath,"utf8")):old?.before?{summary:old.before}:null;
   const record=makeAuditRecord(raw,before);
   // A committed report is an exception inventory, not a permission to add new
   // cross-file overlaps. Any structural change must be freshly audited.
-  writeFileSync(output,JSON.stringify(record,null,2)+"\n");
+  // One finding per line keeps the tracked exception inventory reviewable.
+  const fields=Object.entries(record).map(([key,value])=>{
+    const indent=text=>text.replaceAll("\n","\n  ");
+    const serialized=Array.isArray(value)?
+      (value.length?"[\n"+value.map(row=>"    "+JSON.stringify(row)).join(",\n")+"\n  ]":"[]"):
+      indent(JSON.stringify(value,null,2));
+    return "  "+JSON.stringify(key)+": "+serialized;
+  });
+  writeFileSync(output,"{\n"+fields.join(",\n")+"\n}\n");
   console.log(JSON.stringify(record.summary,null,2));
 }
