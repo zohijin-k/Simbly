@@ -1,0 +1,62 @@
+import { test, expect } from "@playwright/test";
+import { cpuComparison } from "../../engine/experience.mjs";
+import { config, open } from "./support.mjs";
+
+for (const [width, height, colorScheme] of [[1494, 948, "light"], [1280, 720, "light"], [390, 844, "dark"]]) {
+  test.describe(`GPU ${width} ${colorScheme}`, () => {
+    test.use({ viewport: { width, height }, colorScheme });
+    test("장면에 포커스를 주면 키 안내가 나타나고 방향키로 풍경이 움직인다", async ({ page }) => {
+      await open(page, "#/studio/gpu");
+      await page.getByRole("radio", { name: "풍경", exact: true }).click();
+      const stage = page.locator('[data-stage="gpu"]');
+      const scene = stage.locator("canvas.scene").first();
+      const hint = stage.locator(".scene-key-hint").first();
+      await expect(hint).toBeHidden();
+      await scene.focus();
+      await expect(scene).toBeFocused();
+      await expect(hint).toBeVisible();
+      await expect(hint).toHaveText("W A S D · 방향키로 이동");
+      await expect(stage).toHaveAttribute("data-activity", "paused");
+      await expect(stage).toHaveAttribute("data-interacted", "false");
+
+      // The landscape's ground moves with the camera. Sample below the animated birds.
+      const ground = () => scene.evaluate((canvas) => {
+        const { width, height } = canvas;
+        const pixels = canvas.getContext("2d").getImageData(0, Math.floor(height * 0.75), width, 1).data;
+        return pixels[3] ? pixels.join(",") : null;
+      });
+      await expect.poll(ground).not.toBeNull();
+      const before = await ground();
+      await page.keyboard.down("ArrowRight");
+      try {
+        await expect(stage).toHaveAttribute("data-interacted", "true");
+        await expect.poll(ground).not.toBe(before);
+      } finally {
+        await page.keyboard.up("ArrowRight");
+      }
+      await expect(hint).toBeVisible();
+      await scene.blur();
+      await expect(hint).toBeHidden();
+    });
+  });
+}
+
+test("CPU 내보내기는 완료 시에만 조건별 시간을 라이브 영역에 넣는다", async ({ page }) => {
+  await open(page, "#/studio/cpu");
+  const completion = page.locator("[data-cpu-completion]");
+  await expect(completion).toHaveAttribute("aria-live", "polite");
+  await expect(completion).toBeEmpty();
+
+  await page.locator('[data-action="run"]').click();
+  await expect(page.locator('[data-stage="cpu"] [data-phase="running"]').first()).toBeVisible();
+  await expect(completion).toBeEmpty();
+
+  const { rows } = cpuComparison(config, { complexity: "normal", multipliers: config.cpu.multipliers });
+  const times = rows.map(({ multiplier, seconds }) => {
+    const label = multiplier === 1 ? "기준 속도" : `${multiplier}배 빠른 처리`;
+    return `${label} ${seconds.toFixed(2)}초`;
+  });
+  await expect(completion).toHaveText(`사진 내보내기 완료. ${times.join(", ")}`, { timeout: 30_000 });
+  await page.locator('[data-action="reset"]').click();
+  await expect(completion).toBeEmpty();
+});

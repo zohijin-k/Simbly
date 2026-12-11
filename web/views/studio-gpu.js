@@ -203,6 +203,11 @@ export function gpuStudio(page, ctx) {
             h("span", {}, "누른 채 좌우로"),
             h("span", { class: "grab-arrows" }, "↔"),
           ),
+          h(
+            "div",
+            { class: "scene-grab-hint scene-key-hint", "aria-hidden": "true" },
+            "W A S D · 방향키로 이동",
+          ),
         );
       node.dataset.chosen = String(sameGpuLane(st.lanes[index], choice?.lane));
     });

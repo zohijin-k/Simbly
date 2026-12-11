@@ -32,6 +32,13 @@ export function cpuStudio(page, ctx) {
     "data-result": "cpu",
     hidden: true,
   });
+  // Keep the live output as one text update, without typography wrappers.
+  const completion = h("samp", {
+    class: "sr",
+    "aria-live": "polite",
+    "aria-atomic": "true",
+    "data-cpu-completion": "",
+  });
   const criterionSlot = h("div", { class: "experience-criterion" });
   const condBox = h("div", { class: "ctl" });
   let lanes = null;
@@ -50,6 +57,7 @@ export function cpuStudio(page, ctx) {
   function mount() {
     lanes?.destroy();
     stage.replaceChildren();
+    completion.textContent = "";
     resultBox.hidden = true;
     criterionSlot.replaceChildren();
     lanes = createRenderLanes(stage, {
@@ -86,9 +94,11 @@ export function cpuStudio(page, ctx) {
     st.runs += 1;
     save();
     ctrl.sync("done");
-    renderResult();
+    const rows = renderResult();
     setCriterionReady(true);
     criterionSlot.classList.add("is-ready");
+    const times = rows.map((r) => `${laneTitle(r.multiplier)} ${r.seconds.toFixed(2)}초`);
+    completion.textContent = `사진 내보내기 완료. ${times.join(", ")}`;
   }
 
   function renderResult() {
@@ -179,6 +189,7 @@ export function cpuStudio(page, ctx) {
       }),
     );
     criterionSlot.replaceChildren(resultBox.querySelector(".svc-enough"));
+    return cmp.rows;
   }
 
   function renderCond() {
@@ -216,6 +227,7 @@ export function cpuStudio(page, ctx) {
     singleAction: true,
     runLabel: "사진 32장 내보내기",
     onRun: () => {
+      completion.textContent = "";
       resultBox.hidden = true;
       setCriterionReady(false);
       lanes.run();
@@ -223,6 +235,7 @@ export function cpuStudio(page, ctx) {
     onPause: () => (lanes.running ? lanes.pause() : (lanes.resume(), false)),
     onReset: () => {
       lanes.reset();
+      completion.textContent = "";
       setCriterionReady(false);
       resultBox.hidden = true;
     },
@@ -298,6 +311,7 @@ export function cpuStudio(page, ctx) {
     ),
     ctrl.el,
     stage,
+    completion,
     h(
       "div",
       { class: "experience-detail-actions" },
