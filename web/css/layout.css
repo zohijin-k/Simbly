@@ -63,13 +63,8 @@
   width: 100%;
   max-width: none;
 }
-.home-experience-toolbar, .tool-shell > .studio-experiences, .tool-shell > .journey-studio-actions {
+.tool-shell > .studio-experiences, .tool-shell > .journey-studio-actions {
   border-bottom: 1px solid var(--line);
-}
-.home-experience-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
 }
 .studio-experiences {
   display: flex;

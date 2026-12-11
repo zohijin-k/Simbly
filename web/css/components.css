@@ -165,34 +165,21 @@
   gap: var(--space-12);
   padding: var(--space-24);
 }
-.memory-card-summary {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-8);
-  margin-block: var(--space-16) var(--space-8);
-}
-.memory-card-amount {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-8);
-  flex-wrap: wrap;
-}
-.memory-card-amount > span, .workspace-caption {
-  color: var(--muted);
-  font-size: var(--font-12);
-}
 .memory-number {
   font-size: var(--font-28);
   font-weight: var(--weight-600);
   letter-spacing: -.04em;
   line-height: var(--leading-tight);
 }
+.workspace-caption {
+  color: var(--muted);
+  font-size: var(--font-12);
+}
 .workload-feedback {
   color: var(--accent);
   font-size: var(--font-12);
 }
-.workload-feedback:empty, .memory-save-state:empty, .work-profile-error:empty {
+.workload-feedback:empty, .work-profile-error:empty {
   display: none;
 }
 .cap-rows {
@@ -388,13 +375,6 @@ td, th {
     min-height: 32px;
     padding-inline: var(--space-8);
   }
-  .memory-card-amount {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .memory-card-summary {
-    align-items: flex-end;
-  }
 }
 /* Shared window contents used by file and app previews. */
 .app-surface-video {
@@ -569,4 +549,164 @@ td, th {
   aspect-ratio: 1;
   background: #fff1ce;
   border-radius: var(--radius-full);
+}
+
+.work-card:is(.memory-workbench, .experience-cpu, .gpu-workbench) {
+  row-gap: var(--space-12);
+}
+
+/* Controls and results used by the CPU and GPU work cards. */
+:is(.experience-cpu, .gpu-workbench) {
+  --experience-scene-height: 352px;
+}
+.memory-workbench > .memory-live,
+:is(.experience-cpu, .gpu-workbench) > .experience-visual {
+  min-height: 504px;
+  padding-inline: 20px;
+}
+:is(.experience-cpu, .gpu-workbench) .experience-config,
+:is(.experience-cpu, .gpu-workbench) .work-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+:is(.experience-cpu, .gpu-workbench) .work-card-footer {
+  flex: 1;
+  margin-top: 0;
+  padding-block: var(--space-16);
+}
+:is(.experience-cpu, .gpu-workbench) .work-card-footer > .btn.text {
+  align-self: flex-start;
+  margin-top: auto;
+}
+:is(.experience-cpu, .gpu-workbench) .transport > .primary {
+  width: 100%;
+  min-height: 46px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: light-dark(white, #182c22);
+}
+:is(.experience-cpu, .gpu-workbench) .ctl-label {
+  display: block;
+  margin-bottom: var(--space-4);
+  font-weight: var(--weight-600);
+}
+.experience-switch {
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--radius-full);
+  padding: var(--space-4);
+  background: var(--surface);
+}
+.experience-switch > button {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  padding: var(--space-4);
+  color: var(--muted);
+  font-weight: var(--weight-600);
+}
+.experience-switch > button[aria-checked="true"] {
+  background: var(--accent-fill);
+  border-color: var(--accent);
+  color: white;
+}
+.experience-criterion .svc-enough legend {
+  font-size: var(--font-14);
+  line-height: var(--leading);
+}
+.experience-criterion .svc-enough-row {
+  grid-template-columns: minmax(0,1fr);
+}
+.experience-criterion .svc-enough-opt {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding-inline: var(--space-16);
+  font-size: var(--font-16);
+  font-weight: var(--weight-600);
+}
+.experience-criterion .svc-enough-opt:has(input:disabled) {
+  color: color-mix(in srgb, var(--text) 86%, var(--muted));
+  cursor: default;
+}
+:is(.experience-cpu, .gpu-workbench) .experience-detail-actions {
+  flex-wrap: wrap;
+  min-height: 44px;
+}
+:is(.experience-cpu, .gpu-workbench) .work-card-scope {
+  align-self: center;
+  padding-inline-end: 88px;
+}
+.work-card > .how-toggle {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+  min-height: 44px;
+}
+.how-toggle[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--interaction-tint);
+}
+.svc-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.svc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-12);
+  padding: var(--space-8);
+}
+.svc-check:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.svc-check input {
+  accent-color: var(--accent);
+}
+@media (width < 900px) {
+  :is(.experience-cpu, .gpu-workbench) {
+    --experience-scene-height: 176px;
+  }
+  .memory-workbench > .memory-live,
+  :is(.experience-cpu, .gpu-workbench) > .experience-visual {
+    min-height: 0;
+    padding-inline: var(--space-12);
+  }
+  :is(.experience-cpu, .gpu-workbench) .work-card-footer {
+    min-height: 296px;
+    padding: var(--space-12) var(--space-16);
+  }
+  .work-card > .how-toggle {
+    grid-row: 2;
+    justify-self: start;
+  }
+  .work-card:has(> .how-toggle) > .experience-config {
+    grid-row: 3;
+  }
+  :is(.experience-cpu, .gpu-workbench) .work-card-scope {
+    padding-inline-end: 0;
+  }
+  .work-card:has(> .how-toggle) > .work-card-scope {
+    grid-row: 5;
+  }
+  [data-enough="cpu"] .svc-enough-row {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  [data-enough="gpu"] .svc-enough-row {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .experience-criterion .svc-enough-opt {
+    justify-content: center;
+    text-align: center;
+    min-height: 64px;
+    padding-inline: var(--space-8);
+  }
 }

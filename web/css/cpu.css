@@ -1,0 +1,75 @@
+.experience-cpu .experience-config {
+  gap: var(--space-16);
+}
+.experience-cpu .rlanes {
+  display: grid;
+  grid-auto-columns: minmax(0,1fr);
+  grid-auto-flow: column;
+  gap: var(--space-16);
+}
+.experience-cpu .rlane {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  min-width: 0;
+}
+.experience-cpu .rl-head {
+  align-self: end;
+  margin-bottom: calc(-1 * var(--space-4));
+}
+.experience-cpu .rl-head h2 {
+  font-size: var(--font-16);
+  line-height: var(--leading);
+  word-break: keep-all;
+}
+.experience-cpu :is(.rl-head p, .rl-head .ev, .rl-mode, .rl-result, .rl-note) {
+  display: none;
+}
+.experience-cpu .tiles {
+  width: 100%;
+  height: var(--experience-scene-height);
+  border-radius: var(--radius-12);
+}
+.experience-cpu [data-view="cores"] .tiles {
+  background: var(--bg);
+}
+.experience-cpu .rl-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 60px;
+  color: var(--muted);
+}
+.experience-cpu .rl-time {
+  order: -1;
+  color: var(--text);
+  font-size: var(--font-28);
+  font-weight: var(--weight-600);
+  line-height: var(--leading-tight);
+}
+.experience-cpu [data-phase="done"] .rl-prog {
+  color: var(--text);
+}
+.experience-cpu [data-phase="ready"] .rl-time {
+  color: var(--muted);
+}
+.experience-cpu .rl-prog {
+  font-size: var(--font-12);
+  font-weight: var(--weight-600);
+}
+@media (width < 900px) {
+  .experience-cpu .rl-head {
+    min-height: 44px;
+    display: flex;
+    align-items: end;
+  }
+  .experience-cpu .rl-foot {
+    min-height: 56px;
+  }
+  .experience-cpu .rl-time {
+    font-size: var(--font-16);
+  }
+  .experience-cpu .cpu-pick-verb {
+    display: none;
+  }
+}
