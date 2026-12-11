@@ -528,7 +528,7 @@ code {
   .cap-seg {
     transition: none;
   }
-  :is(.tool-shell, .s-home, .svc-compare) :is(button, .btn, .svc-enough-opt) {
+  :is(.tool-shell, .s-home) :is(button, .btn, .svc-enough-opt) {
     transition: none !important;
     transform: none !important;
   }
@@ -697,11 +697,6 @@ input[type="checkbox"] {
 .studio-control-deck .transport {
   margin: 0;
 }
-.compare-replay .btn.primary {
-  background: var(--surface);
-  border-color: var(--border-strong);
-  color: var(--text);
-}
 
 @media (max-width: 640px) {
   .svc-studio h1 {
@@ -722,16 +717,8 @@ input[type="checkbox"] {
 
 }
 
-.svc-next .svc-research {
-  margin-left: auto;
-  padding: 0;
-}
-
 @media (max-width: 640px) {
-  .svc-next .svc-research {
-    margin: 8px 0 0;
-    width: auto;
-  }
+  
   .svc-table[data-table="gpu"] {
     min-width: 900px;
   }
@@ -770,15 +757,13 @@ input[type="checkbox"] {
   }
 }
 
-.tool-content .btn,
-.svc-compare .btn {
+.tool-content .btn {
   min-height: 44px;
   border-radius: 980px;
   font-size: 14px;
   padding: 10px 18px;
 }
-.tool-content .btn.text,
-.svc-compare .btn.text {
+.tool-content .btn.text {
   padding-inline: 4px;
 }
 .example-label {
@@ -912,8 +897,7 @@ input[type="checkbox"] {
 
 }
 
-.tool-content .studio-head h1,
-.svc-compare h1 {
+.tool-content .studio-head h1 {
   font-size: var(--service-title);
   line-height: 1.25;
   margin: 0 0 18px;
@@ -967,9 +951,7 @@ input[type="checkbox"] {
 .experience-visual .svc-result:empty {
   display: none;
 }
-.experience-config summary,
-.comparison-details > summary,
-.comparison-saved > summary {
+.experience-config summary {
   font-size: 15px;
   line-height: 1.7;
   min-height: 44px;
@@ -1080,28 +1062,15 @@ input[type="checkbox"] {
   padding: 12px 20px;
   font-size: 16px;
 }
-.compare-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: var(--service-gap);
-  align-items: start;
-}
-.comparison-outcome strong {
-  display: block;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
 
 @media (max-width: 1100px) {
-  .experience-layout,
-.compare-layout {
+  .experience-layout {
     grid-template-columns: minmax(0, 1fr) 320px;
   }
 }
 
 @media (max-width: 900px) {
-  .experience-layout,
-.compare-layout {
+  .experience-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1128,14 +1097,12 @@ input[type="checkbox"] {
   
 }
 
-.experience-config .svc-enough-row,
-.compare-selection .svc-enough-row {
+.experience-config .svc-enough-row {
   display: flex;
   flex-direction: column;
   align-items: stretch;
 }
-.experience-config .svc-enough-opt,
-.compare-selection .svc-enough-opt {
+.experience-config .svc-enough-opt {
   width: 100%;
 }
 .experience-visual .svc-result h2 {
@@ -1143,8 +1110,7 @@ input[type="checkbox"] {
   margin: 0 0 12px;
 }
 .tool-content .btn.primary,
-.s-home .btn.primary,
-.svc-compare .btn.primary {
+.s-home .btn.primary {
   background: var(--primary-action);
   border-color: var(--primary-action);
   color: var(--on-primary-action);
@@ -1226,11 +1192,11 @@ input[type="checkbox"] {
   color: var(--on-primary-action);
 }
 
-:is(.tool-shell, .s-home, .svc-compare) :is(button, .btn, select, summary, .svc-enough-opt) {
+:is(.tool-shell, .s-home) :is(button, .btn, select, summary, .svc-enough-opt) {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-:is(.tool-shell, .s-home, .svc-compare) :is(button, .btn, .svc-enough-opt) {
+:is(.tool-shell, .s-home) :is(button, .btn, .svc-enough-opt) {
   transition:
     background-color 140ms ease,
     border-color 140ms ease,
@@ -1238,10 +1204,10 @@ input[type="checkbox"] {
     color 140ms ease;
 }
 
-:is(.tool-shell, .s-home, .svc-compare) button:disabled {
+:is(.tool-shell, .s-home) button:disabled {
   cursor: default;
 }
-:is(.tool-shell, .s-home, .svc-compare) .btn {
+:is(.tool-shell, .s-home) .btn {
   border-radius: 12px;
   font-weight: 550;
   min-height: 46px;
@@ -1249,12 +1215,12 @@ input[type="checkbox"] {
   line-height: 1.5;
   box-shadow: none;
 }
-:is(.tool-shell, .s-home, .svc-compare) .btn.primary {
+:is(.tool-shell, .s-home) .btn.primary {
   background: var(--primary-action);
   border-color: var(--primary-action);
   color: var(--on-primary-action);
 }
-:is(.tool-shell, .s-home, .svc-compare) .btn.text {
+:is(.tool-shell, .s-home) .btn.text {
   border-color: transparent;
   background: transparent;
   text-decoration: none;
@@ -1262,11 +1228,11 @@ input[type="checkbox"] {
 }
 
 @media (hover: hover) {
-  :where(.tool-shell, .s-home, .svc-compare) :is(.btn, button):not(:disabled):hover {
+  :where(.tool-shell, .s-home) :is(.btn, button):not(:disabled):hover {
     border-color: var(--muted);
   }
 
-  :is(.tool-shell, .s-home, .svc-compare) :is(.svc-enough-opt):hover {
+  :is(.tool-shell, .s-home) :is(.svc-enough-opt):hover {
     border-color: var(--muted);
   }
   :is(.studio-experiences, .experience-switch) :is(a, button):hover:not([aria-current], [aria-selected="true"], [aria-checked="true"], :active) {
@@ -2118,8 +2084,7 @@ input[type="checkbox"] {
   background: transparent;
 }
 
-.service-experience .experience-heading .experience-title,
-.svc-compare .studio-head h1 {
+.service-experience .experience-heading .experience-title {
   font: var(--ui-heading) var(--ui-font);
   letter-spacing: 0;
   margin: 0;
@@ -2138,7 +2103,7 @@ input[type="checkbox"] {
 .service-experience .work-card :is(.controls, .studio-control-deck) {
   gap: var(--ui-space-6);
 }
-:is(.s-home, .svc-compare) .btn.primary,
+:is(.s-home) .btn.primary,
 .svc-studio .work-card .btn.primary {
   min-height: 44px;
   padding: 10px 20px;
@@ -2341,15 +2306,14 @@ input[type="checkbox"] {
 :is(.service-experience) .btn.primary {
   border-radius: 999px;
 }
-:is(.service-experience .work-card, .svc-compare) :is(.svc-enough-opt, .svc-check) > input {
+:is(.service-experience .work-card) :is(.svc-enough-opt, .svc-check) > input {
   position: absolute;
   width: 1px;
   height: 1px;
   margin: -1px;
   clip-path: inset(50%);
 }
-.service-experience .work-card :is(.svc-enough-opt, .svc-check):has(input:checked),
-.svc-compare .svc-enough-opt:has(input:checked) {
+.service-experience .work-card :is(.svc-enough-opt, .svc-check):has(input:checked) {
   border-color: var(--selection-border);
   box-shadow: var(--selection-inset);
   color: var(--text);
@@ -2370,7 +2334,6 @@ input[type="checkbox"] {
   outline-offset: -3px;
 }
 .service-experience .work-card :is(.svc-enough-opt, .svc-check):has(input:focus-visible),
-.svc-compare .svc-enough-opt:has(input:focus-visible),
 .work-profile-dialog .work-profile-app:has(input:focus-visible) {
   border-color: transparent;
   box-shadow: none;
@@ -2378,7 +2341,6 @@ input[type="checkbox"] {
   outline-offset: -2px;
 }
 .service-experience .work-card :is(.svc-enough-opt, .svc-check):has(input:checked:focus-visible),
-.svc-compare .svc-enough-opt:has(input:checked:focus-visible),
 .work-profile-dialog .work-profile-app:has(input:checked:focus-visible) {
   outline: 3px solid var(--focus);
   outline-offset: -3px;
@@ -2609,8 +2571,7 @@ input[type="checkbox"] {
   }
 }
 
-.service-experience .work-card :is(.svc-enough-opt, .svc-check),
-.svc-compare .svc-enough-opt {
+.service-experience .work-card :is(.svc-enough-opt, .svc-check) {
   position: relative;
   border: 1px solid var(--border);
   border-radius: var(--surface-control-radius);
@@ -2789,16 +2750,6 @@ input[type="checkbox"] {
   display: block;
   height: 100%;
   background: var(--product-fill);
-}
-
-.comparison-outcome h2 {
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.comparison-outcome p {
-  font-size: 14px;
-  color: var(--muted);
 }
 
 .preview-notice p {
@@ -3404,18 +3355,6 @@ input[type="checkbox"] {
   align-items: center;
 }
 
-@media (max-width: 640px) {
-  .comparison-outcome h2 {
-    margin-bottom: 14px;
-  }
-}
-
-@media (max-width: 640px) {
-  .comparison-outcome p {
-    margin-top: 10px;
-  }
-}
-
 .lede {
   color: var(--muted);
   margin: 0;
@@ -3465,12 +3404,6 @@ input[type="checkbox"] {
   white-space: nowrap;
 }
 
-.svc-research {
-  color: var(--muted);
-  font-size: 12px;
-  padding-bottom: 16px;
-}
-
 @media (max-width: 640px) {
   .lede {
     font-size: 16px;
@@ -3495,13 +3428,6 @@ code {
   display: none;
 }
 
-@media (max-width: 900px) {
-  .svc-research {
-    width: 100%;
-    padding-top: 10px;
-  }
-}
-
 @media (max-width: 640px) {
   .svc-tab-t {
     font-size: 13px;
@@ -3517,58 +3443,6 @@ code {
 .svc-tabs a[aria-current="page"] {
   border-bottom-color: var(--accent);
   background: transparent;
-}
-
-.comparison-highlights {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  background: var(--product-canvas);
-  border-radius: 18px;
-  padding: 32px;
-  gap: 28px;
-  margin: 8px 0 20px;
-}
-
-.comparison-evidence {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.8;
-  margin: 0;
-}
-
-.comparison-details,
-.comparison-saved {
-  border-top: 1px solid var(--border);
-  padding-top: 14px;
-}
-
-@media (max-width: 1100px) {
-  .comparison-highlights {
-    padding: 24px;
-    gap: 20px;
-  }
-}
-
-@media (max-width: 640px) {
-  .svc-research {
-    display: inline-block;
-    margin-top: 14px;
-  }
-}
-
-@media (max-width: 640px) {
-  .comparison-highlights {
-    grid-template-columns: 1fr;
-    padding: 28px;
-    gap: 28px;
-  }
-}
-
-@media (max-width: 640px) {
-  .comparison-outcome {
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 24px;
-  }
 }
 
 .decision-outcome {
@@ -3591,35 +3465,14 @@ code {
   }
 }
 
-.comparison-outcome h2 {
-  margin: 0 0 8px;
-  line-height: 24px;
-}
-
-.comparison-outcome strong {
-  font-size: 32px;
-  line-height: 40px;
-}
-
-.comparison-outcome p {
-  margin: 4px 0 0;
-  line-height: 20px;
-}
-
-.service-experience .experience-heading .experience-description,
-.svc-compare .studio-head .lede {
+.service-experience .experience-heading .experience-description {
   font: var(--ui-body) var(--ui-font);
   color: var(--muted);
   margin: 0;
 }
 
-.svc-compare .studio-head h1 {
-  margin-bottom: 8px;
-}
-
 @media (max-width: 900px) {
-  .service-experience .experience-heading .experience-description,
-  .svc-compare .studio-head .lede {
+  .service-experience .experience-heading .experience-description {
     font-size: 14px;
     line-height: 24px;
   }

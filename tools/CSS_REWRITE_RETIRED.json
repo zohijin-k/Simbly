@@ -256,5 +256,14 @@
   "records-file-note": "s-my-specs__records-file-note",
   "records-local-note": "s-my-specs__records-local-note",
   "records-profile-actions": "s-my-specs__records-profile-actions",
-  "svc-sum-missing": "s-my-specs__svc-sum-missing"
+  "svc-sum-missing": "s-my-specs__svc-sum-missing",
+  "svc-compare": "s-compare__svc-compare",
+  "svc-research": "s-compare__svc-research",
+  "compare-layout": "s-compare__layout",
+  "comparison-outcome": "s-compare__comparison-outcome",
+  "compare-selection": "s-compare__selection",
+  "comparison-highlights": "s-compare__comparison-highlights",
+  "comparison-evidence": "s-compare__comparison-evidence",
+  "svc-cmp-body": "s-compare__svc-cmp-body",
+  "compare-details": "s-compare__details"
 }

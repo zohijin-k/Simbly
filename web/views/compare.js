@@ -21,9 +21,9 @@ const TABS = {
 
 export function renderServiceCompare(root, ctx, [id]) {
   const exp = EXPERIENCES.includes(id) ? id : (sv(ctx).visited.at(-1) ?? "cpu");
-  const page = h("section", { class: "page svc-compare", "data-exp": exp });
-  const body = h("div", { class: "svc-cmp-body", "data-tab": exp });
-  const details = h("div", { class: "compare-details" });
+  const page = h("section", { class: "page s-compare__svc-compare", "data-exp": exp });
+  const body = h("div", { class: "s-compare__svc-cmp-body", "data-tab": exp });
+  const details = h("div", { class: "s-compare__details" });
   const sumSlot = h("div");
   let destroy = null;
   const refresh = () => {
@@ -48,7 +48,7 @@ export function renderServiceCompare(root, ctx, [id]) {
       expTabs(exp, "#/compare/"),
       h(
         "a",
-        { class: "small svc-research", href: "#/compare/render-job" },
+        { class: "small s-compare__svc-research", href: "#/compare/render-job" },
         "연구 Compare (실측 기반)",
       ),
     ),
@@ -61,7 +61,7 @@ export function renderServiceCompare(root, ctx, [id]) {
   if (stage) {
     const replay = h(
       "details",
-      { class: "compare-replay explain", "data-section": "replay" },
+      { class: "s-compare__replay compare-replay explain", "data-section": "replay" },
       h("summary", {}, "같은 조건으로 다시 체험하기"),
     );
     const actions = body.querySelector(":scope > .actions");
@@ -70,7 +70,7 @@ export function renderServiceCompare(root, ctx, [id]) {
     details.append(replay);
   }
   const highlights = h("section", {
-    class: "comparison-highlights",
+    class: "s-compare__comparison-highlights",
     "aria-label": "핵심 비교 결과",
   });
   let results = [];
@@ -121,7 +121,7 @@ export function renderServiceCompare(root, ctx, [id]) {
     highlights.append(
       h(
         "div",
-        { class: "comparison-outcome" },
+        { class: "s-compare__comparison-outcome" },
         h("h2", {}, label),
         h("strong", {}, value),
         h("p", {}, note),
@@ -130,7 +130,7 @@ export function renderServiceCompare(root, ctx, [id]) {
   body.querySelector(":scope > .lede")?.after(highlights);
   const tables = h(
     "details",
-    { class: "comparison-details" },
+    { class: "s-compare__comparison-details comparison-details" },
     h("summary", {}, "전체 수치와 근거 보기"),
   );
   for (const t of [...body.querySelectorAll(":scope > table")])
@@ -139,13 +139,13 @@ export function renderServiceCompare(root, ctx, [id]) {
   body.prepend(
     h(
       "p",
-      { class: "comparison-evidence" },
+      { class: "s-compare__comparison-evidence" },
       "가상 조건의 비교 결과 · 실제 제품의 성능 예측이 아닙니다.",
     ),
   );
-  const layout = h("div", { class: "compare-layout" }),
+  const layout = h("div", { class: "s-compare__layout" }),
     selection = h("section", {
-      class: "compare-selection",
+      class: "s-compare__selection",
       "aria-label": "기록할 성능 조건",
     });
   body.before(layout);
@@ -157,7 +157,7 @@ export function renderServiceCompare(root, ctx, [id]) {
   );
   const stored = h(
     "details",
-    { class: "comparison-saved" },
+    { class: "s-compare__comparison-saved comparison-saved" },
     h("summary", {}, "저장한 기준 확인"),
     sumSlot,
   );
