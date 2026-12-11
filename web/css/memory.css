@@ -46,11 +46,6 @@
   margin: 4px 0 6px;
 }
 
-.sum-target h3 {
-  margin: 0 0 10px;
-  font-size: 17px;
-}
-
 .svc-result h2 {
   margin: 0;
 }
@@ -457,7 +452,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    :is(.tool-shell, .s-home, .svc-compare, .records-page) :is(.s-memory__capacity-option) {
+    :is(.tool-shell, .s-home, .svc-compare, .s-my-specs__records-page) :is(.s-memory__capacity-option) {
       transition: none !important;
       transform: none !important;
     }
@@ -521,18 +516,18 @@
       font-size: var(--memory-total-font-2);
     }
   }
-  :is(.tool-shell, .s-home, .svc-compare, .records-page) :is(.s-memory__capacity-option) {
+  :is(.tool-shell, .s-home, .svc-compare, .s-my-specs__records-page) :is(.s-memory__capacity-option) {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
-  :is(.tool-shell, .s-home, .svc-compare, .records-page) :is(.s-memory__capacity-option) {
+  :is(.tool-shell, .s-home, .svc-compare, .s-my-specs__records-page) :is(.s-memory__capacity-option) {
     transition: background-color 140ms ease,
     border-color 140ms ease,
     box-shadow 140ms ease,
     color 140ms ease;
   }
   @media (hover: hover) {
-    :is(.tool-shell, .s-home, .svc-compare, .records-page) :is(.s-memory__capacity-option):hover {
+    :is(.tool-shell, .s-home, .svc-compare, .s-my-specs__records-page) :is(.s-memory__capacity-option):hover {
       border-color: var(--muted);
     }
     :where(:is(.s-memory__app:not([aria-pressed="true"]), .s-memory__capacity-option:not(.on), .s-memory__demand-shortcut:not([aria-expanded="true"]), .s-memory__settings-dialog .s-memory__presets button:not([aria-pressed="true"])):hover:not(:disabled, :focus-visible, :has(:focus-visible))) {

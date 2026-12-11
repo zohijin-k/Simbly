@@ -28,8 +28,8 @@ export function renderMySpecs(root, ctx) {
       );
     }
   }
-  const workName = h("p", { class: "records-work-name" });
-  const fileNote = h("p", { class: "records-file-note" });
+  const workName = h("p", { class: "s-my-specs__records-work-name" });
+  const fileNote = h("p", { class: "s-my-specs__records-file-note" });
   const work = createWorkProfile(ctx, { onApply: () => drawWork() });
   function drawWork() {
     const p = selectionProfile(ctx);
@@ -46,10 +46,10 @@ export function renderMySpecs(root, ctx) {
   root.append(
     h(
       "section",
-      { class: "page records-page" },
+      { class: "page s-my-specs__records-page records-page" },
       h(
         "header",
-        { class: "records-heading" },
+        { class: "s-my-specs__records-heading" },
         h("h1", {}, "작업과 기준"),
         h(
           "p",
@@ -59,21 +59,21 @@ export function renderMySpecs(root, ctx) {
       ),
       h(
         "div",
-        { class: "records-overview" },
+        { class: "s-my-specs__records-overview" },
         h(
           "section",
-          { class: "purchase-profile-record" },
+          { class: "s-my-specs__purchase-profile-record" },
           h("h2", {}, "내 작업"),
           workName,
           fileNote,
           h(
             "div",
-            { class: "records-profile-actions" },
+            { class: "s-my-specs__records-profile-actions" },
             work.button,
           ),
           h(
             "p",
-            { class: "records-local-note" },
+            { class: "s-my-specs__records-local-note" },
             "이 브라우저에 저장된 기록입니다.",
           ),
         ),
@@ -81,12 +81,12 @@ export function renderMySpecs(root, ctx) {
       ),
       h(
         "div",
-        { class: "svc-myspecs", "data-section": "demo1" },
+        { class: "s-my-specs__svc-myspecs", "data-section": "demo1" },
         demoSummaryBlock(ctx, { currentPage: "my-specs" }),
       ),
       h(
         "details",
-        { class: "tool-advanced research-goals" },
+        { class: "tool-advanced s-my-specs__research-goals research-goals" },
         h("summary", {}, "연구 시뮬레이션 기록"),
         h(
           "p",
@@ -97,8 +97,8 @@ export function renderMySpecs(root, ctx) {
       ),
     ),
   );
-  root.querySelector(".records-page").append(work.dialog);
-  const research = root.querySelector(".research-goals");
+  root.querySelector(".s-my-specs__records-page").append(work.dialog);
+  const research = root.querySelector(".s-my-specs__research-goals");
   research.addEventListener("toggle", () => {
     if (research.open) showResearch();
   });

@@ -260,7 +260,7 @@ export async function startApp(adapter = null) {
       const q = new URLSearchParams(location.search);
       q.set("researchRecords","1");
       q.set("researchScroll",String(Math.max(0,window.scrollY)));
-      if(document.activeElement?.matches(".research-goals summary")) q.set("researchFocus","1");
+      if(document.activeElement?.matches(".s-my-specs__research-goals summary")) q.set("researchFocus","1");
       toResearch("?"+q.toString(),"#/my-specs");
     };
     adapter?.prepare(ctx);
@@ -340,7 +340,7 @@ export async function startApp(adapter = null) {
     if (await route(ctx) !== false) document.documentElement.dataset.ready = "true";
     if (recordsRequested && adapter) {
       const scroll=Number(query.get("researchScroll"));
-      if(query.get("researchFocus")==="1") /** @type {HTMLElement} */ (document.querySelector(".research-goals summary"))?.focus({preventScroll:true});
+      if(query.get("researchFocus")==="1") /** @type {HTMLElement} */ (document.querySelector(".s-my-specs__research-goals summary"))?.focus({preventScroll:true});
       if(Number.isFinite(scroll)&&scroll>=0) window.scrollTo(0,scroll);
       query.delete("researchRecords");
       query.delete("researchScroll");

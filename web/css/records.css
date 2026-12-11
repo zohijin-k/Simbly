@@ -3,17 +3,7 @@
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
 
-.records-page {
-  padding-top: 56px;
-}
-
-@media (max-width: 640px) {
-  .records-page {
-    padding-top: 40px;
-  }
-}
-
-:is(.s-home, .svc-studio, .svc-compare, .records-page) {
+:is(.s-home, .svc-studio, .svc-compare, .s-my-specs__records-page) {
   --product-canvas: var(--soft);
   --product-line: var(--border);
   letter-spacing: normal;
@@ -25,102 +15,31 @@
   padding-top: 0;
 }
 
-.page.records-page {
-  display: flex;
-  flex-direction: column;
-}
-
-.page.records-page {
-  gap: var(--ui-space-12, 48px);
-}
-
-@media (max-width: 640px) {
-  .page.records-page {
-    gap: var(--ui-space-10, 40px);
-  }
-}
-
 .svc-compare .svc-cmp-body > .svc-stage {
   background: var(--product-canvas);
   border-radius: 18px;
   padding: 28px;
 }
 
-.records-page .svc-summary > h2 {
-  font-size: 22px;
-}
-
-.personal-scope > summary {
-  min-height: 44px;
-  cursor: pointer;
-  font-size: 16px;
-}
-
-:is(.tool-shell, .s-home, .svc-compare, .records-page) :is(button, .btn):not(:disabled) {
+:is(.tool-shell, .s-home, .svc-compare) :is(button, .btn):not(:disabled) {
   cursor: pointer;
 }
 
 @media (hover: hover) {
-  :is(.tool-shell, .s-home, .svc-compare, .records-page) .btn.primary:not(:disabled):hover {
+  :is(.tool-shell, .s-home, .svc-compare) .btn.primary:not(:disabled):hover {
     border-color: var(--primary-action-hover);
     box-shadow: inset 0 0 0 1px var(--primary-action-hover);
   }
 }
 
-.records-page .purchase-profile-record p {
-  margin: 0;
-}
-
-.records-page .personal-specification > .small {
-  margin: 16px 0 8px;
-  font-size: 12px;
-  line-height: 20px;
-}
-
-.records-page .personal-specification > .btn {
-  padding: 8px 0;
-  font-size: 14px;
-  line-height: 24px;
-}
-
-:is(.service-experience, .records-page) :is(.btn, summary) {
+:is(.service-experience) :is(.btn, summary) {
   word-break: keep-all;
-}
-
-.records-page :is(.personal-scope, .research-goals) > summary::after {
-  content: "";
-  flex: none;
-  width: 6px;
-  height: 6px;
-  margin: 0 6px 3px 0;
-  border-right: 1.5px solid var(--accent);
-  border-bottom: 1.5px solid var(--accent);
-  transform: rotate(45deg);
-  transition: transform 0.15s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .records-page :is(.personal-scope, .research-goals) > summary::after {
-    transition: none;
-  }
 }
 
 .compare-selection .svc-enough-opt {
   font-size: 16px;
   min-height: 60px;
   padding: 16px;
-}
-
-.personal-capacity-goals h3 {
-  font-size: 16px;
-  font-weight: 500;
-  margin: 0 0 18px;
-}
-
-.personal-capacity-goals strong {
-  font-size: 36px;
-  font-weight: 600;
-  line-height: 1.3;
 }
 
 .compare-selection .svc-enough {
@@ -132,38 +51,6 @@
 .compare-selection .svc-enough legend {
   font-size: 21px;
   margin-bottom: 16px;
-}
-
-.records-page .personal-scope {
-  margin: 16px 0 0;
-  padding: 12px 0 0;
-}
-
-.records-page .svc-summary > :is(.notice, [data-missing]) {
-  margin: 16px 0 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 20px;
-}
-
-.records-page > .research-goals {
-  margin: 0;
-  padding: 16px 0;
-}
-
-.records-page .personal-specification-footer > .btn {
-  min-height: 44px;
-  padding: 12px 0;
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.records-page :is(.personal-scope, .research-goals) {
-  margin: 0;
-  padding: 0;
 }
 
 .section-title {
@@ -279,38 +166,6 @@
 }
 
 /* Phase 5 · My Specs summary */
-.sum-target {
-  padding: 16px 0;
-  border-top: 1px solid var(--border);
-}
-.sum-list {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-}
-.sum-row {
-  display: grid;
-  grid-template-columns: minmax(150px, 210px) 1fr;
-  gap: 12px;
-}
-.sum-row dt {
-  color: var(--muted);
-  font-size: 14px;
-}
-.sum-row dd {
-  margin: 0;
-}
-.sum-row ul {
-  margin: 0;
-  padding-left: 18px;
-}
-
-@media (max-width: 640px) {
-  .sum-row {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-}
 
 /* Studios: generous stages, limited control groups, details below the experience. */
 .svc-tabbar {
@@ -349,12 +204,8 @@
   margin: 20px 0;
 }
 
-.research-goals {
-  margin-top: 28px;
-}
 .tool-content .studio-head .lede,
-.svc-compare .lede,
-.records-page > .lede {
+.svc-compare .lede {
   color: var(--muted);
   margin: 0;
   font-size: 18px;
@@ -379,32 +230,6 @@
 .svc-compare .svc-tabbar {
   align-items: center;
 }
-.records-page .svc-sum-list > li {
-  grid-template-columns: 1fr 1fr;
-  border: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--ui-space-2);
-  min-width: 0;
-  padding: var(--ui-space-6);
-  border-radius: 20px;
-  background: var(--soft);
-}
-.records-page .svc-sum-text {
-  grid-column: 1/-1;
-  margin-top: auto;
-  font-size: 14px;
-  line-height: 24px;
-}
-.records-page .svc-sum-text a {
-  display: inline-block;
-  min-height: 44px;
-  margin-top: 8px;
-  padding-block: 12px;
-  font-size: 14px;
-  line-height: 20px;
-}
 
 @media (max-width: 900px) {
   .compare-selection {
@@ -414,8 +239,7 @@
 
 @media (max-width: 640px) {
   .tool-content .studio-head .lede,
-  .svc-compare .lede,
-  .records-page > .lede {
+.svc-compare .lede {
     font-size: 16px;
   }
   .svc-compare .svc-tabbar {
@@ -423,80 +247,12 @@
     margin-bottom: 0;
   }
 
-  .records-page .svc-sum-list > li {
-    grid-template-columns: 1fr;
-  }
-  .records-page .svc-sum-text {
-    grid-column: auto;
-  }
 }
 
 .compare-layout {
   margin-top: 0;
 }
 /* Configuration Experience: extends the existing product design, without new brand tokens. */
-
-.personal-specification {
-  padding-top: 36px;
-}
-.personal-specification > h2 {
-  font-size: 28px;
-  font-weight: 600;
-  margin: 0 0 18px;
-}
-.personal-purpose {
-  font-size: 19px;
-  line-height: 1.8;
-  color: var(--muted);
-}
-.personal-capacity-goals {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  background: var(--product-canvas);
-  padding: 32px;
-  border-radius: 18px;
-  margin: 24px 0;
-}
-.personal-capacity-goals p {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.8;
-  margin: 12px 0 0;
-}
-.personal-scope {
-  padding: 20px 0;
-  border-top: 1px solid var(--border);
-  margin-top: 24px;
-}
-.personal-scope dl {
-  font-size: 15px;
-  line-height: 1.8;
-}
-.personal-scope dl > div {
-  display: grid;
-  grid-template-columns: 130px minmax(0, 1fr);
-  gap: 24px;
-  padding: 14px 0;
-}
-.personal-scope dd {
-  margin: 0;
-  color: var(--muted);
-}
-
-@media (max-width: 640px) {
-  .personal-capacity-goals {
-    grid-template-columns: 1fr;
-    padding: 28px;
-  }
-  .personal-scope dl > div {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-  .personal-specification > h2 {
-    font-size: 25px;
-  }
-}
 
 .svc-compare .svc-tabs a {
   min-height: 44px;
@@ -545,215 +301,7 @@
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
 }
-.records-page .records-heading {
-  display: grid;
-  gap: 8px;
-  padding: 0;
-}
-.records-page .records-overview {
-  display: grid;
-}
-.records-page .purchase-profile-record {
-  margin: 0;
-  padding: var(--ui-space-6);
-  background: transparent;
-  border: 0;
-  border-radius: var(--surface-radius);
-}
-.records-page .personal-specification {
-  margin: 0;
-  padding: var(--ui-space-6);
-  border: 0;
-  border-radius: var(--surface-radius);
-}
-.records-page .personal-specification {
-  background: var(--surface);
-}
-.records-page :is(.purchase-profile-record, .personal-specification) > h2 {
-  margin: 0 0 16px;
-  font: var(--ui-section) var(--ui-font);
-}
-.records-page .svc-summary > h2 {
-  font: var(--ui-section) var(--ui-font);
-}
-.records-page .purchase-profile-record {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-}
-.records-page .purchase-profile-record h2 {
-  font-size: 20px;
-  line-height: 28px;
-  margin: 0 0 8px;
-}
-.records-page .records-work-name {
-  color: var(--text);
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 32px;
-}
-.records-page .records-file-note {
-  font-size: 14px;
-  line-height: 20px;
-  color: var(--muted);
-}
-.records-page .records-local-note {
-  color: var(--muted);
-}
-.records-page .records-profile-actions {
-  display: flex;
-}
-.records-page .personal-capacity-goals {
-  padding: 0;
-  background: transparent;
-  border-radius: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ui-space-4);
-  margin: 0;
-}
-.records-page .personal-capacity-goals strong {
-  font: var(--ui-number) var(--ui-font);
-  font-variant-numeric: tabular-nums;
-}
-.records-page .svc-myspecs,
-.records-page .svc-summary {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.records-page .svc-sum-list {
-  display: grid;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--ui-space-4);
-}
-.records-page .saved-entry-name strong {
-  font-size: 20px;
-  line-height: 28px;
-}
-.records-page .saved-entry-name .small {
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 20px;
-}
-.records-page .svc-sum-cond {
-  display: block;
-  font-size: 32px;
-  line-height: 40px;
-  font-weight: 600;
-}
-.records-page .svc-sum-cond .saved-condition-detail {
-  margin-top: 8px;
-  font-size: 14px;
-  line-height: 20px;
-}
-.records-page .svc-summary .actions {
-  gap: 8px;
-  margin-top: 24px;
-}
-.records-page .summary-empty {
-  padding: var(--ui-space-6);
-  border-radius: var(--surface-radius);
-  background: var(--soft);
-  display: grid;
-  justify-items: start;
-  gap: 16px;
-}
-.records-page .summary-empty > p {
-  margin-bottom: 16px;
-}
 
-@media (max-width: 1100px) and (min-width: 901px) {
-  .records-page .purchase-profile-record {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .records-page .records-profile-actions {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    margin: 0;
-  }
-}
-
-@media (max-width: 900px) {
-
-  .records-page .purchase-profile-record,
-  .records-page .personal-specification {
-    padding: var(--ui-space-6);
-    border-radius: 20px;
-  }
-}
-
-@media (max-width: 600px) {
-  .records-page .personal-capacity-goals > div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 16px;
-    align-items: baseline;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--border);
-  }
-  .records-page .personal-capacity-goals strong {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-}
-
-.records-page .personal-specification-footer .personal-scope {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.records-page .summary-empty > :is(h2, p) {
-  margin: 0;
-}
-.records-page .svc-summary {
-  display: block;
-}
-.records-page .svc-sum-list .saved-entry-name {
-  display: contents;
-}
-.records-page .svc-sum-list .saved-entry-name strong {
-  order: 0;
-  display: block;
-  color: var(--muted);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 24px;
-}
-.records-page .svc-sum-list .svc-sum-cond {
-  order: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ui-space-1) var(--ui-space-2);
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 36px;
-  font-variant-numeric: tabular-nums;
-}
-.records-page .svc-sum-list .saved-entry-name .small {
-  order: 2;
-  margin: var(--ui-space-1) 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 16px;
-}
-.records-page .svc-sum-list .svc-sum-text {
-  order: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--ui-space-2);
-  margin-top: auto;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 20px;
-}
 :is(.experience-dialog) {
   position: fixed;
   top: 50%;
@@ -804,10 +352,7 @@
     padding-top: 0;
     gap: 16px;
   }
-  .records-page .purchase-profile-record,
-  .records-page .personal-specification {
-    padding: 16px;
-  }
+  
   .svc-compare .compare-selection .svc-enough-opt {
     min-height: 48px;
     padding: 8px 12px;
@@ -853,23 +398,7 @@
     padding: 8px;
     font-size: 13px;
   }
-  .records-page .purchase-profile-record,
-  .records-page .personal-specification {
-    padding: 16px;
-  }
-  .records-page .personal-capacity-goals > div {
-    flex-direction: column;
-    gap: 4px;
-    padding-bottom: 0;
-    border: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    column-gap: var(--ui-space-3);
-  }
-  .records-page .personal-capacity-goals strong {
-    overflow-wrap: anywhere;
-  }
+
 }
 
 /* Spec menu: a local navigation bar. Plain text items on one divider line; the current item is underlined. */
@@ -886,284 +415,1139 @@
 }
 
 /* Work summary: two cards on the same grid as the criteria cards below (no outer panel). */
-.records-page .records-overview {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: var(--ui-space-4);
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-}
-.records-page .records-overview > :is(.purchase-profile-record, .personal-specification) {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: var(--ui-space-2);
-  min-width: 0;
-  padding: var(--ui-space-6);
-  border-radius: 20px;
-  background: var(--soft);
-}
-.records-page .records-overview > * > h2 {
-  margin: 0 0 var(--ui-space-2);
-  color: var(--muted);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 24px;
-}
-.records-page .records-profile-actions {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ui-space-2) var(--ui-space-4);
-  margin-top: auto;
-  padding-top: var(--ui-space-6);
-}
-.records-page .records-profile-actions > .btn.text {
-  min-height: 44px;
-  padding: 0;
-  color: var(--accent);
-  font-weight: 600;
-}
-.records-page .records-local-note {
-  padding-top: 0;
-  font-size: 12px;
-  line-height: 16px;
-}
-.records-page .personal-capacity-goals > div {
-  min-width: 0;
-}
-.records-page .personal-capacity-goals h3 {
-  margin: 0 0 var(--ui-space-1);
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
-}
-.records-page .personal-capacity-goals strong {
-  display: block;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 36px;
-}
-
-.records-page .personal-specification-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--ui-space-2) var(--ui-space-4);
-  margin-top: auto;
-  padding-top: var(--ui-space-6);
-}
 
 /* Experience criteria: a 2 × 2 grid; each card reads title → value with its evidence tag → detail → link. */
-.records-page .svc-summary > h2 {
-  margin: 0 0 var(--ui-space-4);
-}
-.records-page .svc-sum-list .svc-sum-cond .ev {
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-}
-.records-page .svc-sum-list .svc-sum-cond .saved-condition-detail {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 20px;
-}
-.records-page .svc-sum-list .svc-sum-text br {
-  display: none;
-}
-.records-page .svc-sum-list .svc-sum-text a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin: 0;
-  padding: 0;
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  text-decoration: none;
-}
-
-@media (hover: hover) {
-  .records-page :is(.svc-sum-text a, .records-profile-actions > .btn.text, .personal-specification-footer > .btn.text):hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-}
 
 /* Empty criteria: the same card as the others, with a card-sized title rather than a page-sized one. */
-.records-page .svc-summary.summary-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--ui-space-2);
-  padding: var(--ui-space-6);
-  border-radius: 20px;
-  background: var(--soft);
-}
-.records-page .svc-summary.summary-empty > h2 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 28px;
-}
-.records-page .svc-summary.summary-empty > p {
-  margin: 0 0 var(--ui-space-2);
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-@media (max-width: 900px) {
-  .records-page .records-overview,
-  .records-page .svc-sum-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 
 @media (max-width: 640px) {
-  .records-page .records-overview > :is(.purchase-profile-record, .personal-specification),
-  .records-page .svc-sum-list > li {
-    padding: var(--ui-space-4) 20px;
-    border-radius: 16px;
-  }
-  .records-page .svc-sum-list {
-    gap: var(--ui-space-3);
-  }
-  .records-page .personal-capacity-goals strong,
-  .records-page .svc-sum-list .svc-sum-cond {
-    font-size: 24px;
-    line-height: 32px;
-  }
+
   /* Three narrow columns wrap every note; on a phone each goal is one row: name and value, note beneath. */
-  .records-page .personal-capacity-goals {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--ui-space-3);
-  }
-  .records-page .personal-capacity-goals > div > h3 {
-    margin: 0;
-  }
-  .records-page .personal-capacity-goals > div > strong {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .records-page .personal-capacity-goals > div > p {
-    grid-column: 1 / -1;
-  }
+
 }
 
-.records-page :is(.research-goals) > summary::after {
-  margin-left: auto;
-}
 /* Section folds: the rule above, a quiet count or note beside the title. */
-.records-page > .research-goals {
-  padding-top: var(--ui-space-2);
-  border-top: 1px solid var(--border);
-}
-.records-page :is(.research-goals)[open] > summary {
-  margin-bottom: var(--ui-space-2);
-}
-.records-page > .research-goals > p {
-  margin: 0 0 var(--ui-space-4);
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 20px;
-}
-/* The fold inside the criteria card: the summary lines up with its link; opened, the facts read as rows. */
-.records-page .personal-specification-footer .personal-scope > summary {
-  font-size: 14px;
-  line-height: 20px;
-  min-height: 44px;
-  padding: 0;
-}
-.records-page .personal-specification-footer:has(details[open]) {
-  display: flex;
-}
-.records-page .personal-specification-footer .personal-scope[open] {
-  flex-basis: 100%;
-}
-.records-page .personal-scope > p {
-  margin: 0 0 var(--ui-space-2);
-  font-size: 13px;
-  line-height: 20px;
-}
-.records-page .personal-scope dl {
-  margin: 0;
-  font-size: 13px;
-  line-height: 20px;
-}
-.records-page .personal-scope dl > div {
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: var(--ui-space-4);
-  padding: var(--ui-space-3) 0;
-  border-top: 1px solid var(--border);
-}
-.records-page .personal-scope dt {
-  font-weight: 600;
-}
 
-@media (max-width: 640px) {
-  .records-page .personal-scope dl > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--ui-space-1);
-  }
-}
+/* The fold inside the criteria card: the summary lines up with its link; opened, the facts read as rows. */
 
 /* Opening the facts in the criteria card must not stretch the work card beside it into an empty panel. */
-.records-page .records-overview:has(.personal-scope[open]) {
-  align-items: start;
-}
+
 /* Research fold, nothing saved: a short note and its action, at the fold's text size. */
-.records-page > .research-goals .spec-doc-wrap > .empty {
-  margin: 0 0 var(--ui-space-3);
-  padding: 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 20px;
-}
+
 /* A goal that is not set reads "없음" in the muted value style, never a bold 0GB. */
-.records-page .personal-capacity-goals strong[data-empty="true"] {
-  color: var(--muted);
-  font-size: 20px;
-  font-weight: 600;
-}
+
 /* The work card's choose-work button sits in the action row like the links beside it. */
-.records-page .records-profile-actions > .work-profile-button.text {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  font-weight: 600;
-}
-.records-page .records-profile-actions > a.btn.text {
-  min-height: 44px;
-  padding: 0;
-  color: var(--accent);
-  font-weight: 600;
-}
-.records-page .svc-sum-missing {
-  margin: var(--ui-space-3) 0 0;
-  font-size: 14px;
-  line-height: 20px;
-}
-.records-page .svc-sum-missing a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--accent);
-  font-weight: 600;
-  text-decoration: none;
-}
+
 /* Criteria not chosen yet keep their place in the 2 × 2 grid: same card, a muted state, one link. */
-.records-page .svc-sum-list > li[data-pending="true"] .svc-sum-cond {
-  color: var(--muted);
-  font-size: 20px;
-  font-weight: 600;
+
 }
+
+/* my-specs — 화면이 소유하는 작업 장면, 조작 및 결과. */
+@layer screens {
+  :root {
+    --records-my-specs-records-page-space: 80px;
+    --records-my-specs-records-page-radius: 980px;
+    --records-my-specs-records-page-radius-2: 12px;
+    --records-my-specs-records-page-space-2: 11px;
+    --records-my-specs-records-page-radius-3: 999px;
+    --records-my-specs-records-page-line-height: 24px;
+    --records-my-specs-records-page-font: 15px;
+    --records-my-specs-records-page-space-3: -3px;
+    --records-my-specs-records-page-outline: 2px;
+    --records-my-specs-records-page-outline-offset: 2px;
+    --records-my-specs-records-page-radius-4: 4px;
+    --records-my-specs-records-page-font-2: 12px;
+    --records-my-specs-records-page-line-height-2: 16px;
+    --records-my-specs-summary-empty-font: 22px;
+    --records-my-specs-svc-summary-font: 24px;
+    --records-my-specs-summary-empty-radius: 18px;
+    --records-my-specs-summary-empty-space: 36px;
+    --records-my-specs-purchase-profile-record-radius: 14px;
+    --records-my-specs-sum-target-font: 17px;
+    --records-my-specs-records-page-shadow: 1px;
+    --records-my-specs-records-page-space-4: 3px;
+    --records-my-specs-records-page-border-right: 1.5px;
+    --records-my-specs-records-page-border-bottom: 1.5px;
+    --records-my-specs-personal-capacity-goals-font: 36px;
+    --records-my-specs-sum-row-space: 2px;
+    --records-my-specs-records-page-radius-5: 20px;
+    --records-my-specs-personal-specification-font: 28px;
+    --records-my-specs-personal-purpose-font: 19px;
+    --records-my-specs-personal-specification-font-2: 25px;
+    --records-my-specs-records-page-font-3: 20px;
+    --records-my-specs-records-page-line-height-3: 28px;
+    --records-my-specs-records-page-line-height-4: 32px;
+    --records-my-specs-records-page-font-4: 32px;
+    --records-my-specs-records-page-line-height-5: 40px;
+    --records-my-specs-records-page-line-height-6: 36px;
+    --records-my-specs-records-page-radius-6: 16px;
+  }
+  main:has(> .s-my-specs__records-page) {
+    max-width: 1360px;
+    padding: 0 var(--space-10) var(--records-my-specs-records-page-space);
+  }
+  .page.s-my-specs__records-page {
+    max-width: var(--service-width);
+    margin-inline: auto;
+  }
+  @media (max-width: 640px) {
+    main:has(> .s-my-specs__records-page) {
+      padding: 0 var(--space-5) var(--ui-space-12);
+    }
+  }
+  :where(body) main:has(> :is(.s-my-specs__records-page)) {
+    padding: var(--ui-space-6) var(--ui-gutter) var(--ui-space-12);
+    overflow: visible;
+  }
+  .page:is(.s-my-specs__records-page) {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+  @media (max-width: 640px) {
+    :where(body) main:has(> :is(.s-my-specs__records-page)) {
+      padding-block: var(--ui-space-3) var(--ui-space-8);
+    }
+  }
+  @media (hover: hover) {
+    .s-my-specs__records-page :is(.s-my-specs__personal-scope, .s-my-specs__research-goals) > summary:hover {
+      color: var(--accent);
+    }
+  }
+  :where(body) main:has(> :is(.s-my-specs__records-page)) {
+    max-width: calc(var(--layout-content-max) + 2 * var(--ui-gutter));
+  }
+  @media (min-width: 901px) {
+    :where(body) main:has(> :is(.s-my-specs__records-page)) {
+      padding-block: var(--space-2) var(--space-6);
+    }
+    :where(body) main:has(> :is(.s-my-specs__records-page)) {
+      padding-top: var(--space-4);
+    }
+  }
+  @media (max-width: 900px) {
+    :where(body) main:has(> :is(.s-my-specs__records-page)) {
+      padding-top: var(--space-4);
+    }
+  }
+  :where(:is(.s-my-specs__records-page)) :is(.btn.text:not(.danger), a:not(.btn, .studio-experiences a)) {
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.s-my-specs__records-page) :is(button, .btn, .svc-enough-opt) {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+  .s-my-specs__svc-sum-list a {
+    color: var(--text);
+  }
+  .s-my-specs__svc-sum-text a {
+    display: inline-block;
+    font-size: var(--font-table);
+    margin-top: var(--space-2);
+  }
+  .s-my-specs__records-page .btn {
+    min-height: 44px;
+    border-radius: var(--records-my-specs-records-page-radius);
+    font-size: var(--font-table);
+    padding: var(--space-2-half) var(--space-4-half);
+  }
+  .s-my-specs__records-page > h1 {
+    font-size: var(--service-title);
+    line-height: 1.25;
+    margin: 0 0 var(--space-4-half);
+    font-weight: 650;
+  }
+  .s-my-specs__records-page .btn.primary {
+    background: var(--primary-action);
+    border-color: var(--primary-action);
+    color: var(--on-primary-action);
+  }
+  :is(.s-my-specs__records-page) :is(button, .btn, select, summary, .svc-enough-opt) {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  :is(.s-my-specs__records-page) :is(button, .btn, .svc-enough-opt) {
+    transition: background-color 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    color 140ms ease;
+  }
+  :is(.s-my-specs__records-page) button:disabled {
+    cursor: default;
+  }
+  :is(.s-my-specs__records-page) .btn {
+    border-radius: var(--records-my-specs-records-page-radius-2);
+    font-weight: 550;
+    min-height: 46px;
+    padding: var(--records-my-specs-records-page-space-2) var(--space-4-half);
+    line-height: 1.5;
+    box-shadow: none;
+  }
+  :is(.s-my-specs__records-page) .btn.primary {
+    background: var(--primary-action);
+    border-color: var(--primary-action);
+    color: var(--on-primary-action);
+  }
+  :is(.s-my-specs__records-page) .btn.text {
+    border-color: transparent;
+    background: transparent;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  @media (hover: hover) {
+    :where(.s-my-specs__records-page) :is(.btn, button):not(:disabled):hover {
+      border-color: var(--muted);
+    }
+    :is(.s-my-specs__records-page) :is(.svc-enough-opt):hover {
+      border-color: var(--muted);
+    }
+  }
+  .s-my-specs__records-page .s-my-specs__records-heading h1 {
+    font: var(--ui-heading) var(--ui-font);
+    letter-spacing: 0;
+    margin: 0;
+  }
+  :is(.s-my-specs__records-page) .btn.primary {
+    min-height: 44px;
+    padding: var(--space-2-half) var(--space-5);
+    border-radius: var(--records-my-specs-records-page-radius-3);
+    font-size: var(--font-table);
+    line-height: var(--records-my-specs-records-page-line-height);
+    font-weight: 500;
+  }
+  .s-my-specs__records-page .s-my-specs__personal-scope > summary {
+    min-height: 32px;
+    font-size: var(--font-table);
+    line-height: var(--records-my-specs-records-page-line-height);
+  }
+  .s-my-specs__records-page > .s-my-specs__research-goals > summary {
+    min-height: 40px;
+    font-size: var(--font-table);
+    line-height: var(--records-my-specs-records-page-line-height);
+  }
+  :is(.s-my-specs__records-page) .btn:not(.text) {
+    border-radius: var(--surface-control-radius);
+  }
+  :is(.s-my-specs__records-page) .btn.primary {
+    border-radius: var(--records-my-specs-records-page-radius-3);
+  }
+  .s-my-specs__records-page :is(.s-my-specs__personal-scope, .s-my-specs__research-goals) > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--ui-space-2);
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+    font-size: var(--records-my-specs-records-page-font);
+    font-weight: 600;
+    line-height: var(--records-my-specs-records-page-line-height);
+    list-style: none;
+    cursor: pointer;
+  }
+  :where(:where(.s-my-specs__records-page) :where(:is(.s-my-specs__personal-scope, .s-my-specs__research-goals)) > summary)::-webkit-details-marker {
+    display: none;
+  }
+  :where(:where(.s-my-specs__records-page) :where(:is(.s-my-specs__personal-scope, .s-my-specs__research-goals)[open]) > summary)::after {
+    margin-bottom: var(--records-my-specs-records-page-space-3);
+    transform: rotate(-135deg);
+  }
+  .s-my-specs__records-page :is(.s-my-specs__personal-scope, .s-my-specs__research-goals) > summary:focus-visible {
+    outline: var(--records-my-specs-records-page-outline) solid var(--accent);
+    outline-offset: var(--records-my-specs-records-page-outline-offset);
+    border-radius: var(--records-my-specs-records-page-radius-4);
+  }
+  .s-my-specs__records-page .s-my-specs__personal-capacity-goals p {
+    font: var(--ui-caption) var(--ui-font);
+  }
+  .s-my-specs__records-page .s-my-specs__personal-capacity-goals p {
+    margin: var(--ui-space-1) 0 0;
+    color: var(--muted);
+    font-size: var(--records-my-specs-records-page-font-2);
+    line-height: var(--records-my-specs-records-page-line-height-2);
+  }
+  .s-my-specs__svc-summary > p {
+    margin: 0;
+  }
+  .s-my-specs__summary-empty h2 {
+    font-size: var(--records-my-specs-summary-empty-font);
+  }
+  .s-my-specs__summary-empty p {
+    max-width: 52ch;
+    font-size: var(--font-body);
+    color: var(--muted);
+  }
+  .s-my-specs__saved-entry-name p {
+    margin: var(--space-2) 0 0;
+  }
+  .s-my-specs__svc-summary h2 {
+    font-size: var(--records-my-specs-svc-summary-font);
+    font-weight: 600;
+  }
+  .s-my-specs__svc-summary {
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--space-8);
+    gap: var(--space-5);
+  }
+  .s-my-specs__svc-sum-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .s-my-specs__svc-sum-list li {
+    display: grid;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+    padding: var(--space-5) 0;
+    grid-template-columns: 180px 240px minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .s-my-specs__svc-sum-text {
+    color: var(--muted);
+    font-size: var(--records-my-specs-records-page-font);
+    line-height: 1.8;
+  }
+  .s-my-specs__svc-myspecs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .s-my-specs__svc-sum-cond {
+    font-size: var(--font-body);
+    font-weight: 600;
+  }
+  .s-my-specs__svc-summary .notice {
+    margin-top: var(--space-2);
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-size: var(--records-my-specs-records-page-font-2);
+    color: var(--muted);
+  }
+  @media (max-width: 1100px) {
+    .s-my-specs__svc-sum-list li {
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+    .s-my-specs__svc-sum-text {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 640px) {
+    .s-my-specs__svc-sum-list li {
+      grid-template-columns: 1fr;
+      gap: var(--space-2-half);
+      padding: var(--space-6) 0;
+    }
+    .s-my-specs__svc-sum-text {
+      grid-column: auto;
+    }
+  }
+  .s-my-specs__summary-empty {
+    gap: var(--space-4);
+    border-top: 0;
+    align-items: flex-start;
+  }
+  .s-my-specs__svc-summary {
+    padding: var(--space-7) 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+  .s-my-specs__svc-sum-list > li {
+    border-color: var(--border);
+    padding: var(--space-6) 0;
+  }
+  .s-my-specs__summary-empty {
+    background: var(--product-canvas);
+    border: 0;
+    border-radius: var(--records-my-specs-summary-empty-radius);
+    padding: var(--records-my-specs-summary-empty-space);
+  }
+  @media (max-width: 640px) {
+    .s-my-specs__summary-empty {
+      padding: var(--space-7) var(--space-6);
+    }
+  }
+  .s-my-specs__saved-condition-detail {
+    display: block;
+    font-size: var(--font-table);
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: var(--space-2);
+  }
+  .s-my-specs__purchase-profile-record {
+    margin: var(--space-6) 0;
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--records-my-specs-purchase-profile-record-radius);
+  }
+  .s-my-specs__purchase-profile-record h2 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--records-my-specs-summary-empty-font);
+  }
+  .s-my-specs__purchase-profile-record p {
+    color: var(--muted);
+    font-size: var(--font-table);
+  }
+  .s-my-specs__records-page .s-my-specs__records-heading .lede {
+    font: var(--ui-body) var(--ui-font);
+    color: var(--muted);
+    margin: 0;
+  }
+  :where(.s-my-specs__records-page) .s-my-specs__personal-specification-footer > .btn.text {
+    min-height: 44px;
+    padding: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .s-my-specs__sum-target h3 {
+    margin: 0 0 var(--space-2-half);
+    font-size: var(--records-my-specs-sum-target-font);
+  }
+  .s-my-specs__records-page {
+    padding-top: var(--space-14);
+  }
+  @media (max-width: 640px) {
+    .s-my-specs__records-page {
+      padding-top: var(--space-10);
+    }
+  }
+  .page.s-my-specs__records-page {
+    display: flex;
+    flex-direction: column;
+  }
+  .page.s-my-specs__records-page {
+    gap: var(--ui-space-12, 48px);
+  }
+  @media (max-width: 640px) {
+    .page.s-my-specs__records-page {
+      gap: var(--space-10);
+    }
+  }
+  .s-my-specs__records-page .s-my-specs__svc-summary > h2 {
+    font-size: var(--records-my-specs-summary-empty-font);
+  }
+  .s-my-specs__personal-scope > summary {
+    min-height: 44px;
+    cursor: pointer;
+    font-size: var(--font-body);
+  }
+  :is(.s-my-specs__records-page) :is(button, .btn):not(:disabled) {
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    :where(:where(:is(.s-my-specs__records-page)) .btn.primary:not(:disabled):hover) {
+      border-color: var(--primary-action-hover);
+      box-shadow: inset 0 0 0 var(--records-my-specs-records-page-shadow) var(--primary-action-hover);
+    }
+  }
+  .s-my-specs__records-page .s-my-specs__purchase-profile-record p {
+    margin: 0;
+  }
+  .s-my-specs__records-page .s-my-specs__personal-specification > .small {
+    margin: var(--space-4) 0 var(--space-2);
+    font-size: var(--records-my-specs-records-page-font-2);
+    line-height: var(--font-line-caption);
+  }
+  .s-my-specs__records-page .s-my-specs__personal-specification > .btn {
+    padding: var(--space-2) 0;
+    font-size: var(--font-table);
+    line-height: var(--records-my-specs-records-page-line-height);
+  }
+  :is(.s-my-specs__records-page) :is(.btn, summary) {
+    word-break: keep-all;
+  }
+  :where(:where(.s-my-specs__records-page) :where(:is(.s-my-specs__personal-scope, .s-my-specs__research-goals)) > summary)::after {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin: 0 var(--space-1-half) var(--records-my-specs-records-page-space-4) 0;
+    border-right: var(--records-my-specs-records-page-border-right) solid var(--accent);
+    border-bottom: var(--records-my-specs-records-page-border-bottom) solid var(--accent);
+    transform: rotate(45deg);
+    transition: transform 0.15s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(:where(.s-my-specs__records-page) :where(:is(.s-my-specs__personal-scope, .s-my-specs__research-goals)) > summary)::after {
+      transition: none;
+    }
+  }
+  .s-my-specs__personal-capacity-goals h3 {
+    font-size: var(--font-body);
+    font-weight: 500;
+    margin: 0 0 var(--space-4-half);
+  }
+  .s-my-specs__personal-capacity-goals strong {
+    font-size: var(--records-my-specs-personal-capacity-goals-font);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .s-my-specs__records-page .s-my-specs__personal-scope {
+    margin: var(--space-4) 0 0;
+    padding: var(--space-3) 0 0;
+  }
+  .s-my-specs__records-page .s-my-specs__svc-summary > :is(.notice, [data-missing]) {
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: var(--records-my-specs-records-page-font-2);
+    line-height: var(--font-line-caption);
+  }
+  .s-my-specs__records-page > .s-my-specs__research-goals {
+    margin: 0;
+    padding: var(--space-4) 0;
+  }
+  .s-my-specs__records-page .s-my-specs__personal-specification-footer > .btn {
+    min-height: 44px;
+    padding: var(--space-3) 0;
+    font-size: var(--font-table);
+    line-height: var(--font-line-caption);
+  }
+  .s-my-specs__records-page :is(.s-my-specs__personal-scope, .s-my-specs__research-goals) {
+    margin: 0;
+    padding: 0;
+  }
+  .s-my-specs__sum-target {
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--border);
+  }
+  .s-my-specs__sum-list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+  .s-my-specs__sum-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 210px) 1fr;
+    gap: var(--space-3);
+  }
+  .s-my-specs__sum-row dt {
+    color: var(--muted);
+    font-size: var(--font-table);
+  }
+  .s-my-specs__sum-row dd {
+    margin: 0;
+  }
+  .s-my-specs__sum-row ul {
+    margin: 0;
+    padding-left: var(--space-4-half);
+  }
+  @media (max-width: 640px) {
+    .s-my-specs__sum-row {
+      grid-template-columns: 1fr;
+      gap: var(--records-my-specs-sum-row-space);
+    }
+  }
+  .s-my-specs__research-goals {
+    margin-top: var(--space-7);
+  }
+  .s-my-specs__records-page > .lede {
+    color: var(--muted);
+    margin: 0;
+    font-size: var(--font-heading-3);
+    line-height: 1.7;
+    max-width: 52em;
+  }
+  .s-my-specs__records-page .s-my-specs__svc-sum-list > li {
+    grid-template-columns: 1fr 1fr;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ui-space-2);
+    min-width: 0;
+    padding: var(--ui-space-6);
+    border-radius: var(--records-my-specs-records-page-radius-5);
+    background: var(--soft);
+  }
+  .s-my-specs__records-page .s-my-specs__svc-sum-text {
+    grid-column: 1/-1;
+    margin-top: auto;
+    font-size: var(--font-table);
+    line-height: var(--records-my-specs-records-page-line-height);
+  }
+  .s-my-specs__records-page .s-my-specs__svc-sum-text a {
+    display: inline-block;
+    min-height: 44px;
+    margin-top: var(--space-2);
+    padding-block: var(--space-3);
+    font-size: var(--font-table);
+    line-height: var(--font-line-caption);
+  }
+  @media (max-width: 640px) {
+    .s-my-specs__records-page > .lede {
+      font-size: var(--font-body);
+    }
+    .s-my-specs__records-page .s-my-specs__svc-sum-list > li {
+      grid-template-columns: 1fr;
+    }
+    .s-my-specs__records-page .s-my-specs__svc-sum-text {
+      grid-column: auto;
+    }
+  }
+  .s-my-specs__personal-specification {
+    padding-top: var(--records-my-specs-summary-empty-space);
+  }
+  .s-my-specs__personal-specification > h2 {
+    font-size: var(--records-my-specs-personal-specification-font);
+    font-weight: 600;
+    margin: 0 0 var(--space-4-half);
+  }
+  .s-my-specs__personal-purpose {
+    font-size: var(--records-my-specs-personal-purpose-font);
+    line-height: 1.8;
+    color: var(--muted);
+  }
+  .s-my-specs__personal-capacity-goals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-8);
+    background: var(--product-canvas);
+    padding: var(--space-8);
+    border-radius: var(--records-my-specs-summary-empty-radius);
+    margin: var(--space-6) 0;
+  }
+  .s-my-specs__personal-capacity-goals p {
+    font-size: var(--font-table);
+    color: var(--muted);
+    line-height: 1.8;
+    margin: var(--space-3) 0 0;
+  }
+  .s-my-specs__personal-scope {
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--border);
+    margin-top: var(--space-6);
+  }
+  .s-my-specs__personal-scope dl {
+    font-size: var(--records-my-specs-records-page-font);
+    line-height: 1.8;
+  }
+  :where(.s-my-specs__personal-scope) :where(dl) > div {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: var(--space-6);
+    padding: var(--space-3-half) 0;
+  }
+  .s-my-specs__personal-scope dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  @media (max-width: 640px) {
+    .s-my-specs__personal-capacity-goals {
+      grid-template-columns: 1fr;
+      padding: var(--space-7);
+    }
+    :where(.s-my-specs__personal-scope) :where(dl) > div {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+    .s-my-specs__personal-specification > h2 {
+      font-size: var(--records-my-specs-personal-specification-font-2);
+    }
+  }
+  .s-my-specs__records-page .s-my-specs__records-heading {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+  }
+  .s-my-specs__records-page .s-my-specs__records-overview {
+    display: grid;
+  }
+  .s-my-specs__records-page .s-my-specs__purchase-profile-record {
+    margin: 0;
+    padding: var(--ui-space-6);
+    background: transparent;
+    border: 0;
+    border-radius: var(--surface-radius);
+  }
+  .s-my-specs__records-page .s-my-specs__personal-specification {
+    margin: 0;
+    padding: var(--ui-space-6);
+    border: 0;
+    border-radius: var(--surface-radius);
+  }
+  .s-my-specs__records-page .s-my-specs__personal-specification {
+    background: var(--surface);
+  }
+  .s-my-specs__records-page :is(.s-my-specs__purchase-profile-record, .s-my-specs__personal-specification) > h2 {
+    margin: 0 0 var(--space-4);
+    font: var(--ui-section) var(--ui-font);
+  }
+  .s-my-specs__records-page .s-my-specs__svc-summary > h2 {
+    font: var(--ui-section) var(--ui-font);
+  }
+  .s-my-specs__records-page .s-my-specs__purchase-profile-record {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .s-my-specs__records-page .s-my-specs__purchase-profile-record h2 {
+    font-size: var(--records-my-specs-records-page-font-3);
+    line-height: var(--records-my-specs-records-page-line-height-3);
+    margin: 0 0 var(--space-2);
+  }
+  .s-my-specs__records-page .s-my-specs__records-work-name {
+    color: var(--text);
+    font-size: var(--records-my-specs-svc-summary-font);
+    font-weight: 700;
+    line-height: var(--records-my-specs-records-page-line-height-4);
+  }
+  .s-my-specs__records-page .s-my-specs__records-file-note {
+    font-size: var(--font-table);
+    line-height: var(--font-line-caption);
+    color: var(--muted);
+  }
+  .s-my-specs__records-page .s-my-specs__records-local-note {
+    color: var(--muted);
+  }
+  .s-my-specs__records-page .s-my-specs__records-profile-actions {
+    display: flex;
+  }
+  .s-my-specs__records-page .s-my-specs__personal-capacity-goals {
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ui-space-4);
+    margin: 0;
+  }
+  .s-my-specs__records-page .s-my-specs__personal-capacity-goals strong {
+    font: var(--ui-number) var(--ui-font);
+    font-variant-numeric: tabular-nums;
+  }
+  .s-my-specs__records-page .s-my-specs__svc-myspecs,
+  .s-my-specs__records-page .s-my-specs__svc-summary {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .s-my-specs__records-page .s-my-specs__svc-sum-list {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ui-space-4);
+  }
+  .s-my-specs__records-page .s-my-specs__saved-entry-name strong {
+    font-size: var(--records-my-specs-records-page-font-3);
+    line-height: var(--records-my-specs-records-page-line-height-3);
+  }
+  .s-my-specs__records-page .s-my-specs__saved-entry-name .small {
+    margin: var(--space-2) 0 0;
+    font-size: var(--records-my-specs-records-page-font-2);
+    line-height: var(--font-line-caption);
+  }
+  .s-my-specs__records-page .s-my-specs__svc-sum-cond {
+    display: block;
+    font-size: var(--records-my-specs-records-page-font-4);
+    line-height: var(--records-my-specs-records-page-line-height-5);
+    font-weight: 600;
+  }
+  .s-my-specs__records-page .s-my-specs__svc-sum-cond .s-my-specs__saved-condition-detail {
+    margin-top: var(--space-2);
+    font-size: var(--font-table);
+    line-height: var(--font-line-caption);
+  }
+  .s-my-specs__records-page .s-my-specs__svc-summary .actions {
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+  }
+  .s-my-specs__records-page .s-my-specs__summary-empty {
+    padding: var(--ui-space-6);
+    border-radius: var(--surface-radius);
+    background: var(--soft);
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+  }
+  .s-my-specs__records-page .s-my-specs__summary-empty > p {
+    margin-bottom: var(--space-4);
+  }
+  @media (max-width: 1100px) and (min-width: 901px) {
+    .s-my-specs__records-page .s-my-specs__purchase-profile-record {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .s-my-specs__records-page .s-my-specs__records-profile-actions {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      margin: 0;
+    }
+  }
+  @media (max-width: 900px) {
+    .s-my-specs__records-page .s-my-specs__purchase-profile-record,
+    .s-my-specs__records-page .s-my-specs__personal-specification {
+      padding: var(--ui-space-6);
+      border-radius: var(--records-my-specs-records-page-radius-5);
+    }
+  }
+  @media (max-width: 600px) {
+    .s-my-specs__records-page .s-my-specs__personal-capacity-goals > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-1) var(--space-4);
+      align-items: baseline;
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border);
+    }
+    .s-my-specs__records-page .s-my-specs__personal-capacity-goals strong {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+  .s-my-specs__records-page .s-my-specs__personal-specification-footer .s-my-specs__personal-scope {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .s-my-specs__records-page .s-my-specs__summary-empty > :is(h2, p) {
+    margin: 0;
+  }
+  .s-my-specs__records-page .s-my-specs__svc-summary {
+    display: block;
+  }
+  .s-my-specs__records-page .s-my-specs__svc-sum-list .s-my-specs__saved-entry-name {
+    display: contents;
+  }
+  .s-my-specs__svc-sum-list .s-my-specs__saved-entry-name strong {
+    order: 0;
+    display: block;
+    color: var(--muted);
+    font-size: var(--records-my-specs-records-page-font);
+    font-weight: 600;
+    line-height: var(--records-my-specs-records-page-line-height);
+  }
+  .s-my-specs__records-page .s-my-specs__svc-sum-list .s-my-specs__svc-sum-cond {
+    order: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-1) var(--ui-space-2);
+    font-size: var(--records-my-specs-personal-specification-font);
+    font-weight: 700;
+    line-height: var(--records-my-specs-records-page-line-height-6);
+    font-variant-numeric: tabular-nums;
+  }
+  .s-my-specs__svc-sum-list .s-my-specs__saved-entry-name .small {
+    order: 2;
+    margin: var(--ui-space-1) 0 0;
+    color: var(--muted);
+    font-size: var(--records-my-specs-records-page-font-2);
+    line-height: var(--records-my-specs-records-page-line-height-2);
+  }
+  .s-my-specs__records-page .s-my-specs__svc-sum-list .s-my-specs__svc-sum-text {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ui-space-2);
+    margin-top: auto;
+    color: var(--muted);
+    font-size: var(--font-caption);
+    line-height: var(--font-line-caption);
+  }
+  @media (min-width: 901px) and (max-height: 760px) {
+    .s-my-specs__records-page .s-my-specs__purchase-profile-record,
+    .s-my-specs__records-page .s-my-specs__personal-specification {
+      padding: var(--space-4);
+    }
+  }
+  @media (max-width: 640px) {
+    .s-my-specs__records-page .s-my-specs__purchase-profile-record,
+    .s-my-specs__records-page .s-my-specs__personal-specification {
+      padding: var(--space-4);
+    }
+    .s-my-specs__records-page .s-my-specs__personal-capacity-goals > div {
+      flex-direction: column;
+      gap: var(--space-1);
+      padding-bottom: 0;
+      border: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      column-gap: var(--ui-space-3);
+    }
+    .s-my-specs__records-page .s-my-specs__personal-capacity-goals strong {
+      overflow-wrap: anywhere;
+    }
+  }
+  .s-my-specs__records-page .s-my-specs__records-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: var(--ui-space-4);
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .s-my-specs__records-page .s-my-specs__records-overview > :is(.s-my-specs__purchase-profile-record, .s-my-specs__personal-specification) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--ui-space-2);
+    min-width: 0;
+    padding: var(--ui-space-6);
+    border-radius: var(--records-my-specs-records-page-radius-5);
+    background: var(--soft);
+  }
+  .s-my-specs__records-overview > :is(.s-my-specs__purchase-profile-record, .s-my-specs__personal-specification) > h2 {
+    margin: 0 0 var(--ui-space-2);
+    color: var(--muted);
+    font-size: var(--records-my-specs-records-page-font);
+    font-weight: 600;
+    line-height: var(--records-my-specs-records-page-line-height);
+  }
+  .s-my-specs__records-page .s-my-specs__records-profile-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-2) var(--ui-space-4);
+    margin-top: auto;
+    padding-top: var(--ui-space-6);
+  }
+  :where(.s-my-specs__records-page) .s-my-specs__records-profile-actions > .btn.text {
+    min-height: 44px;
+    padding: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .s-my-specs__records-page .s-my-specs__records-local-note {
+    padding-top: 0;
+    font-size: var(--records-my-specs-records-page-font-2);
+    line-height: var(--records-my-specs-records-page-line-height-2);
+  }
+  .s-my-specs__records-page .s-my-specs__personal-capacity-goals > div {
+    min-width: 0;
+  }
+  .s-my-specs__records-page .s-my-specs__personal-capacity-goals h3 {
+    margin: 0 0 var(--ui-space-1);
+    color: var(--muted);
+    font-size: var(--font-caption);
+    font-weight: 500;
+    line-height: var(--font-line-caption);
+  }
+  .s-my-specs__records-page .s-my-specs__personal-capacity-goals strong {
+    display: block;
+    font-size: var(--records-my-specs-personal-specification-font);
+    font-weight: 700;
+    line-height: var(--records-my-specs-records-page-line-height-6);
+  }
+  .s-my-specs__records-page .s-my-specs__personal-specification-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ui-space-2) var(--ui-space-4);
+    margin-top: auto;
+    padding-top: var(--ui-space-6);
+  }
+  .s-my-specs__records-page .s-my-specs__svc-summary > h2 {
+    margin: 0 0 var(--ui-space-4);
+  }
+  .s-my-specs__svc-sum-list .s-my-specs__svc-sum-cond .ev {
+    font-size: var(--records-my-specs-records-page-font-2);
+    font-weight: 500;
+    line-height: var(--records-my-specs-records-page-line-height-2);
+  }
+  .s-my-specs__svc-sum-list .s-my-specs__svc-sum-cond .s-my-specs__saved-condition-detail {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-caption);
+    font-weight: 500;
+    line-height: var(--font-line-caption);
+  }
+  .s-my-specs__svc-sum-list .s-my-specs__svc-sum-text br {
+    display: none;
+  }
+  .s-my-specs__svc-sum-list .s-my-specs__svc-sum-text a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    color: var(--accent);
+    font-size: var(--font-table);
+    font-weight: 600;
+    line-height: var(--font-line-caption);
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    :where(.s-my-specs__svc-sum-text a:hover),
+    :where(.s-my-specs__records-profile-actions > .btn.text:hover),
+    :where(.s-my-specs__personal-specification-footer > .btn.text:hover) {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+  .s-my-specs__records-page .s-my-specs__svc-summary.s-my-specs__summary-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-6);
+    border-radius: var(--records-my-specs-records-page-radius-5);
+    background: var(--soft);
+  }
+  .s-my-specs__records-page .s-my-specs__svc-summary.s-my-specs__summary-empty > h2 {
+    margin: 0;
+    font-size: var(--font-heading-3);
+    font-weight: 600;
+    line-height: var(--records-my-specs-records-page-line-height-3);
+  }
+  .s-my-specs__records-page .s-my-specs__svc-summary.s-my-specs__summary-empty > p {
+    margin: 0 0 var(--ui-space-2);
+    color: var(--muted);
+    font-size: var(--font-table);
+    line-height: var(--font-line-caption);
+  }
+  @media (max-width: 900px) {
+    .s-my-specs__records-page .s-my-specs__records-overview,
+    .s-my-specs__records-page .s-my-specs__svc-sum-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .s-my-specs__records-page .s-my-specs__records-overview > :is(.s-my-specs__purchase-profile-record, .s-my-specs__personal-specification),
+    .s-my-specs__records-page .s-my-specs__svc-sum-list > li {
+      padding: var(--ui-space-4) var(--space-5);
+      border-radius: var(--records-my-specs-records-page-radius-6);
+    }
+    .s-my-specs__records-page .s-my-specs__svc-sum-list {
+      gap: var(--ui-space-3);
+    }
+    .s-my-specs__records-page .s-my-specs__personal-capacity-goals strong,
+    .s-my-specs__records-page .s-my-specs__svc-sum-list .s-my-specs__svc-sum-cond {
+      font-size: var(--records-my-specs-svc-summary-font);
+      line-height: var(--records-my-specs-records-page-line-height-4);
+    }
+    .s-my-specs__records-page .s-my-specs__personal-capacity-goals {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ui-space-3);
+    }
+    :where(.s-my-specs__personal-capacity-goals) > :where(div) > h3 {
+      margin: 0;
+    }
+    :where(.s-my-specs__personal-capacity-goals) > :where(div) > strong {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    :where(.s-my-specs__personal-capacity-goals) > :where(div) > p {
+      grid-column: 1 / -1;
+    }
+  }
+  :where(:where(.s-my-specs__records-page) :where(:is(.s-my-specs__research-goals)) > summary)::after {
+    margin-left: auto;
+  }
+  .s-my-specs__records-page > .s-my-specs__research-goals {
+    padding-top: var(--ui-space-2);
+    border-top: 1px solid var(--border);
+  }
+  .s-my-specs__records-page :is(.s-my-specs__research-goals)[open] > summary {
+    margin-bottom: var(--ui-space-2);
+  }
+  .s-my-specs__records-page > .s-my-specs__research-goals > p {
+    margin: 0 0 var(--ui-space-4);
+    color: var(--muted);
+    font-size: var(--font-caption);
+    line-height: var(--font-line-caption);
+  }
+  .s-my-specs__personal-specification-footer .s-my-specs__personal-scope > summary {
+    font-size: var(--font-table);
+    line-height: var(--font-line-caption);
+    min-height: 44px;
+    padding: 0;
+  }
+  .s-my-specs__records-page .s-my-specs__personal-specification-footer:has(details[open]) {
+    display: flex;
+  }
+  :where(.s-my-specs__records-page) .s-my-specs__personal-specification-footer .s-my-specs__personal-scope[open] {
+    flex-basis: 100%;
+  }
+  .s-my-specs__records-page .s-my-specs__personal-scope > p {
+    margin: 0 0 var(--ui-space-2);
+    font-size: var(--font-caption);
+    line-height: var(--font-line-caption);
+  }
+  .s-my-specs__records-page .s-my-specs__personal-scope dl {
+    margin: 0;
+    font-size: var(--font-caption);
+    line-height: var(--font-line-caption);
+  }
+  :where(.s-my-specs__personal-scope) :where(dl) > div {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: var(--ui-space-4);
+    padding: var(--ui-space-3) 0;
+    border-top: 1px solid var(--border);
+  }
+  .s-my-specs__records-page .s-my-specs__personal-scope dt {
+    font-weight: 600;
+  }
+  @media (max-width: 640px) {
+    :where(.s-my-specs__personal-scope) :where(dl) > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ui-space-1);
+    }
+  }
+  :where(.s-my-specs__records-page) .s-my-specs__records-overview:has(.s-my-specs__personal-scope[open]) {
+    align-items: start;
+  }
+  .s-my-specs__research-goals .spec-doc-wrap > .empty {
+    margin: 0 0 var(--ui-space-3);
+    padding: 0;
+    color: var(--muted);
+    font-size: var(--font-table);
+    line-height: var(--font-line-caption);
+  }
+  .s-my-specs__records-page .s-my-specs__personal-capacity-goals strong[data-empty="true"] {
+    color: var(--muted);
+    font-size: var(--records-my-specs-records-page-font-3);
+    font-weight: 600;
+  }
+  :where(.s-my-specs__records-page) .s-my-specs__records-profile-actions > .work-profile-button.text {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  :where(.s-my-specs__records-page) .s-my-specs__records-profile-actions > a.btn.text {
+    min-height: 44px;
+    padding: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .s-my-specs__records-page .s-my-specs__svc-sum-missing {
+    margin: var(--ui-space-3) 0 0;
+    font-size: var(--font-table);
+    line-height: var(--font-line-caption);
+  }
+  .s-my-specs__records-page .s-my-specs__svc-sum-missing a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .s-my-specs__svc-sum-list > li[data-pending="true"] .s-my-specs__svc-sum-cond {
+    color: var(--muted);
+    font-size: var(--records-my-specs-records-page-font-3);
+    font-weight: 600;
+  }
 }

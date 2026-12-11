@@ -20,7 +20,7 @@ export function personalSpecificationBlock(ctx) {
   // this card keeps the capacity goals the configuration is checked against.
   const capabilities = h(
     "details",
-    { class: "personal-scope" },
+    { class: "s-my-specs__personal-scope" },
     h("summary", {}, "확인한 것과 아직 모르는 것"),
     h(
       "p",
@@ -60,14 +60,14 @@ export function personalSpecificationBlock(ctx) {
   );
   return h(
     "section",
-    { class: "personal-specification", "aria-label": "개인 작업과 성능 목표" },
+    { class: "s-my-specs__personal-specification", "aria-label": "개인 작업과 성능 목표" },
     h("h2", {}, "체험 중인 작업량"),
     state.preferences.purpose
-      ? h("p", { class: "personal-purpose" }, state.preferences.purpose)
+      ? h("p", { class: "s-my-specs__personal-purpose" }, state.preferences.purpose)
       : null,
     h(
       "div",
-      { class: "personal-capacity-goals" },
+      { class: "s-my-specs__personal-capacity-goals" },
       metric(
         "작업 메모리",
         `${spec.capacity.memoryDemandGb}GB`,
@@ -91,7 +91,7 @@ export function personalSpecificationBlock(ctx) {
     ),
     h(
       "div",
-      { class: "personal-specification-footer" },
+      { class: "s-my-specs__personal-specification-footer" },
       h(
         "a",
         { class: "btn text", href: "#/studio/memory" },

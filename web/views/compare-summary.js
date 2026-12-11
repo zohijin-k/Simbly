@@ -56,13 +56,13 @@ function pendingCriterion(id) {
     { "data-summary": id, "data-pending": "true" },
     h(
       "div",
-      { class: "saved-entry-name" },
+      { class: "s-my-specs__saved-entry-name" },
       h("strong", {}, id === "memory" ? "메모리" : EXP[id].title),
     ),
-    h("span", { class: "svc-sum-cond" }, "아직 고르지 않음"),
+    h("span", { class: "s-my-specs__svc-sum-cond" }, "아직 고르지 않음"),
     h(
       "span",
-      { class: "svc-sum-text" },
+      { class: "s-my-specs__svc-sum-text" },
       h("a", { href: `#/studio/${id}`, "data-action": "start-pending" }, `${name} 체험하기`),
     ),
   );
@@ -83,7 +83,7 @@ export function summaryBlock(
     return h(
       "section",
       {
-        class: "svc-summary summary-empty",
+        class: "s-my-specs__svc-summary s-my-specs__summary-empty",
         "data-section": "svc-summary",
       },
       h("h2", {}, "아직 고른 기준이 없습니다"),
@@ -104,7 +104,7 @@ export function summaryBlock(
     );
   return h(
     "section",
-    { class: "svc-summary", "data-section": "svc-summary" },
+    { class: "s-my-specs__svc-summary", "data-section": "svc-summary" },
     h(
       "h2",
       {},
@@ -113,7 +113,7 @@ export function summaryBlock(
     s.items.length
       ? h(
           "ul",
-          { class: "svc-sum-list" },
+          { class: "s-my-specs__svc-sum-list" },
           (currentPage === "my-specs"
             ? EXPERIENCES.map(
                 (id) => s.items.find((x) => x.id === id) ?? { id, pending: true },
@@ -127,7 +127,7 @@ export function summaryBlock(
               { "data-summary": x.id },
               h(
                 "div",
-                { class: "saved-entry-name" },
+                { class: "s-my-specs__saved-entry-name" },
                 h("strong", {}, x.id === "memory" ? "메모리" : EXP[x.id].title),
                 x.id === "memory"
                   ? h(
@@ -145,17 +145,17 @@ export function summaryBlock(
               ),
               h(
                 "span",
-                { class: "svc-sum-cond" },
+                { class: "s-my-specs__svc-sum-cond" },
                 x.id === "cpu" ? `${x.value.toFixed(2)}초` : x.condition,
                 " ",
                 evTag(x.class),
                 x.id === "cpu"
-                  ? h("small", { class: "saved-condition-detail" }, x.condition)
+                  ? h("small", { class: "s-my-specs__saved-condition-detail" }, x.condition)
                   : null,
               ),
               h(
                 "span",
-                { class: "svc-sum-text" },
+                { class: "s-my-specs__svc-sum-text" },
                 x.id === "memory"
                   ? `${gb(memory.totalGb)} 사용 · ${memory.rows[0].fits ? `${gb(memory.rows[0].remainingGb.value)} 여유` : `${gb(memory.rows[0].overGb.value)} 부족`}`
                   : x.text,
@@ -176,7 +176,7 @@ export function summaryBlock(
     missing.length && currentPage !== "my-specs"
       ? h(
           "p",
-          { class: "small muted svc-sum-missing", "data-missing": missing.join(",") },
+          { class: "small muted s-my-specs__svc-sum-missing", "data-missing": missing.join(",") },
           "아직 고르지 않은 체험: ",
           missing.map((id, i) => [
             i ? " · " : "",

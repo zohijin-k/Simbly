@@ -71,13 +71,13 @@ function summaryBlock(ctx, x, t, k) {
   const row = (key, label, ...content) =>
     h(
       "div",
-      { class: "sum-row", "data-summary": key },
+      { class: "s-my-specs__sum-row", "data-summary": key },
       h("dt", {}, label),
       h("dd", {}, ...content),
     );
   return h(
     "section",
-    { class: "sum-target", "data-target": t.id },
+    { class: "s-my-specs__sum-target", "data-target": t.id },
     h(
       "h3",
       {},
@@ -87,7 +87,7 @@ function summaryBlock(ctx, x, t, k) {
     ),
     h(
       "dl",
-      { class: "sum-list" },
+      { class: "s-my-specs__sum-list" },
       row("goal", "내 목표", t.statement),
       row(
         "reference",

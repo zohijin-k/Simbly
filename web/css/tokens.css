@@ -193,7 +193,7 @@
   }
 
   /* The consumers of the service palette also include embedded experiences. */
-  body:has(:is(.s-home, .svc-studio, .svc-compare, .records-page)) {
+  body:has(:is(.s-home, .svc-studio, .svc-compare, .s-my-specs__records-page)) {
     --ui-space-1: var(--space-1);
     --ui-space-2: var(--space-2);
     --ui-space-3: var(--space-3);
@@ -219,7 +219,7 @@
     --muted: #6e6e73;
     --border: #e5e5e7;
   }
-  :root[data-theme="dark"] :where(body:has(:is(.s-home, .svc-studio, .svc-compare, .records-page))) {
+  :root[data-theme="dark"] :where(body:has(:is(.s-home, .svc-studio, .svc-compare, .s-my-specs__records-page))) {
     --bg: #171719;
     --surface: #1d1d1f;
     --soft: #232326;
@@ -228,7 +228,7 @@
     --border: #38383c;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) :where(body:has(:is(.s-home, .svc-studio, .svc-compare, .records-page))) {
+    :root:not([data-theme="light"]) :where(body:has(:is(.s-home, .svc-studio, .svc-compare, .s-my-specs__records-page))) {
       --bg: #171719;
       --surface: #1d1d1f;
       --soft: #232326;
@@ -254,7 +254,7 @@
   }
   @media (max-width: 900px) {
     :root { --service-gap: 28px; --service-title: 38px; }
-    body:has(> :where(main) > :is(.svc-studio, .s-home, .svc-compare, .records-page)) {
+    body:has(> :where(main) > :is(.svc-studio, .s-home, .svc-compare, .s-my-specs__records-page)) {
       --ui-heading: 650 32px / 40px;
       --ui-section: 600 20px / 28px;
       --ui-body: 400 14px / 20px;
@@ -273,7 +273,7 @@
     }
   }
   @media (min-width: 901px) and (max-height: 760px) {
-    body:has(> :where(main) > :is(.svc-studio, .s-home, .svc-compare, .records-page)) {
+    body:has(> :where(main) > :is(.svc-studio, .s-home, .svc-compare, .s-my-specs__records-page)) {
       --ui-heading: 650 36px / 44px;
       --ui-gutter: var(--ui-space-8);
     }
