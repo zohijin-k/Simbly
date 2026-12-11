@@ -1,9 +1,8 @@
 import { copyComparison, capacityLabel } from "../../engine/experience.mjs";
 import { h, evTag } from "../ui.js";
-import { save } from "../store/index.js";
 import { createCopyLanes } from "../components/copy-lanes.js";
 import { sv, enoughPicker, gb, mbps } from "./common.js";
-import { storageCapacities } from "./storage-model.js";
+import { saveStorageCopyChoice, storageCapacities } from "./storage-model.js";
 import { table } from "./compare-table.js";
 export function storageTab(el, ctx, refresh) {
   const st = sv(ctx).storage;
@@ -92,19 +91,7 @@ export function storageTab(el, ctx, refresh) {
           ? sv(ctx).choices.storage.copy.speedMBps
           : null,
       onPick: (speed) => {
-        const prev = sv(ctx).choices.storage ?? {
-          capacityGb: st.capacityGb,
-          lib: [...st.lib],
-        };
-        sv(ctx).choices.storage = {
-          ...prev,
-          copy: {
-            sizeGb: size.gb,
-            speedMBps: speed,
-            compared: [...s.speedsMBps],
-          },
-        };
-        save();
+        saveStorageCopyChoice(ctx, size.gb, speed);
         refresh();
       },
     }),

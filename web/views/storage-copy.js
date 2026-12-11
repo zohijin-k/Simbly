@@ -7,7 +7,7 @@ import { h, segmented, evTag } from "../ui.js";
 import { save } from "../store/index.js";
 import { createCopyLanes } from "../components/copy-lanes.js";
 import { sv, enoughPicker, gb, mbps } from "./common.js";
-import { storageCapacities } from "./storage-model.js";
+import { saveStorageCopyChoice, storageCapacities } from "./storage-model.js";
 export function createStorageCopy({
   page, ctx, st, s, size, moveScene, moveTotal, moveVerdict, moveStage, copyStage, copyResult,
   copyTransport, copyNote, copyCtl, capacityChoice, speedChoice, fillOutcome, pickCapacity,
@@ -235,8 +235,8 @@ export function createStorageCopy({
   function drawEnough(cmp) {
     const choice = sv(ctx).choices.storage;
     const confirmed =
-      JSON.stringify(choice?.lib) === JSON.stringify(st.lib) &&
-      choice?.capacityGb === st.capacityGb;
+      choice?.capacityGb !== undefined &&
+      JSON.stringify(choice.lib) === JSON.stringify(st.lib);
     capacityChoice.replaceChildren(
       enoughPicker({
         name: "storage-cap",
@@ -256,7 +256,7 @@ export function createStorageCopy({
             ),
           };
         }),
-        value: st.capacityGb,
+        value: choice?.capacityGb ?? null,
         confirmed,
         onPick: pickCapacity,
         journey: { ctx, exp: "storage" },
@@ -280,21 +280,7 @@ export function createStorageCopy({
         })),
         value:
           choice?.copy?.sizeGb === size().gb ? choice.copy.speedMBps : null,
-        onPick: (speed) => {
-          const prev = sv(ctx).choices.storage ?? {
-            capacityGb: st.capacityGb,
-            lib: [...st.lib],
-          };
-          sv(ctx).choices.storage = {
-            ...prev,
-            copy: {
-              sizeGb: size().gb,
-              speedMBps: speed,
-              compared: [...s.speedsMBps],
-            },
-          };
-          save();
-        },
+        onPick: (speed) => saveStorageCopyChoice(ctx, size().gb, speed),
         journey: { ctx, exp: "storage" },
       }),
     );

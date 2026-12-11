@@ -16,7 +16,8 @@ export function createMemoryRenderer({
 }) {
   function draw() {
     const { capacity } = state;
-    const base = memoryRows(ctx, ws(), capacities, capacity);
+    const choice = sv(ctx).choices.memory;
+    const base = memoryRows(ctx, ws(), capacities, choice?.capacityGb);
     const { cmp, segments } = base;
     state.pressure = pressureOf(cmp.totalGb, capacity);
     // Capacity cards speak in pressure terms: room left, a tight fit, or how much is missing.
@@ -175,7 +176,7 @@ export function createMemoryRenderer({
     noCurrentDemands.hidden = currentRows.length > 0;
     otherDemands.hidden = otherRows.length === 0;
     for (const [cap, { input, visual, label, status }] of capacityButtons) {
-      const on = cap === capacity;
+      const on = cap === choice?.capacityGb;
       input.checked = on;
       label.classList.toggle("on", on);
       label.dataset.status = rows.find(
@@ -213,10 +214,8 @@ export function createMemoryRenderer({
       : PRESSURE[state.pressure].caption;
     if (capacityCaption.textContent !== caption)
       capacityCaption.textContent = caption;
-    const choice = sv(ctx).choices.memory;
     const isSaved =
       choice &&
-      choice.capacityGb === capacity &&
       signature(choice.workspace) === signature(ws());
     const stepKey = `${Boolean(isSaved)}/${empty}`;
     if (memoryStep.dataset.key !== stepKey) {

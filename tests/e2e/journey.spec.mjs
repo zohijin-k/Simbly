@@ -235,3 +235,89 @@ test("GPU 체험과 상세 비교에서 항목별로 기준을 저장하고 각�
   expect((await stored(page)).service.choices.gpu).toEqual(choices);
   expect(errors).toEqual([]);
 });
+
+test("첫 용량 화면은 장면의 기본값만 보여 주고, 메모리 기준은 직접 선택하면 저장한다", async ({ page }) => {
+  const memory = 'input[name="memory-capacity"]';
+  const storage = 'input[name="enough-storage-cap"]';
+  await open(page, "#/studio/memory");
+  await expect(page.locator(".memory-verdict")).toContainText("16GB 기준");
+  await expect(page.locator(`${memory}:checked`)).toHaveCount(0);
+  expect((await stored(page)).service.choices.memory).toBeUndefined();
+  await page.locator('.memory-app[data-program="photo"]').click();
+  await expect(page.locator(`${memory}:checked`)).toHaveCount(0);
+  expect((await stored(page)).service.choices.memory).toBeUndefined();
+  await open(page, "#/compare/memory");
+  await expect(page.locator('input[name="enough-cmp-memory"]:checked')).toHaveCount(0);
+  await open(page, "#/studio/memory");
+  await pick(page, `${memory}[data-capacity="16"]`);
+  expect((await stored(page)).service.choices.memory.capacityGb).toBe(16);
+
+  await open(page, "#/compare/memory");
+  await expect(page.locator('input[name="enough-cmp-memory"][data-value="16"]')).toBeChecked();
+  await pick(page, 'input[name="enough-cmp-memory"][data-value="24"]');
+  await open(page, "#/studio/memory");
+  await expect(page.locator(`${memory}[data-capacity="24"]`)).toBeChecked();
+  await expect(page.locator(".memory-verdict")).toContainText("24GB 기준");
+
+  await open(page, "#/studio/storage");
+  await expect(page.locator('[data-stage="storage-fill"] .workspace-caption')).toContainText("512GB 기준");
+  await expect(page.locator(`${storage}:checked`)).toHaveCount(0);
+  expect((await stored(page)).service.choices.storage).toBeUndefined();
+  await pick(page, `${storage}[data-value="512"]`);
+  expect((await stored(page)).service.choices.storage).toEqual({ capacityGb: 512, lib: STORAGE.lib });
+});
+
+test("복사 속도만 고른 기록은 용량 없이 저장되며 작업과 기준에서 파일 옮기기로 돌아간다", async ({ page }) => {
+  const errors = collectErrors(page);
+  await open(page, "#/studio/storage");
+  await page.getByRole("tab", { name: "파일 옮기기" }).click();
+  await pick(page, 'input[name="enough-storage-speed"][data-value="1500"]');
+  const choice = { lib: STORAGE.lib, copy: { sizeGb: 45, speedMBps: 1500, compared: [500, 1500, 3000] } };
+  expect((await stored(page)).service.choices.storage).toEqual(choice);
+  await open(page, "#/compare/storage");
+  await expect(page.locator('input[name="enough-cmp-storage"][data-value="1500"]')).toBeChecked();
+  await pick(page, 'input[name="enough-cmp-storage"][data-value="3000"]');
+  choice.copy.speedMBps = 3000;
+  expect((await stored(page)).service.choices.storage).toEqual(choice);
+
+  await open(page, "#/my-specs");
+  await page.evaluate((key) => {
+    const state = JSON.parse(localStorage.getItem(key));
+    state.service.storage.capacityGb = 2000;
+    state.service.storage.copy = "game";
+    localStorage.setItem(key, JSON.stringify(state));
+  }, "simbly.v3.state.2");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
+  const card = page.locator('li[data-summary="storage"]');
+  await expect(card).toContainText("3000 MB/s");
+  await expect(card).toContainText("45GB 복사 15.0초(가상 3,000 MB/s)면 충분");
+  await expect(card).not.toContainText(/GB 남음|용량 부족|512GB|2TB/);
+  await card.getByRole("link", { name: "체험으로 돌아가기" }).click();
+  await waitRoute(page, "#/studio/storage/copy");
+  await expect(page.getByRole("tab", { name: "파일 옮기기" })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator('input[name="enough-storage-speed"][data-value="3000"]')).toBeChecked();
+  await expect(page.locator('input[name="enough-storage-cap"]:checked')).toHaveCount(0);
+  const state = (await stored(page)).service;
+  expect(state.storage).toMatchObject({ capacityGb: 2000, copy: "video" });
+  expect(state.choices.storage).toEqual(choice);
+  expect(errors).toEqual([]);
+});
+
+test("큰 용량으로 바꿔 보는 동작과 상세 비교의 복사 선택은 용량 기준을 만들지 않는다", async ({ page }) => {
+  await open(page, "#/studio/storage");
+  for (let i = 0; i < 6; i++) {
+    await page.locator('[data-file="game"] [data-action="add-file"]').click();
+  }
+  await page.getByRole("button", { name: "1TB로 바꿔 보기" }).click();
+  await expect(page.locator('[data-stage="storage-fill"] .workspace-caption')).toContainText("1TB 기준");
+  await expect(page.locator('input[name="enough-storage-cap"]:checked')).toHaveCount(0);
+  expect((await stored(page)).service.choices.storage).toBeUndefined();
+
+  await open(page, "#/compare/storage");
+  await expect(page.locator('input[name="enough-cmp-storage"]:checked')).toHaveCount(0);
+  await pick(page, 'input[name="enough-cmp-storage"][data-value="1500"]');
+  const { storage } = (await stored(page)).service.choices;
+  expect(storage.copy.speedMBps).toBe(1500);
+  expect(storage).not.toHaveProperty("capacityGb");
+});

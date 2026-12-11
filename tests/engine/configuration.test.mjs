@@ -275,6 +275,30 @@ test("state: valid legacy state is preserved and additive defaults do not erase 
   assert.deepEqual(r.state.customKeep, input.customKeep);
   assert.deepEqual(r.state.service.memory, input.service.memory);
 });
+test("state: capacity-only, copy-only and legacy combined storage choices survive reload and archival", () => {
+  const { config, catalog } = fixture();
+  const input = defaults();
+  const copy = { sizeGb: 45, speedMBps: 1500, compared: [500, 1500, 3000] };
+  for (const storage of [
+    { capacityGb: 512 },
+    { copy },
+    { capacityGb: 512, lib: ["apps", "photos"], copy },
+  ]) {
+    input.service.choices.storage = storage;
+    input.service.configuration.archive = [{ id: "storage", kind: "service-choices", snapshot: { storage } }];
+    const { state, issues } = decodeState(JSON.stringify(input), defaults());
+    assert.deepEqual(issues, []);
+    assert.deepEqual(validateServiceReferences(state.service, config, catalog), []);
+    assert.deepEqual(state.service.choices.storage, storage);
+    assert.deepEqual(state.service.configuration.archive[0].snapshot.storage, storage);
+  }
+  for (const storage of [{}, { lib: ["apps"] }, { copy: {} }, { capacityGb: null, copy }]) {
+    input.service.choices.storage = storage;
+    const result = decodeState(JSON.stringify(input), defaults());
+    assert.equal(result.state.service.choices.storage, undefined);
+    assert.equal(result.needsBackup, true);
+  }
+});
 test("state: combined memory examples and edited file usage survive reload", () => {
   const { config, catalog } = fixture();
   const input = defaults();

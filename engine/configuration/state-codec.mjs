@@ -356,7 +356,7 @@ export function validateServiceReferences(decoded, config, catalog) {
     const c = /** @type {import("../service/types.d.ts").ExperienceChoices} */ (item.snapshot),
       ok =
         (!c.memory || ws(c.memory.workspace)) &&
-        (!c.storage || /** @type {string[]} */ (c.storage.lib).every((id) => files.has(id)));
+        (c.storage?.lib ?? []).every((id) => files.has(id));
     if (!ok) issues.push("알 수 없는 보관 작업");
     return ok;
   });

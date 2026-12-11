@@ -44,6 +44,7 @@ function legacyRecord() {
     choices: {
       cpu: { complexity: "detailed", multiplier: 2, compared: [1, 2] },
       memory: { capacityGb: 16, workspace: { open: ["browser", "docs"], data: [], overrides: {} } },
+      storage: { capacityGb: 512, lib: ["apps", "photos"], copy: { sizeGb: 45, speedMBps: 1500, compared: [500, 1500, 3000] } },
     },
     mac: { modelId: "air13-m5", picks },
   };
@@ -63,6 +64,7 @@ test("예전 형식 기록: 경고 없이 열고 기준과 보관 데이터를 �
   const seconds = cpuComparison(config, { complexity: "detailed", multipliers: [1, 2] }).rows.find((r) => r.multiplier === 2).seconds;
   await expect(page.locator('li[data-summary="cpu"]')).toContainText(`${seconds.toFixed(2)}초`);
   await expect(page.locator('li[data-summary="memory"]')).toContainText("16GB");
+  await expect(page.locator('li[data-summary="storage"]')).toContainText("512GB · 1500 MB/s");
   // 화면을 옮겨 저장이 일어난 뒤에도 MacBook 선택과 구성 기록은 지워지지 않는다.
   await page.locator('li[data-summary="cpu"] a[href="#/studio/cpu"]').click();
   await expect(page.locator('input[name="enough-cpu"][data-value="2"]')).toBeChecked();

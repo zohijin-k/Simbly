@@ -3,7 +3,7 @@
 import { cpuComparison } from "./cpu.mjs";
 import { GPU_CRITERIA, gpuLaneStats, gpuLaneLabel, normalizeGpuChoices } from "./gpu.mjs";
 import { memoryComparison } from "./memory.mjs";
-import { copyComparison, storageUsage, capacityLabel } from "./storage.mjs";
+import { copyJob, storageUsage, capacityLabel } from "./storage.mjs";
 
 // The CPU experience shows the complexity ids as photo-correction depth.
 const CPU_DEPTH = { simple: "기본", normal: "보통", detailed: "정밀" };
@@ -36,15 +36,26 @@ export function experienceSummary(config, choices = {}) {
   }
   const s = choices.storage;
   if (s) {
-    const u = storageUsage(config, s.lib ?? [], s.capacityGb);
+    const { capacityGb, copy } = s;
+    const lib = s.lib ?? [];
+    const usage = capacityGb === undefined ? null : storageUsage(config, lib, capacityGb);
+    const job = copy ? copyJob(config, { ...copy, capacityGb, lib }) : null;
+    const seconds = /** @type {number} */ (job?.seconds?.value);
     let copyText = "";
-    if (s.copy) {
-      const copy = s.copy;
-      const cmp = copyComparison(config, { sizeGb: s.copy.sizeGb, speeds: s.copy.compared, capacityGb: s.capacityGb, lib: s.lib ?? [] });
-      const row = cmp.rows.find((r) => r.speedMBps === copy.speedMBps);
-      if (row) copyText = row.refused ? ` · ${s.copy.sizeGb}GB 복사는 용량 부족` : ` · ${s.copy.sizeGb}GB 복사 ${/** @type {number} */ (row.seconds).toFixed(1)}초(가상 ${s.copy.speedMBps.toLocaleString("en-US")} MB/s)면 충분`;
+    if (copy) {
+      copyText = job?.refused
+        ? `${copy.sizeGb}GB 복사는 용량 부족`
+        : `${copy.sizeGb}GB 복사 ${seconds.toFixed(1)}초(가상 ${copy.speedMBps.toLocaleString("en-US")} MB/s)면 충분`;
     }
-    out.push({ id: "storage", class: "Illustrative", condition: `${capacityLabel(s.capacityGb)}${s.copy ? ` · ${s.copy.speedMBps} MB/s` : ""}`, value: /** @type {number} */ (u.freeGb.value), text: `내 파일 ${u.filesGb.value}GB를 넣고 ${u.freeGb.value}GB 남음${u.full ? ` (들어가지 않은 파일 ${u.refused.length}개)` : ""}${copyText}` });
+    const capacityText = usage
+      ? `내 파일 ${usage.filesGb.value}GB를 넣고 ${usage.freeGb.value}GB 남음${usage.full ? ` (들어가지 않은 파일 ${usage.refused.length}개)` : ""}`
+      : "";
+    out.push({
+      id: "storage", class: "Illustrative",
+      condition: [capacityGb === undefined ? "" : capacityLabel(capacityGb), copy ? `${copy.speedMBps} MB/s` : ""].filter(Boolean).join(" · "),
+      value: usage ? /** @type {number} */ (usage.freeGb.value) : seconds,
+      text: [capacityText, copyText].filter(Boolean).join(" · "),
+    });
   }
   return { items: out, notPurchaseRecommendation: true, note: "가상 조건에서 내가 충분하다고 느낀 기준입니다. 실제 제품의 성능이나 구매 추천이 아닙니다." };
 }

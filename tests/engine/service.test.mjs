@@ -313,3 +313,19 @@ test("Summary: re-derived from the engine (not stored numbers) and never a purch
   assert.match(s.items[3].text, /30\.0초/);
   for (const x of s.items) assert.equal(x.class, "Illustrative");
 });
+
+test("Summary: copy-only criterion reports time independently of storage capacity", () => {
+  const copy = { sizeGb: 45, speedMBps: 1500, compared: [500, 1500, 3000] };
+  const lib = ["game", "game", "game", "game", "game", "game"];
+  const [copyOnly] = experienceSummary(cfg, { storage: { lib, copy } }).items;
+  assert.deepEqual(copyOnly, {
+    id: "storage", class: "Illustrative", condition: "1500 MB/s", value: 30,
+    text: "45GB 복사 30.0초(가상 1,500 MB/s)면 충분",
+  });
+  const [capacityOnly] = experienceSummary(cfg, { storage: { capacityGb: 512, lib } }).items;
+  assert.equal(capacityOnly.condition, "512GB");
+  assert.match(capacityOnly.text, /2GB 남음/);
+  const [both] = experienceSummary(cfg, { storage: { capacityGb: 512, lib, copy } }).items;
+  assert.equal(both.condition, "512GB · 1500 MB/s");
+  assert.equal(both.text, `${capacityOnly.text} · 45GB 복사는 용량 부족`);
+});

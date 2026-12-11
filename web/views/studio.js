@@ -14,7 +14,7 @@ const VIEWS = {
   memory: memoryStudio,
   storage: storageStudio,
 };
-export function renderServiceStudio(root, ctx, [id]) {
+export function renderServiceStudio(root, ctx, [id, mode]) {
   const exp = EXPERIENCES.includes(id) ? id : "cpu";
   const work = createWorkProfile(ctx);
   const page = h("div", { class: "page tool-content" });
@@ -44,7 +44,7 @@ export function renderServiceStudio(root, ctx, [id]) {
     controls.before(deck);
     deck.append(controls, transport);
   }
-  arrangeExperience(page, exp);
+  arrangeExperience(page, exp, mode);
   // The "작동 원리" switch belongs to the scene, so it sits on the scene's own line and the
   // right-hand action row stays one line high on a laptop screen.
   const actions = page.querySelector(".experience-detail-actions");

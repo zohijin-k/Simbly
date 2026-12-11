@@ -144,25 +144,24 @@ export function memoryStudio(page, ctx) {
     updated.presetSelection = memoryPresetSelection(updated);
     st.workspace = updated;
     // Once a capacity has been picked, the saved criterion follows the apps as they change.
-    if (sv(ctx).choices.memory) saveChoice();
+    const choice = sv(ctx).choices.memory;
+    if (choice && updated.open.length) saveChoice(choice.capacityGb);
     save();
     draw();
   };
   const clearWorkspace = () =>
     set({ ...emptyWorkspace(), overrides: ws().overrides });
   // Like CPU, GPU and storage, picking a capacity saves it; the line below shows the next step.
-  function saveChoice() {
-    if (!ws().open.length) return false;
+  function saveChoice(cap) {
     sv(ctx).choices.memory = {
-      capacityGb: capacity,
+      capacityGb: cap,
       workspace: structuredClone(ws()),
     };
-    return true;
   }
   function chooseCapacity(cap) {
     capacity = cap;
     st.focusCap = cap;
-    saveChoice();
+    saveChoice(cap);
     save();
     draw();
   }

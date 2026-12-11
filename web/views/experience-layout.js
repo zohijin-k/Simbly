@@ -3,7 +3,7 @@ import { specGuide } from "../components/spec-guide.js";
 import { experienceDialog } from "./experience-dialog.js";
 import { h } from "../ui.js";
 // One bounded work surface. Existing controls, engine references and handlers are reused.
-export function arrangeExperience(page, id) {
+export function arrangeExperience(page, id, mode = null) {
   if (id === "memory") return;
   if (id === "gpu") return arrangeGpuExperience(page);
   const heading = page.querySelector(".studio-head");
@@ -153,6 +153,7 @@ export function arrangeExperience(page, id) {
       buttons.push(b);
       tabs.append(b);
     }
+    if (mode === "copy") select(1);
     // Like the CPU and GPU switches, the mode switch opens the right column, so every card starts on one line.
     visual.append(fillPane, copyPane);
     footer.append(fillFooter, copyFooter);

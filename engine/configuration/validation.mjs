@@ -42,7 +42,7 @@ export function validChoice(id, c) {
     return number(c.capacityGb) && validWorkspace(c.workspace);
   if (id === "storage")
     return (
-      number(c.capacityGb) &&
+      (c.capacityGb === undefined ? Boolean(c.copy) : number(c.capacityGb)) &&
       ids(c.lib ?? []) &&
       (!c.copy ||
         (object(c.copy) &&

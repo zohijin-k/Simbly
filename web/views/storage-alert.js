@@ -3,7 +3,7 @@ import { h } from "../ui.js";
 import { gb } from "./common.js";
 import { storageCapacities } from "./storage-model.js";
 export function createStorageAlert({
-  ctx, st, s, fillStage, setLib, pickCapacity,
+  ctx, st, s, fillStage, setLib, showCapacity,
 }) {
   // Felt consequence of a small drive: saving fails the way a full computer refuses it (virtual).
   const fullAlert = h("div", {
@@ -63,7 +63,7 @@ export function createStorageAlert({
                   "data-action": "bigger-capacity",
                   onclick: () => {
                     hideFullAlert();
-                    pickCapacity(bigger);
+                    showCapacity(bigger);
                   },
                 },
                 `${capacityLabel(bigger)}로 바꿔 보기`,

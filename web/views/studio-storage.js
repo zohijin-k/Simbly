@@ -55,7 +55,7 @@ export function storageStudio(page, ctx) {
     fillDrivesBody,
     meterCaption,
   );
-  const { showFullAlert, hideFullAlert } = createStorageAlert({ctx, st, s, fillStage, setLib, pickCapacity});
+  const { showFullAlert, hideFullAlert } = createStorageAlert({ctx, st, s, fillStage, setLib, showCapacity});
   const fileNodes = new Map();
   let fileOrder = [...new Set(st.lib)];
   let activeFile = fileOrder.at(-1) ?? null;
@@ -231,13 +231,16 @@ export function storageStudio(page, ctx) {
   });
 
   function pickCapacity(c) {
-    const choice = sv(ctx).choices.storage;
-    st.capacityGb = c;
     sv(ctx).choices.storage = {
-      ...(choice ?? {}),
+      ...sv(ctx).choices.storage,
       capacityGb: c,
       lib: [...st.lib],
     };
+    showCapacity(c);
+  }
+
+  function showCapacity(c) {
+    st.capacityGb = c;
     save();
     if (!storageUsage(ctx.svc, st.lib, c).full) hideFullAlert();
     drawFill();

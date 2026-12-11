@@ -5,7 +5,8 @@ import { sv, memoryCapacities, enoughPicker, gb } from "./common.js";
 import { memoryRows } from "./rows.js";
 import { table } from "./compare-table.js";
 export function memoryTab(el, ctx, refresh) {
-  const ws = sv(ctx).memory.workspace;
+  const { memory, choices } = sv(ctx);
+  const ws = memory.workspace;
   const stage = h("div", { class: "svc-stage" });
   const bars = createCapacityBars(stage, { compact: true });
   const { cmp, rows } = memoryRows(ctx, ws, memoryCapacities(ctx));
@@ -48,15 +49,16 @@ export function memoryTab(el, ctx, refresh) {
         value: r.capacityGb,
         label: `${r.capacityGb}GB`,
       })),
-      value: sv(ctx).choices.memory?.capacityGb ?? null,
-      onPick: (cap) => (
-        (sv(ctx).choices.memory = {
+      value: choices.memory?.capacityGb ?? null,
+      onPick: (cap) => {
+        memory.focusCap = cap;
+        choices.memory = {
           capacityGb: cap,
           workspace: structuredClone(ws),
-        }),
-        save(),
-        refresh()
-      ),
+        };
+        save();
+        refresh();
+      },
     }),
   );
   return () => {};

@@ -41,14 +41,15 @@ function reopenChoice(ctx, id, criterion = undefined) {
         )?.[0] ?? "custom");
     }
   } else if (id === "storage") {
+    const { capacityGb, lib, copy } = s.choices.storage;
     const cfg = ctx.svc.storage;
-    if (Array.isArray(choice.lib)) s.storage.lib = [...choice.lib];
-    if (choice.capacityGb > 0) {
-      s.storage.capacityGb = choice.capacityGb;
-      if (!cfg.capacitiesGb.includes(choice.capacityGb)) s.storage.extraCap = choice.capacityGb;
+    if (Array.isArray(lib)) s.storage.lib = [...lib];
+    if (capacityGb !== undefined) {
+      s.storage.capacityGb = capacityGb;
+      if (!cfg.capacitiesGb.includes(capacityGb)) s.storage.extraCap = capacityGb;
     }
-    const copy = cfg.copySizes.find((c) => c.gb === choice.copy?.sizeGb);
-    if (copy) s.storage.copy = copy.id;
+    const file = cfg.copySizes.find((c) => c.gb === copy?.sizeGb);
+    if (file) s.storage.copy = file.id;
   }
   save();
 }
@@ -151,6 +152,7 @@ export function summaryBlock(
             const x = s.items.find((item) => item.id === id);
             if (!x) return pendingCriterion(id);
             if (x.id === "gpu") return gpuCriteriaCard(ctx, s.items);
+            const copyOnly = x.id === "storage" && sv(ctx).choices.storage?.capacityGb === undefined;
             return h(
               "li",
               { "data-summary": x.id },
@@ -192,7 +194,7 @@ export function summaryBlock(
                 h(
                   "a",
                   {
-                    href: `#/studio/${x.id}`,
+                    href: copyOnly ? "#/studio/storage/copy" : `#/studio/${x.id}`,
                     onclick: () => reopenChoice(ctx, x.id),
                   },
                   "체험으로 돌아가기",

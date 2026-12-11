@@ -22,7 +22,9 @@ export interface LegacyGpuChoice { lane: GpuLane; compared?: unknown }
 export type GpuChoices = Partial<Record<GpuPair, GpuChoice>> & { unknown?: LegacyGpuChoice };
 export interface MemoryChoice { capacityGb: number; workspace: Workspace }
 export interface CopyChoice { sizeGb: number; speedMBps: number; compared: number[] }
-export interface StorageChoice { capacityGb: number; lib?: string[]; copy?: CopyChoice }
+export type StorageChoice = { lib?: string[] } & (
+  { capacityGb: number; copy?: CopyChoice } | { capacityGb?: undefined; copy: CopyChoice }
+);
 export interface ExperienceChoices {
   cpu?: CpuChoice; gpu?: GpuChoices; memory?: MemoryChoice; storage?: StorageChoice;
 }
