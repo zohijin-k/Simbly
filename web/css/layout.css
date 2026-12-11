@@ -149,17 +149,17 @@
     .l-footer__line { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
     .l-footer__records { margin-left: 0; width: 100%; }
   }
-  :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) :is(.l-header__inner,.l-footer) {
+  :where(body:has(:is(.s-home,.svc-studio,.svc-compare,.records-page))) :is(.l-header__inner,.l-footer) {
     max-width: calc(var(--layout-content-max) + 2 * var(--ui-gutter));
     margin-inline: auto;
     padding-inline: var(--ui-gutter);
   }
-  :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) .l-header__inner {
+  :where(body:has(:is(.s-home,.svc-studio,.svc-compare,.records-page))) .l-header__inner {
     min-height: var(--space-14);
     padding-block: var(--ui-space-2);
   }
   @media (390px <= width <= 640px) {
-    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) .l-header__inner {
+    :where(body:has(:is(.s-home,.svc-studio,.svc-compare,.records-page))) .l-header__inner {
       display: flex;
       flex-wrap: nowrap;
       gap: var(--ui-space-3);
@@ -168,16 +168,16 @@
     .l-nav__link { font-size: var(--font-caption); }
   }
   @media (min-width: 901px) {
-    body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page)) {
+    body:has(:is(.s-home,.svc-studio,.svc-compare,.records-page)) {
       display: flex;
       flex-direction: column;
       min-height: 100svh;
     }
-    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) > :is(main,.l-footer) { width: 100%; box-sizing: border-box; }
-    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) > main { flex: 1 0 auto; }
-    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) .l-footer { padding-block: var(--space-4); }
-    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) .l-footer p { margin-top: var(--space-2); }
-    :where(body:has(:is(.service-home,.svc-studio,.svc-compare,.records-page))) .l-footer__line { margin-bottom: var(--space-2); }
+    :where(body:has(:is(.s-home,.svc-studio,.svc-compare,.records-page))) > :is(main,.l-footer) { width: 100%; box-sizing: border-box; }
+    :where(body:has(:is(.s-home,.svc-studio,.svc-compare,.records-page))) > main { flex: 1 0 auto; }
+    :where(body:has(:is(.s-home,.svc-studio,.svc-compare,.records-page))) .l-footer { padding-block: var(--space-4); }
+    :where(body:has(:is(.s-home,.svc-studio,.svc-compare,.records-page))) .l-footer p { margin-top: var(--space-2); }
+    :where(body:has(:is(.s-home,.svc-studio,.svc-compare,.records-page))) .l-footer__line { margin-bottom: var(--space-2); }
   }
   @media print { .l-header, .l-footer { display: none; } }
 }
@@ -323,14 +323,14 @@ main:has(> .tool-shell) {
 }
 
 main:has(> .tool-shell),
-main:has(> .service-home),
+main:has(> .s-home),
 main:has(> .svc-compare),
 main:has(> .records-page) {
   max-width: 1360px;
   padding: 0 40px 80px;
 }
 
-.page.service-home,
+.page.s-home,
 .page.svc-compare,
 .page.records-page {
   max-width: var(--service-width);
@@ -340,7 +340,7 @@ main:has(> .records-page) {
 @media (max-width: 640px) {
 
   main:has(> .tool-shell),
-  main:has(> .service-home),
+  main:has(> .s-home),
   main:has(> .svc-compare),
   main:has(> .records-page) {
     padding: 0 20px 48px;
@@ -411,7 +411,7 @@ main:has(> .records-page) {
 }
 
 /* Home tabs already name the task; keep the shared card without a repeated title. */
-.home-experience > .studio-head {
+.s-home__content > .studio-head {
   display: none;
 }
 /* One primary destination for trying specifications; theme follows all navigation. */
@@ -469,11 +469,11 @@ main:has(> .records-page) {
   }
 }
 
-body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
+body main:has(> :is(.s-home, .svc-studio, .svc-compare, .records-page)) {
   padding: var(--ui-space-6) var(--ui-gutter) var(--ui-space-12);
   overflow: visible;
 }
-.page:is(.service-home, .svc-studio, .svc-compare, .records-page) {
+.page:is(.s-home, .svc-studio, .svc-compare, .records-page) {
   width: 100%;
   max-width: none;
   min-height: 0;
@@ -517,7 +517,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
 /* Records are an overview followed by saved configurations and comparable criteria. */
 
 @media (min-width: 901px) and (max-height: 760px) {
-  main:has(> :is(.svc-studio, .service-home, .svc-compare)) {
+  main:has(> :is(.svc-studio, .s-home, .svc-compare)) {
     padding-top: 16px;
   }
   .page.svc-studio {
@@ -535,7 +535,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
   .page.svc-compare {
     gap: 16px;
   }
-  body main:has(> :is(.svc-studio, .service-home, .svc-compare)) {
+  body main:has(> :is(.svc-studio, .s-home, .svc-compare)) {
     padding-top: var(--ui-space-3);
   }
   .page.svc-studio[data-exp="storage"],
@@ -557,7 +557,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
 }
 
 @media (max-width: 640px) {
-  body main:has(> :is(.svc-studio, .service-home, .svc-compare, .records-page)) {
+  body main:has(> :is(.svc-studio, .s-home, .svc-compare, .records-page)) {
     padding-block: var(--ui-space-3) var(--ui-space-8);
   }
   .page.svc-studio {
@@ -596,14 +596,14 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
 /* Header entry to 작업과 기준: a person icon in a 44px square like the theme button; the name stays as its label. */
 
 /* Page width: header, content and footer share one centered column, at most 1200px of content. */
-body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
+body main:has(> :is(.s-home, .svc-studio, .svc-compare, .records-page)) {
   max-width: calc(var(--layout-content-max) + 2 * var(--ui-gutter));
 }
 
 @media (min-width: 901px) {
   /* One screen on a desktop window: header gap, tab → description → scene gaps and the footer are
      tightened so the whole page, footer included, fits a 1494×948 window (2026-12-09). */
-  body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
+  body main:has(> :is(.s-home, .svc-studio, .svc-compare, .records-page)) {
     padding-block: 8px 24px;
   }
   .page.svc-studio,
@@ -621,7 +621,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
 @media (max-width: 900px) {
   /* Mobile follows the same lines (2026-12-09): the experience tabs 8px under the header on home and every
      experience, with "내 작업 선택" on the tab row as on home; title-only pages 16px under the header. */
-  body main:has(> :is(.service-home, .svc-studio)) {
+  body main:has(> :is(.s-home, .svc-studio)) {
     padding-top: 8px;
   }
   body main:has(> :is(.svc-compare, .records-page)) {
@@ -895,7 +895,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
   }
 }
 
-.home-experience > .experience-layout {
+.s-home__content > .experience-layout {
   margin-top: 0;
 }
 
@@ -1057,7 +1057,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
 }
 
 @media (min-width: 901px) {
-  .home-experience > .work-card {
+  .s-home__content > .work-card {
     height: calc(100dvh - 280px);
     min-height: 450px;
     margin: 0;
@@ -1076,7 +1076,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
 }
 
 .tool-content > .experience-cpu,
-.home-experience > .experience-cpu {
+.s-home__content > .experience-cpu {
   flex: none;
   height: auto;
   min-height: 0;
@@ -1084,7 +1084,7 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
 }
 
 .tool-content > .gpu-workbench,
-.home-experience > .gpu-workbench {
+.s-home__content > .gpu-workbench {
   flex: none;
   height: auto;
   min-height: 0;

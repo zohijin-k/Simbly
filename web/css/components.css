@@ -544,7 +544,7 @@ code {
   .cap-seg {
     transition: none;
   }
-  :is(.tool-shell, .service-home, .svc-compare, .records-page) :is(button, .btn, .memory-capacity-option, .svc-enough-opt) {
+  :is(.tool-shell, .s-home, .svc-compare, .records-page) :is(button, .btn, .memory-capacity-option, .svc-enough-opt) {
     transition: none !important;
     transform: none !important;
   }
@@ -1154,7 +1154,7 @@ input[type="checkbox"] {
   margin: 10px 0;
 }
 
-.service-home .btn {
+.s-home .btn {
   min-height: 44px;
   border-radius: 980px;
   padding: 12px 20px;
@@ -1227,7 +1227,7 @@ input[type="checkbox"] {
   margin: 0 0 12px;
 }
 .tool-content .btn.primary,
-.service-home .btn.primary,
+.s-home .btn.primary,
 .svc-compare .btn.primary,
 .records-page .btn.primary {
   background: var(--primary-action);
@@ -1311,11 +1311,11 @@ input[type="checkbox"] {
   color: var(--on-primary-action);
 }
 
-:is(.tool-shell, .service-home, .svc-compare, .records-page) :is(button, .btn, select, summary, .memory-capacity-option, .svc-enough-opt) {
+:is(.tool-shell, .s-home, .svc-compare, .records-page) :is(button, .btn, select, summary, .memory-capacity-option, .svc-enough-opt) {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-:is(.tool-shell, .service-home, .svc-compare, .records-page) :is(button, .btn, .memory-capacity-option, .svc-enough-opt) {
+:is(.tool-shell, .s-home, .svc-compare, .records-page) :is(button, .btn, .memory-capacity-option, .svc-enough-opt) {
   transition:
     background-color 140ms ease,
     border-color 140ms ease,
@@ -1323,10 +1323,10 @@ input[type="checkbox"] {
     color 140ms ease;
 }
 
-:is(.tool-shell, .service-home, .svc-compare, .records-page) button:disabled {
+:is(.tool-shell, .s-home, .svc-compare, .records-page) button:disabled {
   cursor: default;
 }
-:is(.tool-shell, .service-home, .svc-compare, .records-page) .btn {
+:is(.tool-shell, .s-home, .svc-compare, .records-page) .btn {
   border-radius: 12px;
   font-weight: 550;
   min-height: 46px;
@@ -1334,12 +1334,12 @@ input[type="checkbox"] {
   line-height: 1.5;
   box-shadow: none;
 }
-:is(.tool-shell, .service-home, .svc-compare, .records-page) .btn.primary {
+:is(.tool-shell, .s-home, .svc-compare, .records-page) .btn.primary {
   background: var(--primary-action);
   border-color: var(--primary-action);
   color: var(--on-primary-action);
 }
-:is(.tool-shell, .service-home, .svc-compare, .records-page) .btn.text {
+:is(.tool-shell, .s-home, .svc-compare, .records-page) .btn.text {
   border-color: transparent;
   background: transparent;
   text-decoration: none;
@@ -1347,11 +1347,11 @@ input[type="checkbox"] {
 }
 
 @media (hover: hover) {
-  :where(.tool-shell, .service-home, .svc-compare, .records-page) :is(.btn, button):not(:disabled):hover {
+  :where(.tool-shell, .s-home, .svc-compare, .records-page) :is(.btn, button):not(:disabled):hover {
     border-color: var(--muted);
   }
 
-  :is(.tool-shell, .service-home, .svc-compare, .records-page) :is(.memory-capacity-option, .svc-enough-opt):hover {
+  :is(.tool-shell, .s-home, .svc-compare, .records-page) :is(.memory-capacity-option, .svc-enough-opt):hover {
     border-color: var(--muted);
   }
   :is(.studio-experiences, .experience-switch) :is(a, button):hover:not([aria-current], [aria-selected="true"], [aria-checked="true"], :active) {
@@ -2748,7 +2748,7 @@ input[type="checkbox"] {
 .service-experience .work-card :is(.controls, .studio-control-deck) {
   gap: var(--ui-space-6);
 }
-:is(.service-home, .svc-compare, .records-page) .btn.primary,
+:is(.s-home, .svc-compare, .records-page) .btn.primary,
 .svc-studio .work-card .btn.primary {
   min-height: 44px;
   padding: 10px 20px;

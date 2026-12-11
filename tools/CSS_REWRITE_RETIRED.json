@@ -11,5 +11,8 @@
   "footer-research": "l-footer__research",
   "icon-btn": "c-icon-button",
   "skip": "l-skip",
-  "toast": "c-toast"
+  "toast": "c-toast",
+  "service-home": "s-home",
+  "home-experience-toolbar": "s-home__toolbar",
+  "home-experience": "s-home__content"
 }

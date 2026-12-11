@@ -1263,10 +1263,10 @@
   box-shadow: var(--selection-inset);
 }
 /* Settings open in a dialog, so the scene card only matches the fixed choice column; the scene takes the extra height. */
-:is(.svc-studio, .home-experience)[data-exp="memory"] .memory-workbench > .memory-live {
+:is(.svc-studio, .s-home__content)[data-exp="memory"] .memory-workbench > .memory-live {
   align-self: stretch;
 }
-:is(.svc-studio, .home-experience)[data-exp="memory"] .memory-workbench > .memory-live > .workspace-desktop {
+:is(.svc-studio, .s-home__content)[data-exp="memory"] .memory-workbench > .memory-live > .workspace-desktop {
   flex: 1 0 auto;
 }
 

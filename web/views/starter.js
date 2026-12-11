@@ -17,7 +17,7 @@ export function renderServiceStarter(root, ctx) {
   let current = "memory",
     dispose = null;
   const panel = h("div", {
-    class: "tool-content home-experience",
+    class: "tool-content s-home__content",
     id: "home-experience",
     role: "tabpanel",
     "aria-label": "사양 체험",
@@ -82,17 +82,17 @@ export function renderServiceStarter(root, ctx) {
   root.append(
     h(
       "section",
-      { class: "page service-home service-experience" },
+      { class: "page s-home service-experience" },
       h(
         "div",
-        { class: "home-experience-toolbar" },
+        { class: "s-home__toolbar" },
         tabs,
         h("div", { class: "journey-studio-actions" }, work.button),
       ),
       panel,
     ),
   );
-  root.querySelector(".service-home").append(work.dialog);
+  root.querySelector(".s-home").append(work.dialog);
   choose(current);
   return () => {
     dispose?.();

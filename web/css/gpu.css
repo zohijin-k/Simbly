@@ -543,7 +543,7 @@
     gap: 10px;
   }
   .gpu-workbench .scene,
-  .home-experience .gpu-workbench .scene {
+  .s-home__content .gpu-workbench .scene {
     min-height: 0;
   }
   .gpu-workbench .scene-grab-hint {
@@ -764,13 +764,13 @@
 .gpu-workbench .lane[data-chosen="true"] .scene {
   height: clamp(170px, calc(100dvh - 630px), 320px);
 }
-.home-experience .gpu-workbench .scene {
+.s-home__content .gpu-workbench .scene {
   height: clamp(135px, calc(100dvh - 675px), 275px);
 }
 
 @media (max-width: 900px) {
   .gpu-workbench .scene,
-  .home-experience .gpu-workbench .scene,
+  .s-home__content .gpu-workbench .scene,
   .gpu-workbench .lane[data-chosen="true"] .scene {
     height: 120px;
   }

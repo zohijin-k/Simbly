@@ -291,7 +291,7 @@ function owner(b,areas) {
   if(/^body\s+main(?:\b|:)/.test(selector)||/^body:has\(.*\)\s+(?::is\(\.top-inner,\s*\.foot\)|\.(?:top-inner|foot))/.test(selector))return "layout.css";
   if(/^(?:\.skip|\.top(?:-inner)?|\.brand(?:-mark|-period)?|\.nav(?:-icon)?|\.foot(?:er(?:-[\w-]+)?)?|\.page)(?=[\s.:#[>+~]|$)/.test(selector)||/^main(?:\b|:)/.test(selector)) {
     // .page.svc-studio is a shared page frame; .page.records-page is records-specific.
-    if(!/\.(?:records-page|svc-compare|service-home)/.test(selector))return "layout.css";
+    if(!/\.(?:records-page|svc-compare|service-home|s-home)/.test(selector))return "layout.css";
   }
   if(!/[.#]/.test(selector.replace(/\[[^\]]+\]/g,""))&&!/\bbody:has\(/.test(selector))return "base.css";
   const classes=[...selector.matchAll(/\.([\w-]+)/g)].map(x=>x[1]);
@@ -309,7 +309,7 @@ function owner(b,areas) {
     const role=[...domains][0];return role+".css";
   }
   if(domains.size>1)return "components.css";
-  if(classes.some(c=>/^(?:service-home|home-experience)/.test(c))&&!(areas?.size>1))return "home.css";
+  if(classes.some(c=>/^(?:service-home|home-experience|s-home)/.test(c))&&!(areas?.size>1))return "home.css";
   if(classes.some(c=>/^(?:tool-shell|tool-content|svc-studio|svc-tabs|svc-tabbar|service-experience|studio-experiences)$/.test(c))&&rule.declarations.every(d=>/^(?:display|grid|flex|align|justify|gap|row-gap|column-gap|margin|padding|width|min-width|max-width|height|min-height|max-height|overflow|position|inset|order)/.test(d.property)))return "layout.css";
   if(areas?.size===1&&areas.has("research"))return "research.css";
   if(!areas?.size)return null;
