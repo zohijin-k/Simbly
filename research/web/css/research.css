@@ -518,21 +518,7 @@
 .compact .scene {
   aspect-ratio: 16 / 9;
 }
-.lane-editors {
-  display: grid;
-  gap: 12px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-.lane-editor {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 10px 12px;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
+
 .nums {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -816,19 +802,13 @@ td.num {
 }
 
 .live-bar .select,
-.transport .select,
-.lane-swap .select {
+.transport .select {
   width: auto;
 }
-.inline-select,
-.lane-swap {
+.inline-select {
   white-space: nowrap;
 }
-.lane-swap {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
+
 .chip.kind.ref {
   background: var(--green-soft);
   color: var(--green);

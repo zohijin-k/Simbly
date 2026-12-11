@@ -152,7 +152,7 @@ export function createGpuResults({
           };
           save();
           stage
-            .querySelectorAll(".lane")
+            .querySelectorAll(".c-frame__lane")
             .forEach(
               (node, i) =>
                 (node.dataset.chosen = String(

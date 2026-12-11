@@ -144,7 +144,7 @@ function taskStudio(page, ctx, simId) {
     const o = offered();
     return h(
       "label",
-      { class: "lane-swap" },
+      { class: "c-frame__lane-swap" },
       h("span", { class: "small muted" }, "사양 바꾸기"),
       h(
         "select",

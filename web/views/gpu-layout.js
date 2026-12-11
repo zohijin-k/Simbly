@@ -1,26 +1,26 @@
 import { h } from "../ui.js";
 export function arrangeGpuExperience(page) {
   const head = page.querySelector(".studio-head");
-  const card = h("div", { class: "work-card experience-gpu gpu-workbench" });
-  const pair = page.querySelector(".controls > .ctl:not(.gpu-view)");
-  const view = page.querySelector(".gpu-view");
+  const card = h("div", { class: "work-card s-gpu__workbench" });
+  const pair = page.querySelector(".controls > .ctl:not(.s-gpu__view)");
+  const view = page.querySelector(".s-gpu__view");
   const modes = h(
     "div",
-    { class: "gpu-modebar", "aria-label": "비교 설정" },
+    { class: "s-gpu__modebar", "aria-label": "비교 설정" },
     pair,
     view,
   );
   const visual = h("section", {
-    class: "experience-visual gpu-playground",
+    class: "experience-visual s-gpu__playground",
     "aria-label": "움직임 비교",
   });
   const stage = page.querySelector('[data-stage="gpu"]');
   visual.append(stage, page.querySelector(".svc-limits"));
-  const transport = page.querySelector(".gpu-play-controls");
+  const transport = page.querySelector(".s-gpu__play-controls");
   const reset = transport.querySelector('[data-action="reset"]');
   const footer = h(
     "div",
-    { class: "work-card-footer gpu-choice-row" },
+    { class: "work-card-footer s-gpu__choice-row" },
     transport,
     page.querySelector(".experience-criterion"),
     reset,
@@ -37,6 +37,6 @@ export function arrangeGpuExperience(page) {
   card.append(visual, config, actions, scope);
   head.after(card);
   for (const child of [...page.children])
-    if (child.matches(".controls,.studio-control-deck,.transport,.gpu-view"))
+    if (child.matches(".controls,.studio-control-deck,.transport,.s-gpu__view"))
       child.remove();
 }

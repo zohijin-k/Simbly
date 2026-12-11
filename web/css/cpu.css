@@ -42,10 +42,7 @@
 
 @media (min-width: 901px) and (max-height: 760px) {
 
-  .service-experience .tool-content > .work-card.gpu-workbench > :is(.experience-visual, .experience-config) {
-    min-height: 492px;
-  }
-  .service-experience .tool-content > .work-card:is(.gpu-workbench, .experience-storage) > :is(.experience-visual, .experience-config) {
+  .service-experience .tool-content > .work-card:is(.experience-storage) > :is(.experience-visual, .experience-config) {
     min-height: 504px;
   }
 }

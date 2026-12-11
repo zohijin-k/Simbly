@@ -3,7 +3,7 @@ import { specGuide } from "../components/spec-guide.js";
 import { experienceDialog } from "./experience-dialog.js";
 import { h } from "../ui.js";
 // One bounded work surface. Existing controls, engine references and handlers are reused.
-const experienceClass = { cpu: "s-cpu__workbench" };
+const experienceClass = { gpu: "s-gpu__workbench", cpu: "s-cpu__workbench" };
 
 export function arrangeExperience(page, id) {
   if (id === "memory") return;

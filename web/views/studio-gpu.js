@@ -21,7 +21,7 @@ export function gpuStudio(page, ctx) {
   const g = ctx.svc.gpu;
   const latencyOk = ctx.validation["frame.inputLatency"]?.status === "pass";
   const stage = h("div", {
-    class: "svc-stage frame-stage",
+    class: "svc-stage c-frame__frame-stage frame-stage",
     "data-stage": "gpu",
   });
   const gestureText = h(
@@ -31,11 +31,11 @@ export function gpuStudio(page, ctx) {
   );
   const gestureHint = h(
     "div",
-    { class: "scene-gesture gpu-drag-cue" },
+    { class: "s-gpu__scene-gesture s-gpu__drag-cue" },
     h("span", { "aria-hidden": "true" }, "↔"),
     gestureText,
   );
-  const liveDiagnostics = h("div", { class: "gpu-live-diagnostics" });
+  const liveDiagnostics = h("div", { class: "s-gpu__live-diagnostics" });
   let demoRunning = false;
   function syncDemoButton() {
     const demo = transport.querySelector('[data-action="demo"]');
@@ -45,11 +45,11 @@ export function gpuStudio(page, ctx) {
       : "장면을 누른 채 좌우로 움직이세요";
     stage.dataset.demo = String(demoRunning);
   }
-  const editors = h("div", { class: "svc-lane-editors" });
+  const editors = h("div", { class: "s-gpu__svc-lane-editors" });
   const pairSlot = h("div", { class: "ctl" });
-  const viewSlot = h("div", { class: "ctl gpu-view" });
+  const viewSlot = h("div", { class: "ctl s-gpu__view" });
   // The scene switch sits with the drag hint under the scenes, so the right column keeps its height.
-  const sceneSlot = h("div", { class: "gpu-scene" });
+  const sceneSlot = h("div", { class: "s-gpu__scene" });
   // In "작동 원리" the drag hint gives way to the timeline legend (same row, same height).
   const swatch = (kind) => h("span", { class: "how-swatch", "data-kind": kind, "aria-hidden": "true" });
   const howLegend = h(
@@ -63,8 +63,8 @@ export function gpuStudio(page, ctx) {
     "입력 → 반영",
   );
   gestureHint.hidden = howOn;
-  const sceneRow = h("div", { class: "gpu-scene-row" }, gestureHint, howLegend, sceneSlot);
-  const seqBar = h("div", { class: "seq-bar" });
+  const sceneRow = h("div", { class: "s-gpu__scene-row" }, gestureHint, howLegend, sceneSlot);
+  const seqBar = h("div", { class: "s-gpu__seq-bar" });
   const limits = h("p", {
     class: "svc-limits small",
     "data-limits": "",
@@ -189,16 +189,16 @@ export function gpuStudio(page, ctx) {
       icon.append(path);
       return icon;
     };
-    /** @type {NodeListOf<HTMLElement>} */ (stage.querySelectorAll(".lane")).forEach((node, i) => {
+    /** @type {NodeListOf<HTMLElement>} */ (stage.querySelectorAll(".c-frame__lane")).forEach((node, i) => {
       const index = st.view === "side" ? i : cur;
       const description = laneDescription(st.lanes[index]);
       node
-        .querySelector(".lane-cap")
+        .querySelector(".c-frame__lane-cap")
         .replaceChildren(
-          h("span", { class: "gpu-lane-id" }, `${L[index]} 화면`),
+          h("span", { class: "s-gpu__lane-id" }, `${L[index]} 화면`),
           h(
             "div",
-            { class: "gpu-lane-description" },
+            { class: "s-gpu__lane-description" },
             h("strong", {}, description.title),
             h("span", {}, description.detail),
           ),
@@ -208,14 +208,14 @@ export function gpuStudio(page, ctx) {
         .querySelector("canvas")
         .setAttribute("aria-describedby", "gpu-drag-help");
       node
-        .querySelector(".lane-media")
+        .querySelector(".c-frame__lane-media")
         .append(
           h(
             "div",
-            { class: "scene-grab-hint", "aria-hidden": "true" },
+            { class: "s-gpu__scene-grab-hint", "aria-hidden": "true" },
             hand(),
             h("span", {}, "누른 채 좌우로"),
-            h("span", { class: "grab-arrows" }, "↔"),
+            h("span", { class: "s-gpu__grab-arrows" }, "↔"),
           ),
         );
       node.dataset.chosen = String(
@@ -224,12 +224,12 @@ export function gpuStudio(page, ctx) {
       );
     });
     liveDiagnostics.replaceChildren(
-      ...stage.querySelectorAll(".lane-diagnostics"),
+      ...stage.querySelectorAll(".c-frame__lane-diagnostics"),
     );
     syncDemoButton();
     if (st.view === "sequential") {
       renderSeq();
-      stage.querySelector(".lane-cap").append(seqBar);
+      stage.querySelector(".c-frame__lane-cap").append(seqBar);
     }
     renderNumbers();
     renderEnough();
@@ -253,7 +253,7 @@ export function gpuStudio(page, ctx) {
   const transport = h(
     "div",
     {
-      class: "transport gpu-play-controls",
+      class: "transport s-gpu__play-controls",
       role: "toolbar",
       "aria-label": "움직임 조작",
     },

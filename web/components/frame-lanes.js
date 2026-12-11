@@ -65,9 +65,9 @@ export function createFrameLanes(
     drawCosts,
     selfLoad;
   const grid = h("div", {
-    class: `lanes lanes-${conditions.length}${compact ? " compact" : ""}${big ? " big" : ""}`,
+    class: `c-frame__lanes lanes c-frame__lanes-${conditions.length}${compact ? " compact" : ""}${big ? " big" : ""}`,
   });
-  const status = h("p", { class: "lane-status", "aria-live": "polite" });
+  const status = h("p", { class: "c-frame__lane-status", "aria-live": "polite" });
   grid.dataset.timing = String(timing);
   const views = [];
   root.append(grid, status);

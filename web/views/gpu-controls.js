@@ -16,7 +16,7 @@ export function createGpuControls({
     seqBar.replaceChildren(
       h(
         "div",
-        { class: "seq-tabs", role: "group", "aria-label": "조건 순서" },
+        { class: "s-gpu__seq-tabs", role: "group", "aria-label": "조건 순서" },
         st.lanes.map((l, i) =>
           h(
             "button",
@@ -104,19 +104,19 @@ export function createGpuControls({
     return h(
       "section",
       {
-        class: "svc-lane-editor",
+        class: "s-gpu__svc-lane-editor",
         "data-lane-editor": String(i),
         role: "group",
         "aria-labelledby": `gpu-editor-heading-${i}`,
       },
       h(
         "h2",
-        { id: `gpu-editor-heading-${i}`, class: "gpu-editor-heading" },
+        { id: `gpu-editor-heading-${i}`, class: "s-gpu__editor-heading" },
         `${L[i]} 조건`,
       ),
       h(
         "div",
-        { class: "svc-axis" },
+        { class: "s-gpu__svc-axis" },
         h("span", { class: "ctl-label" }, "초당 프레임"),
         segmented({
           label: `${L[i]} 초당 프레임`,
@@ -128,7 +128,7 @@ export function createGpuControls({
       ),
       h(
         "div",
-        { class: "svc-axis" },
+        { class: "s-gpu__svc-axis" },
         h("span", { class: "ctl-label" }, "추가 입력 지연"),
         segmented({
           label: `${L[i]} 추가 입력 지연`,
@@ -140,7 +140,7 @@ export function createGpuControls({
       ),
       h(
         "div",
-        { class: "svc-axis" },
+        { class: "s-gpu__svc-axis" },
         h("span", { class: "ctl-label" }, "프레임 간격"),
         segmented({
           label: `${L[i]} 프레임 간격`,

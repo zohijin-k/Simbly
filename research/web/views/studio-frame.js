@@ -12,9 +12,9 @@ export function frameStudio(page, ctx) {
   let cur = 0;
   let seqLog = null; // input recorded on the first condition in sequential mode
   const latencyOk = ctx.validation["frame.inputLatency"]?.status === "pass";
-  const stage = h("div", { class: "frame-stage" });
-  const editors = h("div", { class: "lane-editors" });
-  const seqBar = h("div", { class: "seq-bar" });
+  const stage = h("div", { class: "c-frame__frame-stage frame-stage" });
+  const editors = h("div", { class: "c-frame__lane-editors" });
+  const seqBar = h("div", { class: "s-gpu__seq-bar" });
   const selfLoadLine = h("p", { class: "selfload small muted", "aria-live": "off" });
   const viewSlot = h("div", { class: "ctl" });
   let lanes = null;
@@ -53,7 +53,7 @@ export function frameStudio(page, ctx) {
     seqBar.replaceChildren(
       h(
         "div",
-        { class: "seq-tabs", role: "group", "aria-label": "조건 순서" },
+        { class: "s-gpu__seq-tabs", role: "group", "aria-label": "조건 순서" },
         conditions.map((c, i) =>
           h(
             "button",
@@ -148,7 +148,7 @@ export function frameStudio(page, ctx) {
       );
     return h(
       "fieldset",
-      { class: "lane-editor" },
+      { class: "c-frame__lane-editor" },
       h("legend", {}, `${LETTERS[i]} · ${laneLabel(c)}`),
       h(
         "select",

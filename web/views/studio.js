@@ -37,7 +37,7 @@ export function renderServiceStudio(root, ctx, [id]) {
   const destroy = VIEWS[exp](page, ctx);
   const controls = page.querySelector(":scope > .controls");
   const transport = page.querySelector(":scope > .transport");
-  const view = controls?.querySelector(".gpu-view");
+  const view = controls?.querySelector(".s-gpu__view");
   if (view) page.querySelector("[data-stage]")?.after(view);
   if (controls && transport) {
     const deck = h("div", { class: "studio-control-deck" });
