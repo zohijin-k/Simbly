@@ -1,6 +1,6 @@
 import { h, evTag } from "../ui.js";
 
-export function buildFrameViews({resizeObserver, grid, views, conditions, laneLabel, compact, detailsStats}) {
+export function buildFrameViews({resizeObserver, grid, views, conditions, laneLabel, compact, detailsStats, showLaneWarnings}) {
     resizeObserver?.disconnect();
     grid.replaceChildren();
     views.length = 0;
@@ -12,7 +12,7 @@ export function buildFrameViews({resizeObserver, grid, views, conditions, laneLa
         role: "img",
       });
       const statLine = h("p", { class: "lane-stats mono" }, "측정 중…");
-      const warn = h("p", { class: "lane-warn", hidden: true });
+      const warn = showLaneWarnings ? h("p", { class: "lane-warn", hidden: true }) : null;
       // "How it works": one mark per display refresh, newest on the right (filled: a new frame; outline: the
       // previous frame repeated), and each input linked to the first frame that reflects it.
       const tlCanvas = h("canvas", { class: "lane-timeline", "aria-hidden": "true" });

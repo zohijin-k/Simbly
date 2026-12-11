@@ -36,9 +36,12 @@ export function createFrameStatus({
       ]
         .filter(Boolean)
         .join(" · ");
-      const msg = l.representability?.message;
-      views[i].warn.hidden = !msg;
-      views[i].warn.textContent = msg ?? "";
+      const warning = views[i].warn;
+      if (warning) {
+        const message = l.representability?.message;
+        warning.hidden = !message;
+        warning.textContent = message ?? "";
+      }
     });
     status.textContent = [
       state.display

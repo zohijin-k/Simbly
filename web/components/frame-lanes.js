@@ -20,7 +20,7 @@ export function laneLabel(c) {
  * @param {{conditions:import("../../engine/service/types.d.ts").FrameCondition[], seed?:number,
  * autopilot?:boolean, compact?:boolean, onUpdate?:(stats:import("../../engine/service/types.d.ts").FrameStatsSnapshot)=>void,
  * onInput?:(event:import("../../engine/service/types.d.ts").FrameInput)=>void,onReplayEnd?:()=>void,latencyValidated?:boolean,
- * initialLog?:ReturnType<typeof createInputLog>|null,big?:boolean,detailsStats?:boolean,
+ * initialLog?:ReturnType<typeof createInputLog>|null,big?:boolean,detailsStats?:boolean,showLaneWarnings?:boolean,
  * sceneStyle?:string,timing?:boolean}} options
  */
 export function createFrameLanes(
@@ -37,6 +37,7 @@ export function createFrameLanes(
     initialLog = null,
     big = false,
     detailsStats = false,
+    showLaneWarnings = true,
     sceneStyle = "research",
     timing = false,
   } = /** @type {{conditions:import("../../engine/service/types.d.ts").FrameCondition[]}} */ ({}),
@@ -73,7 +74,7 @@ export function createFrameLanes(
   root.append(grid, status);
 
   function buildViews() {
-    buildFrameViews({resizeObserver, grid, views, conditions, laneLabel, compact, detailsStats});
+    buildFrameViews({resizeObserver, grid, views, conditions, laneLabel, compact, detailsStats, showLaneWarnings});
   }
 
   function start(prefilledLog = null) {

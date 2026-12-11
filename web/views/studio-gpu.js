@@ -24,33 +24,24 @@ export function gpuStudio(page, ctx) {
     class: "svc-stage frame-stage",
     "data-stage": "gpu",
   });
-  const gestureText = h(
+  const demoStatus = h(
     "p",
-    { id: "gpu-drag-help" },
-    "장면을 누른 채 좌우로 움직이세요",
-  );
-  const gestureHint = h(
-    "div",
-    { class: "scene-gesture gpu-drag-cue" },
-    h("span", { "aria-hidden": "true" }, "↔"),
-    gestureText,
+    { class: "scene-gesture gpu-drag-cue", hidden: true },
+    "같은 움직임으로 비교 중",
   );
   const liveDiagnostics = h("div", { class: "gpu-live-diagnostics" });
   let demoRunning = false;
   function syncDemoButton() {
     const demo = transport.querySelector('[data-action="demo"]');
     demo.textContent = demoRunning ? "직접 움직이기" : "움직임 보기";
-    gestureText.textContent = demoRunning
-      ? "같은 움직임으로 비교 중"
-      : "장면을 누른 채 좌우로 움직이세요";
+    demoStatus.hidden = !demoRunning || howOn;
     stage.dataset.demo = String(demoRunning);
   }
   const editors = h("div", { class: "svc-lane-editors" });
   const pairSlot = h("div", { class: "ctl" });
   const viewSlot = h("div", { class: "ctl gpu-view" });
-  // The scene switch sits with the drag hint under the scenes, so the right column keeps its height.
+  // Keep the scene switch and replay status below the scenes.
   const sceneSlot = h("div", { class: "gpu-scene" });
-  // In "작동 원리" the drag hint gives way to the timeline legend (same row, same height).
   const swatch = (kind) => h("span", { class: "how-swatch", "data-kind": kind, "aria-hidden": "true" });
   const howLegend = h(
     "p",
@@ -62,8 +53,7 @@ export function gpuStudio(page, ctx) {
     swatch("input"),
     "입력 → 반영",
   );
-  gestureHint.hidden = howOn;
-  const sceneRow = h("div", { class: "gpu-scene-row" }, gestureHint, howLegend, sceneSlot);
+  const sceneRow = h("div", { class: "gpu-scene-row" }, demoStatus, howLegend, sceneSlot);
   const seqBar = h("div", { class: "seq-bar" });
   const limits = h("p", {
     class: "svc-limits small",
@@ -117,9 +107,6 @@ export function gpuStudio(page, ctx) {
       .filter(Boolean)
       .join(" ");
     const warnings = [
-      over.length
-        ? `이 화면에서는 ${over.map((l) => `${l.fps} fps`).join(", ")} 차이를 모두 볼 수 없습니다.`
-        : null,
       s.browser?.degraded ? s.browser.message : null,
       s.selfLoadWarning,
     ].filter(Boolean);
@@ -158,6 +145,7 @@ export function gpuStudio(page, ctx) {
       conditions: st.view === "side" ? conds : [conds[cur]],
       seed: 11,
       detailsStats: true,
+      showLaneWarnings: false,
       latencyValidated: latencyOk,
       onUpdate,
       initialLog,
@@ -204,9 +192,6 @@ export function gpuStudio(page, ctx) {
           ),
           lanes.timingFor(i),
         );
-      node
-        .querySelector("canvas")
-        .setAttribute("aria-describedby", "gpu-drag-help");
       node
         .querySelector(".lane-media")
         .append(
@@ -331,7 +316,7 @@ export function gpuStudio(page, ctx) {
         onChange: (on) => {
           howOn = on;
           howLegend.hidden = !on;
-          gestureHint.hidden = on;
+          demoStatus.hidden = on || !demoRunning;
           lanes?.setTiming(on);
         },
       }),
