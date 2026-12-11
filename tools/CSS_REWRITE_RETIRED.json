@@ -151,5 +151,17 @@
   "memory-pressure-steps": "s-memory__pressure-steps",
   "memory-reload": "s-memory__reload",
   "memory-reload-spinner": "s-memory__reload-spinner",
-  "memory-reload-text": "s-memory__reload-text"
+  "memory-reload-text": "s-memory__reload-text",
+  "experience-cpu": "s-cpu__workbench",
+  "rl-head": "c-render__rl-head",
+  "rl-mode": "c-render__rl-mode",
+  "rl-prog": "c-render__rl-prog",
+  "rl-note": "c-render__rl-note",
+  "rl-time": "c-render__rl-time",
+  "rlanes": "c-render__rlanes",
+  "rlane": "c-render__rlane",
+  "tiles": "c-render__tiles",
+  "rl-foot": "c-render__rl-foot",
+  "rl-result": "c-render__rl-result",
+  "cpu-pick-verb": "s-cpu__pick-verb"
 }

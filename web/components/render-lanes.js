@@ -30,7 +30,7 @@ export function createRenderLanes(
     view = "photos",
   },
 ) {
-  const list = h("div", { class: `rlanes${compact ? " compact" : ""}` });
+  const list = h("div", { class: `c-render__rlanes${compact ? " compact" : ""}` });
   root.append(list);
   let views = [];
   const live = (l) => l.timeline.mode === "live";
@@ -50,7 +50,7 @@ export function createRenderLanes(
     list.replaceChildren();
     views = lanes.map((l) => {
       const canvas = h("canvas", {
-        class: "tiles",
+        class: "c-render__tiles",
         role: "img",
         "aria-label": scene === "photos"
           ? `${l.title} 사진 32장 보정·내보내기 과정`
@@ -60,23 +60,23 @@ export function createRenderLanes(
       });
       const time = h(
         "span",
-        { class: "rl-time mono", "aria-live": "off" },
+        { class: "c-render__rl-time mono", "aria-live": "off" },
         "0.00 s",
       );
-      const prog = h("span", { class: "rl-prog mono" }, "");
-      const result = h("span", { class: "rl-result" });
-      const note = h("p", { class: "rl-note" });
+      const prog = h("span", { class: "c-render__rl-prog mono" }, "");
+      const result = h("span", { class: "c-render__rl-result" });
+      const note = h("p", { class: "c-render__rl-note" });
       const row = h(
         "article",
         {
-          class: "rlane",
+          class: "c-render__rlane",
           "data-lane": l.id,
           "data-mode": l.timeline.mode,
           hidden: focus !== null && focus !== l.id,
         },
         h(
           "header",
-          { class: "rl-head" },
+          { class: "c-render__rl-head" },
           h(
             "div",
             {},
@@ -89,10 +89,10 @@ export function createRenderLanes(
         canvas,
         h(
           "div",
-          { class: "rl-foot" },
+          { class: "c-render__rl-foot" },
           h(
             "span",
-            { class: "rl-mode" },
+            { class: "c-render__rl-mode" },
             modeText?.[l.timeline.mode] ??
               MODE_TEXT[l.timeline.mode] ??
               l.timeline.mode,

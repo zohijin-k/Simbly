@@ -810,7 +810,7 @@ body main:has(> :is(.s-home, .svc-studio, .svc-compare, .records-page)) {
   overflow: visible;
 }
 
-.service-experience :is(.experience-cpu, .gpu-workbench) > .experience-config {
+.service-experience :is(.gpu-workbench) > .experience-config {
   gap: var(--ui-space-3);
 }
 
@@ -893,7 +893,7 @@ body main:has(> :is(.s-home, .svc-studio, .svc-compare, .records-page)) {
 }
 
 @media (min-width: 901px) {
-  .service-experience :is(.experience-cpu, .gpu-workbench, .experience-storage) > .work-card-scope {
+  .service-experience :is(.gpu-workbench, .experience-storage) > .work-card-scope {
     grid-column: 1;
     grid-row: 2;
     align-self: start;
@@ -957,7 +957,7 @@ body main:has(> :is(.s-home, .svc-studio, .svc-compare, .records-page)) {
   background: var(--soft);
 }
 
-.service-experience :is(.experience-cpu, .gpu-workbench) .work-card-footer {
+.service-experience :is(.gpu-workbench) .work-card-footer {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ui-space-3);
@@ -1012,7 +1012,7 @@ body main:has(> :is(.s-home, .svc-studio, .svc-compare, .records-page)) {
 }
 
 @media (min-width: 901px) {
-  .service-experience :is(.experience-cpu, .gpu-workbench) > .work-card-scope {
+  .service-experience :is(.gpu-workbench) > .work-card-scope {
     align-self: center;
   }
 }
@@ -1023,14 +1023,6 @@ body main:has(> :is(.s-home, .svc-studio, .svc-compare, .records-page)) {
     min-height: 450px;
     margin: 0;
   }
-}
-
-.tool-content > .experience-cpu,
-.s-home__content > .experience-cpu {
-  flex: none;
-  height: auto;
-  min-height: 0;
-  grid-template-rows: auto auto auto;
 }
 
 .tool-content > .gpu-workbench,

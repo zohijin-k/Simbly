@@ -161,7 +161,7 @@ export function cpuStudio(page, ctx) {
         name: "cpu",
         options: cmp.rows.map((r) => ({
           value: r.multiplier,
-          label: [`${r.seconds.toFixed(2)}초`, h("span", { class: "cpu-pick-verb" }, " 선택")],
+          label: [`${r.seconds.toFixed(2)}초`, h("span", { class: "s-cpu__pick-verb" }, " 선택")],
         })),
         value:
           choice && choice.complexity === st.complexity

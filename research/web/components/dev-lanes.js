@@ -56,17 +56,17 @@ export function createDevLanes(root, { lanes, speed = 1, onFinish, compact = fal
     views = lanes.map((l) => {
       const term = h("div", { class: "term mono", role: "log", "aria-label": `${l.title} 터미널` });
       const bar = h("canvas", { class: "phasebar", role: "img", "aria-label": `${l.title} 빌드 단계 진행` });
-      const time = h("span", { class: "rl-time mono" }, "0.00 s");
-      const result = h("span", { class: "rl-result" });
+      const time = h("span", { class: "c-render__rl-time mono" }, "0.00 s");
+      const result = h("span", { class: "c-render__rl-result" });
       const logBox = h("pre", { class: "term-log mono" });
       const logDetails = l.timeline.log ? h("details", { class: "prov" }, h("summary", {}, "기록된 tsc 출력 전체 보기"), logBox) : null;
       const row = h(
         "article",
         { class: "dlane", "data-lane": l.id, "data-mode": l.timeline.mode, hidden: focus !== null && focus !== l.id },
-        h("header", { class: "rl-head" }, h("div", {}, h("h3", {}, l.title), compact ? null : h("p", { class: "muted" }, l.subtitle), l.control ?? null), evTag(l.completion.class)),
+        h("header", { class: "c-render__rl-head" }, h("div", {}, h("h3", {}, l.title), compact ? null : h("p", { class: "muted" }, l.subtitle), l.control ?? null), evTag(l.completion.class)),
         term,
         bar,
-        h("div", { class: "rl-foot" }, h("span", { class: "rl-mode" }, MODE_TEXT[l.timeline.mode] ?? l.timeline.mode), time, result),
+        h("div", { class: "c-render__rl-foot" }, h("span", { class: "c-render__rl-mode" }, MODE_TEXT[l.timeline.mode] ?? l.timeline.mode), time, result),
         compact ? null : logDetails,
       );
       if (logDetails) logBox.textContent = l.timeline.log;

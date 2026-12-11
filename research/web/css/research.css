@@ -11,7 +11,6 @@
     }
 }
 
-
 .sim-tabs a {
   padding: 8px 14px;
   text-decoration: none;
@@ -186,8 +185,6 @@
   height: 17px;
 }
 
-
-
 .review-scope {
   font-size: 14px;
   line-height: 1.7;
@@ -300,7 +297,6 @@
 .pilot-limitations {
   margin: 32px 0;
 }
-
 
 .usability-page .table-scroll {
   margin: 24px 0;
@@ -767,23 +763,7 @@ td.num {
   gap: 6px;
   min-width: 0;
 }
-.dlane .rl-head {
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.dlane .rl-head > div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.dlane .rl-foot {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-}
+
 .compact .term {
   min-height: 128px;
 }
