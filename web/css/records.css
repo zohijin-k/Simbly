@@ -1,3 +1,4 @@
+@layer legacy {
 /* 작업과 기준 (#/my-specs) and the detailed comparison (#/compare/*).
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
@@ -1165,4 +1166,5 @@
   color: var(--muted);
   font-size: 20px;
   font-weight: 600;
+}
 }

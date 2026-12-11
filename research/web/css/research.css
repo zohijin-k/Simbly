@@ -1,3 +1,4 @@
+@layer legacy {
 /* Research-only selectors moved together from the shared style sheets. */
 .hero h1 {
   font-size: 36px;
@@ -997,4 +998,5 @@ td.num {
   .review-page-head h1 {
     font-size: 28px;
   }
+}
 }

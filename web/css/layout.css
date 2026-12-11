@@ -211,6 +211,7 @@
   }
 }
 
+@layer legacy {
 /* Remaining shared/screen legacy layout, pending migration. */
 /* Page frame shared by every screen: header, navigation, main column, footer and the 1200px content width.
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
@@ -1152,4 +1153,5 @@ body main:has(> :is(.service-home, .svc-studio, .svc-compare, .records-page)) {
   .service-experience .studio-experiences :is(a, button) {
     min-height: 48px;
   }
+}
 }

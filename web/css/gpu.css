@@ -8,7 +8,7 @@
 }
 }
 
-
+@layer legacy {
 /* GPU 체험 (#/studio/gpu): game and landscape scenes, frame timing.
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
@@ -1025,4 +1025,5 @@
   50% {
     transform: translateX(8px) rotate(5deg);
   }
+}
 }

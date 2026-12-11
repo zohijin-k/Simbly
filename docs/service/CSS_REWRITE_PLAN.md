@@ -82,3 +82,6 @@ JS 클래스명을 변경할 때는 동일 접근성 이름·ARIA 관계·`data-
 - `tools/css-rewrite-progress.mjs`: 미측정 값은 null, 오래된 감사는 auditCurrent=false로 표시한다. 수치 증가를 실패로 처리하지 않는다.
 - `tools/css-baseline-compare.mjs`, `tools/ui-regression.mjs`: 차이는 계속 보고하며 기본 실행에서 시각 차이만으로 실패시키지 않는다. 레이어 전환처럼 픽셀 일치가 필요한 단계에는 --strict 사용.
 - 엔진, 브라우저 동작 테스트, 연구, 타입 검사, 미디어 폭 및 CSS 구조 정책은 유지한다.
+
+## 2차 레이어 전환
+레이어 순서를 tokens → base → layout → components → legacy → screens → research로 지정하고 기존 무레이어 규칙을 legacy에 원래 순서대로 감쌌다. 49fa6b3 고정 Chromium 3개 크기 × 22개 기본 화면(66개)에서 픽셀 비교: 65개 즉시 일치, 연구 프레임 한 화면은 다시 촬영해 0픽셀 차이를 확인했다. 원본 동작 테스트 222개 통과.

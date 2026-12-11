@@ -22,8 +22,8 @@ export function mediaWidthViolations(rules){
 }
 
 // During the ordered rewrite, new layered rules are strict from their first
-// commit. Legacy unlayered rules are not labelled migrated until replaced.
-export const LAYER_ORDER='@layer tokens, base, layout, components, screens, research;';
+// commit. Legacy rules remain explicitly isolated until replaced.
+export const LAYER_ORDER='@layer tokens, base, layout, components, legacy, screens, research;';
 function combinators(selector){
   const clean=selector.replace(/\[[^\]]*\]/g,'[]').replace(/\s*([>+~])\s*/g,'$1').replace(/\s*([,(])\s*/g,'$1').replace(/\s*\)/g,')');
   return (clean.match(/[>+~]|\s+/g)??[]).length;
@@ -33,8 +33,10 @@ export function layeredRuleViolations(rules,specificity){
   const defined=new Set(rules.flatMap(r=>r.declarations.filter(d=>d.property.startsWith('--')).map(d=>d.property)));
   for(const rule of rules){
     const layers=rule.context.filter(x=>x.startsWith('@layer '));
-    if(!layers.length){if(['tokens.css','base.css'].includes(rule.file))violations.push([rule.file,rule.line,'unlayered']);continue;}
-    const layer=layers[0].slice(7).trim(),expected=['tokens','base','layout','components','research'].includes(rule.file.replace('.css',''))?rule.file.replace('.css',''):'screens';
+    if(!layers.length){violations.push([rule.file,rule.line,'unlayered']);continue;}
+    const layer=layers[0].slice(7).trim();
+    if(layer==='legacy'&&layers.length===1&&!['tokens.css','base.css'].includes(rule.file))continue;
+    const expected=['tokens','base','layout','components','research'].includes(rule.file.replace('.css',''))?rule.file.replace('.css',''):'screens';
     if(layers.length!==1||layer!==expected)violations.push([rule.file,rule.line,'layer']);
     for(const selector of rule.selectors){
       const [id,classes,types]=specificity(selector);

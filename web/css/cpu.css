@@ -13,7 +13,7 @@
 }
 }
 
-
+@layer legacy {
 /* CPU 체험 (#/studio/cpu): photo export lanes and results.
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
@@ -591,4 +591,5 @@
     grid-template-columns: minmax(0, 1fr) 110px;
     grid-template-areas: "head foot" "canvas canvas";
   }
+}
 }

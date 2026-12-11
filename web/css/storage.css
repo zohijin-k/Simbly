@@ -1,3 +1,4 @@
+@layer legacy {
 /* 저장 공간 체험 (#/studio/storage): capacity fill and file copy.
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
@@ -1200,4 +1201,5 @@
   color: var(--muted);
   font-size: 13px;
   line-height: 20px;
+}
 }

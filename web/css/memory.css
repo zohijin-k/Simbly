@@ -5,7 +5,7 @@
 }
 }
 
-
+@layer legacy {
 /* 메모리 체험 (#/studio/memory): app windows, capacity cards and the usage settings dialog.
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
@@ -1667,4 +1667,5 @@
     white-space: normal !important;
     line-height: 1.5;
   }
+}
 }

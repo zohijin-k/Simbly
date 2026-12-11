@@ -1,6 +1,6 @@
 /* Shared design values. Individual experience palettes and geometry live with
    their owning screen. The service and research share the root vocabulary. */
-@layer tokens, base, layout, components, screens, research;
+@layer tokens, base, layout, components, legacy, screens, research;
 
 @layer tokens {
   :root {
