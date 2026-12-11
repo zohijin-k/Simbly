@@ -19,12 +19,6 @@
 /research/data/measurements
 /data/**/*.md
 /research/data/**/*.md
-/web/archived-features.css
-/web/views/mac-guide.js
-/web/views/mac-baseline.js
-/web/views/mac-record.js
-/web/components/mac-live-preview.js
-/web/components/configuration-history.js
 
 # Type-only declarations are not browser runtime files.
 **/*.d.ts
