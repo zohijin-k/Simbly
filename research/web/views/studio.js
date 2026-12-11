@@ -27,7 +27,7 @@ const ORDER = ["dev-build", "blender-render", "render-job", "frame-experience"];
 function simTabs(current) {
   return h(
     "nav",
-    { class: "sim-tabs", "aria-label": "시뮬레이션 선택" },
+    { class: "r-research__sim-tabs", "aria-label": "시뮬레이션 선택" },
     ORDER.map((id) => h("a", { href: `#/studio/${id}`, "data-sim": id, "data-status": SIMULATIONS[id].status, "aria-current": id === current ? "page" : null }, SIMULATIONS[id].label, SIMULATIONS[id].status !== "available" ? h("span", { class: "small muted" }, " · 검증 대기") : null)),
   );
 }
@@ -109,8 +109,8 @@ function taskStudio(page, ctx, simId) {
     speed = 1;
   const changes = [];
   const stage = h("div", { class: "studio-stage" });
-  const summary = h("p", { class: "run-summary", "aria-live": "polite" });
-  const changePanel = h("section", { class: "change-panel", "aria-live": "polite", hidden: true });
+  const summary = h("p", { class: "r-research__run-summary", "aria-live": "polite" });
+  const changePanel = h("section", { class: "r-research__change-panel", "aria-live": "polite", hidden: true });
   const evidenceBox = h("div", { class: "evidence-body" });
   const liveOut = h("div", { class: "live-out", "aria-live": "polite" });
   const focusSlot = h("div", { class: "ctl focus-ctl" });
@@ -128,7 +128,7 @@ function taskStudio(page, ctx, simId) {
     extra: [
       h(
         "label",
-        { class: "inline-select" },
+        { class: "r-research__inline-select" },
         h("span", {}, "재생 속도"),
         h(
           "select",
@@ -188,7 +188,7 @@ function taskStudio(page, ctx, simId) {
       h("h2", {}, "사양 변경 전후"),
       h(
         "ul",
-        { class: "changes" },
+        { class: "r-research__changes" },
         changes.slice(0, 3).map((c) => {
           const [label, tone] = V[c.verdict.verdict];
           return h(
@@ -263,7 +263,7 @@ function taskStudio(page, ctx, simId) {
       h("p", {}, SIMULATIONS[simId].evidenceSummary),
       h(
         "ul",
-        { class: "ev-list" },
+        { class: "r-research__ev-list" },
         run.lanes.map(({ pack, result }) => {
           const prov = traceProvenance(ctx.registry, result.completion)[0];
           return h(
@@ -398,7 +398,7 @@ function taskStudio(page, ctx, simId) {
     T.el,
     summary,
     stage,
-    h("div", { class: "live-bar" }, liveBtn, repeatSel, h("span", { class: "small muted" }, simId === "dev-build" ? "로컬 서버(node v3/server.mjs)에서 실행할 때만 작동합니다." : "브라우저에서 같은 커널을 계산합니다 (CPU를 몇 초간 사용).")),
+    h("div", { class: "r-research__live-bar" }, liveBtn, repeatSel, h("span", { class: "small muted" }, simId === "dev-build" ? "로컬 서버(node v3/server.mjs)에서 실행할 때만 작동합니다." : "브라우저에서 같은 커널을 계산합니다 (CPU를 몇 초간 사용).")),
     liveOut,
     changePanel,
     simId === "dev-build" && wl?.fixture
@@ -407,7 +407,7 @@ function taskStudio(page, ctx, simId) {
           { class: "explain", "data-section": "workload" },
           h("summary", {}, `작업 입력 (고정): ${wl.fixture.totals.files}개 파일 · ${wl.fixture.totals.lines.toLocaleString()}줄 · TypeScript ${wl.typescript}`),
           h("p", { class: "small muted" }, wl.fixture.origin),
-          h("ul", { class: "files mono small" }, wl.fixture.files.map((f) => h("li", {}, `${f.path} · ${f.lines}줄`))),
+          h("ul", { class: "r-research__files mono small" }, wl.fixture.files.map((f) => h("li", {}, `${f.path} · ${f.lines}줄`))),
           h("p", { class: "small muted mono" }, `fixture sha256 ${wl.fixtureSha256.slice(0, 16)}… · ${wl.command}`),
         )
       : null,

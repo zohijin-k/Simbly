@@ -15,26 +15,26 @@ export function experienceLink({ rows, goal = null, studioHref, unitWord = "완�
   const pct = (x) => `${Math.min(100, (x / scale) * 100).toFixed(2)}%`;
   const list = h(
     "ol",
-    { class: "xlink-rows" },
+    { class: "r-research__xlink-rows" },
     rows.map((r) => {
-      const line = h("span", { class: "xlink-goal", "aria-hidden": "true" });
+      const line = h("span", { class: "r-research__xlink-goal", "aria-hidden": "true" });
       goalLines.push(line);
       const track =
         r.value === null
-          ? h("span", { class: "xlink-track" }, h("span", { class: "xlink-none small muted" }, "값 없음 — 근거가 없어 재생하지 않음"), line)
+          ? h("span", { class: "r-research__xlink-track" }, h("span", { class: "r-research__xlink-none small muted" }, "값 없음 — 근거가 없어 재생하지 않음"), line)
           : h(
               "span",
-              { class: "xlink-track" },
-              css(h("span", { class: `xlink-bar ${r.class === "Illustrative" ? "illustrative" : ""}` }), () => ({ width: pct(r.value) })),
-              r.range ? css(h("span", { class: "xlink-range", title: "측정 범위 (최소–최대)" }), () => ({ left: pct(r.range[0]), width: `calc(${pct(r.range[1])} - ${pct(r.range[0])})` })) : null,
+              { class: "r-research__xlink-track" },
+              css(h("span", { class: `r-research__xlink-bar ${r.class === "Illustrative" ? "illustrative" : ""}` }), () => ({ width: pct(r.value) })),
+              r.range ? css(h("span", { class: "r-research__xlink-range", title: "측정 범위 (최소–최대)" }), () => ({ left: pct(r.range[0]), width: `calc(${pct(r.range[1])} - ${pct(r.range[0])})` })) : null,
               line,
             );
       return h(
         "li",
-        { class: "xlink-row", "data-pack": r.packId, "data-class": r.class },
+        { class: "r-research__xlink-row", "data-pack": r.packId, "data-class": r.class },
         h("span", { class: "xlink-name" }, h("strong", {}, r.label), " ", evTag(r.class)),
         track,
-        h("span", { class: "xlink-val mono" }, r.value === null ? "—" : `${unitWord} ${fmtS(r.value)}`, r.range ? h("span", { class: "small muted" }, ` (${r.range[0].toFixed(2)}–${r.range[1].toFixed(2)})`) : null),
+        h("span", { class: "r-research__xlink-val mono" }, r.value === null ? "—" : `${unitWord} ${fmtS(r.value)}`, r.range ? h("span", { class: "small muted" }, ` (${r.range[0].toFixed(2)}–${r.range[1].toFixed(2)})`) : null),
       );
     }),
   );
@@ -52,7 +52,7 @@ export function experienceLink({ rows, goal = null, studioHref, unitWord = "완�
   }
   const el = h(
     "section",
-    { class: "xlink", "data-section": "experience-link" },
+    { class: "r-research__xlink", "data-section": "experience-link" },
     h("h2", {}, "방금 본 재생을 숫자로"),
     h("p", { class: "muted" }, "시뮬레이션에서 각 화면이 끝난 시각이 아래 시간입니다. 막대 위 옅은 구간은 반복 측정의 최소–최대 범위입니다. 범위가 겹치면 차이를 확인하지 못한 것입니다."),
     list,

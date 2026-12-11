@@ -216,9 +216,9 @@ async function route(ctx) {
   const adaptTables = () => {
     enhanceRadioGroups(app);
     app.querySelectorAll(".svc-table").forEach((table) => {
-      if (table.parentElement.classList.contains("table-scroll")) return;
+      if (table.parentElement.classList.contains("c-table-scroll")) return;
       const wrap = h("div", {
-        class: "table-scroll",
+        class: "c-table-scroll",
         tabindex: 0,
         role: "region",
         "aria-label": "비교 결과 표 · 좁은 화면에서는 좌우로 스크롤하세요",

@@ -172,7 +172,7 @@ export function renderStudy(root, ctx) {
       h("p", { class: "notice" }, "연구 진행자용 화면입니다. 참가자 모집과 개인정보 수집은 별도 승인 전까지 하지 않습니다. 지금은 진행 절차를 점검하는 ‘리허설’만 할 수 있으며, 리허설 결과는 사용자 가치의 근거로 쓰지 않습니다."),
       h(
         "dl",
-        { class: "facts" },
+        { class: "r-research__facts" },
         h("div", {}, h("dt", {}, "조건 A"), h("dd", {}, "성능 수치 표만 보고 답합니다.")),
         h("div", {}, h("dt", {}, "조건 B"), h("dd", {}, "같은 작업을 먼저 체험한 뒤, 같은 수치 표를 보고 답합니다.")),
         h("div", {}, h("dt", {}, "기록 항목"), h("dd", {}, "이해도 · 충분한 기준을 찾았는지(자기 보고) · 선택 이유 설명 · 확신도 · 과도한/부족한 사양 선택 · 결정 시간 · 시뮬레이션 한계 이해")),
@@ -237,7 +237,7 @@ export function renderStudy(root, ctx) {
     }
 
     function experience() {
-      const stage = h("div", { class: "study-stage" });
+      const stage = h("div", { class: "r-research__study-stage" });
       shell(
         "체험",
         h("p", { class: "lede" }, "두 화면을 직접 움직여 보고, 아래 빌드 재생을 끝까지 보세요."),
@@ -279,14 +279,14 @@ export function renderStudy(root, ctx) {
     }
 
     function questions() {
-      const form = h("form", { class: "study-form", onsubmit: (e) => e.preventDefault() });
+      const form = h("form", { class: "r-research__study-form", onsubmit: (e) => e.preventDefault() });
       for (const t of tasks) {
         form.append(
           h(
             "fieldset",
             { "data-task": t.id },
             h("legend", {}, t.q),
-            t.options.map((o) => h("label", { class: "opt" }, h("input", { type: t.multi ? "checkbox" : "radio", name: t.id, value: o.value }), ` ${o.label}`)),
+            t.options.map((o) => h("label", { class: "r-research__opt" }, h("input", { type: t.multi ? "checkbox" : "radio", name: t.id, value: o.value }), ` ${o.label}`)),
           ),
         );
       }
@@ -295,14 +295,14 @@ export function renderStudy(root, ctx) {
           "fieldset",
           { "data-task": "sufficient" },
           h("legend", {}, "이 작업들에 대해 ‘나에게 충분한 성능’ 기준을 정할 수 있었나요?"),
-          h("label", { class: "opt" }, h("input", { type: "radio", name: "foundSufficient", value: "yes" }), " 정할 수 있었다"),
-          h("label", { class: "opt" }, h("input", { type: "radio", name: "foundSufficient", value: "no" }), " 정하지 못했다"),
+          h("label", { class: "r-research__opt" }, h("input", { type: "radio", name: "foundSufficient", value: "yes" }), " 정할 수 있었다"),
+          h("label", { class: "r-research__opt" }, h("input", { type: "radio", name: "foundSufficient", value: "no" }), " 정하지 못했다"),
         ),
         h(
           "fieldset",
           { "data-task": "confidence" },
           h("legend", {}, "방금 고른 답에 얼마나 확신하나요? (1 전혀 – 7 매우)"),
-          h("div", { class: "likert" }, [1, 2, 3, 4, 5, 6, 7].map((n) => h("label", { class: "opt" }, h("input", { type: "radio", name: "confidence", value: String(n) }), ` ${n}`))),
+          h("div", { class: "r-research__likert" }, [1, 2, 3, 4, 5, 6, 7].map((n) => h("label", { class: "r-research__opt" }, h("input", { type: "radio", name: "confidence", value: String(n) }), ` ${n}`))),
         ),
       );
       shell(

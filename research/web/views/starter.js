@@ -45,20 +45,20 @@ export function openCategory(ctx, id) {
 export function categoryList(ctx) {
   return h(
     "ul",
-    { class: "cat-list" },
+    { class: "r-research__cat-list" },
     CATEGORIES.map((c) => {
       const available = c.status === "available";
       return h(
         "li",
-        { class: `cat ${available ? "" : "cat-off"}`, "data-category": c.id, "data-status": c.status },
+        { class: `r-research__cat ${available ? "" : "r-research__cat-off"}`, "data-category": c.id, "data-status": c.status },
         h(
           "button",
-          { type: "button", class: "cat-btn", disabled: !available, "aria-describedby": `cat-${c.id}-note`, onclick: () => openCategory(ctx, c.id) },
-          h("span", { class: "cat-name" }, c.label, " ", kindChip(c)),
-          h("span", { class: "cat-q" }, c.question),
-          h("span", { class: `cat-status st-${c.status}` }, available ? "체험하기 →" : c.status === "pending" ? "검증 대기" : "준비 중"),
+          { type: "button", class: "r-research__cat-btn", disabled: !available, "aria-describedby": `cat-${c.id}-note`, onclick: () => openCategory(ctx, c.id) },
+          h("span", { class: "r-research__cat-name" }, c.label, " ", kindChip(c)),
+          h("span", { class: "r-research__cat-q" }, c.question),
+          h("span", { class: `r-research__cat-status st-${c.status}` }, available ? "체험하기 →" : c.status === "pending" ? "검증 대기" : "준비 중"),
         ),
-        h("p", { class: "cat-note", id: `cat-${c.id}-note` }, available ? [evTag(c.evidenceClass), " ", c.evidence] : c.status === "pending" ? "실제 측정 검증이 판정되기 전이라 아직 제공하지 않습니다." : c.scopeNote),
+        h("p", { class: "r-research__cat-note", id: `cat-${c.id}-note` }, available ? [evTag(c.evidenceClass), " ", c.evidence] : c.status === "pending" ? "실제 측정 검증이 판정되기 전이라 아직 제공하지 않습니다." : c.scopeNote),
       );
     }),
   );
@@ -67,7 +67,7 @@ export function categoryList(ctx) {
 function facts(c) {
   return h(
     "dl",
-    { class: "facts" },
+    { class: "r-research__facts" },
     h("div", {}, h("dt", {}, "프로그램·작업"), h("dd", {}, kindChip(c), " ", c.kind ? c.program.replace(/\s*\(실제 프로그램\)/, "") : c.program)),
     h("div", {}, h("dt", {}, "체험"), h("dd", {}, c.experience)),
     h("div", {}, h("dt", {}, "확인할 수 있는 차이"), h("dd", {}, c.difference)),
@@ -83,10 +83,10 @@ export function renderStarter(root, ctx) {
   let frameMode = "frames";
   let comp = null;
   let loopTimer = null;
-  const stage = h("div", { class: "preview-stage" });
-  const sub = h("div", { class: "preview-sub" });
+  const stage = h("div", { class: "r-research__preview-stage" });
+  const sub = h("div", { class: "r-research__preview-sub" });
   const factsBox = h("div", { class: "preview-facts" });
-  const status = h("p", { class: "preview-note small muted", "aria-live": "polite" });
+  const status = h("p", { class: "r-research__preview-note small muted", "aria-live": "polite" });
 
   function stop() {
     clearTimeout(loopTimer);
@@ -163,10 +163,10 @@ export function renderStarter(root, ctx) {
   root.append(
     h(
       "section",
-      { class: "page starter" },
+      { class: "page r-research__starter" },
       h(
         "div",
-        { class: "hero" },
+        { class: "r-research__hero" },
         h("h1", {}, "작업으로 사양 차이 보기"),
         h("p", { class: "lede" }, "하고 싶은 작업을 고르고, 서로 다른 사양에서 어떻게 달라지는지 직접 보고 움직여 보세요. 부품 이름을 몰라도 됩니다."),
       ),
@@ -175,7 +175,7 @@ export function renderStarter(root, ctx) {
         { class: "preview" },
         h(
           "div",
-          { class: "preview-bar" },
+          { class: "r-research__preview-bar" },
           segmented({ label: "작업 고르기", value: cat, options: AVAILABLE.map((c) => ({ value: c.id, label: c.label })), onChange: (v) => ((cat = v), mount()) }),
         ),
         stage,
@@ -189,7 +189,7 @@ export function renderStarter(root, ctx) {
           h("a", { class: "btn text", href: "#/simulations" }, "모든 시뮬레이션과 지원 범위"),
         ),
       ),
-      h("p", { class: "planned small muted", "data-planned": PLANNED.map((c) => c.id).join(",") }, `준비 중: ${PLANNED.map((c) => (c.status === "pending" ? `${c.label}(측정 전)` : c.label)).join(" · ")} — 측정 근거를 확보한 뒤 지원합니다.`),
+      h("p", { class: "r-research__planned small muted", "data-planned": PLANNED.map((c) => c.id).join(",") }, `준비 중: ${PLANNED.map((c) => (c.status === "pending" ? `${c.label}(측정 전)` : c.label)).join(" · ")} — 측정 근거를 확보한 뒤 지원합니다.`),
     ),
   );
   mount();

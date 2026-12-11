@@ -734,18 +734,18 @@
       grid-template-areas: "head foot" "canvas canvas";
     }
   }
-  .dlane .c-render__rl-head {
+  .r-research__dlane .c-render__rl-head {
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
   }
-  .dlane .c-render__rl-head > div {
+  .r-research__dlane .c-render__rl-head > div {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
     min-width: 0;
   }
-  .dlane .c-render__rl-foot {
+  .r-research__dlane .c-render__rl-foot {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: baseline;

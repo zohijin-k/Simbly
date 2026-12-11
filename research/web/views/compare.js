@@ -75,12 +75,12 @@ function satisfyBlock({ title, help, min, max, step, value, unit, onInput, onSav
   const out = h("output", { class: "mono" }, `${value.toFixed(2)} ${unit}`);
   return h(
     "section",
-    { class: "satisfy" },
+    { class: "r-research__satisfy" },
     h("h2", {}, title),
     h("p", { class: "muted" }, help),
     h(
       "label",
-      { class: "range" },
+      { class: "r-research__range" },
       h("span", {}, "이 시간 이내면 충분"),
       h("input", {
         type: "range",
@@ -139,7 +139,7 @@ function compareRender(root, ctx) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: "#/studio/render-job" }, "시뮬레이션"), " / 비교"),
+      h("p", { class: "r-research__crumb" }, h("a", { href: "#/studio/render-job" }, "시뮬레이션"), " / 비교"),
       h("h1", {}, "타일 렌더 작업 비교"),
       h("p", { class: "lede" }, `조건: 작업 스레드 ${cond.workers}개 · 동시 작업 ${cond.background}개 · 32타일. 모든 수치는 엔진이 지금 다시 계산한 값입니다.`),
       link.el,
@@ -268,7 +268,7 @@ function compareBlender(root, ctx) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: "#/studio/blender-render" }, "시뮬레이션"), " / 비교"),
+      h("p", { class: "r-research__crumb" }, h("a", { href: "#/studio/blender-render" }, "시뮬레이션"), " / 비교"),
       h("h1", {}, "Blender 렌더 비교"),
       h("p", { class: "lede" }, `Blender 4.5.17 · Cycles CPU · Simbly 절차 생성 장면 · ${C.preset.names[cond.preset]} · 동시 작업 ${C.background.names[cond.background]}`),
       diff
@@ -346,7 +346,7 @@ function compareDev(root, ctx) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: "#/studio/dev-build" }, "시뮬레이션"), " / 비교"),
+      h("p", { class: "r-research__crumb" }, h("a", { href: "#/studio/dev-build" }, "시뮬레이션"), " / 비교"),
       h("h1", {}, "TypeScript 빌드 비교"),
       h("p", { class: "lede" }, `작업: ${DEV_WORKLOAD.conditions.scenario.names[cond.scenario]} · 동시 작업 ${DEV_WORKLOAD.conditions.background.names[cond.background]} · ${wl ? `TypeScript ${wl.typescript} · 코드 ${wl.fixture?.totals.lines.toLocaleString() ?? "?"}줄 (고정)` : "기록 없음"}`),
       pair ? h("p", { class: "notice" }, pair.observed ? `실측 범위가 겹치지 않아 차이가 확인되었습니다: ${pair.faster === "a" ? measured[0].tier : measured[1].tier}이(가) ${((pair.ratio - 1) * 100).toFixed(0)}% 빠름 (같은 기기 R1, 이 작업에서만).` : `차이가 확인되지 않았습니다: ${pair.reason}`) : null,
@@ -444,7 +444,7 @@ function compareFrame(root, ctx) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: "#/studio/frame-experience" }, "시뮬레이션"), " / 비교"),
+      h("p", { class: "r-research__crumb" }, h("a", { href: "#/studio/frame-experience" }, "시뮬레이션"), " / 비교"),
       h("h1", {}, "프레임 체험 비교"),
       h("p", { class: "lede" }, `측정 화면 갱신: ${s.display ? `약 ${Math.round(s.display.hz)} Hz` : "미측정"} · 입력 ${s.inputEvents}개 · 같은 입력 로그 (${s.inputFingerprint.slice(0, 8)}) · ${last.view === "sequential" ? "하나씩 보기 (마지막 조건)" : "나란히 비교"}`),
       s.browser?.degraded ? h("p", { class: "notice warn" }, s.browser.message) : null,
@@ -495,7 +495,7 @@ function compareFrame(root, ctx) {
       ),
       h(
         "section",
-        { class: "satisfy" },
+        { class: "r-research__satisfy" },
         h("h2", {}, "어느 조건부터 충분했나요?"),
         h("p", { class: "muted" }, "표의 ‘충분해요’에서 직접 움직여 봤을 때 만족스러웠던 가장 낮은 조건을 고르세요."),
         h(

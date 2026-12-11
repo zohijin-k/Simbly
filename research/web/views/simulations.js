@@ -13,11 +13,11 @@ export function renderSimulations(root, ctx) {
       ctx.excluded.length ? h("p", { class: "small muted" }, "제공하지 않는 사양팩: ", ctx.excluded.map((x) => `${x.tier} (${x.reason})`).join(", ")) : null,
       h(
         "div",
-        { class: "sim-table" },
+        { class: "r-research__sim-table sim-table" },
         sims.map((s) =>
           h(
             "article",
-            { class: "sim-row", "data-sim": s.id },
+            { class: "r-research__sim-row sim-row", "data-sim": s.id },
             h("h2", {}, s.label),
             h("p", {}, s.evidenceSummary),
             h("p", { class: "muted" }, "지원하지 않음: ", s.unsupported.join(" · ")),

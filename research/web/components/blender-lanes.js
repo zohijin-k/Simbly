@@ -12,17 +12,17 @@ import { createPlayback } from "../../../web/components/playback.js";
 export function createBlenderLanes(root, { lanes, onFinish, speed = 1 }) {
   const views = lanes.map((l) => {
     const known = l.timeline && l.timeline.mode !== "none";
-    const img = l.image ? h("img", { class: "bl-img", src: l.image, alt: `Blender가 렌더한 결과 이미지 (${l.presetText})`, loading: "lazy", hidden: true }) : null;
+    const img = l.image ? h("img", { class: "r-research__bl-img", src: l.image, alt: `Blender가 렌더한 결과 이미지 (${l.presetText})`, loading: "lazy", hidden: true }) : null;
     const status = h("span", { class: "bl-status small" }, known ? "대기" : "기록 없음 — 실행하지 않음");
-    const clock = h("span", { class: "bl-clock mono" }, known ? "0.00 s" : "—");
-    const bar = h("span", { class: "bl-bar" });
+    const clock = h("span", { class: "r-research__bl-clock mono" }, known ? "0.00 s" : "—");
+    const bar = h("span", { class: "r-research__bl-bar" });
     const result = h("span", { class: "bl-result small" });
     const row = h(
       "div",
-      { class: `blane ${known ? "" : "unknown"}`, "data-lane": l.id, "data-mode": l.timeline?.mode ?? "none" },
+      { class: `r-research__blane ${known ? "" : "unknown"}`, "data-lane": l.id, "data-mode": l.timeline?.mode ?? "none" },
       h("div", { class: "bl-head" }, h("strong", {}, l.title), " ", evTag(l.completion.class), h("div", { class: "small muted" }, l.subtitle)),
-      h("div", { class: "bl-view", "aria-hidden": known ? null : "true" }, img, h("span", { class: "bl-overlay" }, status), known && l.timeline.mode === "measured-progress-replay" ? h("span", { class: "bl-track" }, bar) : null),
-      h("div", { class: "bl-foot" }, clock, result, l.flag ? h("span", { class: "small muted", "data-flag": "repeatability" }, l.flag) : null),
+      h("div", { class: "r-research__bl-view", "aria-hidden": known ? null : "true" }, img, h("span", { class: "r-research__bl-overlay" }, status), known && l.timeline.mode === "measured-progress-replay" ? h("span", { class: "r-research__bl-track" }, bar) : null),
+      h("div", { class: "r-research__bl-foot" }, clock, result, l.flag ? h("span", { class: "small muted", "data-flag": "repeatability" }, l.flag) : null),
     );
     root.append(row);
     return { l, known, row, img, status, clock, bar, result };

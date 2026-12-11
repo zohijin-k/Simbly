@@ -41,7 +41,7 @@ function drawBar(canvas, phases, end, t) {
  * lanes: [{ id, title, subtitle, completion, timeline: {mode, phases, end, log, command}, control? }]
  */
 export function createDevLanes(root, { lanes, speed = 1, onFinish, compact = false, focus = null }) {
-  const list = h("div", { class: `dlanes${compact ? " compact" : ""}` });
+  const list = h("div", { class: `r-research__dlanes${compact ? " compact" : ""}` });
   root.append(list);
   let views = [];
   const clock = createPlayback({
@@ -54,15 +54,15 @@ export function createDevLanes(root, { lanes, speed = 1, onFinish, compact = fal
   function build() {
     list.replaceChildren();
     views = lanes.map((l) => {
-      const term = h("div", { class: "term mono", role: "log", "aria-label": `${l.title} 터미널` });
-      const bar = h("canvas", { class: "phasebar", role: "img", "aria-label": `${l.title} 빌드 단계 진행` });
+      const term = h("div", { class: "r-research__term mono", role: "log", "aria-label": `${l.title} 터미널` });
+      const bar = h("canvas", { class: "r-research__phasebar", role: "img", "aria-label": `${l.title} 빌드 단계 진행` });
       const time = h("span", { class: "c-render__rl-time mono" }, "0.00 s");
       const result = h("span", { class: "c-render__rl-result" });
-      const logBox = h("pre", { class: "term-log mono" });
+      const logBox = h("pre", { class: "r-research__term-log mono" });
       const logDetails = l.timeline.log ? h("details", { class: "prov" }, h("summary", {}, "기록된 tsc 출력 전체 보기"), logBox) : null;
       const row = h(
         "article",
-        { class: "dlane", "data-lane": l.id, "data-mode": l.timeline.mode, hidden: focus !== null && focus !== l.id },
+        { class: "r-research__dlane", "data-lane": l.id, "data-mode": l.timeline.mode, hidden: focus !== null && focus !== l.id },
         h("header", { class: "c-render__rl-head" }, h("div", {}, h("h3", {}, l.title), compact ? null : h("p", { class: "muted" }, l.subtitle), l.control ?? null), evTag(l.completion.class)),
         term,
         bar,

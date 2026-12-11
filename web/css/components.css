@@ -192,9 +192,7 @@ code {
 .ctl-label {
   color: var(--muted);
 }
-.range input {
-  width: min(360px, 100%);
-}
+
 /* ---------------------------------------------------------------- evidence tags */
 .ev {
   display: inline-block;
@@ -209,8 +207,7 @@ code {
   background: var(--amber-soft);
 }
 
-.select,
-.numfield input {
+.select {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background: var(--surface);
@@ -218,14 +215,7 @@ code {
   min-height: 36px;
   width: 100%;
 }
-.pick input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent);
-}
-.pick-main strong {
-  font-size: 16px;
-}
+
 .prov summary {
   cursor: pointer;
   color: var(--blue);
@@ -273,15 +263,6 @@ code {
   }
 }
 
-.goal-row input {
-  width: 6.5em;
-  font: inherit;
-  padding: 6px 8px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg, transparent);
-  color: inherit;
-}
 /* Phase 5 · Blender lanes (real recorded renders) */
 
 /* Service Phase 1 · Demo 1 screens. Uses the tokens of styles.css (light/dark come from there). */
@@ -548,7 +529,6 @@ code {
   letter-spacing: var(--hangul-tracking);
   word-break: keep-all;
 }
-.table-scroll::before,
 .cap-row.hl .cap-label::after {
   letter-spacing: var(--hangul-tracking);
 }
@@ -626,12 +606,7 @@ input[type="checkbox"] {
 }
 
 /* Compare: preserve column labels and scroll tables as a unit on small screens. */
-.table-scroll {
-  overflow-x: auto;
-  max-width: 100%;
-  border-block: 1px solid var(--border);
-  border-radius: 4px;
-}
+
 .svc-table thead th {
   padding-block: 14px;
   background: transparent;
@@ -704,15 +679,6 @@ input[type="checkbox"] {
   }
   .svc-studio .studio-head .lede {
     font-size: 15px;
-  }
-  .table-scroll::before {
-    content: "좌우로 밀어 전체 표 보기";
-    display: block;
-    position: sticky;
-    left: 0;
-    padding: 10px 0;
-    font-size: 12px;
-    color: var(--muted);
   }
 
 }
@@ -1984,20 +1950,6 @@ input[type="checkbox"] {
   .work-profile-app {
     min-height: 68px;
   }
-}
-
-.review-error {
-  color: var(--amber);
-  font-size: 14px;
-  line-height: 1.6;
-  min-height: 0;
-}
-
-.pilot-active-bar a {
-  color: var(--surface);
-  text-decoration: underline;
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 /* Context stays beside the action; the existing teal work surfaces remain. */
@@ -3373,37 +3325,6 @@ input[type="checkbox"] {
   line-height: 1.8;
 }
 
-.term {
-  background: #17201b;
-  color: #dfe9e1;
-  border-radius: var(--radius);
-  padding: 10px 12px;
-  font-size: 13px;
-  line-height: 1.55;
-  min-height: 168px;
-  overflow: hidden;
-}
-
-.term-log {
-  max-height: 260px;
-  overflow: auto;
-  font-size: 12px;
-  background: var(--soft);
-  padding: 8px;
-  border-radius: var(--radius);
-}
-
-@media (max-width: 640px) {
-  .term {
-    font-size: 12px;
-  }
-}
-
-.xlink-val {
-  font-size: 14px;
-  white-space: nowrap;
-}
-
 @media (max-width: 640px) {
   .lede {
     font-size: 16px;
@@ -3501,4 +3422,66 @@ code {
   padding: 32px 0;
   font-size: 16px;
 }
+}
+
+/* The active study and review errors are shared by the service entry. */
+@layer components {
+  .c-pilot-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    min-height: 48px;
+    padding: var(--space-2) var(--space-5);
+    background: var(--text);
+    color: var(--surface);
+    font-size: var(--font-table);
+    line-height: 1.6;
+    box-shadow: var(--shadow-pilot-bar);
+  }
+  .c-pilot-bar[hidden] { display: none; }
+  .c-pilot-bar a {
+    color: var(--surface);
+    text-decoration: underline;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .c-review-error {
+    color: var(--amber);
+    font-size: var(--font-table);
+    line-height: 1.6;
+    min-height: 0;
+  }
+  @media (max-width: 650px) {
+    .c-pilot-bar {
+      font-size: var(--font-caption-small);
+      gap: var(--space-3);
+      justify-content: space-between;
+    }
+    .c-pilot-bar span { max-width: 230px; }
+  }
+}
+
+@layer components {
+  .c-table-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+    border-block: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .c-table-scroll::before { letter-spacing: var(--hangul-tracking); }
+  @media (max-width: 640px) {
+    .c-table-scroll::before {
+      content: "좌우로 밀어 전체 표 보기";
+      display: block;
+      position: sticky;
+      left: 0;
+      padding: var(--space-2-half) 0;
+      font-size: var(--font-caption-small);
+      color: var(--muted);
+    }
+  }
 }

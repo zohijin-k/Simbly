@@ -32,8 +32,8 @@ function goalPanel(ctx, sim, cond, goal, picks, rerender) {
   };
   return h(
     "section",
-    { class: "goal-panel", "data-section": "goal", "data-mode": picks.mode },
-    h("label", { class: "goal-row" }, h("span", {}, `내 목표: 이 작업(${conditionText(sim.id, cond)})이`), input, h("span", {}, "초 안에 끝나면 충분"), h("button", { type: "button", class: "btn", "data-action": "apply-goal", onclick: apply }, "목표로 고르기")),
+    { class: "r-research__goal-panel", "data-section": "goal", "data-mode": picks.mode },
+    h("label", { class: "r-research__goal-row" }, h("span", {}, `내 목표: 이 작업(${conditionText(sim.id, cond)})이`), input, h("span", {}, "초 안에 끝나면 충분"), h("button", { type: "button", class: "btn", "data-action": "apply-goal", onclick: apply }, "목표로 고르기")),
     h(
       "p",
       { class: "small muted" },
@@ -106,19 +106,19 @@ function renderFrameConditions(root, ctx) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: "#/simulations" }, "연구 시뮬레이션"), " / 프레임 체험"),
+      h("p", { class: "r-research__crumb" }, h("a", { href: "#/simulations" }, "연구 시뮬레이션"), " / 프레임 체험"),
       h("h1", {}, "비교할 프레임 조건 고르기"),
       h("p", { class: "notice" }, SIMULATIONS["frame-experience"].packBindingNote),
       h(
         "ul",
-        { class: "pick-list" },
+        { class: "r-research__pick-list" },
         FRAME_PRESETS.map((p) =>
           h(
             "li",
             {},
             h(
               "label",
-              { class: "pick" },
+              { class: "r-research__pick" },
               h("input", {
                 type: "checkbox",
                 value: p.id,
@@ -132,7 +132,7 @@ function renderFrameConditions(root, ctx) {
                   else sel.delete(p.id);
                 },
               }),
-              h("span", { class: "pick-main" }, h("strong", {}, p.label), h("span", {}, laneLabel(p))),
+              h("span", { class: "r-research__pick-main" }, h("strong", {}, p.label), h("span", {}, laneLabel(p))),
               evTag("Illustrative"),
             ),
           ),
@@ -198,16 +198,16 @@ export function renderPacks(root, ctx, [simId]) {
       { "data-pack": p.id, "data-class": r.completion.class },
       h(
         "label",
-        { class: "pick" },
+        { class: "r-research__pick" },
         box,
         h(
           "span",
-          { class: "pick-main" },
+          { class: "r-research__pick-main" },
           h("strong", {}, p.tier, roleOf.has(p.id) ? h("span", { class: "chip", "data-role": roleOf.get(p.id).role }, ROLE[roleOf.get(p.id).role]) : null),
           h("span", {}, p.headline),
           h(
             "span",
-            { class: "trait small", "data-trait": traitOf.get(p.id)?.trait ?? "none" },
+            { class: "r-research__trait small", "data-trait": traitOf.get(p.id)?.trait ?? "none" },
             h("span", { class: `chip kind ${p.anchor ? "ref" : "virtual"}` }, p.anchor ? `실측 참조 기기 ${p.anchor.device}` : "가상 사양팩"),
             " 이 작업에서: ",
             h("strong", {}, traitOf.get(p.id)?.label ?? "미확인"),
@@ -217,10 +217,10 @@ export function renderPacks(root, ctx, [simId]) {
           ),
           h("span", { class: "muted" }, p.plain),
           mine.length
-            ? h("span", { class: "adv small" }, "관측된 장점: ", mine.map((a) => `${a.conditionText}에서 ${a.vsTier}보다 ${((a.ratio - 1) * 100).toFixed(0)}% 빠름`).join(" · "), ` (${mine[0].caveat})`)
-            : h("span", { class: "adv small muted" }, r.completion.class === "Measured" ? "이 작업에서 다른 실측 구성과 확인된 차이 없음 (측정 범위 겹침)" : "예시 구성 — 관측된 장점 없음"),
+            ? h("span", { class: "r-research__adv small" }, "관측된 장점: ", mine.map((a) => `${a.conditionText}에서 ${a.vsTier}보다 ${((a.ratio - 1) * 100).toFixed(0)}% 빠름`).join(" · "), ` (${mine[0].caveat})`)
+            : h("span", { class: "r-research__adv small muted" }, r.completion.class === "Measured" ? "이 작업에서 다른 실측 구성과 확인된 차이 없음 (측정 범위 겹침)" : "예시 구성 — 관측된 장점 없음"),
         ),
-        h("span", { class: "pick-ev" }, evTag(r.completion.class), " ", r.completion.value !== null ? `${unit} ${fmtS(r.completion.value)}` : ""),
+        h("span", { class: "r-research__pick-ev" }, evTag(r.completion.class), " ", r.completion.value !== null ? `${unit} ${fmtS(r.completion.value)}` : ""),
       ),
     );
   }
@@ -229,12 +229,12 @@ export function renderPacks(root, ctx, [simId]) {
     h(
       "section",
       { class: "page" },
-      h("p", { class: "crumb" }, h("a", { href: `#/studio/${sim.id}` }, "시뮬레이션"), ` / ${sim.label} 사양팩`),
+      h("p", { class: "r-research__crumb" }, h("a", { href: `#/studio/${sim.id}` }, "시뮬레이션"), ` / ${sim.label} 사양팩`),
       h("h1", {}, "비교할 사양팩 고르기"),
       h("p", { class: "lede" }, `2–3개를 고르면 같은 작업(${conditionText(sim.id, cond)})을 동시에 실행해 비교합니다.`),
       goalPanel(ctx, sim, cond, goal, picks, rerender),
       h("p", { class: "small muted" }, picks.picks.length >= 2 ? "목표 기준으로 고른 조합입니다." : info.why, " ", h("button", { type: "button", class: "btn text", "data-action": "use-suggested", onclick: () => { sel.clear(); suggested.forEach((id) => sel.add(id)); boxes.forEach((b, id) => (b.checked = sel.has(id))); } }, "이 조합으로 비교")),
-      h("ul", { class: "pick-list" }, usable.map(row)),
+      h("ul", { class: "r-research__pick-list" }, usable.map(row)),
       h("p", { class: "small muted" }, ctx.packNotice, " ", gate.reasons[1] ?? ""),
       h(
         "details",

@@ -133,7 +133,7 @@ export function createWorkProfile(
       "aria-describedby": "work-file-help",
     });
     const error = h("p", {
-      class: "work-profile-error review-error",
+      class: "work-profile-error c-review-error review-error",
       role: "alert",
     });
     const form = h(

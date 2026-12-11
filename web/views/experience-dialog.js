@@ -45,7 +45,7 @@ export function experienceDialog({ id, title, label = title, compact = undefined
 export function experienceTable(label, table) {
   return h(
     "div",
-    { class: "table-scroll", role: "region", "aria-label": label, tabindex: 0 },
+    { class: "c-table-scroll", role: "region", "aria-label": label, tabindex: 0 },
     table,
   );
 }

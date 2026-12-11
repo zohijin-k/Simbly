@@ -26,14 +26,14 @@ import {
 import { downloadReview } from "../components/review-store.js";
 export function renderUsability(root, ctx, [sub]) {
   const store = pilotStore(ctx),
-    page = h("section", { class: "page usability-page" });
+    page = h("section", { class: "page r-research__usability-page" });
   root.append(page);
   function render(...nodes) {
     page.replaceChildren(...nodes.filter((n) => n !== null && n !== undefined));
   }
   let stepStart = performance.now(),
     remaining = 0;
-  const error = h("p", { role: "alert", class: "review-error" });
+  const error = h("p", { role: "alert", class: "c-review-error review-error" });
   function write(next) {
     if (!store.write(next)) toast(store.message);
     window.dispatchEvent(new Event("simbly:pilot"));
@@ -41,7 +41,7 @@ export function renderUsability(root, ctx, [sub]) {
   function title(t, lead) {
     return h(
       "header",
-      { class: "review-page-head" },
+      { class: "r-research__review-page-head" },
       h("div", {}, h("h1", {}, t), lead ? h("p", {}, lead) : null),
       h("a", { class: "btn text", href: "#/" }, "서비스로"),
     );
@@ -98,7 +98,7 @@ export function renderUsability(root, ctx, [sub]) {
       ),
       h(
         "div",
-        { class: "pilot-intro" },
+        { class: "r-research__pilot-intro" },
         h(
           "section",
           {},
@@ -131,7 +131,7 @@ export function renderUsability(root, ctx, [sub]) {
       h(
         "form",
         {
-          class: "pilot-start",
+          class: "r-research__pilot-start pilot-start",
           onsubmit: (e) => {
             e.preventDefault();
             if (!consent.checked) {
@@ -142,10 +142,10 @@ export function renderUsability(root, ctx, [sub]) {
             start(mode.value, true);
           },
         },
-        h("label", { class: "review-field" }, h("span", {}, "기록 구분"), mode),
+        h("label", { class: "r-research__review-field" }, h("span", {}, "기록 구분"), mode),
         h(
           "label",
-          { for: "pilot-consent", class: "review-check" },
+          { for: "pilot-consent", class: "r-research__review-check" },
           consent,
           "기록할 내용을 확인했고 자발적으로 참여합니다",
         ),
@@ -154,7 +154,7 @@ export function renderUsability(root, ctx, [sub]) {
       ),
       h(
         "p",
-        { class: "review-scope" },
+        { class: "r-research__review-scope" },
         "정답은 사후 질문까지 마친 뒤 보여줍니다. 이 점검은 소규모 제품 개선용이며 효과 입증 실험이 아닙니다.",
       ),
       h(
@@ -171,7 +171,7 @@ export function renderUsability(root, ctx, [sub]) {
       s.seed + (phase === "after" ? 1 : 0),
       s.protocol,
     );
-    const form = h("form", { class: "pilot-questions" });
+    const form = h("form", { class: "r-research__pilot-questions pilot-questions" });
     const answers = {};
     for (const t of tasks) {
       const fields = h(
@@ -183,7 +183,7 @@ export function renderUsability(root, ctx, [sub]) {
         fields.append(
           h(
             "label",
-            { class: "pilot-option" },
+            { class: "r-research__pilot-option" },
             h("input", {
               type: "radio",
               name: t.id,
@@ -244,7 +244,7 @@ export function renderUsability(root, ctx, [sub]) {
       ),
       h(
         "p",
-        { class: "pilot-session" },
+        { class: "r-research__pilot-session" },
         `${s.mode === "rehearsal" ? "리허설" : "참가자 점검"} / ${s.id}`,
       ),
       form,
@@ -285,7 +285,7 @@ export function renderUsability(root, ctx, [sub]) {
       ),
       h(
         "div",
-        { class: "pilot-explore" },
+        { class: "r-research__pilot-explore pilot-explore" },
         h("h2", {}, "확인할 것"),
         h(
           "ul",
@@ -311,7 +311,7 @@ export function renderUsability(root, ctx, [sub]) {
       ),
       h(
         "p",
-        { class: "review-scope" },
+        { class: "r-research__review-scope" },
         "화면 아래의 점검으로 돌아가기로 이 페이지에 돌아올 수 있습니다. 수집하는 조작 기록은 기능 종류뿐입니다.",
       ),
       h(
@@ -338,7 +338,7 @@ export function renderUsability(root, ctx, [sub]) {
       !exposureComplete(s)
         ? h(
             "p",
-            { class: "review-scope" },
+            { class: "r-research__review-scope" },
             "네 체험과 작업과 기준을 모두 열면 사후 질문으로 진행할 수 있습니다.",
           )
         : null,
@@ -354,7 +354,7 @@ export function renderUsability(root, ctx, [sub]) {
         ...opts.map(([value, label]) =>
           h(
             "label",
-            { class: "pilot-option" },
+            { class: "r-research__pilot-option" },
             h("input", { type: "radio", name, value, required: true }),
             label,
           ),
@@ -363,7 +363,7 @@ export function renderUsability(root, ctx, [sub]) {
     const form = h(
       "form",
       {
-        class: "pilot-questions",
+        class: "r-research__pilot-questions pilot-questions",
         onsubmit: (e) => {
           e.preventDefault();
           if (!form.reportValidity()) return;
@@ -456,19 +456,19 @@ export function renderUsability(root, ctx, [sub]) {
       ),
       h(
         "p",
-        { class: "pilot-score" },
+        { class: "r-research__pilot-score pilot-score" },
         `체험 전 ${before}/6 / 체험 후 ${after}/6`,
       ),
       h(
         "p",
-        { class: "review-scope" },
+        { class: "r-research__review-scope" },
         s.mode === "rehearsal"
           ? "이 기록은 리허설입니다. 참가자 결과 집계에 포함하지 않습니다."
           : "한 사람의 전후 응답이며 서비스 효과를 입증하는 결과가 아닙니다.",
       ),
       h(
         "div",
-        { class: "table-scroll", tabindex: 0 },
+        { class: "c-table-scroll", tabindex: 0 },
         h(
           "table",
           { class: "svc-table" },
@@ -575,7 +575,7 @@ export function renderUsability(root, ctx, [sub]) {
         : null,
       h(
         "div",
-        { class: "pilot-metrics" },
+        { class: "r-research__pilot-metrics" },
         h(
           "div",
           {},
@@ -617,7 +617,7 @@ export function renderUsability(root, ctx, [sub]) {
           ),
         ),
       ),
-      h("p", { class: "review-scope" }, result.claim),
+      h("p", { class: "r-research__review-scope" }, result.claim),
       h(
         "p",
         { class: "muted" },
@@ -629,7 +629,7 @@ export function renderUsability(root, ctx, [sub]) {
       result.rows.length
         ? h(
             "div",
-            { class: "table-scroll", tabindex: 0 },
+            { class: "c-table-scroll", tabindex: 0 },
             h(
               "table",
               { class: "svc-table" },
@@ -671,7 +671,7 @@ export function renderUsability(root, ctx, [sub]) {
           )
         : h(
             "div",
-            { class: "review-empty" },
+            { class: "r-research__review-empty" },
             h("h2", {}, "아직 참가자 결과가 없습니다"),
             h(
               "p",
@@ -681,7 +681,7 @@ export function renderUsability(root, ctx, [sub]) {
           ),
       h(
         "section",
-        { class: "pilot-limitations" },
+        { class: "r-research__pilot-limitations" },
         h("h2", {}, "결과를 공유할 때 함께 밝힐 한계"),
         h("ul", {}, ...LIMITATIONS.map((x) => h("li", {}, x))),
       ),
@@ -719,7 +719,7 @@ export function renderUsability(root, ctx, [sub]) {
       ),
       h(
         "label",
-        { class: "review-field", for: "pilot-import" },
+        { class: "r-research__review-field", for: "pilot-import" },
         h("span", {}, "다른 브라우저의 점검 JSON 합치기"),
         file,
       ),

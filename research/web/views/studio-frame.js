@@ -15,7 +15,7 @@ export function frameStudio(page, ctx) {
   const stage = h("div", { class: "c-frame__frame-stage frame-stage" });
   const editors = h("div", { class: "c-frame__lane-editors" });
   const seqBar = h("div", { class: "s-gpu__seq-bar" });
-  const selfLoadLine = h("p", { class: "selfload small muted", "aria-live": "off" });
+  const selfLoadLine = h("p", { class: "r-research__selfload small muted", "aria-live": "off" });
   const viewSlot = h("div", { class: "ctl" });
   let lanes = null;
 
@@ -124,7 +124,7 @@ export function frameStudio(page, ctx) {
     const num = (key, label, min, max, step) =>
       h(
         "label",
-        { class: "numfield" },
+        { class: "r-research__numfield" },
         h("span", {}, label),
         h("input", {
           type: "number",

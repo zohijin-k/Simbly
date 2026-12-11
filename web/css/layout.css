@@ -416,40 +416,12 @@ main:has(> .s-home) {
 }
 /* The GPU comparison is a workspace, with controls next to the scene. */
 
-.pilot-active-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  min-height: 48px;
-  padding: 8px 20px;
-  background: var(--text);
-  color: var(--surface);
-  font-size: 14px;
-  line-height: 1.6;
-  box-shadow: 0 -2px 12px #0001;
-}
-.pilot-active-bar[hidden] {
-  display: none;
-}
 .has-pilot-bar {
   padding-bottom: 56px;
 }
 
 @media (max-width: 650px) {
-  .pilot-active-bar {
-    font-size: 12px;
-    gap: 12px;
-    justify-content: space-between;
-  }
-  .pilot-active-bar span {
-    max-width: 230px;
-  }
+
   .has-pilot-bar {
     padding-bottom: 72px;
   }

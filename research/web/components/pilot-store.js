@@ -108,7 +108,7 @@ export function mergePilotRecords(existing, incoming) {
 export function installPilotBar(ctx) {
   const store = pilotStore(ctx),
     bar = document.createElement("aside");
-  bar.className = "pilot-active-bar";
+  bar.className = "c-pilot-bar pilot-active-bar";
   bar.setAttribute("aria-label", "사용성 점검 진행 상태");
   document.body.append(bar);
   let last = performance.now(),

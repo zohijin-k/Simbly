@@ -33,7 +33,7 @@ export function blenderStudio(page, ctx) {
   const st = (ctx.state.blender ??= { preset: allowed[0] ?? C.preset.default, mode: "background", background: 0 });
   if (!allowed.includes(st.preset)) st.preset = allowed[0];
   const r1 = ctx.packs.find((p) => p.anchor?.device === "R1" && p.profiles?.[BLENDER_WORKLOAD_ID]);
-  const stage = h("div", { class: "blender-stage" });
+  const stage = h("div", { class: "r-research__blender-stage" });
   const note = h("p", { class: "small muted", "aria-live": "polite" });
   let lanes = null;
   const tp = transport({

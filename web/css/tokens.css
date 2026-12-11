@@ -95,6 +95,8 @@
     --font-heading-3: 18px;
     --font-table: 14px;
     --font-caption: 13px;
+    --font-caption-small: 12px;
+    --shadow-pilot-bar: 0 -2px 12px #0001;
     --font-title-mobile: 32px;
     --font-section-mobile: 22px;
     --font-weight-title: 650;

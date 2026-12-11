@@ -25,11 +25,11 @@ export function targetVerdicts(ctx, { simulation, condition, maxSeconds }) {
   const x = exploreSpecs({ targets: [target], packs: ctx.packs, registry: ctx.registry, scopes: ctx.scopes });
   const el = h(
     "div",
-    { class: "intel-verdicts" },
+    { class: "r-research__intel-verdicts" },
     h("p", {}, h("strong", {}, "내 목표: "), target.statement, " ", h("span", { class: "chip" }, "내가 정한 목표")),
     h(
       "ul",
-      { class: "verdicts" },
+      { class: "r-research__verdicts" },
       x.matrix.map((m) => {
         const c = m.cells[0];
         const p = c.profile;
@@ -61,7 +61,7 @@ export function differencePanel(ctx, { simulation, condition, packIds, maxSecond
   const label = (p) => `${p.tier}`;
   return h(
     "section",
-    { class: "intel diff-panel", "data-section": "differences" },
+    { class: "r-research__intel diff-panel", "data-section": "differences" },
     h("h2", {}, "두 사양팩의 차이"),
     h("p", { class: "small muted" }, `같은 작업(${conditionText(simulation, condition)})의 실측값에서만 계산합니다. 측정 범위가 겹치면 ‘확인된 차이 없음’입니다.`),
     pairs.length
@@ -105,7 +105,7 @@ export function prosConsPanel(ctx, { simulation, condition }) {
   const fmtAdv = (a, dir) => `${a.conditionText}: ${a.vsTier}${dir === "s" ? "보다" : "에 비해"} ${((a.ratio - 1) * 100).toFixed(0)}% ${dir === "s" ? "빠름" : "느림"}`;
   return h(
     "section",
-    { class: "intel proscons", "data-section": "pros-cons" },
+    { class: "r-research__intel r-research__proscons", "data-section": "pros-cons" },
     h("h2", {}, "이 작업에서의 장단점"),
     h("p", { class: "small muted" }, "모든 조건을 통틀어, 다른 실측 구성과 측정 범위가 겹치지 않게 빠르거나 느렸던 경우만 적습니다. 예시 구성은 장단점을 갖지 않습니다."),
     h(
