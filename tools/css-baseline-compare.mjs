@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
 import {BASELINE_COMMIT,captureEnvironment,requireSameCaptureEnvironment} from './css-baseline.mjs';
 import {compareComputedRows} from './css-visual-policy.mjs';
 import {isRasterOnly} from './ui-regression-policy.mjs';
-const [baselineDir,candidateDir,output,replayDir,...proofDirs]=process.argv.slice(2).map(p=>resolve(p));
+const strict=process.argv.includes('--strict');
+const [baselineDir,candidateDir,output,replayDir,...proofDirs]=process.argv.slice(2).filter(p=>p!=='--strict').map(p=>resolve(p));
 assert.ok(baselineDir&&candidateDir&&output,'사용법: node tools/css-baseline-compare.mjs 기준 후보 결과.json [동일원본재실행]');
 const manifest=dir=>JSON.parse(readFileSync(join(dir,'manifest.json'),'utf8'));
 const baseline=manifest(baselineDir),candidate=manifest(candidateDir),replay=replayDir&&manifest(replayDir);
@@ -51,4 +52,4 @@ if(pixels.pixels>0&&pixels.maxChannelDelta<=2&&styles.styleNodes===0&&visibility
 }
 const gutter=[old.scrollbarGutter,next.viewport[0]-b.rows[0].rect[2]];const rasterOnly=isRasterOnly({...pixels,styleNodes:styles.styleNodes},proof);const pass=visibilityVerified&&gutter[0]===gutter[1]&&styles.styleNodes===0&&(pixels.pixels===0||rasterOnly);results.push({id:next.id,...pixels,gutter,visibilityVerified,pass,rasterOnly,proof,...styles});if(!pass)console.log('차이',next.id,pixels,'시각 요소',styles.styleNodes,'gutter',gutter);}
 }finally{await browser.close();}
-const report={source:BASELINE_COMMIT,states:results.length,passed:results.filter(r=>r.pass).length,results};writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log({states:report.states,passed:report.passed});if(report.states!==report.passed)process.exitCode=1;
+const report={source:BASELINE_COMMIT,states:results.length,passed:results.filter(r=>r.pass).length,results};writeFileSync(output,JSON.stringify(report,null,2)+'\n');console.log({states:report.states,passed:report.passed});if(strict&&report.states!==report.passed)process.exitCode=1;

@@ -2843,6 +2843,8 @@
     ]
   },
   "rewriteCoverage": {
+    "structureSha256": "4d87321edc2e025dcd202dc342c76a6ca446c22b577b6d611c490c9f7159bdc0",
+    "markupSha256": "79ee534534a238da0cb4a6ae75e92196a18e9ab3a61b94700c97529b0fe46d03",
     "source": "49fa6b3d7b206ffff523e7ff61ea848265d6a5fc",
     "states": 978,
     "firstPass": 952,

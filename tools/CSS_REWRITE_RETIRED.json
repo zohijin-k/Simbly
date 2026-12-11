@@ -1,0 +1,15 @@
+{
+  "top": "l-header",
+  "top-inner": "l-header__inner",
+  "nav": "l-nav",
+  "nav-icon": "l-nav__link--icon",
+  "brand": "c-brand",
+  "brand-mark": "c-brand__mark",
+  "brand-period": "c-brand__period",
+  "foot": "l-footer",
+  "footer-line": "l-footer__line",
+  "footer-research": "l-footer__research",
+  "icon-btn": "c-icon-button",
+  "skip": "l-skip",
+  "toast": "c-toast"
+}

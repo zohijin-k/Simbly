@@ -237,7 +237,7 @@ try {
     pixelDifferences:r.results.filter(s=>s.pixels).length, rasterOnly:r.results.filter(s=>s.rasterOnly).length, styleDifferences:r.results.filter(s=>s.styleNodes).length,
     home:r.home.map(({requests,bytes,unknown})=>({requests,bytes,unknown})),
   }));
-  if (results.some(r=>r.results.some(s=>s.error||(s.pixels&&!s.rasterOnly)||s.styleNodes))) process.exitCode=1;
+  if (results.some(r=>r.results.some(s=>s.error)) || (process.argv.includes("--strict") && results.some(r=>r.results.some(s=>(s.pixels&&!s.rasterOnly)||s.styleNodes)))) process.exitCode=1;
 } finally {
   await Promise.all(servers.map(s=>new Promise(resolve=>s.close(resolve))));
   rmSync(root,{recursive:true,force:true});

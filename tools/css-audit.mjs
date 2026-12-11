@@ -2,7 +2,7 @@
 // both selector branches must match the same element/pseudo-element in one sampled state,
 // declare a common longhand (or custom property), and have equal specificity and importance.
 import { chromium } from "playwright";
-import { writeFileSync, readFileSync, readdirSync } from "node:fs";
+import { writeFileSync, readFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { readRules, specificity, exactOverlaps, structuralHash, effectiveProperty, markupHash } from "./css-rules.mjs";
 import { startServer } from "../server.mjs";
@@ -38,6 +38,8 @@ if(rareOnly&&legacyOnly)throw Error("수집 범위 옵션이 충돌합니다.");
 if(rareOnly&&(!baselineDir||!viewportFilter))throw Error("--rare-only는 기준 폴더와 한 viewport가 필요합니다.");
 let baseline=null;
 
+const retiredPath=fileURLToPath(new URL("./CSS_REWRITE_RETIRED.json",import.meta.url));
+const retired=existsSync(retiredPath)&&!option("--baseline-dir")?Object.keys(JSON.parse(readFileSync(retiredPath,"utf8"))):[];
 const rules=readRules();
 const initialStructure=structuralHash(rules),initialMarkup=markupHash();
 const branches=rules.flatMap(r=>r.selectors.map((selector,i)=>({
@@ -61,6 +63,7 @@ async function sample(page,route,state,coverage="legacy") {
     const branches=globalThis.__cssAuditBranches;
     const activeSheets=new Set(Array.from(document.styleSheets).map(s=>{try{return new URL(s.href).pathname.split("/").at(-1)}catch{return null}}));
     const byElement=new Map(), matched=[], errors=[], pairs=new Map(), modes=new WeakMap();
+    for(const name of globalThis.__cssAuditRetired)if(document.getElementsByClassName(name).length)errors.push("퇴역 클래스가 실제 DOM에 남아 있습니다: "+name);
     const condition=(context,el)=>{
       for(const c of context){
         if(c.startsWith("@media ")&&!matchMedia(c.slice(7)).matches)return false;
@@ -332,7 +335,7 @@ try{
   for(const [width,height,theme] of sizes){
     if(viewportFilter&&viewportFilter!==`${width}-${theme}`)continue;
     const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,colorScheme:theme,reducedMotion:"reduce"});
-    await context.addInitScript(value=>{globalThis.__cssAuditBranches=value;},branches);
+    await context.addInitScript(({branches,retired})=>{globalThis.__cssAuditBranches=branches;globalThis.__cssAuditRetired=retired;},{branches,retired});
     const page=await context.newPage();
     page.setDefaultTimeout(baseline?10000:4000);
     if(baseline){await page.clock.install({time:new Date("2026-12-10T00:00:00Z")});await page.clock.pauseAt(new Date("2026-12-10T00:10:00Z"));}
