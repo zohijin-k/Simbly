@@ -269,7 +269,7 @@ export function cpuStudio(page, ctx) {
   const complexity = segmented({
     label: "보정 수준",
     name: "complexity",
-    className: "c-experience-switch experience-switch",
+    className: "c-experience-switch",
     value: st.complexity,
     options: cfg.complexity.map((c) => ({
       value: c.id,

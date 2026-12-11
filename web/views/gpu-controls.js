@@ -74,7 +74,7 @@ export function createGpuControls({
       segmented({
         label: "비교할 차이",
         name: "pair",
-        className: "c-experience-switch experience-switch",
+        className: "c-experience-switch",
         value: st.pair,
         options: [
           ...Object.entries(g.pairs).map(([value, p]) => ({
@@ -216,7 +216,7 @@ export function createGpuControls({
       segmented({
         label: "장면",
         name: "gpu-scene",
-        className: "c-experience-switch experience-switch",
+        className: "c-experience-switch",
         value: state.sceneChoice,
         options: SCENES,
         onChange: (v) => {
@@ -234,7 +234,7 @@ export function createGpuControls({
       h("span", { class: "c-ctl-label" }, "보기"),
       viewToggle({
         value: st.view,
-        className: "c-experience-switch experience-switch",
+        className: "c-experience-switch",
         options: [
           { value: "side", label: "나란히" },
           { value: "sequential", label: "하나씩" },
