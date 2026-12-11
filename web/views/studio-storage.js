@@ -28,7 +28,7 @@ export function storageStudio(page, ctx) {
     "aria-label": "현재 담은 파일",
   });
   const fileChange = h("p", { class: "workload-feedback", role: "status" });
-  const storageTotal = h("strong", { class: "memory-number" });
+  const storageTotal = h("strong", { class: "c-usage__total memory-number" });
   const storageVerdict = h("p", {
     class: "storage-verdict",
     "aria-live": "polite",
@@ -42,10 +42,10 @@ export function storageStudio(page, ctx) {
     fileScene,
     h(
       "div",
-      { class: "memory-card-summary" },
+      { class: "c-usage__summary" },
       h(
         "div",
-        { class: "memory-card-amount" },
+        { class: "c-usage__amount" },
         h("span", {}, "필요 공간"),
         storageTotal,
         fileChange,
@@ -90,7 +90,7 @@ export function storageStudio(page, ctx) {
     class: "workspace-desktop storage-window-desktop storage-move-scene",
     "aria-label": "옮길 파일",
   });
-  const moveTotal = h("strong", { class: "memory-number" });
+  const moveTotal = h("strong", { class: "c-usage__total memory-number" });
   const moveVerdict = h("p", {
     class: "storage-verdict",
     "aria-live": "polite",
@@ -106,10 +106,10 @@ export function storageStudio(page, ctx) {
     moveScene,
     h(
       "div",
-      { class: "memory-card-summary" },
+      { class: "c-usage__summary" },
       h(
         "div",
-        { class: "memory-card-amount" },
+        { class: "c-usage__amount" },
         h("span", {}, "옮길 파일"),
         moveTotal,
       ),

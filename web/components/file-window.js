@@ -3,7 +3,7 @@ import { workWindowContent } from "./work-window.js";
 export function fileWindowContent(id) {
   if (id === "game" || id === "video") return workWindowContent(id);
   const body = h("div", {
-    class: `workspace-window-content app-surface app-surface-files file-preview-${id}`,
+    class: `workspace-window-content app-surface s-memory__app-surface-files file-preview-${id}`,
     "aria-hidden": "true",
   });
   const toolbar = h(

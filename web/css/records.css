@@ -754,7 +754,7 @@
   font-size: 13px;
   line-height: 20px;
 }
-:is(.memory-settings-dialog, .experience-dialog) {
+:is(.experience-dialog) {
   position: fixed;
   top: 50%;
   left: 50%;
@@ -772,7 +772,6 @@
   box-shadow: 0 24px 80px #0002;
   overflow: hidden;
 }
-.memory-settings-header h2,
 .work-card .experience-dialog-header h2 {
   margin: 0;
   font-size: 20px;
@@ -780,7 +779,7 @@
 }
 
 @media (max-width: 600px) {
-  :is(.memory-settings-dialog, .experience-dialog) {
+  :is(.experience-dialog) {
     width: calc(100vw - 32px);
     max-height: calc(100dvh - 32px);
     border-radius: 20px;

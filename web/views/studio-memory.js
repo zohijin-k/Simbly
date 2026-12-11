@@ -21,12 +21,12 @@ export function memoryStudio(page, ctx) {
     : (sv(ctx).choices.memory?.capacityGb ?? capacities[0]);
   if (!capacities.includes(capacity)) capacity = capacities[0];
   const inputSide = h("section", {
-    class: "memory-input",
+    class: "s-memory__input",
     tabindex: -1,
     "aria-label": "내 작업 구성",
   });
   const live = h("section", {
-    class: "memory-live",
+    class: "s-memory__live",
     tabindex: -1,
     id: "memory-result",
     "aria-label": "작업 조합과 용량 비교",
@@ -51,15 +51,15 @@ export function memoryStudio(page, ctx) {
   );
   const pressureSteps = h(
     "ol",
-    { class: "memory-pressure-steps", "aria-label": "메모리 압박 (가상 기준)" },
+    { class: "s-memory__pressure-steps", "aria-label": "메모리 압박 (가상 기준)" },
     Object.entries(PRESSURE).map(([level, p]) =>
       h("li", { "data-level": level }, p.label),
     ),
   );
   const pressureRow = h(
     "div",
-    { class: "memory-pressure" },
-    h("span", { class: "memory-pressure-title" }, "메모리 압박"),
+    { class: "s-memory__pressure" },
+    h("span", { class: "s-memory__pressure-title" }, "메모리 압박"),
     pressureSteps,
   );
   // One polite announcement for the virtual pause, so screen readers hear it once.
@@ -76,7 +76,7 @@ export function memoryStudio(page, ctx) {
     node.style.setProperty("--memory-reload-top", `${bar.offsetHeight}px`);
     node.dataset.loading = kind;
     node.dataset.pressure = pressure;
-    node.querySelector(".memory-reload-text").textContent = `${text}…`;
+    node.querySelector(".s-memory__reload-text").textContent = `${text}…`;
     loadStatus.textContent = `${NAMES[id] ?? id} ${text} (가상 예시)`;
     clearTimeout(loadTimers.get(id));
     loadTimers.set(
@@ -87,11 +87,11 @@ export function memoryStudio(page, ctx) {
       }, delay),
     );
   }
-  const total = h("strong", { class: "memory-number", "data-total": "" });
-  const count = h("span", { class: "memory-open-count" });
-  const selectedCount = h("span", { class: "memory-selected-count" });
+  const total = h("strong", { class: "c-usage__total memory-number", "data-total": "" });
+  const count = h("span", { class: "s-memory__open-count" });
+  const selectedCount = h("span", { class: "s-memory__selected-count" });
   const comparison = h("div", {
-    class: "memory-bars",
+    class: "s-memory__bars",
     role: "radiogroup",
     "aria-label": "저장할 메모리 용량",
   });
@@ -99,16 +99,16 @@ export function memoryStudio(page, ctx) {
   const bars = createCapacityBars(barSource, {
     ariaLabel: `${capacities.join("·")}GB 용량별 같은 작업 조합`,
   });
-  const legend = h("div", { class: "memory-legend" });
+  const legend = h("div", { class: "s-memory__legend" });
   const verdictCapacity = h("span");
-  const verdictBalance = h("strong", { class: "memory-balance" });
+  const verdictBalance = h("strong", { class: "s-memory__balance" });
   const verdict = h(
     "p",
-    { class: "memory-verdict", "aria-live": "polite" },
+    { class: "s-memory__verdict", "aria-live": "polite" },
     verdictCapacity,
     verdictBalance,
   );
-  const saved = h("p", { class: "memory-save-state", role: "status" });
+  const saved = h("p", { class: "s-memory__save-state", role: "status" });
   const windowNodes = new Map();
   let activeProgram = st.workspace.open.at(-1) ?? null;
   let windowOrder = [...st.workspace.open];
@@ -192,25 +192,25 @@ export function memoryStudio(page, ctx) {
   live.prepend(workDesktop);
   live.insertBefore(capacityMeter, comparison);
   live.insertBefore(capacityCaption, comparison);
-  const breakdown = live.querySelector(".memory-breakdown");
-  breakdown.append(live.querySelector(".memory-system-note"), count);
-  live.querySelector(".memory-scope").before(breakdown);
+  const breakdown = live.querySelector(".s-memory__breakdown");
+  breakdown.append(live.querySelector(".s-memory__system-note"), count);
+  live.querySelector(".s-memory__scope").before(breakdown);
 
   const appDetails = h("section", {
-    class: "memory-program-details",
+    class: "s-memory__program-details",
     "aria-label": "함께 쓸 앱",
   });
   apps.before(appDetails);
   appDetails.append(apps);
   const card = h("div", {
-    class: "memory-workbench experience-layout work-card",
+    class: "s-memory__workbench experience-layout work-card",
   });
   const capacityCard = h(
     "section",
-    { class: "memory-capacity-card", "aria-labelledby": "memory-capacity-title" },
+    { class: "s-memory__capacity-card", "aria-labelledby": "memory-capacity-title" },
     h(
       "h2",
-      { class: "memory-capacity-title", id: "memory-capacity-title" },
+      { class: "s-memory__capacity-title", id: "memory-capacity-title" },
       "메모리 용량",
     ),
     comparison,
@@ -219,7 +219,7 @@ export function memoryStudio(page, ctx) {
   // Like CPU, GPU and storage, the follow-up links sit below the card so every card ends on one line.
   const cardActions = h(
     "div",
-    { class: "memory-card-actions" },
+    { class: "s-memory__card-actions" },
     saved,
     h(
       "a",
@@ -227,13 +227,13 @@ export function memoryStudio(page, ctx) {
       "상세 비교표",
     ),
   );
-  const scope = live.querySelector(".memory-scope");
+  const scope = live.querySelector(".s-memory__scope");
   const summary = h(
     "div",
-    { class: "memory-card-summary" },
+    { class: "c-usage__summary" },
     h(
       "div",
-      { class: "memory-card-amount" },
+      { class: "c-usage__amount" },
       h("span", {}, "예시 사용량"),
       total,
     ),
@@ -241,9 +241,9 @@ export function memoryStudio(page, ctx) {
   );
   const meterBlock = h(
     "div",
-    { class: "memory-card-meter" },
+    { class: "s-memory__card-meter" },
     capacityMeter,
-    h("div", { class: "memory-pressure-row" }, pressureRow, capacityCaption),
+    h("div", { class: "s-memory__pressure-row" }, pressureRow, capacityCaption),
     loadStatus,
   );
   live.replaceChildren(workDesktop, summary, meterBlock);

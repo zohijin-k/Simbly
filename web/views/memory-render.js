@@ -104,9 +104,9 @@ export function createMemoryRenderer({
         workWindowContent(id),
         h(
           "div",
-          { class: "memory-reload", "aria-hidden": "true" },
-          h("span", { class: "memory-reload-spinner" }),
-          h("span", { class: "memory-reload-text" }, "다시 불러오는 중…"),
+          { class: "s-memory__reload", "aria-hidden": "true" },
+          h("span", { class: "s-memory__reload-spinner" }),
+          h("span", { class: "s-memory__reload-text" }, "다시 불러오는 중…"),
           h("small", {}, "가상 예시"),
         ),
       );

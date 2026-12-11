@@ -324,11 +324,9 @@
   }
 }
 
-
 .tool-content [data-stage="storage-fill"] .cap-track {
   height: 8px;
 }
-
 
 /* Segments read as one control instead of a stack of equally prominent actions. */
 
@@ -498,7 +496,6 @@
     flex-wrap: wrap;
   }
 
-
   .work-card .storage-verdict {
     text-align: right;
   }
@@ -566,16 +563,13 @@
     font-size: 10px;
   }
 
-
   .storage-capacity-label small {
     font-size: 10px;
   }
   .work-card-footer .storage-capacity-choice .svc-enough-opt {
     gap: 5px;
   }
-  .storage-window .video-tools {
-    display: none;
-  }
+  
 }
 
 .service-experience .work-card .storage-config-pane > h2 {

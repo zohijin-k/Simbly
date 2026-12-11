@@ -9,26 +9,26 @@ export function createMemorySettings({
 }) {
   const settingsBody = h(
     "div",
-    { class: "memory-settings-body" },
+    { class: "s-memory__settings-body" },
     h(
       "div",
-      { class: "memory-preset-group" },
+      { class: "s-memory__preset-group" },
       h("h3", { id: "memory-preset-title" }, "작업 예시로 한 번에 열기"),
       presets,
     ),
     h(
       "section",
-      { class: "memory-file-section", "aria-labelledby": "memory-files-title" },
+      { class: "s-memory__file-section", "aria-labelledby": "memory-files-title" },
       h("h3", { id: "memory-files-title" }, "작업 파일 추가"),
       files,
       h("p", { class: "small muted" }, "파일을 추가하면 해당 앱도 함께 열립니다."),
     ),
     h(
       "section",
-      { class: "memory-advanced", "aria-labelledby": "memory-usage-title" },
+      { class: "s-memory__advanced", "aria-labelledby": "memory-usage-title" },
       h(
         "div",
-        { class: "memory-settings-usage-heading" },
+        { class: "s-memory__settings-usage-heading" },
         h("h3", { id: "memory-usage-title" }, "가상 메모리 사용량"),
         settingsTotal,
       ),
@@ -78,13 +78,13 @@ export function createMemorySettings({
   const settings = h(
     "dialog",
     {
-      class: "memory-settings-dialog",
+      class: "s-memory__settings-dialog",
       id: "memory-work-settings",
       "aria-labelledby": "memory-settings-title",
     },
     h(
       "header",
-      { class: "memory-settings-header" },
+      { class: "s-memory__settings-header" },
       h("h2", { id: "memory-settings-title" }, "작업 · 사용량 설정"),
       h(
         "button",
@@ -95,7 +95,7 @@ export function createMemorySettings({
     settingsBody,
     h(
       "footer",
-      { class: "memory-settings-footer" },
+      { class: "s-memory__settings-footer" },
       h(
         "button",
         {
@@ -111,7 +111,7 @@ export function createMemorySettings({
     "button",
     {
       type: "button",
-      class: "memory-demand-shortcut",
+      class: "s-memory__demand-shortcut memory-demand-shortcut",
       "aria-controls": settings.id,
       "aria-haspopup": "dialog",
       "aria-expanded": "false",
@@ -128,7 +128,7 @@ export function createMemorySettings({
     },
     h(
       "span",
-      { class: "memory-settings-shortcut-copy" },
+      { class: "s-memory__settings-shortcut-copy" },
       h("strong", { id: "memory-settings-shortcut-title" }, "작업 · 사용량 설정"),
       h(
         "span",
@@ -136,7 +136,7 @@ export function createMemorySettings({
         "작업 예시 · 파일 추가 · 사용량 조정",
       ),
     ),
-    h("span", { class: "memory-settings-shortcut-arrow", "aria-hidden": "true" }),
+    h("span", { class: "s-memory__settings-shortcut-arrow", "aria-hidden": "true" }),
   );
   appDetails.before(demandShortcut);
   settings.addEventListener("cancel", (event) => {

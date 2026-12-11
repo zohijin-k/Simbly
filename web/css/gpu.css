@@ -30,7 +30,6 @@
   min-height: 32px;
 }
 
-
 .work-card .lane-diagnostics > summary {
   font-size: 11px;
   min-height: 28px;
@@ -175,7 +174,6 @@
     grid-template-columns: 1fr;
     gap: 24px;
   }
-
 
 }
 
@@ -688,7 +686,6 @@
     gap: 8px;
   }
 
-
   .gpu-workbench .lane-cap {
     flex-direction: column;
     justify-content: center;
@@ -792,7 +789,6 @@
     padding-block: 10px;
   }
 }
-
 
 .service-experience .work-card .seg {
   gap: 4px;

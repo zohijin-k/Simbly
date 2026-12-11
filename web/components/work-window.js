@@ -5,13 +5,13 @@ const block = (className, ...children) =>
 const text = (className, value) => h("span", { class: className }, value);
 const landscape = () =>
   block(
-    "preview-landscape",
-    block("preview-sun"),
-    block("preview-mountain mountain-back"),
-    block("preview-mountain mountain-front"),
+    "s-memory__preview-landscape",
+    block("s-memory__preview-sun"),
+    block("s-memory__preview-mountain mountain-back"),
+    block("s-memory__preview-mountain s-memory__mountain-front"),
   );
 export function workWindowContent(id) {
-  const body = block(`workspace-window-content app-surface app-surface-${id}`);
+  const body = block(`workspace-window-content app-surface s-memory__app-surface-${id}`);
   body.setAttribute("aria-hidden", "true");
   if (id === "code") {
     const lines = [
@@ -24,101 +24,101 @@ export function workWindowContent(id) {
     ];
     body.append(
       block(
-        "code-sidebar",
-        text("code-folder", "src"),
+        "s-memory__code-sidebar",
+        text("s-memory__code-folder", "src"),
         text("code-file", "workspace.js"),
         text("code-file", "styles.css"),
         text("code-file", "index.html"),
       ),
       block(
-        "code-editor",
-        block("code-tab", text("code-dot", "JS"), "workspace.js"),
+        "s-memory__code-editor",
+        block("s-memory__code-tab", text("s-memory__code-dot", "JS"), "workspace.js"),
         ...lines.map(([token, value], i) =>
           block(
-            "code-line",
-            text("code-number", String(i + 1)),
-            text("code-keyword", token),
-            text("code-value", value),
+            "s-memory__code-line",
+            text("s-memory__code-number", String(i + 1)),
+            text("s-memory__code-keyword", token),
+            text("s-memory__code-value", value),
           ),
         ),
-        block("code-terminal", "› Watching for changes…"),
+        block("s-memory__code-terminal", "› Watching for changes…"),
       ),
     );
   } else if (id === "game") {
     body.append(
-      block("game-sky"),
-      block("game-moon"),
-      block("game-ridge ridge-back"),
-      block("game-ridge ridge-front"),
-      block("game-hud", text("game-hearts", "♥ ♥ ♥"), text("game-level", "01")),
-      block("game-platform platform-one"),
-      block("game-platform platform-two"),
-      block("game-platform platform-three"),
-      block("game-character", block("game-face")),
-      block("game-coin coin-one"),
-      block("game-coin coin-two"),
-      block("game-ground"),
+      block("s-memory__game-sky"),
+      block("s-memory__game-moon"),
+      block("s-memory__game-ridge ridge-back"),
+      block("s-memory__game-ridge s-memory__ridge-front"),
+      block("s-memory__game-hud", text("s-memory__game-hearts", "♥ ♥ ♥"), text("s-memory__game-level", "01")),
+      block("s-memory__game-platform s-memory__platform-one"),
+      block("s-memory__game-platform s-memory__platform-two"),
+      block("s-memory__game-platform s-memory__platform-three"),
+      block("s-memory__game-character", block("s-memory__game-face")),
+      block("s-memory__game-coin s-memory__coin-one"),
+      block("s-memory__game-coin s-memory__coin-two"),
+      block("s-memory__game-ground"),
     );
   } else if (id === "video") {
     body.append(
       block(
-        "video-tools",
-        text("video-project", "PROJECT"),
-        text("video-file", "여행 영상"),
+        "s-memory__video-tools",
+        text("s-memory__video-project", "PROJECT"),
+        text("s-memory__video-file", "여행 영상"),
       ),
-      block("video-viewer", landscape(), text("video-timecode", "00:12:08")),
+      block("s-memory__video-viewer", landscape(), text("s-memory__video-timecode", "00:12:08")),
       block(
-        "video-timeline",
+        "s-memory__video-timeline",
         block(
-          "timeline-ruler",
+          "s-memory__timeline-ruler",
           text("", "00:00"),
           text("", "00:10"),
           text("", "00:20"),
         ),
         block(
-          "video-track",
-          block("video-clip clip-one"),
-          block("video-clip clip-two"),
-          block("video-clip clip-three"),
+          "s-memory__video-track",
+          block("s-memory__video-clip clip-one"),
+          block("s-memory__video-clip s-memory__clip-two"),
+          block("s-memory__video-clip s-memory__clip-three"),
         ),
-        block("audio-track"),
-        block("video-playhead"),
+        block("s-memory__audio-track"),
+        block("s-memory__video-playhead"),
       ),
     );
   } else if (id === "photo") {
     body.append(
-      block("photo-tools", text("", "↖"), text("", "▧"), text("", "◐")),
-      block("photo-canvas", landscape(), block("photo-crop")),
+      block("s-memory__photo-tools", text("", "↖"), text("", "▧"), text("", "◐")),
+      block("s-memory__photo-canvas", landscape(), block("s-memory__photo-crop")),
       block(
-        "photo-adjustments",
+        "s-memory__photo-adjustments",
         text("", "빛"),
-        block("photo-slider"),
+        block("s-memory__photo-slider"),
         text("", "색상"),
-        block("photo-slider"),
+        block("s-memory__photo-slider"),
         text("", "선명도"),
-        block("photo-slider"),
+        block("s-memory__photo-slider"),
       ),
     );
   } else if (id === "browser") {
     body.append(
       block(
-        "browser-toolbar",
+        "s-memory__browser-toolbar",
         text("browser-nav", "‹  ›"),
-        text("browser-address", "오늘의 발견"),
+        text("s-memory__browser-address", "오늘의 발견"),
       ),
       block(
-        "browser-page",
+        "s-memory__browser-page",
         block(
-          "browser-hero",
+          "s-memory__browser-hero",
           landscape(),
           block(
-            "browser-article",
-            text("browser-kicker", "WEEKEND"),
+            "s-memory__browser-article",
+            text("s-memory__browser-kicker", "WEEKEND"),
             h("strong", {}, "조금 다른 주말"),
           ),
         ),
         block(
-          "browser-tiles",
+          "s-memory__browser-tiles",
           text("", "산책"),
           text("", "전시"),
           text("", "새로운 장소"),
@@ -143,16 +143,16 @@ export function workWindowContent(id) {
     );
   } else if (id === "docs") {
     body.append(
-      block("document-toolbar", "본문   ·   서식   ·   정렬"),
+      block("s-memory__document-toolbar", "본문   ·   서식   ·   정렬"),
       block(
-        "document-paper",
+        "s-memory__document-paper",
         h("strong", {}, "프로젝트 제안"),
-        text("document-subtitle", "함께 만드는 다음 계획"),
-        block("document-rule"),
-        block("document-paragraph"),
-        block("document-paragraph short"),
+        text("s-memory__document-subtitle", "함께 만드는 다음 계획"),
+        block("s-memory__document-rule"),
+        block("s-memory__document-paragraph"),
+        block("s-memory__document-paragraph short"),
         block(
-          "document-chart",
+          "s-memory__document-chart",
           block("chart-bar"),
           block("chart-bar"),
           block("chart-bar"),
@@ -162,17 +162,17 @@ export function workWindowContent(id) {
   } else if (id === "music") {
     body.append(
       block(
-        "music-cover",
-        block("music-orbit"),
-        block("music-orbit second"),
-        text("music-cover-title", "FOCUS"),
+        "s-memory__music-cover",
+        block("s-memory__music-orbit"),
+        block("s-memory__music-orbit second"),
+        text("s-memory__music-cover-title", "FOCUS"),
       ),
       block(
-        "music-player",
-        text("music-track", "Focus mix"),
-        text("music-artist", "작업에 집중하는 시간"),
-        block("music-progress"),
-        text("music-controls", "‹    Ⅱ    ›"),
+        "s-memory__music-player",
+        text("s-memory__music-track", "Focus mix"),
+        text("s-memory__music-artist", "작업에 집중하는 시간"),
+        block("s-memory__music-progress"),
+        text("s-memory__music-controls", "‹    Ⅱ    ›"),
       ),
     );
   } else if (id === "vm") {

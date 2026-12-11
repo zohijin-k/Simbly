@@ -11,14 +11,14 @@ export function createMemoryControls({
 }) {
   const memoryStep = journeyStep(ctx, "memory");
   const presets = h("div", {
-    class: "memory-presets",
+    class: "s-memory__presets memory-presets",
     role: "group",
     "aria-labelledby": "memory-preset-title",
   });
   for (const [id, preset] of Object.entries(PRESETS)) {
     const preview = h(
       "span",
-      { class: "memory-preset-preview", id: `memory-preset-preview-${id}` },
+      { class: "s-memory__preset-preview", id: `memory-preset-preview-${id}` },
       [`앱 ${preset.open.length}개`, ...preset.data.map((file) => FILE_NAMES[file])].join(" · "),
     );
     const button = h(
@@ -38,18 +38,18 @@ export function createMemoryControls({
     presets.append(button);
   }
   const apps = h("div", {
-    class: "memory-apps",
+    class: "s-memory__apps",
     role: "group",
     "aria-label": "함께 사용할 프로그램",
   });
   for (const program of cfg.programs) {
     const name = NAMES[program.id] ?? program.label;
-    const usage = h("span", { class: "memory-app-detail" });
+    const usage = h("span", { class: "s-memory__app-detail" });
     const button = h(
       "button",
       {
         type: "button",
-        class: "memory-app",
+        class: "s-memory__app memory-app",
         "data-program": program.id,
         "aria-pressed": "false",
         "aria-label": `${name} 열기·닫기`,
@@ -60,10 +60,10 @@ export function createMemoryControls({
               : openProgram(ws(), program.id),
           ),
       },
-      h("span", { class: "memory-app-icon" }, taskIcon(program.id)),
+      h("span", { class: "s-memory__app-icon" }, taskIcon(program.id)),
       h(
         "span",
-        { class: "memory-app-name" },
+        { class: "s-memory__app-name" },
         program.id === "browser" ? "브라우저" : name,
       ),
       usage,
@@ -71,16 +71,16 @@ export function createMemoryControls({
     buttons.set(program.id, { button, usage });
     apps.append(button);
   }
-  const files = h("div", { class: "memory-files" });
+  const files = h("div", { class: "s-memory__files" });
   for (const data of cfg.data) {
     const amount = h("span", {
-      class: "memory-file-count",
+      class: "s-memory__file-count",
       "aria-live": "polite",
     });
     const minus = h(
       "button",
       {
-        class: "memory-step",
+        class: "s-memory__step",
         type: "button",
         "data-action": "remove-data",
         "aria-label": `${data.label} 하나 빼기`,
@@ -91,7 +91,7 @@ export function createMemoryControls({
     const plus = h(
       "button",
       {
-        class: "memory-step",
+        class: "s-memory__step",
         type: "button",
         "data-action": "add-data",
         "aria-label": `${data.label} 추가`,
@@ -102,18 +102,18 @@ export function createMemoryControls({
     files.append(
       h(
         "div",
-        { class: "memory-file", "data-data": data.id },
+        { class: "s-memory__file", "data-data": data.id },
         h("span", {}, FILE_NAMES[data.id] ?? data.label),
-        h("span", { class: "memory-file-actions" }, minus, amount, plus),
+        h("span", { class: "s-memory__file-actions" }, minus, amount, plus),
       ),
     );
     dataControls.set(data.id, { amount, minus });
   }
-  const demandList = h("div", { class: "memory-demands" });
-  const otherDemandList = h("div", { class: "memory-demands" });
+  const demandList = h("div", { class: "s-memory__demands" });
+  const otherDemandList = h("div", { class: "s-memory__demands" });
   const otherDemands = h(
     "details",
-    { class: "memory-other-demands" },
+    { class: "s-memory__other-demands" },
     h("summary", {}, "다른 앱·파일의 예시 사용량"),
     otherDemandList,
   );
@@ -139,19 +139,19 @@ export function createMemoryControls({
       },
     });
     const subtotal = h("small", {
-      class: "memory-demand-subtotal",
+      class: "s-memory__demand-subtotal",
       hidden: true,
     });
     const row = h(
       "label",
-      { class: "memory-demand-row" },
+      { class: "s-memory__demand-row" },
       h(
         "span",
         {},
         NAMES[item.id] ?? FILE_NAMES[item.id] ?? item.label,
         subtotal,
       ),
-      h("span", { class: "memory-demand-value" }, input, h("span", {}, "GB")),
+      h("span", { class: "s-memory__demand-value memory-demand-value" }, input, h("span", {}, "GB")),
     );
     demandInputs.set(item.id, { input, row, subtotal });
   }
@@ -166,13 +166,13 @@ export function createMemoryControls({
       onclick: () => chooseCapacity(cap),
     });
     const visual = h("span", {
-      class: "memory-capacity-visual",
+      class: "s-memory__capacity-visual",
       "aria-hidden": "true",
     });
     const status = h("span", { class: "sr", id: `capacity-status-${cap}` });
     const label = h(
       "label",
-      { class: "memory-capacity-option" },
+      { class: "s-memory__capacity-option" },
       input,
       status,
       visual,
@@ -183,10 +183,10 @@ export function createMemoryControls({
   inputSide.append(
     h(
       "div",
-      { class: "memory-section-head" },
+      { class: "s-memory__section-head" },
       h(
         "div",
-        { class: "memory-section-title" },
+        { class: "s-memory__section-title" },
         h("h2", {}, "함께 쓸 앱"),
         selectedCount,
       ),
@@ -206,23 +206,23 @@ export function createMemoryControls({
   live.append(
     h(
       "div",
-      { class: "memory-live-head" },
+      { class: "s-memory__live-head" },
       h("h2", {}, "메모리 사용량"),
-      h("span", { class: "memory-example" }, "가상 예시"),
+      h("span", { class: "s-memory__example" }, "가상 예시"),
     ),
     total,
     count,
-    h("p", { class: "memory-system-note" }, `운영체제 ${cfg.systemGb}GB 포함`),
+    h("p", { class: "s-memory__system-note" }, `운영체제 ${cfg.systemGb}GB 포함`),
     comparison,
     h(
       "details",
-      { class: "memory-breakdown" },
+      { class: "s-memory__breakdown" },
       h("summary", {}, "사용량 구성 보기"),
       legend,
     ),
     h(
       "p",
-      { class: "memory-scope" },
+      { class: "s-memory__scope" },
       "가상 사용량으로 용량만 비교합니다. 실제 앱의 사용량과 실행 속도는 다를 수 있습니다.",
     ),
   );

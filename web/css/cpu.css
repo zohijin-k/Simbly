@@ -194,7 +194,6 @@
 
 @media (max-width: 640px) {
 
-
   .tool-content .svc-checks {
     gap: 8px;
   }
@@ -520,8 +519,7 @@
   .service-experience .tool-content > .work-card.gpu-workbench > :is(.experience-visual, .experience-config) {
     min-height: 492px;
   }
-  .service-experience .tool-content > .work-card:is(.experience-cpu, .gpu-workbench, .experience-storage) > :is(.experience-visual, .experience-config),
-  .service-experience .memory-workbench > :is(.memory-live, .memory-input) {
+  .service-experience .tool-content > .work-card:is(.experience-cpu, .gpu-workbench, .experience-storage) > :is(.experience-visual, .experience-config) {
     min-height: 504px;
   }
 }
