@@ -203,6 +203,55 @@ test("records: malformed dates, workspace and choices do not reach UI", () => {
     assert.throws(() => validateConfigurationRecord(r));
   }
 });
+test("GPU criteria: legacy records migrate only when a single comparison axis is identifiable", () => {
+  const { config } = fixture();
+  const input = defaults();
+  const fps = config.gpu.pairs.fps.lanes;
+  const latency = config.gpu.pairs.latency.lanes;
+  const pacing = config.gpu.pairs.pacing.lanes;
+  for (const [key, old] of [
+    ["fps", { lane: fps[1], compared: fps }],
+    ["latency", { lane: latency[1], compared: latency }],
+    ["pacing", { lane: pacing[0], compared: pacing }],
+    ["unknown", { lane: fps[1], compared: [fps[1], pacing[1]] }],
+    ["unknown", { lane: fps[1], compared: [fps[1], fps[1]] }],
+    ["unknown", { lane: fps[1], compared: [fps[0], pacing[0]] }],
+    ["unknown", { lane: fps[1], compared: { unreadable: true } }],
+    ["unknown", { lane: fps[1], originalField: "보존" }],
+  ]) {
+    input.service.choices.gpu = old;
+    const first = decodeState(JSON.stringify(input), defaults());
+    assert.deepEqual(first.issues, []);
+    assert.equal(first.needsBackup, false);
+    assert.deepEqual(first.state.service.choices.gpu, { [key]: old });
+    const second = decodeState(JSON.stringify(first.state), defaults());
+    assert.deepEqual(second.state.service.choices.gpu, { [key]: old });
+  }
+});
+test("GPU criteria: configuration records and archived choices retain legacy and current selections", () => {
+  const { config } = fixture();
+  const input = defaults();
+  const fps = config.gpu.pairs.fps.lanes;
+  const pacing = config.gpu.pairs.pacing.lanes;
+  const old = { lane: fps[1], compared: fps };
+  const migrated = { fps: old };
+  const recordWithOldChoice = record(input.service);
+  recordWithOldChoice.workload.choices.gpu = old;
+  input.service.choices.gpu = { ...migrated, pacing: { lane: pacing[0], compared: pacing } };
+  input.service.configuration.records = [recordWithOldChoice];
+  input.service.configuration.archive = [{ id: "old", kind: "service-choices", snapshot: { gpu: old } }];
+
+  const { state, issues } = decodeState(JSON.stringify(input), defaults());
+  assert.deepEqual(issues, []);
+  const { service } = state;
+  const [saved] = service.configuration.records;
+  assert.deepEqual(service.choices.gpu, input.service.choices.gpu);
+  assert.deepEqual(service.configuration.archive[0].snapshot.gpu, migrated);
+  assert.deepEqual(saved.workload.choices.gpu, migrated);
+  assert.deepEqual(restoreConfigurationRecord(service, recordWithOldChoice).choices.gpu, migrated);
+  assert.deepEqual(recordDifferences(recordWithOldChoice, saved), []);
+  assert.deepEqual(recordWithOldChoice.workload.choices.gpu, old);
+});
 test("personal specification: separates preferences, capacity and Unknown", () => {
   const a = fixture(),
     s = personalSpecification(a.config, a.service, a.selection);

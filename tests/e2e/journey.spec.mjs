@@ -77,7 +77,7 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
     );
   }
   await pick(page, 'input[name="enough-gpu"]', 0);
-  expect((await stored(page)).service.choices.gpu.lane).toEqual(GPU_LANES[0]);
+  expect((await stored(page)).service.choices.gpu.fps).toEqual({ lane: GPU_LANES[0], compared: GPU_LANES });
   await page.locator("[data-enough='gpu'] [data-action='to-next']").click();
   await waitRoute(page, "#/studio/storage");
 
@@ -193,5 +193,45 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
   // 다시 열기는 저장된 기준을 바꾸지 않는다.
   expect(reopened.choices).toEqual(choices);
 
+  expect(errors).toEqual([]);
+});
+
+test("GPU 체험과 상세 비교에서 항목별로 기준을 저장하고 각각 다시 연다", async ({ page }) => {
+  const errors = collectErrors(page);
+  const pacingLanes = config.gpu.pairs.pacing.lanes;
+  const axis = (name) => page.getByRole("radio", { name, exact: true });
+  const selection = page.locator('input[name="enough-gpu"]');
+  await open(page, "#/studio/gpu");
+  await axis("끊김").click();
+  await pick(page, 'input[name="enough-gpu"]', 0);
+  await axis("부드러움").click();
+  await pick(page, 'input[name="enough-gpu"]', 1);
+  const choices = {
+    fps: { lane: GPU_LANES[1], compared: GPU_LANES },
+    pacing: { lane: pacingLanes[0], compared: pacingLanes },
+  };
+  expect((await stored(page)).service.choices.gpu).toEqual(choices);
+
+  await open(page, "#/compare/gpu");
+  const compare = 'input[name="enough-cmp-gpu"]';
+  await expect(page.locator(compare).nth(1)).toBeChecked();
+  await pick(page, compare, 0);
+  choices.fps.lane = GPU_LANES[0];
+  expect((await stored(page)).service.choices.gpu).toEqual(choices);
+
+  for (const [key, name] of [["pacing", "끊김"], ["fps", "부드러움"]]) {
+    await open(page, "#/my-specs");
+    const gpu = page.locator('li[data-summary="gpu"]');
+    await expect(gpu.locator("[data-gpu-criterion]")).toHaveCount(2);
+    const item = gpu.locator(`[data-gpu-criterion="${key}"]`);
+    await expect(item).toContainText(name);
+    await item.getByRole("link", { name: "체험으로 돌아가기" }).click();
+    await waitRoute(page, "#/studio/gpu");
+    await expect(axis(name)).toHaveAttribute("aria-checked", "true");
+    await expect(selection.first()).toBeChecked();
+  }
+  await axis("반응 속도").click();
+  await expect(page.locator('input[name="enough-gpu"]:checked')).toHaveCount(0);
+  expect((await stored(page)).service.choices.gpu).toEqual(choices);
   expect(errors).toEqual([]);
 });

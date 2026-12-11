@@ -32,11 +32,13 @@ export const PREVIEW_RECORDS = {
         },
         cpu: { complexity: "detailed", multiplier: 2, compared: [1, 2] },
         gpu: {
-          lane: { fps: 60, latencyMs: 0, pacing: "steady" },
-          compared: [
-            { fps: 30, latencyMs: 0, pacing: "steady" },
-            { fps: 60, latencyMs: 0, pacing: "steady" },
-          ],
+          fps: {
+            lane: { fps: 60, latencyMs: 0, pacing: "steady" },
+            compared: [
+              { fps: 30, latencyMs: 0, pacing: "steady" },
+              { fps: 60, latencyMs: 0, pacing: "steady" },
+            ],
+          },
         },
       },
       visited: ["memory", "storage", "cpu", "gpu"],
@@ -58,11 +60,13 @@ export const PREVIEW_RECORDS = {
         storage: { capacityGb: 512, lib: ["apps", "photos", "photos", "photos", "photos"] },
         cpu: { complexity: "simple", multiplier: 1, compared: [1, 1.5] },
         gpu: {
-          lane: { fps: 60, latencyMs: 0, pacing: "steady" },
-          compared: [
-            { fps: 30, latencyMs: 0, pacing: "steady" },
-            { fps: 60, latencyMs: 0, pacing: "steady" },
-          ],
+          fps: {
+            lane: { fps: 60, latencyMs: 0, pacing: "steady" },
+            compared: [
+              { fps: 30, latencyMs: 0, pacing: "steady" },
+              { fps: 60, latencyMs: 0, pacing: "steady" },
+            ],
+          },
         },
       },
       visited: ["memory", "storage", "cpu", "gpu"],

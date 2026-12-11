@@ -1,5 +1,6 @@
 import { createLegacyAccess } from "./legacy.js";
 import { PREVIEW_RECORDS } from "./preview-records.js";
+import { gpuComparisonAxis } from "../../engine/service/gpu.mjs";
 // Preview of a fictional record (?preview=<id>): starts from that record, keeps changes in this page only,
 // and never reads or writes the user's stored records.
 const previewId = new URLSearchParams(location.search).get("preview");
@@ -90,6 +91,19 @@ export function save() {
     window.dispatchEvent(new Event("simbly:storage"));
     return false;
   }
+}
+
+/**
+ * @param {import("../../engine/service/types.d.ts").ExperienceChoices} choices
+ * @param {import("../../engine/service/types.d.ts").GpuLane[]} lanes
+ * @param {import("../../engine/service/types.d.ts").GpuLane} lane
+ */
+export function saveGpuChoice(choices, lanes, lane) {
+  (choices.gpu ??= {})[gpuComparisonAxis(lanes)] = {
+    lane: { ...lane },
+    compared: lanes.map((condition) => ({ ...condition })),
+  };
+  return save();
 }
 // A fresh task workspace for each moderated pilot; normal user state is never reset.
 export function resetPilotExperience() {

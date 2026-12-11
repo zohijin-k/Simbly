@@ -1,7 +1,7 @@
 // Experience summary ("my criteria"): the conditions a user felt were enough, re-derived from the engine at read time
 // (never stored numbers), plus the MacBook options the user looked at — kept side by side, never converted into one another.
 import { cpuComparison } from "./cpu.mjs";
-import { gpuLaneStats, gpuLaneLabel } from "./gpu.mjs";
+import { GPU_CRITERIA, gpuLaneStats, gpuLaneLabel, normalizeGpuChoices } from "./gpu.mjs";
 import { memoryComparison } from "./memory.mjs";
 import { copyComparison, storageUsage, capacityLabel } from "./storage.mjs";
 
@@ -9,16 +9,8 @@ import { copyComparison, storageUsage, capacityLabel } from "./storage.mjs";
 const CPU_DEPTH = { simple: "기본", normal: "보통", detailed: "정밀" };
 
 /**
- * choices = {
- *   cpu?:     { complexity, multiplier, compared: [m...] },
- *   gpu?:     { lane: {fps, latencyMs, pacing}, compared: [lane...] },
- *   memory?:  { workspace, capacityGb },
- *   storage?: { lib, capacityGb, copy: { sizeGb, speedMBps, compared: [speeds] } },
- * }
- */
-/**
  * @param {import("./types.d.ts").ServiceConfig} config
- * @param {import("./types.d.ts").ExperienceChoices} [choices]
+ * @param {import("./types.d.ts").StoredExperienceChoices} [choices]
  */
 export function experienceSummary(config, choices = {}) {
   /** @type {import("./types.d.ts").SummaryItem[]} */
@@ -29,10 +21,12 @@ export function experienceSummary(config, choices = {}) {
     const row = cmp.rows.find((r) => r.multiplier === c.multiplier);
     if (row) out.push({ id: "cpu", class: "Illustrative", condition: `가상 처리량 ${c.multiplier}배`, value: row.seconds, text: `같은 사진 32장 보정·내보내기(보정 수준 ${CPU_DEPTH[cmp.job.complexity] ?? cmp.job.complexity})를 ${row.seconds.toFixed(2)}초 안에 끝내는 정도면 충분` });
   }
-  const g = choices.gpu;
-  if (g?.lane) {
+  const gpu = choices.gpu && normalizeGpuChoices(choices.gpu);
+  for (const criterion of GPU_CRITERIA) {
+    const g = gpu?.[criterion];
+    if (!g) continue;
     const s = gpuLaneStats(config, g.lane);
-    out.push({ id: "gpu", class: "Illustrative", condition: gpuLaneLabel(g.lane), value: /** @type {number} */ (s.intervalMeanMs.value), text: `프레임 간격 평균 ${/** @type {number} */ (s.intervalMeanMs.value).toFixed(1)} ms · 입력→프레임 ${/** @type {number} */ (s.inputToFrameMedianMs.value).toFixed(0)} ms 정도의 움직임이면 충분` });
+    out.push({ id: "gpu", criterion, class: "Illustrative", condition: gpuLaneLabel(g.lane), value: /** @type {number} */ (s.intervalMeanMs.value), text: `프레임 간격 평균 ${/** @type {number} */ (s.intervalMeanMs.value).toFixed(1)} ms · 입력→프레임 ${/** @type {number} */ (s.inputToFrameMedianMs.value).toFixed(0)} ms 정도의 움직임이면 충분` });
   }
   const m = choices.memory;
   if (m?.workspace) {

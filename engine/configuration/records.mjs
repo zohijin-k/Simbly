@@ -1,4 +1,5 @@
 import { validWorkspace, validChoices } from "./validation.mjs";
+import { normalizeExperienceChoices } from "../service/gpu.mjs";
 import { SERVICE_ENGINE_VERSION } from "../service/config.mjs";
 import { CONFIGURATION_VERSION, preferences } from "./demand.mjs";
 /** @template T @param {T} x */
@@ -35,7 +36,8 @@ export function makeConfigurationRecord(
   };
 }
 /** @typedef {ReturnType<typeof makeConfigurationRecord>} ConfigurationRecord */
-/** @param {ConfigurationRecord} record */
+/** @typedef {Omit<ConfigurationRecord, "workload"> & {workload: Omit<ConfigurationRecord["workload"], "choices"> & {choices: import("../service/types.d.ts").StoredExperienceChoices}}} StoredConfigurationRecord */
+/** @param {StoredConfigurationRecord} record @returns {ConfigurationRecord} */
 export function validateConfigurationRecord(record) {
   if (
     record?.schema !== CONFIGURATION_VERSION ||
@@ -52,11 +54,14 @@ export function validateConfigurationRecord(record) {
   )
     throw Error("구성 기록의 형식을 확인할 수 없습니다.");
   preferences(record.workload.preferences);
-  return record;
+  return {
+    ...record,
+    workload: { ...record.workload, choices: normalizeExperienceChoices(record.workload.choices) },
+  };
 }
-/** @param {import("../service/types.d.ts").ServiceState} service @param {ConfigurationRecord} record */
-export function restoreConfigurationRecord(service, record) {
-  validateConfigurationRecord(record);
+/** @param {import("../service/types.d.ts").ServiceState} service @param {StoredConfigurationRecord} stored */
+export function restoreConfigurationRecord(service, stored) {
+  const record = validateConfigurationRecord(stored);
   return {
     ...service,
     memory: clone(record.workload.memory),
@@ -88,10 +93,9 @@ export function restoreConfigurationRecord(service, record) {
     },
   };
 }
-/** @param {ConfigurationRecord} a @param {ConfigurationRecord} b */
-export function recordDifferences(a, b) {
-  validateConfigurationRecord(a);
-  validateConfigurationRecord(b);
+/** @param {StoredConfigurationRecord} before @param {StoredConfigurationRecord} after */
+export function recordDifferences(before, after) {
+  const a = validateConfigurationRecord(before), b = validateConfigurationRecord(after);
   const fields = [
     ["모델", a.selection.modelId, b.selection.modelId],
     ["칩", a.selection.picks.chip, b.selection.picks.chip],

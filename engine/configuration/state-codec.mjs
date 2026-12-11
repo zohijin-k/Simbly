@@ -1,10 +1,10 @@
 import {
   validWorkspace,
-  validLane,
   validChoice,
   validChoices,
   validResearchSpec,
 } from "./validation.mjs";
+import { normalizeExperienceChoices, validGpuCompared } from "../service/gpu.mjs";
 // Non-destructive runtime recovery. The browser store backs up original bytes before persisting repairs.
 import {
   EMPTY_SELECTION_PROFILE,
@@ -19,7 +19,6 @@ const positive = (x) =>
   typeof x === "number" && Number.isFinite(x) && x > 0 && x <= 1000000;
 /** @param {unknown} x @returns {x is string[]} */
 const ids = (x) => Array.isArray(x) && x.every((id) => typeof id === "string");
-const lane = validLane;
 /**
  * @param {string|null} raw
  * @param {import("../service/types.d.ts").PersistedState} defaults
@@ -117,9 +116,7 @@ export function decodeState(raw, defaults) {
     "체험 횟수 형식",
   );
   out.gpu.lanes = take(
-    Array.isArray(out.gpu.lanes) &&
-      out.gpu.lanes.length === 2 &&
-      out.gpu.lanes.every(lane),
+    validGpuCompared(out.gpu.lanes),
     out.gpu.lanes,
     d.gpu.lanes,
     "화면 조건 형식",
@@ -218,7 +215,7 @@ export function decodeState(raw, defaults) {
       issues.push(`${id} 체험 기록 형식`);
     }
   }
-  out.choices = choices;
+  out.choices = normalizeExperienceChoices(choices);
   const cf = object(s.configuration) ? s.configuration : {};
   if (s.configuration !== undefined && !object(s.configuration))
     issues.push("구성 기록 형식");
@@ -253,8 +250,7 @@ export function decodeState(raw, defaults) {
   const records = [];
   for (const r of Array.isArray(cf.records) ? cf.records : []) {
     try {
-      validateConfigurationRecord(r);
-      records.push(r);
+      records.push(validateConfigurationRecord(r));
     } catch {
       issues.push("읽을 수 없는 구성 기록");
     }
@@ -263,16 +259,20 @@ export function decodeState(raw, defaults) {
     ...cf,
     preferences: pref,
     records,
-    archive: (Array.isArray(cf.archive) ? cf.archive : []).filter((item) => {
-      const ok =
-        object(item) &&
-        typeof item.id === "string" &&
-        (item.kind === "research-spec"
-          ? validResearchSpec(item.snapshot)
-          : item.kind === "service-choices" && validChoices(item.snapshot));
-      if (!ok) issues.push("읽을 수 없는 보관 기록");
-      return ok;
-    }),
+    archive: (Array.isArray(cf.archive) ? cf.archive : [])
+      .filter((item) => {
+        const ok =
+          object(item) &&
+          typeof item.id === "string" &&
+          (item.kind === "research-spec"
+            ? validResearchSpec(item.snapshot)
+            : item.kind === "service-choices" && validChoices(item.snapshot));
+        if (!ok) issues.push("읽을 수 없는 보관 기록");
+        return ok;
+      })
+      .map((item) => item.kind === "service-choices"
+        ? { ...item, snapshot: normalizeExperienceChoices(item.snapshot) }
+        : item),
     parentId: typeof cf.parentId === "string" ? cf.parentId : null,
   };
   state.service = out;

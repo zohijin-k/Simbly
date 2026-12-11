@@ -1,7 +1,7 @@
 import { experienceTable } from "./experience-dialog.js";
-import { gpuComparison } from "../../engine/experience.mjs";
+import { gpuChoiceForComparison, gpuComparison, sameGpuLane } from "../../engine/experience.mjs";
 import { h, evTag, fmtMs, fmtPct } from "../ui.js";
-import { save } from "../store/index.js";
+import { saveGpuChoice } from "../store/index.js";
 import { sv, enoughPicker, num } from "./common.js";
 import { L } from "./gpu-controls.js";
 export function createGpuResults({
@@ -135,7 +135,8 @@ export function createGpuResults({
   }
 
   function renderEnough() {
-    const choice = sv(ctx).choices.gpu;
+    const choices = sv(ctx).choices;
+    const choice = gpuChoiceForComparison(choices.gpu, st.lanes);
     enoughSlot.replaceChildren(
       enoughPicker({
         name: "gpu",
@@ -145,18 +146,15 @@ export function createGpuResults({
           label: `${L[i]} · ${laneDescription(l).title}`,
         })),
         value: choice?.lane ?? null,
+        same: sameGpuLane,
         onPick: (lane) => {
-          sv(ctx).choices.gpu = {
-            lane,
-            compared: st.lanes.map((x) => ({ ...x })),
-          };
-          save();
+          saveGpuChoice(choices, st.lanes, lane);
           stage
             .querySelectorAll(".lane")
             .forEach(
               (node, i) =>
                 (node.dataset.chosen = String(
-                  JSON.stringify(st.lanes[i]) === JSON.stringify(lane),
+                  sameGpuLane(st.lanes[st.view === "side" ? i : state.cur], lane),
                 )),
             );
         },

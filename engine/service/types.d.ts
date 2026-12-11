@@ -1,14 +1,15 @@
 import type { FrameCondition, FrameStatsSnapshot } from "../frame-types.d.ts";
 export type * from "../frame-types.d.ts";
 // The data contract shared by the experience engine, UI and saved records.
-// These are types only; no change to the browser's persisted JSON format.
 export type ExperienceId = "memory" | "cpu" | "gpu" | "storage";
 export type EvidenceClass = "Illustrative" | "Measured" | "Modeled" | "Unknown";
 export type EvidenceValue<T> = { value: T | null; class: EvidenceClass; evidence: string[]; reason?: string };
 export type Complexity = "simple" | "normal" | "detailed";
 export type Pacing = "steady" | "irregular";
 export interface GpuLane { fps: number; latencyMs: number; pacing: Pacing }
-export type GpuPair = "fps" | "latency" | "pacing" | "custom";
+export type GpuAxis = "fps" | "latency" | "pacing";
+export type GpuPair = GpuAxis | "custom";
+export type GpuCriterion = GpuPair | "unknown";
 export type LaneView = "side" | "sequential";
 export interface MemoryPresetSelection { ids: string[]; addedOpen: string[]; addedData: string[] }
 export interface Workspace {
@@ -16,13 +17,16 @@ export interface Workspace {
   presetSelection?: MemoryPresetSelection;
 }
 export interface CpuChoice { complexity: Complexity; multiplier: number; compared: number[] }
-export interface GpuChoice { lane: GpuLane; compared?: GpuLane[] }
+export interface GpuChoice { lane: GpuLane; compared: GpuLane[] }
+export interface LegacyGpuChoice { lane: GpuLane; compared?: unknown }
+export type GpuChoices = Partial<Record<GpuPair, GpuChoice>> & { unknown?: LegacyGpuChoice };
 export interface MemoryChoice { capacityGb: number; workspace: Workspace }
 export interface CopyChoice { sizeGb: number; speedMBps: number; compared: number[] }
 export interface StorageChoice { capacityGb: number; lib?: string[]; copy?: CopyChoice }
 export interface ExperienceChoices {
-  cpu?: CpuChoice; gpu?: GpuChoice; memory?: MemoryChoice; storage?: StorageChoice;
+  cpu?: CpuChoice; gpu?: GpuChoices; memory?: MemoryChoice; storage?: StorageChoice;
 }
+export type StoredExperienceChoices = Omit<ExperienceChoices, "gpu"> & { gpu?: GpuChoices | LegacyGpuChoice };
 export interface SelectionProfile { apps: string[]; filesGb: number | null; otherApp: string }
 export interface PreferenceInput {
   purpose?: string; reason?: string; memoryHeadroomGb?: number; storageHeadroomGb?: number;
@@ -81,9 +85,9 @@ export type GpuComparison = ReturnType<typeof import("./gpu.mjs").gpuComparison>
 export type CopyComparison = ReturnType<typeof import("./storage.mjs").copyComparison>;
 export type StorageUsage = ReturnType<typeof import("./storage.mjs").storageUsage>;
 export type CopyJob = ReturnType<typeof import("./storage.mjs").copyJob>;
-export interface SummaryItem {
-  id: ExperienceId; class: EvidenceClass; condition: string; value: number; text: string;
-}
+export type SummaryItem = { class: EvidenceClass; condition: string; value: number; text: string } & (
+  { id: Exclude<ExperienceId, "gpu"> } | { id: "gpu"; criterion: GpuCriterion }
+);
 
 export interface ServiceContext {
   svc: ServiceConfig;

@@ -1,18 +1,21 @@
 import { confirmArchive } from "../components/confirm-archive.js";
 import { ensureMacModel } from "../store/legacy.js";
 import { configurationState } from "../components/configuration-editor.js";
-import { EXPERIENCES, experienceSummary, macSelections } from "../../engine/experience.mjs";
+import {
+  EXPERIENCES, experienceSummary, macSelections, sameGpuLane, validGpuCompared,
+} from "../../engine/experience.mjs";
 import { h, evTag, toast, download } from "../ui.js";
 import { save } from "../store/index.js";
 import { EXP, sv, gb } from "./common.js";
 import { memoryRows } from "./rows.js";
 
-const sameLane = (a, b) =>
-  a.fps === b.fps && a.latencyMs === b.latencyMs && a.pacing === b.pacing;
+const GPU_LABELS = {
+  fps: "부드러움", latency: "반응 속도", pacing: "끊김", custom: "직접 설정", unknown: "항목 미상",
+};
 
 // 작업과 기준의 '체험으로 돌아가기': 기준을 고른 그때의 조건과 비교 대상으로 체험을 되돌린다.
 // 저장된 기준(choices)은 바꾸지 않고, 예전 기록에 없는 값은 지금 조건을 그대로 둔다.
-function reopenChoice(ctx, id) {
+function reopenChoice(ctx, id, criterion = undefined) {
   const s = sv(ctx);
   const choice = s.choices[id];
   if (!choice) return;
@@ -27,14 +30,16 @@ function reopenChoice(ctx, id) {
     if (compared.length >= 2) s.cpu.multipliers = compared;
     else if (cfg.multipliers.includes(choice.multiplier) && !s.cpu.multipliers.includes(choice.multiplier))
       s.cpu.multipliers = [...s.cpu.multipliers, choice.multiplier];
-  } else if (id === "gpu" && Array.isArray(choice.compared) && choice.compared.length >= 2) {
-    s.gpu.lanes = choice.compared.map((l) => ({ ...l }));
-    s.gpu.pair = /** @type {import("../../engine/service/types.d.ts").GpuPair} */ (
-      Object.entries(ctx.svc.gpu.pairs).find(
-        ([, p]) =>
-          p.lanes.length === s.gpu.lanes.length &&
-          p.lanes.every((l, i) => sameLane(l, s.gpu.lanes[i])),
-      )?.[0] ?? "custom");
+  } else if (id === "gpu") {
+    const compared = s.choices.gpu?.[criterion]?.compared;
+    if (validGpuCompared(compared)) {
+      s.gpu.lanes = compared.map((l) => ({ ...l }));
+      s.gpu.pair = /** @type {import("../../engine/service/types.d.ts").GpuPair} */ (
+        Object.entries(ctx.svc.gpu.pairs).find(
+          ([, p]) => p.lanes.length === compared.length &&
+            p.lanes.every((l, i) => sameGpuLane(l, compared[i])),
+        )?.[0] ?? "custom");
+    }
   } else if (id === "storage") {
     const cfg = ctx.svc.storage;
     if (Array.isArray(choice.lib)) s.storage.lib = [...choice.lib];
@@ -46,6 +51,33 @@ function reopenChoice(ctx, id) {
     if (copy) s.storage.copy = copy.id;
   }
   save();
+}
+
+/** @param {import("../../engine/service/types.d.ts").SummaryItem[]} items */
+function gpuCriteriaCard(ctx, items) {
+  return h(
+    "li",
+    { "data-summary": "gpu" },
+    h("div", { class: "saved-entry-name" }, h("strong", {}, EXP.gpu.title)),
+    items.filter((item) => item.id === "gpu").map((item) =>
+      h(
+        "div",
+        { "data-gpu-criterion": item.criterion },
+        h("small", { class: "saved-condition-detail" }, GPU_LABELS[item.criterion]),
+        h("span", { class: "svc-sum-cond" }, item.condition, " ", evTag(item.class)),
+        h(
+          "span",
+          { class: "svc-sum-text" },
+          item.text,
+          h(
+            "a",
+            { href: "#/studio/gpu", onclick: () => reopenChoice(ctx, "gpu", item.criterion) },
+            "체험으로 돌아가기",
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /** An experience not chosen yet keeps its card, so the grid stays whole. */
@@ -79,6 +111,7 @@ export function summaryBlock(
     ? memoryRows(ctx, record.workspace, [record.capacityGb]).cmp
     : null;
   const missing = EXPERIENCES.filter((id) => !s.items.some((x) => x.id === id));
+  const ids = currentPage === "my-specs" ? EXPERIENCES : [...new Set(s.items.map((x) => x.id))];
   if (!s.items.length)
     return h(
       "section",
@@ -114,15 +147,11 @@ export function summaryBlock(
       ? h(
           "ul",
           { class: "svc-sum-list" },
-          (currentPage === "my-specs"
-            ? EXPERIENCES.map(
-                (id) => s.items.find((x) => x.id === id) ?? { id, pending: true },
-              )
-            : s.items
-          ).map((x) =>
-            "pending" in x
-              ? pendingCriterion(x.id)
-              : h(
+          ids.map((id) => {
+            const x = s.items.find((item) => item.id === id);
+            if (!x) return pendingCriterion(id);
+            if (x.id === "gpu") return gpuCriteriaCard(ctx, s.items);
+            return h(
               "li",
               { "data-summary": x.id },
               h(
@@ -169,8 +198,8 @@ export function summaryBlock(
                   "체험으로 돌아가기",
                 ),
               ),
-            ),
-          ),
+            );
+          }),
         )
       : null,
     missing.length && currentPage !== "my-specs"

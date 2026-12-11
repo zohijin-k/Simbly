@@ -88,3 +88,74 @@ export function gpuComparison(config, lanes, opts = {}) {
   const rows = lanes.map((l) => gpuLaneStats(config, l, opts));
   return { rows, conditions: rows.map((r) => r.condition) };
 }
+
+/** @typedef {import("./types.d.ts").GpuLane} GpuLane */
+/** @typedef {import("./types.d.ts").GpuAxis} GpuAxis */
+/** @typedef {import("./types.d.ts").GpuChoices} GpuChoices */
+/** @typedef {import("./types.d.ts").LegacyGpuChoice} LegacyGpuChoice */
+
+const FIELDS = /** @type {const} */ ({ fps: "fps", latency: "latencyMs", pacing: "pacing" });
+export const GPU_CRITERIA = /** @type {const} */ (["fps", "latency", "pacing", "custom", "unknown"]);
+
+/** @param {unknown} value @returns {value is GpuLane} */
+export function validGpuLane(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const lane = /** @type {Partial<GpuLane>} */ (value);
+  return [30, 45, 60].some((fps) => fps === lane.fps) &&
+    [0, 60, 150].some((latency) => latency === lane.latencyMs) &&
+    (lane.pacing === "steady" || lane.pacing === "irregular");
+}
+
+/** @param {unknown} lanes @returns {lanes is GpuLane[]} */
+export function validGpuCompared(lanes) {
+  return Array.isArray(lanes) && lanes.length >= 2 && lanes.length <= 3 && lanes.every(validGpuLane);
+}
+
+/** @param {GpuLane} a @param {GpuLane} [b] */
+export function sameGpuLane(a, b) {
+  return Boolean(b && a.fps === b.fps && a.latencyMs === b.latencyMs && a.pacing === b.pacing);
+}
+
+/** @param {GpuLane[]} lanes @returns {GpuAxis | "custom"} */
+export function gpuComparisonAxis(lanes) {
+  const changed = /** @type {GpuAxis[]} */ (Object.keys(FIELDS)).filter((axis) => {
+    const field = FIELDS[axis];
+    return lanes.some((lane) => lane[field] !== lanes[0][field]);
+  });
+  return changed.length === 1 ? changed[0] : "custom";
+}
+
+/** @param {GpuChoices | LegacyGpuChoice} choices @returns {GpuChoices} */
+export function normalizeGpuChoices(choices) {
+  if (!("lane" in choices)) {
+    return Object.fromEntries(GPU_CRITERIA.filter((key) => choices[key]).map((key) => [key, choices[key]]));
+  }
+  const { lane, compared } = choices;
+  if (validGpuCompared(compared) && compared.some((candidate) => sameGpuLane(candidate, lane))) {
+    const axis = gpuComparisonAxis(compared);
+    if (axis !== "custom") return { [axis]: { ...choices, lane, compared } };
+  }
+  return { unknown: choices };
+}
+
+/** @param {GpuChoices | undefined} choices @param {GpuLane[]} lanes */
+export function gpuChoiceForComparison(choices, lanes) {
+  const choice = choices?.[gpuComparisonAxis(lanes)];
+  const unknown = choices?.unknown;
+  if (choice) return choice;
+  if (unknown && validGpuCompared(unknown.compared) &&
+    unknown.compared.length === lanes.length &&
+    unknown.compared.every((lane, index) => sameGpuLane(lane, lanes[index]))) {
+    return unknown;
+  }
+  return undefined;
+}
+
+/**
+ * @param {import("./types.d.ts").StoredExperienceChoices} choices
+ * @returns {import("./types.d.ts").ExperienceChoices}
+ */
+export function normalizeExperienceChoices(choices) {
+  const { gpu, ...rest } = choices;
+  return gpu ? { ...choices, gpu: normalizeGpuChoices(gpu) } : rest;
+}

@@ -1,3 +1,5 @@
+import { GPU_CRITERIA, gpuComparisonAxis, sameGpuLane, validGpuCompared, validGpuLane } from "../service/gpu.mjs";
+
 /** @param {unknown} x @returns {x is Record<string,unknown>} */
 const object = (x) => x !== null && typeof x === "object" && !Array.isArray(x);
 /** @param {unknown} x @returns {x is string[]} */
@@ -14,12 +16,6 @@ export const validWorkspace = (w) =>
   Object.values(w.overrides ?? {}).every(
     (n) => typeof n === "number" && Number.isFinite(n) && n >= 0 && n <= 64,
   );
-/** @param {unknown} x */
-export const validLane = (x) =>
-  object(x) &&
-  [30, 45, 60].includes(/** @type {number} */ (x.fps)) &&
-  [0, 60, 150].includes(/** @type {number} */ (x.latencyMs)) &&
-  ["steady", "irregular"].includes(/** @type {string} */ (x.pacing));
 /** @param {string} id @param {unknown} c */
 export function validChoice(id, c) {
   if (!object(c)) return false;
@@ -30,7 +26,18 @@ export function validChoice(id, c) {
       Array.isArray(c.compared) &&
       c.compared.every((n) => [1, 1.5, 2].includes(n))
     );
-  if (id === "gpu") return validLane(c.lane);
+  if (id === "gpu") {
+    if ("lane" in c) return validGpuLane(c.lane);
+    const entries = Object.entries(c);
+    return entries.length > 0 && entries.every(([key, pick]) => {
+      if (!GPU_CRITERIA.some((criterion) => criterion === key) || !object(pick)) return false;
+      const { lane, compared } = pick;
+      return validGpuLane(lane) && (key === "unknown" || (
+        validGpuCompared(compared) && gpuComparisonAxis(compared) === key &&
+        compared.some((candidate) => sameGpuLane(candidate, lane))
+      ));
+    });
+  }
   if (id === "memory")
     return number(c.capacityGb) && validWorkspace(c.workspace);
   if (id === "storage")
@@ -46,7 +53,7 @@ export function validChoice(id, c) {
     );
   return false;
 }
-/** @param {unknown} x */
+/** @param {unknown} x @returns {x is import("../service/types.d.ts").StoredExperienceChoices} */
 export const validChoices = (x) =>
   object(x) && Object.entries(x).every(([id, c]) => validChoice(id, c));
 /** @param {unknown} s */

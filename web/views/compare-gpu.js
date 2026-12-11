@@ -1,10 +1,10 @@
-import { gpuComparison, gpuLaneLabel } from "../../engine/experience.mjs";
+import { gpuChoiceForComparison, gpuComparison, gpuLaneLabel, sameGpuLane } from "../../engine/experience.mjs";
 import { h, evTag, fmtMs } from "../ui.js";
-import { save } from "../store/index.js";
+import { saveGpuChoice } from "../store/index.js";
 import { sv, enoughPicker, num } from "./common.js";
 import { table } from "./compare-table.js";
 export function gpuTab(el, ctx, refresh) {
-  const st = sv(ctx).gpu;
+  const { gpu: st, choices } = sv(ctx);
   const hz = ctx.state.lastFrame?.stats?.display?.hz ?? null;
   const cmp = gpuComparison(ctx.svc, st.lanes, { displayHz: hz });
   const live = ctx.state.lastFrame?.stats;
@@ -85,15 +85,12 @@ export function gpuTab(el, ctx, refresh) {
     enoughPicker({
       name: "cmp-gpu",
       options: st.lanes.map((l) => ({ value: l, label: gpuLaneLabel(l) })),
-      value: sv(ctx).choices.gpu?.lane ?? null,
-      onPick: (lane) => (
-        (sv(ctx).choices.gpu = {
-          lane,
-          compared: st.lanes.map((x) => ({ ...x })),
-        }),
-        save(),
-        refresh()
-      ),
+      value: gpuChoiceForComparison(choices.gpu, st.lanes)?.lane ?? null,
+      same: sameGpuLane,
+      onPick: (lane) => {
+        saveGpuChoice(choices, st.lanes, lane);
+        refresh();
+      },
     }),
   );
   return () => {};

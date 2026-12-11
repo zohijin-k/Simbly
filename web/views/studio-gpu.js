@@ -6,7 +6,7 @@ import { specGuide } from "../components/spec-guide.js";
 import { createGpuDemoLog } from "../components/gpu-demo.js";
 // GPU Experience Studio: frame rate, frame pacing and added input latency set independently per lane,
 // run on the v3 Frame Experience Engine with one shared input log (synchronized). Side-by-side or one at a time.
-import { gpuCondition } from "../../engine/experience.mjs";
+import { gpuChoiceForComparison, gpuCondition, sameGpuLane } from "../../engine/experience.mjs";
 import { h } from "../ui.js";
 import { createFrameLanes } from "../components/frame-lanes.js";
 import { sv, virtualBanner, nextLinks, evidenceList, howItWorksToggle } from "./common.js";
@@ -154,6 +154,7 @@ export function gpuStudio(page, ctx) {
     stage.dataset.scene = sceneChoice;
     stage.append(sceneRow);
     stage.dataset.interacted = "false";
+    const choice = gpuChoiceForComparison(sv(ctx).choices.gpu, st.lanes);
     const hand = () => {
       const ns = "http://www.w3.org/2000/svg";
       const icon = document.createElementNS(ns, "svg");
@@ -203,10 +204,7 @@ export function gpuStudio(page, ctx) {
             h("span", { class: "grab-arrows" }, "↔"),
           ),
         );
-      node.dataset.chosen = String(
-        JSON.stringify(sv(ctx).choices.gpu?.lane) ===
-          JSON.stringify(st.lanes[index]),
-      );
+      node.dataset.chosen = String(sameGpuLane(st.lanes[index], choice?.lane));
     });
     liveDiagnostics.replaceChildren(
       ...stage.querySelectorAll(".lane-diagnostics"),

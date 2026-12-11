@@ -4,7 +4,7 @@ import { test, expect } from "@playwright/test";
 import { validateMacCatalog, makeMacModel, normalizeMacPicks } from "../../engine/configuration/catalog.mjs";
 import { loadMacOptions, cpuComparison } from "../../engine/experience.mjs";
 import { makeConfigurationRecord } from "../../engine/configuration/records.mjs";
-import { config, collectErrors, open, STORE_KEY } from "./support.mjs";
+import { config, collectErrors, open, pick, STORE_KEY } from "./support.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../../${path}`, import.meta.url), "utf8"));
 const catalog = validateMacCatalog(read("data/service/macbook-catalog.json"));
@@ -73,6 +73,23 @@ test("예전 형식 기록: 경고 없이 열고 기준과 보관 데이터를 �
   expect(saved.service.choices).toEqual(legacy.service.choices);
   expect(await recoveryCopies(page)).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test("비교 항목을 알 수 없는 예전 GPU 기준은 표시하고 새 선택 이후에도 원본을 보존한다", async ({ page }) => {
+  const legacy = legacyRecord();
+  const oldGpu = { lane: config.gpu.pairs.pacing.lanes[1] };
+  legacy.service.choices.gpu = oldGpu;
+  await seed(page, JSON.stringify(legacy));
+  await open(page, "#/my-specs");
+  const item = page.locator('[data-gpu-criterion="unknown"]');
+  await expect(item).toContainText("항목 미상");
+  await expect(item).toContainText("45 fps · 불규칙");
+  await item.getByRole("link", { name: "체험으로 돌아가기" }).click();
+  await pick(page, 'input[name="enough-gpu"]', 1);
+  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STORE_KEY);
+  const fps = config.gpu.pairs.fps.lanes;
+  expect(saved.service.choices.gpu).toEqual({ fps: { lane: fps[1], compared: fps }, unknown: oldGpu });
+  expect(await recoveryCopies(page)).toEqual([]);
 });
 
 test("깨진 기록: 안전한 상태로 열고 원본 바이트를 복구용 사본과 내려받기로 남긴다", async ({ page }) => {
