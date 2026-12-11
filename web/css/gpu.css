@@ -233,11 +233,15 @@
   }
   .gpu-scene-row {
     display: grid;
-    grid-template-columns: minmax(0,max-content) auto;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+  .gpu-drag-cue {
     justify-content: center;
   }
   .gpu-scene .experience-switch > button {
-    min-height: 36px;
+    min-height: 44px;
   }
   .gpu-modebar .ctl-label {
     position: absolute;

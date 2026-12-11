@@ -53,7 +53,7 @@ function loadResearchStyles() {
   return (researchStyles ??= new Promise((resolve, reject) => {
     const link = Object.assign(document.createElement("link"), {
       rel: "stylesheet",
-      href: "/research/web/css/research.css?v=20261210",
+      href: "/research/web/css/research.css?v=20261211",
     });
     link.onload = () => resolve();
     link.onerror = () => {
@@ -83,7 +83,7 @@ const adapter = {
     ctx.loadPilot = pilotLoader(ctx);
     ctx.renderResearchRecords = async (body) => {
       const [{ renderResearchRecords }] = await Promise.all([
-        import("./views/my-specs-research.js"), ctx.loadResearch(),
+        import("./views/my-specs-research.js"), ctx.loadResearch(), loadResearchStyles(),
       ]);
       if (body.isConnected) renderResearchRecords(body, ctx);
     };
