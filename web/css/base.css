@@ -1,125 +1,110 @@
-/* Element defaults: page, text, links, form controls and focus outlines.
-   Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
-   can style the same element with the same property and specificity in its original order. */
-
-/* Simbly Demo 1 · consumer experience system. Legacy token names stay compatible with research views. */
-
-* {
+*, *::before, *::after {
   box-sizing: border-box;
 }
-/* Every page reserves the same scrollbar space, so all pages share one content width and start line. */
 html {
   background: var(--bg);
-  scrollbar-gutter: stable;
+  color: var(--text);
 }
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font:
-    1rem/1.5 -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    "Noto Sans KR",
-    sans-serif;
-  font-size: var(--font-body);
-  line-height: 1.65;
-  letter-spacing: -0.025em;
-  overflow-x: visible;
-  word-break: keep-all;
-  overflow-wrap: break-word;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: var(--font-14);
+  line-height: var(--leading);
+  overflow-wrap: anywhere;
 }
-button,
-input,
-select {
+h1, h2, h3, h4, p, figure, fieldset {
+  margin: 0;
+}
+h1 {
+  font-size: var(--font-28);
+  line-height: var(--leading-tight);
+}
+h2, legend {
+  font-size: var(--font-20);
+  font-weight: var(--weight-600);
+  line-height: var(--leading-tight);
+}
+h3, h4 {
+  font-size: var(--font-16);
+}
+strong, b {
+  font-weight: var(--weight-600);
+}
+button, input, select, textarea {
   font: inherit;
   color: inherit;
-  letter-spacing: inherit;
+}
+button, a, summary, label:has(input) {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:disabled {
+  opacity: .38;
+  cursor: not-allowed;
 }
 a {
-  color: var(--blue);
-  text-underline-offset: 4px;
+  color: var(--accent);
+  text-underline-offset: 3px;
 }
-h3 {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.5;
+img, canvas, video, svg {
+  max-width: 100%;
 }
-
-/* ---------------------------------------------------------------- starter */
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 14px;
+img, canvas, video {
+  display: block;
+  height: auto;
 }
-caption {
-  text-align: left;
-  padding: 10px 12px;
-  font-size: 13px;
-  color: var(--muted);
+fieldset {
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
 }
-th,
-td {
-  text-align: left;
-  padding: 8px 12px;
-  border-top: 1px solid var(--border);
-  vertical-align: top;
+legend {
+  padding: 0;
 }
-thead th {
-  background: var(--soft);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
-
-
-/* ===================================================================== Phase 2 & 3 */
 [hidden] {
   display: none !important;
 }
-h1 {
-  font-size: var(--font-title);
-  line-height: 1.24;
-  letter-spacing: -0.045em;
-  margin: 0 0 16px;
-  font-weight: 650;
+.ko-text {
+  letter-spacing: .05em;
 }
-h2 {
-  font-size: var(--font-section);
-  line-height: 1.4;
-  letter-spacing: -0.035em;
-  margin: 0 0 12px;
+.small, small {
+  font-size: var(--font-12);
 }
-:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 4px;
+.muted {
+  color: var(--muted);
 }
-button,
-a,
-input,
-summary {
-  -webkit-tap-highlight-color: transparent;
+.mono {
+  font-variant-numeric: tabular-nums;
 }
-summary {
-  cursor: pointer;
-  min-height: 30px;
+.sr, .skip:not(:focus), .svc-enough-opt input, .memory-capacity-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
 }
-
-@media (max-width: 640px) {
-  h1 {
-    font-size: 32px;
-  }
-  h2 {
-    font-size: 22px;
-  }
+.skip:focus {
+  position: fixed;
+  z-index: 100;
+  background: var(--bg);
+  padding: var(--space-12);
 }
-
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
     scroll-behavior: auto !important;
-    transition: none !important;
   }
+}
+main:focus, [tabindex="-1"]:focus {
+  outline: none;
 }
