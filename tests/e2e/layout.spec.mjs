@@ -31,6 +31,19 @@ for (const [width, height, colorScheme] of [
         const errors = collectErrors(page);
         await open(page, route);
         await page.waitForTimeout(500); // 늦게 그리는 장면(Canvas · 지연 로딩)까지 기다린다
+        if (width >= 900) {
+          const footer = page.locator(".foot");
+          await expect(footer).toBeInViewport({ ratio: 0.99 });
+          if (route === "#/studio/memory") {
+            const [footerBox, workbench] = await Promise.all([
+              footer.boundingBox(),
+              page.locator(".work-card").boundingBox(),
+            ]);
+            const gap = footerBox.y - workbench.y - workbench.height;
+            expect(gap).toBeGreaterThanOrEqual(0);
+            expect(gap).toBeLessThanOrEqual(8);
+          }
+        }
         expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
         expect(errors).toEqual([]);
       });

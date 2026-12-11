@@ -16,7 +16,7 @@
   font-size: var(--font-12);
 }
 .memory-live .workspace-desktop {
-  height: 364px;
+  height: clamp(280px, calc(var(--work-card-min-height) - 140px), 364px);
 }
 .memory-section-head, .memory-section-title {
   display: flex;

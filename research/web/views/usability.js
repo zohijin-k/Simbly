@@ -739,6 +739,7 @@ export function renderUsability(root, ctx, [sub]) {
     );
   }
   function draw() {
+    root.scrollTop = 0;
     window.scrollTo(0, 0);
     error.textContent = "";
     stepStart = performance.now();

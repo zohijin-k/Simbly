@@ -1,11 +1,11 @@
 .experience-storage .experience-visual {
-  min-height: 504px;
+  min-height: var(--work-card-min-height);
 }
 .storage-mode-pane > .svc-stage {
   position: relative;
 }
 .storage-file-scene {
-  height: 252px;
+  height: clamp(188px, calc(var(--work-card-min-height) - 252px), 252px);
 }
 .storage-move-scene {
   height: 196px;

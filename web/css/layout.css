@@ -141,6 +141,62 @@
   padding-bottom: 56px;
 }
 
+@media (width >= 900px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    block-size: 100dvh;
+  }
+  .top, .foot {
+    flex: none;
+  }
+  #app {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    overflow: auto;
+  }
+  .foot {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 var(--space-16);
+    margin-top: var(--space-4);
+    padding-block: var(--space-4);
+  }
+  .footer-line {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    column-gap: var(--space-12);
+  }
+  .footer-line a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 40px;
+  }
+  .foot > p {
+    margin: 0;
+  }
+  .footer-research > summary {
+    line-height: 20px;
+    padding-block: 10px;
+  }
+  .foot:has(.footer-research[open]) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .footer-research[open] {
+    grid-column: 1 / -1;
+    max-block-size: 32dvh;
+    overflow: auto;
+    border-top: 1px solid var(--line);
+  }
+  .foot .toast {
+    position: absolute;
+    inset: auto 0 calc(100% + var(--space-8)) auto;
+    max-width: 100%;
+  }
+}
+
 @media (width < 900px) {
   .top-inner, .page, .foot {
     width: calc(100% - 2 * var(--space-16));

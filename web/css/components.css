@@ -43,6 +43,8 @@
   border-color: var(--accent);
 }
 .work-card {
+  --work-card-min-height: 504px;
+  --work-card-result-min-height: 184px;
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,320px);
   gap: var(--space-16) var(--space-32);
@@ -65,7 +67,7 @@
   background: var(--surface);
   padding: var(--space-12);
   border-radius: var(--radius-18);
-  min-height: 184px;
+  min-height: var(--work-card-result-min-height);
 }
 .experience-detail-actions, .memory-card-actions {
   grid-column: 2;
@@ -356,6 +358,12 @@ td, th {
 .toast:empty {
   display: none;
 }
+@media (width >= 900px) {
+  .work-card {
+    --work-card-min-height: clamp(400px, calc(100dvh - 264px), 504px);
+    --work-card-result-min-height: clamp(136px, calc(var(--work-card-min-height) - 320px), 184px);
+  }
+}
 @media (width < 900px) {
   .work-card {
     grid-template-columns: minmax(0,1fr);
@@ -557,11 +565,11 @@ td, th {
 
 /* Controls and results used by the CPU and GPU work cards. */
 :is(.experience-cpu, .gpu-workbench) {
-  --experience-scene-height: 352px;
+  --experience-scene-height: clamp(248px, calc(var(--work-card-min-height) - 152px), 352px);
 }
 .memory-workbench > .memory-live,
 :is(.experience-cpu, .gpu-workbench) > .experience-visual {
-  min-height: 504px;
+  min-height: var(--work-card-min-height);
   padding-inline: 20px;
 }
 :is(.experience-cpu, .gpu-workbench) .experience-config,

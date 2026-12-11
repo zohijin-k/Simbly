@@ -37,6 +37,16 @@ function toResearch(search=location.search, hash=location.hash) {
 }
 
 const app = document.getElementById("app");
+const desktopLayout = matchMedia("(width >= 900px)");
+document.querySelector(".skip")?.addEventListener("click", (event) => {
+  if (!desktopLayout.matches) return;
+  event.preventDefault();
+  app.focus({ preventScroll: true });
+});
+function scrollPage(top = 0) {
+  if (desktopLayout.matches) app.scrollTop = top;
+  else window.scrollTo(0, top);
+}
 observeKoreanTypography(document.body);
 let cleanup = null;
 
@@ -237,7 +247,7 @@ async function route(ctx) {
   };
   document.title = `${{ "": "노트북 사양 체험", lab: "연구 시작", explore: "사양 이해", mac: "MacBook 구성하기", simulations: "연구 시뮬레이션", packs: "사양팩", studio: `${{ memory: "메모리", cpu: "CPU", gpu: "GPU", storage: "저장 공간" }[rest[0]] ?? "사양"} 체험`, compare: "상세 비교", "my-specs": "작업과 기준", study: "검증 실험 환경", decision: "모델과 예산 비교", usability: "사용성 점검" }[path]} · Simbly`;
   if (path && path !== "lab") app.focus({ preventScroll: true }); // both Starters keep the skip link as the first Tab stop
-  window.scrollTo(0, 0);
+  scrollPage();
   save();
 }
 
@@ -259,7 +269,7 @@ export async function startApp(adapter = null) {
     ctx.openResearchRecords = () => {
       const q = new URLSearchParams(location.search);
       q.set("researchRecords","1");
-      q.set("researchScroll",String(Math.max(0,window.scrollY)));
+      q.set("researchScroll",String(Math.max(0,desktopLayout.matches ? app.scrollTop : window.scrollY)));
       if(document.activeElement?.matches(".research-goals summary")) q.set("researchFocus","1");
       toResearch("?"+q.toString(),"#/my-specs");
     };
@@ -341,7 +351,7 @@ export async function startApp(adapter = null) {
     if (recordsRequested && adapter) {
       const scroll=Number(query.get("researchScroll"));
       if(query.get("researchFocus")==="1") /** @type {HTMLElement} */ (document.querySelector(".research-goals summary"))?.focus({preventScroll:true});
-      if(Number.isFinite(scroll)&&scroll>=0) window.scrollTo(0,scroll);
+      if(Number.isFinite(scroll)&&scroll>=0) scrollPage(scroll);
       query.delete("researchRecords");
       query.delete("researchScroll");
       query.delete("researchFocus");
