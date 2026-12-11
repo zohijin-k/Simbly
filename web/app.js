@@ -270,7 +270,7 @@ export async function startApp(adapter = null) {
     prepareServiceState(ctx);
     if (adapter && pilotActive()) await ctx.loadPilot();
     const storageNotice = h("aside", {
-      class: "storage-notice",
+      class: "s-storage__notice storage-notice",
       role: "status",
       hidden: true,
     });

@@ -7,7 +7,7 @@ export function createStorageAlert({
 }) {
   // Felt consequence of a small drive: saving fails the way a full computer refuses it (virtual).
   const fullAlert = h("div", {
-    class: "storage-full-alert",
+    class: "s-storage__full-alert storage-full-alert",
     role: "status",
     "aria-live": "polite",
     hidden: true,
@@ -28,10 +28,10 @@ export function createStorageAlert({
       (c) => c > st.capacityGb && !storageUsage(ctx.svc, st.lib, c).full,
     );
     fullAlert.replaceChildren(
-      h("span", { class: "storage-full-icon", "aria-hidden": "true" }, "!"),
+      h("span", { class: "s-storage__full-icon", "aria-hidden": "true" }, "!"),
       h(
         "div",
-        { class: "storage-full-body" },
+        { class: "s-storage__full-body" },
         h("strong", {}, "저장 공간이 부족합니다"),
         h(
           "p",
@@ -40,7 +40,7 @@ export function createStorageAlert({
         ),
         h(
           "div",
-          { class: "storage-full-actions" },
+          { class: "s-storage__full-actions" },
           h(
             "button",
             {
@@ -75,7 +75,7 @@ export function createStorageAlert({
         "button",
         {
           type: "button",
-          class: "storage-full-close",
+          class: "s-storage__full-close storage-full-close",
           "aria-label": "알림 닫기",
           onclick: hideFullAlert,
         },

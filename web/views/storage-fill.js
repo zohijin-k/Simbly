@@ -102,7 +102,7 @@ export function createStorageFill({
         const node = h(
           "div",
           {
-            class: `workspace-window storage-window storage-window-${f.id}`,
+            class: `workspace-window s-storage__window storage-window-${f.id}`,
             role: "group",
             "aria-label": f.label,
             onpointerdown: () => bringFileForward(f.id),
@@ -110,7 +110,7 @@ export function createStorageFill({
           },
           h("div", { class: "workspace-window-bar" }, handle, remove),
           fileWindowContent(f.id),
-          h("p", { class: "storage-file-caption" }),
+          h("p", { class: "s-storage__file-caption" }),
         );
         fileNodes.set(f.id, node);
       }
@@ -118,7 +118,7 @@ export function createStorageFill({
         refused = usage.refused.filter((id) => id === f.id).length;
       node.querySelector(".storage-window-title").textContent =
         `${f.label}${counts[f.id] > 1 ? ` ×${counts[f.id]}` : ""}`;
-      node.querySelector(".storage-file-caption").textContent =
+      node.querySelector(".s-storage__file-caption").textContent =
         `${gb(f.gb * counts[f.id])}${refused ? ` · ${refused}묶음 미저장` : ""}`;
       node.dataset.refused = String(refused > 0);
     }
@@ -166,16 +166,16 @@ export function createStorageFill({
       ...s.files.map((f) =>
         h(
           "div",
-          { class: "stor-file", "data-file": f.id },
+          { class: "s-storage__stor-file", "data-file": f.id },
           h(
             "span",
-            { class: "stor-file-name" },
+            { class: "s-storage__stor-file-name" },
             h("strong", {}, f.label),
             h("span", {}, `${f.gb}GB`),
           ),
           h(
             "span",
-            { class: "storage-stepper" },
+            { class: "s-storage__stepper" },
             h(
               "button",
               {

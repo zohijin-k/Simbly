@@ -115,20 +115,7 @@
   padding: 0;
 }
 
-.work-card .storage-verdict {
-  font-size: 16px;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-}
 /* A direct entry point plus full-size, explicitly labelled GB fields. */
-
-@media (max-width: 900px) {
-  .work-card .storage-verdict {
-    font-size: 14px;
-    white-space: normal;
-  }
-
-}
 
 /* Quiet option cards: identity on the left, outcome on the right when space allows. */
 
@@ -2954,7 +2941,7 @@
     }
   }
   @media (max-width: 900px) {
-    .storage-window .s-memory__video-tools {
+    .s-storage__window .s-memory__video-tools {
       display: none;
     }
   }

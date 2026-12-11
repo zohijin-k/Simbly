@@ -3,7 +3,7 @@ import { specGuide } from "../components/spec-guide.js";
 import { experienceDialog } from "./experience-dialog.js";
 import { h } from "../ui.js";
 // One bounded work surface. Existing controls, engine references and handlers are reused.
-const experienceClass = { gpu: "s-gpu__workbench", cpu: "s-cpu__workbench" };
+const experienceClass = { storage: "s-storage__workbench", gpu: "s-gpu__workbench", cpu: "s-cpu__workbench" };
 
 export function arrangeExperience(page, id) {
   if (id === "memory") return;
@@ -28,7 +28,7 @@ export function arrangeExperience(page, id) {
   card.append(visual, config);
   const deck = page.querySelector(".studio-control-deck");
   if (id === "storage") {
-    const old = page.querySelector(".storage-layout");
+    const old = page.querySelector(".s-storage__layout");
     const files = old.querySelector('[aria-label="파일 추가"]'),
       fill = old.querySelector('[data-stage="storage-fill"]');
     const move = page.querySelector('[data-stage="storage-move"]'),
@@ -36,7 +36,7 @@ export function arrangeExperience(page, id) {
       controls = page.querySelector(
         ":scope > .controls, :scope > .studio-control-deck > .controls",
       );
-    const decisions = page.querySelector(".storage-decisions");
+    const decisions = page.querySelector(".s-storage__decisions");
     const capacity = decisions.querySelector(
       '[data-enough="storage-cap"]',
     ).parentElement;
@@ -46,7 +46,7 @@ export function arrangeExperience(page, id) {
     const fillPane = h(
       "div",
       {
-        class: "storage-mode-pane",
+        class: "s-storage__mode-pane",
         id: "storage-fill-pane",
         role: "tabpanel",
         "aria-labelledby": "storage-fill-tab",
@@ -56,7 +56,7 @@ export function arrangeExperience(page, id) {
     const copyPane = h(
       "div",
       {
-        class: "storage-mode-pane",
+        class: "s-storage__mode-pane",
         id: "storage-copy-pane",
         role: "tabpanel",
         "aria-labelledby": "storage-copy-tab",
@@ -66,28 +66,28 @@ export function arrangeExperience(page, id) {
     );
     const fillConfig = h(
       "div",
-      { class: "storage-config-pane" },
+      { class: "s-storage__config-pane" },
       h("h2", {}, "저장할 파일"),
       files,
     );
     const copyConfig = h(
       "div",
-      { class: "storage-config-pane", hidden: true },
+      { class: "s-storage__config-pane", hidden: true },
       h("h2", {}, "옮길 파일"),
       controls,
     );
     // Both tabs end with the same card shape: capacity for filling, copy time for moving.
     const copyFooter = h(
       "div",
-      { class: "storage-mode-footer", hidden: true },
+      { class: "s-storage__mode-footer", hidden: true },
       speed,
     );
-    const fillFooter = h("div", { class: "storage-mode-footer" }, capacity);
+    const fillFooter = h("div", { class: "s-storage__mode-footer" }, capacity);
     const note = page.querySelector("[data-copy-note]");
     const fillDetails = h(
       "div",
       { class: "experience-storage-details" },
-      fill.querySelector(".storage-capacity-detail"),
+      fill.querySelector(".s-storage__capacity-detail"),
       page.querySelector('[data-section="units"]'),
     );
     // The copy runs in the card; the details keep the finished times and why capacity does not change them.
@@ -113,7 +113,7 @@ export function arrangeExperience(page, id) {
       page.querySelector(".svc-next"),
     );
     const tabs = h("div", {
-      class: "work-card-tabs storage-mode-switch",
+      class: "work-card-tabs s-storage__mode-switch",
       role: "tablist",
       "aria-label": "저장 공간 체험",
     });

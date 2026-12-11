@@ -17,9 +17,9 @@ export function createCopyLanes(
     labelOf = (j) => `${j.speedMBps.toLocaleString("en-US")} MB/s`,
   },
 ) {
-  const list = h("div", { class: `copy-lanes${compact ? " compact" : ""}` });
+  const list = h("div", { class: `c-copy__copy-lanes${compact ? " compact" : ""}` });
   const clockLine = h("p", {
-    class: "copy-clock small muted mono",
+    class: "c-copy__copy-clock small muted mono",
     "aria-live": "off",
   });
   root.append(list, clockLine);
@@ -34,26 +34,26 @@ export function createCopyLanes(
   const visibility = observePlayback(root, clock);
   function build() {
     views = jobs.map((j) => {
-      const fill = h("div", { class: "copy-fill" });
-      const time = h("span", { class: "copy-time mono" }, "0.0초");
-      const result = h("span", { class: "copy-result" });
+      const fill = h("div", { class: "c-copy__copy-fill" });
+      const time = h("span", { class: "c-copy__copy-time mono" }, "0.0초");
+      const result = h("span", { class: "c-copy__copy-result copy-result" });
       const row = h(
         "div",
         {
-          class: "copy-lane",
+          class: "c-copy__copy-lane copy-lane",
           "data-speed": String(j.speedMBps),
           "data-refused": String(j.refused),
         },
         h(
           "div",
-          { class: "copy-head" },
+          { class: "c-copy__copy-head" },
           h("strong", {}, labelOf(j)),
           compact ? null : evTag("Illustrative"),
         ),
         h(
           "div",
           {
-            class: "copy-track",
+            class: "c-copy__copy-track",
             role: "progressbar",
             "aria-valuemin": "0",
             "aria-valuemax": "100",
@@ -63,8 +63,8 @@ export function createCopyLanes(
         ),
         h(
           "div",
-          { class: "copy-foot" },
-          h("span", { class: "copy-state" }),
+          { class: "c-copy__copy-foot" },
+          h("span", { class: "c-copy__copy-state" }),
           time,
           result,
         ),
@@ -74,8 +74,8 @@ export function createCopyLanes(
         fill,
         time,
         result,
-        state: row.querySelector(".copy-state"),
-        track: row.querySelector(".copy-track"),
+        state: row.querySelector(".c-copy__copy-state"),
+        track: row.querySelector(".c-copy__copy-track"),
       };
     });
     list.replaceChildren(...views.map((v) => v.row));

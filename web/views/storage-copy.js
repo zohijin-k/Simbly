@@ -17,7 +17,7 @@ export function createStorageCopy({
   let copyRealTime = false;
   const copySpeedToggle = h("button", {
     type: "button",
-    class: "btn text storage-realtime",
+    class: "btn text s-storage__realtime",
     "aria-pressed": "false",
     onclick: () => {
       copyRealTime = !copyRealTime;
@@ -60,7 +60,7 @@ export function createStorageCopy({
       const node = h(
         "div",
         {
-          class: `workspace-window storage-window storage-window-${file.id}`,
+          class: `workspace-window s-storage__window storage-window-${file.id}`,
           role: "group",
           "aria-label": `옮길 파일 ${file.label}`,
           "data-front": "true",
@@ -79,7 +79,7 @@ export function createStorageCopy({
           ),
         ),
         fileWindowContent(file.id),
-        h("p", { class: "storage-file-caption" }, `${file.gb}GB`),
+        h("p", { class: "s-storage__file-caption" }, `${file.gb}GB`),
       );
       moveScene.replaceChildren(node);
     }
@@ -111,8 +111,8 @@ export function createStorageCopy({
       onFinish: () => showResult(cmp),
     });
     // The shared clock reads beside the copy buttons, keeping the scene tall.
-    copyTransport.querySelector(".copy-clock")?.remove();
-    copyTransport.append(copySpeedToggle, copyStage.querySelector(".copy-clock"));
+    copyTransport.querySelector(".c-copy__copy-clock")?.remove();
+    copyTransport.append(copySpeedToggle, copyStage.querySelector(".c-copy__copy-clock"));
     const u = storageUsage(ctx.svc, st.lib, st.capacityGb);
     copyNote.textContent = cmp.jobs[0].refused
       ? `공간 부족 · 남은 ${gb(u.freeGb.value)} / 파일 ${size().gb}GB`
@@ -248,7 +248,7 @@ export function createStorageCopy({
             label: h(
               "span",
               {
-                class: "storage-capacity-label",
+                class: "s-storage__capacity-label",
                 "data-status": u.full ? "over" : "ok",
               },
               h("strong", {}, capacityLabel(c)),
@@ -271,7 +271,7 @@ export function createStorageCopy({
           label: h(
             "span",
             {
-              class: "storage-capacity-label",
+              class: "s-storage__capacity-label",
               "data-status": r.refused ? "over" : "ok",
             },
             h("strong", {}, mbps(r.speedMBps)),

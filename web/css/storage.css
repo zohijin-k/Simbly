@@ -3,325 +3,13 @@
    Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
    can style the same element with the same property and specificity in its original order. */
 
-.stor-file .btn + .btn {
-  min-width: 36px;
-  padding: 8px 10px;
-}
-
-.copy-head strong {
-  font-size: 18px;
-}
-
-.storage-layout > [aria-label="파일 추가"] {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-}
-
-.stor-file-name strong {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.stor-file-name > span {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.storage-legend summary {
-  cursor: pointer;
-  min-height: 32px;
-}
-
-.experience-storage [aria-label="파일 추가"] {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-}
-
-.storage-file-scene strong {
-  font-size: 40px;
-  line-height: 1.2;
-  font-weight: 600;
-}
-
-.storage-file-scene > p > span {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.7;
-}
-
-@media (max-width: 640px) {
-  .storage-file-scene strong {
-    font-size: 36px;
-  }
-}
-
-.storage-notice {
-  max-width: 1280px;
-  margin: 20px auto;
-  padding: 20px 24px;
-  border: 1px solid var(--product-line);
-  border-radius: 12px;
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-.storage-notice[hidden] {
-  display: none;
-}
-
-@media (max-width: 640px) {
-  .storage-notice {
-    margin: 16px 20px;
-  }
-}
-
-.work-card.experience-storage > .work-card-footer {
-  grid-row: 3;
-}
-
-.work-card .storage-file-scene > p > span {
-  font-size: 11px;
-}
-
-@media (max-width: 900px) {
-  .work-card.experience-storage > .work-card-footer {
-    grid-row: 4;
-  }
-}
-
-.service-experience .storage-capacity-choice .svc-enough-row:has(> :nth-child(4)) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.service-experience .experience-storage .storage-capacity-choice .decision-outcome {
-  position: absolute;
-  top: 0;
-  right: 0;
-  min-height: 28px;
-  margin: 0;
-  align-items: center;
-}
-
-.service-experience .storage-drives .cap-seg.kind-move {
-  background: var(--accent);
-}
-
-.storage-file-scene > p {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 0;
-}
-
-.storage-notice p {
-  margin: 0 0 12px;
-}
-
-.storage-capacity-label strong {
-  font-size: 16px;
-}
-
-@media (max-width: 900px) {
-  .storage-capacity-label strong {
-    font-size: 14px;
-  }
-}
-
-.tool-content .copy-head strong {
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.experience-storage .copy-head strong {
-  font-size: 16px;
-}
-
-.experience-storage .stor-file-name strong {
-  font-size: 16px;
-}
-
-.work-card .storage-file-scene strong {
-  font-size: 30px;
-}
-
 /* ---------------------------------------------------------------- capacity rows */
 
 /* ---------------------------------------------------------------- copy lanes */
-.copy-lanes {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-.copy-lane {
-  display: grid;
-  grid-template-columns: 150px 1fr;
-  grid-template-areas: "head track" ". foot";
-  gap: 4px 14px;
-  align-items: center;
-}
-.copy-head {
-  grid-area: head;
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.copy-track {
-  grid-area: track;
-  background: var(--idle);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.copy-fill {
-  height: 100%;
-  width: 0;
-  background: var(--accent);
-  border-radius: 4px;
-}
-.copy-lane[data-refused="true"] .copy-track {
-  background: repeating-linear-gradient(
-    45deg,
-    var(--red) 0 3px,
-    transparent 3px 9px
-    );
-  opacity: 0.5;
-}
-.copy-foot {
-  grid-area: foot;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 8ch;
-  grid-template-rows: 20px 18px;
-  gap: 4px 12px;
-  min-height: 42px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-  font-size: 14px;
-}
-.copy-state,
-.copy-time {
-  white-space: nowrap;
-  line-height: 20px;
-}
-.copy-time {
-  text-align: right;
-}
-.copy-result {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  min-height: 18px;
-  line-height: 18px;
-  color: var(--text);
-  font-weight: 600;
-}
-.copy-clock {
-  margin: 0;
-}
 
 @media (max-width: 640px) {
   /* ---------------------------------------------------------------- responsive */
-  .copy-lane {
-    grid-template-columns: 1fr;
-    grid-template-areas: "head" "track" "foot";
-  }
-  .copy-foot {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-}
 
-.copy-track,
-.compact .copy-track {
-  height: 28px;
-}
-.copy-lane[data-state="done"] .copy-fill {
-  background: var(--accent);
-}
-
-.storage-layout {
-  display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  gap: 40px;
-  align-items: start;
-}
-.stor-file {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--border);
-  padding: 16px 0;
-}
-.stor-file-name {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.storage-stepper {
-  display: flex;
-  align-items: center;
-  border: 1px solid var(--product-line);
-  border-radius: 8px;
-  background: var(--bg);
-}
-.storage-stepper button {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  cursor: pointer;
-  font-size: 18px;
-  width: 44px;
-  min-height: 44px;
-}
-.storage-stepper [data-count] {
-  min-width: 18px;
-  text-align: center;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.storage-stepper button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.storage-legend {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 24px;
-}
-.tool-content .copy-time {
-  font-family: inherit;
-  font-size: 28px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.tool-content .copy-fill {
-  background: var(--product-fill);
-}
-.tool-content .copy-track {
-  height: 10px;
-  border-radius: 980px;
-}
-.tool-content .copy-clock {
-  font-family: inherit;
-  font-size: 12px;
-}
-
-@media (max-width: 960px) {
-  .storage-layout {
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 24px;
-  }
-}
-
-@media (max-width: 640px) {
-  .storage-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-  }
 }
 
 .tool-content [data-stage="storage-fill"] .cap-track {
@@ -329,35 +17,6 @@
 }
 
 /* Segments read as one control instead of a stack of equally prominent actions. */
-
-.experience-storage .copy-lanes {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.experience-storage [data-stage="storage-copy"] .copy-lanes {
-  display: flex;
-  flex-direction: column;
-}
-.experience-storage .copy-lane {
-  border: 0;
-  background: transparent;
-  padding: 0;
-}
-.experience-storage .stor-file {
-  padding: 16px 0;
-}
-.experience-storage .stor-file-name > span {
-  font-size: 14px;
-}
-.experience-storage .cap-label {
-  font-size: 26px !important;
-}
-.experience-storage [data-copy-note] {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--muted);
-}
 
 .experience-visual .svc-enough legend,
 .inline-decision .svc-enough legend {
@@ -368,22 +27,12 @@
   padding: 0;
 }
 
-.storage-decisions:empty {
-  display: none;
-}
-
 @media (max-width: 640px) {
   .experience-visual .svc-enough legend,
   .inline-decision .svc-enough legend {
     font-size: 18px;
   }
 
-  .service-experience .experience-storage .copy-lanes {
-    gap: 4px;
-  }
-  .service-experience .experience-storage .copy-lane {
-    padding-block: 4px;
-  }
 }
 
 .work-card-footer .svc-enough legend {
@@ -395,35 +44,6 @@
 }
 
 /* Storage modes occupy the same bounded surface. */
-.work-card.experience-storage {
-  grid-template-rows: 42px minmax(0, 1fr) auto auto;
-}
-.work-card.experience-storage > .experience-visual,
-.work-card.experience-storage > .experience-config {
-  grid-row: 2;
-}
-
-.storage-mode-pane {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  flex: 1;
-  min-height: 0;
-  min-width: 0;
-}
-.storage-config-pane {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.storage-mode-footer {
-  display: flex;
-  gap: 22px;
-  align-items: center;
-  width: 100%;
-  min-width: 0;
-}
 
 .work-card [data-stage="storage-fill"] .cap-head {
   flex-direction: row;
@@ -434,149 +54,17 @@
 .work-card [data-stage="storage-fill"] .cap-track {
   height: 12px;
 }
-.work-card .stor-file {
-  padding: 8px 0;
-  gap: 8px;
-}
-.work-card .stor-file-name strong {
-  font-size: 13px;
-}
-.work-card .stor-file-name > span {
-  font-size: 11px;
-}
-.work-card .storage-stepper {
-  gap: 2px;
-}
-.work-card .storage-stepper button {
-  min-width: 32px;
-  min-height: 36px;
-  width: 32px;
-  height: 36px;
-}
-.work-card .storage-stepper > [data-count] {
-  min-width: 18px;
-  font-size: 13px;
-}
-.work-card .copy-lanes {
-  gap: 10px;
-}
-.work-card .copy-lane {
-  padding: 10px 12px;
-  border-radius: 9px;
-}
-.work-card .copy-head strong {
-  font-size: 13px;
-}
-.work-card .copy-foot {
-  font-size: 12px;
-}
-.work-card .copy-track {
-  height: 10px;
-}
-.work-card .copy-clock,
+
 .work-card [data-copy-note] {
   font-size: 12px;
   line-height: 1.5;
   margin: 8px 0 0;
 }
 
-@media (max-width: 900px) {
-  .work-card.experience-storage {
-    grid-template-rows: 40px auto auto auto auto;
-  }
-  .work-card.experience-storage > .experience-visual {
-    grid-row: 2;
-  }
-  .work-card.experience-storage > .experience-config {
-    grid-row: 3;
-  }
-
-  .storage-mode-footer {
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .work-card .storage-verdict {
-    text-align: right;
-  }
-}
-
-.work-card .storage-config-pane [aria-label="파일 추가"] {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
-  align-items: stretch;
-  gap: 0;
-}
-
-.work-card .storage-legend {
-  margin: 0;
-}
 /* Storage uses the same stacked work surface as memory. */
 /* Simulation layer for the storage experience: what the user should feel, on top of service-surfaces.css. */
 /* Fill tab: when a file no longer fits, the scene answers the way a full computer does. */
 
-.work-card .storage-file-caption {
-  flex: none;
-  padding: 6px 12px;
-  font-size: 11px;
-  background: var(--bg);
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-}
-.work-card .storage-window[data-refused="true"] .storage-file-caption {
-  color: var(--red);
-}
-.work-card .storage-verdict {
-  line-height: 1.5;
-}
-.work-card [data-stage="storage-fill"][data-status="over"] .storage-verdict {
-  color: var(--red);
-}
-
-.storage-capacity-label {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-.storage-capacity-label small {
-  font-size: 11px;
-  color: var(--muted);
-}
-.work-card-footer .storage-capacity-choice .svc-enough-opt {
-  gap: 9px;
-}
-.work-card .storage-capacity-detail {
-  padding: 0;
-}
-.work-card .storage-capacity-detail .cap-row {
-  margin-top: 12px;
-}
-.work-card .storage-capacity-detail .cap-label {
-  font-size: 16px;
-}
-
-@media (max-width: 900px) {
-  .work-card .storage-file-caption {
-    padding: 4px 9px;
-    font-size: 10px;
-  }
-
-  .storage-capacity-label small {
-    font-size: 10px;
-  }
-  .work-card-footer .storage-capacity-choice .svc-enough-opt {
-    gap: 5px;
-  }
-  
-}
-
-.service-experience .work-card .storage-config-pane > h2 {
-  margin-bottom: 16px;
-  font-size: 20px;
-  line-height: 28px;
-}
 .service-experience .work-card .work-card-tabs {
   padding: 0;
   gap: 8px;
@@ -592,577 +80,55 @@
 }
 
 /* Storage mode tabs use the same switch as the experience menu: one track, filled selection, white text. */
-.service-experience .work-card-tabs.storage-mode-switch {
-  display: flex;
-  margin: 0;
-  border: 0;
-  position: relative;
-  isolation: isolate;
-  gap: 4px;
-  padding: 0 4px;
-  border-radius: 999px;
-  background: transparent;
-}
-.service-experience .work-card-tabs.storage-mode-switch button {
-  border: 0;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  position: relative;
-  isolation: isolate;
-  min-height: 44px;
-  padding: 0 var(--ui-space-4);
-  background: transparent;
-  box-shadow: none;
-  color: var(--muted);
-  font-weight: 550;
-  line-height: 20px;
-  flex: 1 1 0;
-}
-.service-experience .work-card.experience-storage > :is(.experience-visual, .experience-config) {
-  grid-row: 1;
-}
-.service-experience .experience-storage > .experience-visual {
-  align-self: start;
-  width: 100%;
-}
 
 @media (min-width: 901px) {
   /* Both storage card columns end on one line: the shorter side gives the space to the scene or under the file list. */
   /* Desktop: both storage tabs share one cell, so switching tabs never changes the card height. */
-  .service-experience .experience-storage > .experience-visual {
-    align-self: stretch;
-    display: grid;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  }
-  .service-experience .experience-storage .storage-mode-pane .workspace-desktop {
-    flex: 1 1 0;
-    height: auto;
-    min-height: 160px;
-  }
-  .service-experience .experience-storage > .experience-visual > .storage-mode-pane {
-    grid-area: 1 / 1;
-  }
+
   /* The fill/move switch opens the right column like the CPU and GPU switches (2026-12-09), so every
      experience card starts on the same line; the panes keep sharing one cell below it. */
 
   /* Both mode footers share one cell (so switching tabs never resizes the card); each starts at the top. */
-  .service-experience .experience-storage > .experience-config > .work-card-footer {
-    align-self: end;
-    margin-top: 0;
-    align-items: start;
-    grid-area: 3 / 1;
-  }
-  .service-experience .experience-storage .work-card-footer > .storage-mode-footer {
-    grid-area: 1 / 1;
-  }
-  .service-experience .experience-storage :is(.storage-mode-pane, .storage-config-pane, .storage-mode-footer)[hidden] {
-    display: flex !important;
-    visibility: hidden;
-  }
-  .service-experience .experience-storage .storage-mode-footer[hidden] {
-    display: grid !important;
-  }
-  .service-experience .experience-storage .storage-config-pane:has(.seg[aria-label="옮길 파일"]) > .controls,
-  .service-experience .experience-storage .storage-config-pane > .controls > .ctl:has(> .seg[aria-label="옮길 파일"]) {
-    flex: 1 1 auto;
-    min-height: 0;
-  }
-  .service-experience .experience-storage .storage-config-pane > .controls > .ctl:has(> .seg[aria-label="옮길 파일"]) {
-    flex-direction: column;
-  }
-  .service-experience .experience-storage .storage-config-pane .seg[aria-label="옮길 파일"] {
-    flex: 1 1 auto;
-    grid-auto-rows: minmax(64px, 1fr);
-  }
-  .service-experience .experience-storage > .experience-config > .storage-mode-switch {
-    grid-area: 1 / 1;
-  }
-  .service-experience .experience-storage > .experience-config > .storage-config-pane {
-    grid-area: 2 / 1;
-  }
-}
 
-.service-experience .storage-config-pane {
-  position: relative;
-}
-.service-experience .storage-config-pane [aria-label="파일 추가"] {
-  gap: 0;
-  margin: 0;
-}
-.service-experience .storage-config-pane .stor-file {
-  padding-block: 8px;
-  gap: 8px;
-}
-.service-experience .storage-config-pane .stor-file-name {
-  gap: 4px;
-}
-.service-experience .storage-config-pane .stor-file-name strong {
-  font-size: 14px;
-  line-height: 20px;
-}
-.service-experience .storage-config-pane .stor-file-name > span {
-  font-size: 12px;
-  line-height: 16px;
-}
-
-.service-experience .storage-config-pane [data-action="clear-files"]:focus {
-  outline: none;
-}
-.service-experience .storage-config-pane [data-action="clear-files"]:focus-visible {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-.service-experience .storage-mode-footer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--ui-space-2);
-}
-.service-experience .experience-storage .storage-capacity-choice .svc-enough legend {
-  margin-block-end: var(--ui-space-2);
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
-}
-.service-experience .storage-capacity-choice .svc-enough-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ui-space-2);
-}
-.service-experience .storage-capacity-choice .storage-capacity-label small {
-  font-size: 12px !important;
-  white-space: normal;
-  word-break: keep-all;
-}
-.service-experience .experience-storage .storage-mode-footer .svc-enough-row {
-  flex-wrap: wrap;
-}
-.service-experience .experience-storage .storage-mode-footer .svc-enough-opt {
-  white-space: normal;
-  word-break: keep-all;
-}
-.experience-dialog-body .storage-capacity-detail {
-  display: grid;
-  gap: var(--ui-space-3);
-}
-
-.experience-dialog-body .storage-capacity-detail .cap-row {
-  margin: 0;
-  gap: var(--ui-space-1);
-}
-.experience-dialog-body .storage-capacity-detail .cap-head {
-  flex-direction: row;
-  align-items: baseline;
-  gap: var(--ui-space-1) var(--ui-space-2);
-}
-.experience-dialog-body .storage-legend h4 {
-  margin: 0 0 var(--ui-space-1);
-  font: var(--ui-label) var(--ui-font);
-}
-.experience-dialog-body .storage-legend .cap-legend {
-  margin: 0;
-}
-.service-experience .work-card-tabs.storage-mode-switch::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 2px 0;
-  border-radius: 999px;
-  background: var(--soft);
-}
-.service-experience .work-card-tabs.storage-mode-switch button::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 6px 0;
-  border-radius: inherit;
-  pointer-events: none;
-}
-.service-experience .work-card-tabs.storage-mode-switch button[aria-selected="true"] {
-  color: #fff;
-  font-weight: 550;
-  box-shadow: none;
-}
-.service-experience .work-card-tabs.storage-mode-switch button[aria-selected="true"]::after {
-  background: var(--accent-on-light);
-  box-shadow: inset 0 0 0 2px var(--selection-border);
-}
-
-@media (hover: hover) {
-  .service-experience .work-card-tabs.storage-mode-switch button:hover:not([aria-selected="true"]) {
-    color: var(--text);
-  }
-  .work-card .storage-full-close:hover {
-    background: var(--soft);
-    color: var(--text);
-  }
 }
 
 /* Copy choices use the same even three-column cards as the capacity choices. */
 /* The copy tab mirrors the fill tab: title, then full-width 48px rows (name left, size right); result rows match the capacity rows. */
-.service-experience .experience-storage .storage-config-pane .seg {
-  gap: var(--ui-space-2);
-  width: 100%;
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-  grid-template-columns: minmax(0, 1fr);
-}
 
-.service-experience .experience-storage .storage-config-pane .seg button strong {
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 24px;
-}
-.service-experience .experience-storage .storage-config-pane .seg button small {
-  color: var(--muted);
-  font-weight: 450;
-  font-size: 13px;
-  line-height: 20px;
-}
-.service-experience .experience-storage .storage-config-pane .seg button.on {
-  border-color: var(--selection-border) !important;
-  box-shadow: var(--selection-inset);
-}
-.service-experience .work-card .storage-capacity-label strong {
-  font-size: 16px !important;
-}
-.service-experience .experience-storage .storage-config-pane > .controls {
-  flex-direction: column;
-  flex-wrap: nowrap;
-  align-items: stretch;
-  gap: var(--ui-space-6);
-}
-.service-experience .experience-storage .storage-config-pane > .controls > .ctl {
-  margin: 0;
-}
 /* Storage capacity choices stack as full-width rows: capacity on the left, space left on the right. */
-.service-experience .experience-storage .storage-capacity-choice .svc-enough-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-auto-flow: row;
-  gap: var(--ui-space-2);
-}
-.service-experience .experience-storage .storage-capacity-choice .svc-enough-opt {
-  min-height: 48px;
-  padding: var(--ui-space-2) var(--ui-space-4);
-}
-.service-experience .experience-storage .storage-capacity-choice .svc-enough-opt > span {
-  flex: 1;
-  min-width: 0;
-}
-.service-experience .experience-storage .storage-config-pane > h2 {
-  margin: 0;
-}
-.service-experience .experience-storage > .experience-config > .work-card-footer {
-  padding: var(--ui-space-3);
-}
-
-@media (min-width: 901px) and (max-height: 760px) {
-  .service-experience .experience-storage .storage-config-pane .stor-file {
-    padding-block: var(--ui-space-1);
-  }
-  .service-experience .experience-storage .storage-config-pane > .controls {
-    gap: var(--ui-space-4);
-  }
-
-}
 
 /* The save confirmation sits on the title row, so choosing a capacity never changes the card height. */
-.service-experience .experience-storage .storage-capacity-choice {
-  position: relative;
-}
-.service-experience .experience-storage .storage-config-pane .ctl:has(> .seg[aria-label="옮길 파일"]) > .ctl-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+
 /* Storage scenes: the file scene, the amount, then the rows (capacity rows when filling, speed lanes when moving). */
 
-.work-card [data-stage="storage-move"][data-status="over"] .storage-verdict,
-.service-experience .storage-drives .cap-row.st-full .cap-status {
-  color: var(--red);
-}
-.service-experience .storage-drives .cap-rows {
-  gap: var(--ui-space-2);
-}
-.service-experience .storage-drives .cap-row {
-  display: grid;
-  gap: var(--ui-space-1);
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.service-experience .storage-drives .cap-head {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--ui-space-4);
-}
-.service-experience .work-card .storage-drives .cap-label {
-  font-size: 14px !important;
-  font-weight: 600;
-  line-height: 20px;
-  color: var(--muted);
-}
-.service-experience .work-card .storage-drives .cap-row.hl .cap-label {
-  color: var(--text);
-}
-
-.service-experience .storage-drives .cap-row.hl .cap-status {
-  color: var(--text);
-  font-weight: 600;
-}
 .tool-content [data-stage="storage-fill"] .cap-detail,
 .tool-content [data-stage="storage-fill"] .cap-head .ev,
 .tool-content [data-stage="storage-fill"] .cap-label::after,
-.tool-content [data-stage="storage-fill"] .cap-line,
-.service-experience .storage-drives :is(.cap-head .ev, .cap-detail, .cap-line, .cap-label::after) {
+.tool-content [data-stage="storage-fill"] .cap-line {
   display: none;
 }
-.service-experience .work-card .storage-drives .cap-track {
-  height: 8px;
-  border-radius: 4px;
-}
-.tool-content [data-stage="storage-fill"] .cap-seg,
-.service-experience .storage-drives .cap-seg {
+
+.tool-content [data-stage="storage-fill"] .cap-seg {
   top: 0;
   bottom: 0;
 }
 
 /* Copy tab: the file choices fill the column down to the capacity card, each showing name over size like the fill rows. */
-.service-experience .experience-storage .storage-config-pane .seg[aria-label="옮길 파일"] button {
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0;
-}
+
 /* Move tab: the file being copied, whether it fits, then one lane per transfer speed on a shared clock. */
 
-.service-experience .work-card [data-stage="storage-copy"] .copy-lanes {
-  display: flex;
-  flex-direction: column;
-  gap: var(--ui-space-3);
-}
-.service-experience .work-card [data-stage="storage-copy"] .copy-lane {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) 64px;
-  grid-template-areas:
-    "head track time"
-    "head state result";
-  align-items: center;
-  gap: var(--ui-space-1) var(--ui-space-3);
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-.service-experience .work-card [data-stage="storage-copy"] .copy-head {
-  grid-area: head;
-  align-self: start;
-}
-.service-experience .work-card [data-stage="storage-copy"] .copy-head strong {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-}
-.service-experience .work-card [data-stage="storage-copy"] .copy-head .ev,
-.service-experience .work-card [data-stage="storage-copy"] .copy-result {
-  display: none;
-}
-.service-experience .work-card [data-stage="storage-copy"] .copy-track {
-  grid-area: track;
-  height: 12px;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--muted) 18%, transparent);
-}
-.service-experience .work-card [data-stage="storage-copy"] .copy-fill {
-  border-radius: 6px;
-  background: var(--accent);
-}
-.service-experience .work-card [data-stage="storage-copy"] .copy-foot {
-  display: contents;
-}
-.service-experience .work-card [data-stage="storage-copy"] .copy-state {
-  grid-area: state;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 16px;
-}
-.service-experience .work-card [data-stage="storage-copy"] .copy-time {
-  grid-area: time;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  text-align: right;
-}
-.service-experience .work-card [data-stage="storage-copy"] .copy-lane[data-state="done"] .copy-state {
-  color: var(--text);
-}
-.service-experience .work-card [data-stage="storage-copy"] .copy-lane[data-refused="true"] .copy-state {
-  color: var(--red);
-}
-
-.service-experience .work-card [data-stage="storage-move"] > .transport .copy-clock {
-  margin: 0 0 0 auto;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 16px;
-}
-
-@media (max-width: 900px) {
-
-  .work-card [data-stage="storage-move"] > .transport .copy-clock {
-    flex-basis: 100%;
-    margin: 0;
-  }
-}
-
-.work-card [data-stage="storage-move"] .storage-verdict > span {
-  white-space: nowrap;
-}
-.work-card .storage-full-alert {
-  position: absolute;
-  z-index: 5;
-  top: var(--ui-space-6);
-  left: 50%;
-  transform: translateX(-50%);
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 32px;
-  align-items: start;
-  gap: var(--ui-space-3);
-  width: min(440px, calc(100% - 32px));
-  padding: var(--ui-space-4);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--bg);
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.18);
-  color: var(--text);
-}
-.work-card .storage-full-alert[hidden] {
-  display: none;
-}
-.work-card .storage-full-icon {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--red);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 700;
-}
-.work-card .storage-full-body {
-  display: grid;
-  gap: var(--ui-space-1);
-}
-.work-card .storage-full-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--ui-space-2);
-  margin-top: var(--ui-space-2);
-}
-.work-card .storage-full-actions .btn {
-  min-height: 40px;
-  margin: 0;
-  font-size: 13px;
-}
-.work-card .storage-full-close {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--muted);
-  font-size: 20px;
-  cursor: pointer;
-}
 /* Move tab: a real-time option next to the shared clock, so the actual wait can be felt. */
-.service-experience .work-card [data-stage="storage-move"] > .transport .storage-realtime {
-  min-height: 44px;
-  margin: 0 0 0 auto;
-  padding: 0 var(--ui-space-2);
-  font-size: 13px;
-}
-.service-experience .work-card [data-stage="storage-move"] > .transport .storage-realtime + .copy-clock {
-  margin-left: 0;
-}
-
-@media (max-width: 900px) {
-  .service-experience .work-card [data-stage="storage-move"] > .transport .storage-realtime {
-    margin-left: 0;
-  }
-}
-
-.service-experience .work-card [data-stage="storage-move"] > .transport .storage-realtime,
-.service-experience .work-card [data-stage="storage-move"] > .transport .storage-realtime[aria-pressed] {
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 
 @media (min-width: 901px) and (min-height: 761px) {
   /* Tall desktop screens: the storage card matches the CPU and GPU cards (544px); the scene and the file list take the extra room. */
-  .service-experience .experience-storage > :is(.experience-visual, .experience-config) {
-    min-height: 544px;
-  }
 
 }
 
 /* Capacity and copy-time choices: three columns like the memory capacity cards (value above, outcome below),
    so the save line that follows the pick stays on the first screen. */
-.service-experience .experience-storage .storage-capacity-choice [data-enough] .svc-enough-row {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--ui-space-2);
-}
-.service-experience .experience-storage .storage-capacity-choice [data-enough] .svc-enough-opt {
-  min-width: 0;
-  min-height: 68px;
-  padding: var(--ui-space-2) var(--ui-space-3);
-}
-.service-experience .experience-storage .storage-capacity-choice [data-enough] .storage-capacity-label {
-  display: grid;
-  justify-items: start;
-  gap: 0;
-  width: 100%;
-  min-width: 0;
-}
-.service-experience .experience-storage .storage-capacity-choice [data-enough] .storage-capacity-label strong {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 24px;
-}
-.service-experience .experience-storage .storage-capacity-choice [data-enough] .storage-capacity-label small {
-  margin: 0;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 20px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
+
 /* Copy speeds read "1,500 MB/s" on one line in the narrow column. */
-.service-experience .experience-storage .storage-capacity-choice [data-enough="storage-speed"] .svc-enough-opt {
-  padding-inline: var(--ui-space-2);
-}
-.service-experience .experience-storage .storage-capacity-choice [data-enough="storage-speed"] .storage-capacity-label strong {
-  font-size: 13px;
-  white-space: nowrap;
-}
+
 /* Fold menus: one summary pattern — 15px title, accent chevron, 44px target — matching 공식 조건 대조 on the MacBook page.
    Section folds (보관함, 연구 시뮬레이션 기록) run the full width under a 1px rule with the chevron at the end;
    the fold inside the criteria card sits beside its link with the chevron right after the words. */
@@ -1175,25 +141,1379 @@
 
 }
 
-.compact .copy-lane {
-  grid-template-columns: 96px 1fr;
 }
 
-@media (max-width: 640px) {
-  .compact .copy-lane {
-    grid-template-columns: 1fr;
+/* storage — 화면이 소유하는 작업 장면, 조작 및 결과. */
+@layer screens {
+  :root {
+    --storage-workbench-shadow: 1px;
+    --storage-capacity-detail-font: 11px;
+    --storage-capacity-choice-border-width: 1px;
+    --storage-capacity-choice-space: -1px;
+    --storage-capacity-choice-outline: 2px;
+    --storage-capacity-choice-outline-offset: 3px;
+    --storage-capacity-label-space: 5px;
+    --storage-capacity-label-line-height: 24px;
+    --storage-capacity-label-font: 12px;
+    --storage-mode-switch-outline-offset: -2px;
+    --storage-mode-switch-outline: 3px;
+    --storage-mode-switch-outline-offset-2: -3px;
+    --storage-capacity-choice-radius: 12px;
+    --storage-file-scene-font: 40px;
+    --storage-file-scene-font-2: 36px;
+    --storage-notice-font: 15px;
+    --storage-copy-head-font: 17px;
+    --storage-file-scene-font-3: 30px;
+    --storage-copy-fill-radius: 4px;
+    --storage-copy-lane-background: repeating-linear-gradient(
+    45deg,
+    var(--red) 0 3px,
+    transparent 3px 9px
+    );
+    --storage-copy-result-line-height: 18px;
+    --storage-stepper-radius: 8px;
+    --storage-stepper-outline-offset: 2px;
+    --storage-copy-time-font: 28px;
+    --storage-copy-track-radius: 980px;
+    --storage-workbench-font: 26px;
+    --storage-mode-footer-space: 22px;
+    --storage-stepper-space: 2px;
+    --storage-copy-lane-radius: 9px;
+    --storage-capacity-label-space-2: 3px;
+    --storage-capacity-choice-space-2: 9px;
+    --storage-file-caption-font: 10px;
+    --storage-config-pane-font: 20px;
+    --storage-config-pane-line-height: 28px;
+    --storage-mode-switch-radius: 999px;
+    --storage-config-pane-line-height-2: 16px;
+    --storage-mode-switch-color: #fff;
+    --storage-mode-switch-shadow: 2px;
+    --storage-copy-track-radius-2: 6px;
+    --storage-copy-track-background: color-mix(in srgb, var(--muted) 18%, transparent);
+    --storage-full-alert-radius: 16px;
+    --storage-full-alert-shadow: 0 16px 40px rgb(0 0 0 / 0.18);
   }
-}
-
-.work-card .storage-full-body strong {
-  font-size: 16px;
-  line-height: 24px;
-}
-
-.work-card .storage-full-body p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 20px;
-}
+  .s-storage__workbench .svc-stage {
+    padding: 0;
+  }
+  @media (min-width: 901px) {
+    .service-experience .s-storage__workbench > .experience-config {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: var(--ui-space-4);
+      grid-template-rows: auto auto 1fr;
+    }
+  }
+  @media (min-width: 901px) and (max-height: 760px) {
+    .service-experience .s-storage__workbench > .experience-config {
+      row-gap: var(--space-2);
+    }
+  }
+  @media (min-width: 901px) and (min-height: 761px) {
+    .service-experience .s-storage__workbench > .experience-config {
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+  }
+  .work-card.s-storage__workbench > .work-card-scope {
+    grid-row: 4;
+  }
+  @media (min-width: 901px) {
+    .service-experience :is(.s-storage__workbench) > .work-card-scope {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+    }
+  }
+  .service-experience :is(.s-storage__workbench .work-card-footer) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-2);
+    padding: var(--ui-space-3);
+    border-radius: var(--surface-radius);
+    background: var(--soft);
+  }
+  @media (max-width: 640px) {
+    .service-experience .s-storage__workbench > .experience-visual {
+      gap: var(--space-2);
+    }
+  }
+  @media (max-width: 900px) {
+    .work-card.s-storage__workbench > .work-card-scope {
+      grid-row: 5;
+    }
+  }
+  .tool-content .c-copy__copy-head .ev {
+    display: none;
+  }
+  .s-storage__stepper button:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+  @media (hover: hover) {
+    :where(.s-storage__config-pane .seg button:not(.on):hover:not(:disabled, :focus-visible, :has(:focus-visible))) {
+      border-color: var(--hover-ring);
+      box-shadow: inset 0 0 0 var(--storage-workbench-shadow) var(--hover-ring);
+    }
+  }
+  .work-card .s-storage__file-scene {
+    padding: 0 0 var(--space-3);
+    margin: 0 0 var(--space-3);
+    min-height: 70px;
+    gap: var(--space-5);
+  }
+  @media (min-width: 901px) {
+    :where(.service-experience) .tool-content > .work-card:is(.s-storage__workbench) {
+      grid-template-rows: auto auto;
+      row-gap: var(--ui-space-3);
+    }
+    .service-experience :is(.s-storage__workbench) > .experience-detail-actions {
+      grid-column: 2;
+      grid-row: 2;
+      column-gap: var(--space-3);
+    }
+  }
+  .work-card .s-storage__capacity-detail .cap-detail {
+    font-size: var(--storage-capacity-detail-font);
+  }
+  .work-card-footer .s-storage__capacity-choice .svc-enough-opt {
+    border-width: var(--storage-capacity-choice-border-width);
+  }
+  .work-card .s-storage__capacity-label small {
+    display: block;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    min-height: 0;
+    font-size: var(--font-table);
+    line-height: var(--font-line-caption);
+    font-weight: 450;
+    white-space: nowrap;
+  }
+  :where(.work-card) .svc-enough-opt:has(.s-storage__capacity-label[data-status="over"]) {
+    background: var(--bg);
+  }
+  .work-card .s-storage__capacity-label[data-status="over"] small {
+    color: var(--red);
+    font-weight: 650;
+  }
+  :where(.work-card) .s-storage__capacity-choice .svc-enough-opt:has(input:checked) {
+    border-color: var(--selection-border);
+    box-shadow: var(--selection-inset);
+  }
+  .s-storage__capacity-choice .svc-enough-opt input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: var(--storage-capacity-choice-space);
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :where(.work-card) .s-storage__capacity-choice .svc-enough-opt:has(input:focus-visible) {
+    outline: var(--storage-capacity-choice-outline) solid var(--focus);
+    outline-offset: var(--storage-capacity-choice-outline-offset);
+  }
+  .work-card .s-storage__capacity-label {
+    width: 100%;
+  }
+  .work-card .s-storage__capacity-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--storage-capacity-label-space);
+  }
+  .work-card .s-storage__capacity-label strong {
+    font-size: var(--font-heading-3);
+    font-weight: 600;
+    line-height: var(--storage-capacity-label-line-height);
+  }
+  @container capacity-choice (min-width: 210px) {
+    .work-card .s-storage__capacity-label {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+  }
+  @media (max-width: 900px) {
+    .work-card .s-storage__capacity-label small {
+      font-size: var(--storage-capacity-label-font);
+    }
+  }
+  .service-experience .work-card :is(.s-storage__verdict) {
+    font-size: var(--font-body);
+    line-height: var(--storage-capacity-label-line-height);
+  }
+  @media (max-width: 900px) {
+    .service-experience .work-card :is(.s-storage__verdict) {
+      max-width: 160px;
+      white-space: normal;
+      text-align: right;
+      font-size: var(--font-table);
+      line-height: var(--storage-capacity-label-line-height);
+    }
+  }
+  :where(.service-experience) .work-card-tabs.s-storage__mode-switch button:focus-visible {
+    box-shadow: none;
+    outline: var(--storage-capacity-choice-outline) dashed var(--focus);
+    outline-offset: var(--storage-mode-switch-outline-offset);
+  }
+  :where(.service-experience) :where(.work-card-tabs.s-storage__mode-switch) button[aria-selected="true"]:focus-visible {
+    outline: var(--storage-mode-switch-outline) solid var(--focus);
+    outline-offset: var(--storage-mode-switch-outline-offset-2);
+  }
+  .work-card .s-storage__window-desktop.workspace-desktop {
+    flex: 1;
+    min-height: 130px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  @media (max-width: 900px) {
+    .work-card .s-storage__window-desktop.workspace-desktop {
+      flex: none;
+      min-height: 0;
+      height: 190px;
+    }
+  }
+  .work-card-footer .s-storage__capacity-choice .svc-enough-opt {
+    position: relative;
+    container: capacity-choice / inline-size;
+    display: flex;
+    align-items: center;
+    min-height: 80px;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--storage-capacity-choice-radius);
+    background: var(--bg);
+    box-shadow: none;
+  }
+  @media (max-width: 900px) {
+    .work-card-footer .s-storage__capacity-choice .svc-enough-opt {
+      min-height: 80px;
+      padding: var(--space-3) var(--space-2-half);
+    }
+  }
+  .s-storage__file-scene {
+    padding: var(--space-1) 0 var(--space-7);
+    margin-bottom: var(--space-7);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+  @media (max-width: 640px) {
+    .s-storage__file-scene {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-6);
+    }
+  }
+  .s-storage__mode-footer > .inline-decision {
+    flex: 1;
+    min-width: 0;
+  }
+  @media (max-width: 900px) {
+    .work-card .s-storage__file-scene {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-1);
+    }
+    .s-storage__mode-footer > .inline-decision {
+      flex-basis: 100%;
+    }
+  }
+  .service-experience .s-storage__config-pane [data-action="clear-files"] {
+    position: absolute;
+    right: 0;
+    top: -8px;
+    min-height: 44px;
+    padding: var(--space-3) 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    font-size: var(--storage-capacity-label-font);
+    line-height: var(--font-line-caption);
+  }
+  .experience-dialog-body .s-storage__capacity-detail h3 {
+    margin: 0;
+  }
+  .s-storage__config-pane .seg button {
+    display: flex;
+    border: 1px solid;
+    border-color: var(--border);
+    border-radius: var(--storage-capacity-choice-radius);
+    background: var(--bg);
+    box-shadow: none;
+    color: var(--text);
+    text-align: left;
+    font-size: var(--font-body);
+    font-weight: 600;
+    line-height: var(--storage-capacity-label-line-height);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ui-space-4);
+    min-height: 48px;
+    padding: var(--ui-space-2) var(--ui-space-4);
+  }
+  .service-experience .s-storage__drives .cap-status {
+    font-size: var(--font-caption);
+    line-height: var(--font-line-caption);
+    color: var(--muted);
+  }
+  .service-experience .s-storage__move-scene .s-storage__window {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .work-card [data-stage="storage-move"] > .s-storage__move-scene {
+    flex: 1 1 0;
+    min-height: 136px;
+  }
+  @media (max-width: 900px) {
+    .work-card [data-stage="storage-move"] > .s-storage__move-scene {
+      flex: 0 0 auto;
+      height: 180px;
+    }
+  }
+  .work-card [data-stage="storage-move"] .s-storage__verdict {
+    text-wrap: balance;
+    word-break: keep-all;
+  }
+  .work-card .s-storage__verdict {
+    font-size: var(--font-body);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 900px) {
+    .work-card .s-storage__verdict {
+      font-size: var(--font-table);
+      white-space: normal;
+    }
+  }
+  @media (min-width: 901px) and (max-height: 760px) {
+    :where(.tool-content) > .work-card:is(.s-storage__workbench) > :is(.experience-visual, .experience-config) {
+      min-height: 504px;
+    }
+  }
+  .s-storage__stor-file .btn + .btn {
+    min-width: 36px;
+    padding: var(--space-2) var(--space-2-half);
+  }
+  .c-copy__copy-head strong {
+    font-size: var(--font-heading-3);
+  }
+  .s-storage__layout > [aria-label="파일 추가"] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .s-storage__stor-file-name strong {
+    font-size: var(--font-table);
+    font-weight: 500;
+  }
+  .s-storage__stor-file-name > span {
+    font-size: var(--storage-capacity-label-font);
+    color: var(--muted);
+  }
+  .s-storage__legend summary {
+    cursor: pointer;
+    min-height: 32px;
+  }
+  .s-storage__workbench [aria-label="파일 추가"] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .s-storage__file-scene strong {
+    font-size: var(--storage-file-scene-font);
+    line-height: 1.2;
+    font-weight: 600;
+  }
+  :where(.s-storage__file-scene) > :where(p) > span {
+    font-size: var(--font-table);
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  @media (max-width: 640px) {
+    .s-storage__file-scene strong {
+      font-size: var(--storage-file-scene-font-2);
+    }
+  }
+  .s-storage__notice {
+    max-width: 1280px;
+    margin: var(--space-5) auto;
+    padding: var(--space-5) var(--space-6);
+    border: 1px solid var(--product-line);
+    border-radius: var(--storage-capacity-choice-radius);
+    font-size: var(--storage-notice-font);
+    line-height: 1.8;
+  }
+  .s-storage__notice[hidden] {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .s-storage__notice {
+      margin: var(--space-4) var(--space-5);
+    }
+  }
+  .work-card.s-storage__workbench > .work-card-footer {
+    grid-row: 3;
+  }
+  :where(.s-storage__file-scene) > :where(p) > span {
+    font-size: var(--storage-capacity-detail-font);
+  }
+  @media (max-width: 900px) {
+    .work-card.s-storage__workbench > .work-card-footer {
+      grid-row: 4;
+    }
+  }
+  .s-storage__capacity-choice .svc-enough-row:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .s-storage__workbench .s-storage__capacity-choice .decision-outcome {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-height: 28px;
+    margin: 0;
+    align-items: center;
+  }
+  :where(.service-experience) .s-storage__drives .cap-seg.kind-move {
+    background: var(--accent);
+  }
+  .s-storage__file-scene > p {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+  }
+  .s-storage__notice p {
+    margin: 0 0 var(--space-3);
+  }
+  .s-storage__capacity-label strong {
+    font-size: var(--font-body);
+  }
+  @media (max-width: 900px) {
+    .s-storage__capacity-label strong {
+      font-size: var(--font-table);
+    }
+  }
+  .tool-content .c-copy__copy-head strong {
+    font-size: var(--storage-copy-head-font);
+    font-weight: 600;
+  }
+  .s-storage__workbench .c-copy__copy-head strong {
+    font-size: var(--font-body);
+  }
+  .s-storage__workbench .s-storage__stor-file-name strong {
+    font-size: var(--font-body);
+  }
+  .work-card .s-storage__file-scene strong {
+    font-size: var(--storage-file-scene-font-3);
+  }
+  .c-copy__copy-lanes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+  }
+  .c-copy__copy-lane {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    grid-template-areas: "head track" ". foot";
+    gap: var(--space-1) var(--space-3-half);
+    align-items: center;
+  }
+  .c-copy__copy-head {
+    grid-area: head;
+    display: flex;
+    gap: var(--space-1-half);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .c-copy__copy-track {
+    grid-area: track;
+    background: var(--idle);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .c-copy__copy-fill {
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    border-radius: var(--storage-copy-fill-radius);
+  }
+  .c-copy__copy-lane[data-refused="true"] .c-copy__copy-track {
+    background: var(--storage-copy-lane-background);
+    opacity: 0.5;
+  }
+  .c-copy__copy-foot {
+    grid-area: foot;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8ch;
+    grid-template-rows: 20px 18px;
+    gap: var(--space-1) var(--space-3);
+    min-height: 42px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--font-table);
+  }
+  .c-copy__copy-state,
+  .c-copy__copy-time {
+    white-space: nowrap;
+    line-height: var(--font-line-caption);
+  }
+  .c-copy__copy-time {
+    text-align: right;
+  }
+  .c-copy__copy-result {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 18px;
+    line-height: var(--storage-copy-result-line-height);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .c-copy__copy-clock {
+    margin: 0;
+  }
+  @media (max-width: 640px) {
+    .c-copy__copy-lane {
+      grid-template-columns: 1fr;
+      grid-template-areas: "head" "track" "foot";
+    }
+    .c-copy__copy-foot {
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+  }
+  .c-copy__copy-track,
+  .compact .c-copy__copy-track {
+    height: 28px;
+  }
+  .c-copy__copy-lane[data-state="done"] .c-copy__copy-fill {
+    background: var(--accent);
+  }
+  .s-storage__layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+  .s-storage__stor-file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-4) 0;
+  }
+  .s-storage__stor-file-name {
+    display: flex;
+    flex-direction: column;
+    gap: var(--storage-capacity-label-space);
+  }
+  .s-storage__stepper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--product-line);
+    border-radius: var(--storage-stepper-radius);
+    background: var(--bg);
+  }
+  .s-storage__stepper button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    font-size: var(--font-heading-3);
+    width: 44px;
+    min-height: 44px;
+  }
+  .s-storage__stepper [data-count] {
+    min-width: 18px;
+    text-align: center;
+    font-size: var(--font-table);
+    font-variant-numeric: tabular-nums;
+  }
+  .s-storage__stepper button:focus-visible {
+    outline: var(--storage-capacity-choice-outline) solid var(--accent);
+    outline-offset: var(--storage-stepper-outline-offset);
+  }
+  .s-storage__legend {
+    font-size: var(--storage-capacity-label-font);
+    color: var(--muted);
+    margin-top: var(--space-6);
+  }
+  .tool-content .c-copy__copy-time {
+    font-family: inherit;
+    font-size: var(--storage-copy-time-font);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .tool-content .c-copy__copy-fill {
+    background: var(--product-fill);
+  }
+  .tool-content .c-copy__copy-track {
+    height: 10px;
+    border-radius: var(--storage-copy-track-radius);
+  }
+  .tool-content .c-copy__copy-clock {
+    font-family: inherit;
+    font-size: var(--storage-capacity-label-font);
+  }
+  @media (max-width: 960px) {
+    .s-storage__layout {
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+  @media (max-width: 640px) {
+    .s-storage__layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+  .s-storage__workbench .c-copy__copy-lanes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+  .s-storage__workbench [data-stage="storage-copy"] .c-copy__copy-lanes {
+    display: flex;
+    flex-direction: column;
+  }
+  .s-storage__workbench .c-copy__copy-lane {
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+  .s-storage__workbench .s-storage__stor-file {
+    padding: var(--space-4) 0;
+  }
+  .s-storage__workbench .s-storage__stor-file-name > span {
+    font-size: var(--font-table);
+  }
+  .s-storage__workbench .cap-label {
+    font-size: var(--storage-workbench-font);
+  }
+  .s-storage__workbench [data-copy-note] {
+    font-size: var(--font-table);
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .s-storage__decisions:empty {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .service-experience .s-storage__workbench .c-copy__copy-lanes {
+      gap: var(--space-1);
+    }
+    .service-experience .s-storage__workbench .c-copy__copy-lane {
+      padding-block: var(--space-1);
+    }
+  }
+  .work-card.s-storage__workbench {
+    grid-template-rows: 42px minmax(0, 1fr) auto auto;
+  }
+  .work-card.s-storage__workbench > .experience-visual,
+  .work-card.s-storage__workbench > .experience-config {
+    grid-row: 2;
+  }
+  .s-storage__mode-pane {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-3);
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+  }
+  .s-storage__config-pane {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .s-storage__mode-footer {
+    display: flex;
+    gap: var(--storage-mode-footer-space);
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .work-card .s-storage__stor-file {
+    padding: var(--space-2) 0;
+    gap: var(--space-2);
+  }
+  .work-card .s-storage__stor-file-name strong {
+    font-size: var(--font-caption);
+  }
+  .work-card .s-storage__stor-file-name > span {
+    font-size: var(--storage-capacity-detail-font);
+  }
+  .work-card .s-storage__stepper {
+    gap: var(--storage-stepper-space);
+  }
+  .work-card .s-storage__stepper button {
+    min-width: 32px;
+    min-height: 36px;
+    width: 32px;
+    height: 36px;
+  }
+  .work-card .s-storage__stepper > [data-count] {
+    min-width: 18px;
+    font-size: var(--font-caption);
+  }
+  .work-card .c-copy__copy-lanes {
+    gap: var(--space-2-half);
+  }
+  .work-card .c-copy__copy-lane {
+    padding: var(--space-2-half) var(--space-3);
+    border-radius: var(--storage-copy-lane-radius);
+  }
+  .work-card .c-copy__copy-head strong {
+    font-size: var(--font-caption);
+  }
+  .work-card .c-copy__copy-foot {
+    font-size: var(--storage-capacity-label-font);
+  }
+  .work-card .c-copy__copy-track {
+    height: 10px;
+  }
+  .work-card .c-copy__copy-clock {
+    font-size: var(--storage-capacity-label-font);
+    line-height: 1.5;
+    margin: var(--space-2) 0 0;
+  }
+  @media (max-width: 900px) {
+    .work-card.s-storage__workbench {
+      grid-template-rows: 40px auto auto auto auto;
+    }
+    .work-card.s-storage__workbench > .experience-visual {
+      grid-row: 2;
+    }
+    .work-card.s-storage__workbench > .experience-config {
+      grid-row: 3;
+    }
+    .s-storage__mode-footer {
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+    .work-card .s-storage__verdict {
+      text-align: right;
+    }
+  }
+  .work-card .s-storage__config-pane [aria-label="파일 추가"] {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0;
+  }
+  .work-card .s-storage__legend {
+    margin: 0;
+  }
+  .work-card .s-storage__file-caption {
+    flex: none;
+    padding: var(--space-1-half) var(--space-3);
+    font-size: var(--storage-capacity-detail-font);
+    background: var(--bg);
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  :where(.work-card) .s-storage__window[data-refused="true"] .s-storage__file-caption {
+    color: var(--red);
+  }
+  .work-card .s-storage__verdict {
+    line-height: 1.5;
+  }
+  :where(.work-card) [data-stage="storage-fill"][data-status="over"] .s-storage__verdict {
+    color: var(--red);
+  }
+  .s-storage__capacity-label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--storage-capacity-label-space-2);
+    min-width: 0;
+  }
+  .s-storage__capacity-label small {
+    font-size: var(--storage-capacity-detail-font);
+    color: var(--muted);
+  }
+  .work-card-footer .s-storage__capacity-choice .svc-enough-opt {
+    gap: var(--storage-capacity-choice-space-2);
+  }
+  .work-card .s-storage__capacity-detail {
+    padding: 0;
+  }
+  .work-card .s-storage__capacity-detail .cap-row {
+    margin-top: var(--space-3);
+  }
+  .work-card .s-storage__capacity-detail .cap-label {
+    font-size: var(--font-body);
+  }
+  @media (max-width: 900px) {
+    .work-card .s-storage__file-caption {
+      padding: var(--space-1) var(--storage-capacity-choice-space-2);
+      font-size: var(--storage-file-caption-font);
+    }
+    .s-storage__capacity-label small {
+      font-size: var(--storage-file-caption-font);
+    }
+    .work-card-footer .s-storage__capacity-choice .svc-enough-opt {
+      gap: var(--storage-capacity-label-space);
+    }
+  }
+  .work-card .s-storage__config-pane > h2 {
+    margin-bottom: var(--space-4);
+    font-size: var(--storage-config-pane-font);
+    line-height: var(--storage-config-pane-line-height);
+  }
+  .service-experience .work-card-tabs.s-storage__mode-switch {
+    display: flex;
+    margin: 0;
+    border: 0;
+    position: relative;
+    isolation: isolate;
+    gap: var(--space-1);
+    padding: 0 var(--space-1);
+    border-radius: var(--storage-mode-switch-radius);
+    background: transparent;
+  }
+  .service-experience .work-card-tabs.s-storage__mode-switch button {
+    border: 0;
+    border-radius: var(--storage-mode-switch-radius);
+    font: inherit;
+    font-size: var(--font-table);
+    cursor: pointer;
+    position: relative;
+    isolation: isolate;
+    min-height: 44px;
+    padding: 0 var(--ui-space-4);
+    background: transparent;
+    box-shadow: none;
+    color: var(--muted);
+    font-weight: 550;
+    line-height: var(--font-line-caption);
+    flex: 1 1 0;
+  }
+  :where(.service-experience) .work-card.s-storage__workbench > :is(.experience-visual, .experience-config) {
+    grid-row: 1;
+  }
+  .service-experience .s-storage__workbench > .experience-visual {
+    align-self: start;
+    width: 100%;
+  }
+  @media (min-width: 901px) {
+    .service-experience .s-storage__workbench > .experience-visual {
+      align-self: stretch;
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    }
+    .s-storage__workbench .s-storage__mode-pane .workspace-desktop {
+      flex: 1 1 0;
+      height: auto;
+      min-height: 160px;
+    }
+    .s-storage__workbench > .experience-visual > .s-storage__mode-pane {
+      grid-area: 1 / 1;
+    }
+    .s-storage__workbench > .experience-config > .work-card-footer {
+      align-self: end;
+      margin-top: 0;
+      align-items: start;
+      grid-area: 3 / 1;
+    }
+    .s-storage__workbench .work-card-footer > .s-storage__mode-footer {
+      grid-area: 1 / 1;
+    }
+    :where(.service-experience) .s-storage__workbench :is(.s-storage__mode-pane, .s-storage__config-pane, .s-storage__mode-footer)[hidden] {
+      display: flex;
+      visibility: hidden;
+    }
+    :where(.service-experience) .s-storage__workbench .s-storage__mode-footer[hidden] {
+      display: grid;
+    }
+    :where(.s-storage__workbench) :where(.s-storage__config-pane:has(.seg[aria-label="옮길 파일"])) > .controls,
+    :where(.s-storage__config-pane) .ctl:has(> .seg[aria-label="옮길 파일"]) {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    :where(.s-storage__config-pane) .ctl:has(> .seg[aria-label="옮길 파일"]) {
+      flex-direction: column;
+    }
+    :where(.s-storage__workbench) .s-storage__config-pane .seg[aria-label="옮길 파일"] {
+      flex: 1 1 auto;
+      grid-auto-rows: minmax(64px, 1fr);
+    }
+    .s-storage__workbench > .experience-config > .s-storage__mode-switch {
+      grid-area: 1 / 1;
+    }
+    .s-storage__workbench > .experience-config > .s-storage__config-pane {
+      grid-area: 2 / 1;
+    }
+  }
+  .service-experience .s-storage__config-pane {
+    position: relative;
+  }
+  .service-experience .s-storage__config-pane [aria-label="파일 추가"] {
+    gap: 0;
+    margin: 0;
+  }
+  .service-experience .s-storage__config-pane .s-storage__stor-file {
+    padding-block: var(--space-2);
+    gap: var(--space-2);
+  }
+  .service-experience .s-storage__config-pane .s-storage__stor-file-name {
+    gap: var(--space-1);
+  }
+  .s-storage__config-pane .s-storage__stor-file-name strong {
+    font-size: var(--font-table);
+    line-height: var(--font-line-caption);
+  }
+  .s-storage__config-pane .s-storage__stor-file-name > span {
+    font-size: var(--storage-capacity-label-font);
+    line-height: var(--storage-config-pane-line-height-2);
+  }
+  :where(.service-experience) .s-storage__config-pane [data-action="clear-files"]:focus {
+    outline: none;
+  }
+  :where(.service-experience) .s-storage__config-pane [data-action="clear-files"]:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .service-experience .s-storage__mode-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space-2);
+  }
+  .s-storage__capacity-choice .svc-enough legend {
+    margin-block-end: var(--ui-space-2);
+    font-size: var(--storage-config-pane-font);
+    line-height: var(--storage-config-pane-line-height);
+    font-weight: 600;
+  }
+  .service-experience .s-storage__capacity-choice .svc-enough-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ui-space-2);
+  }
+  .s-storage__capacity-choice .s-storage__capacity-label small {
+    font-size: var(--storage-capacity-label-font);
+    white-space: normal;
+    word-break: keep-all;
+  }
+  .s-storage__workbench .s-storage__mode-footer .svc-enough-row {
+    flex-wrap: wrap;
+  }
+  .s-storage__workbench .s-storage__mode-footer .svc-enough-opt {
+    white-space: normal;
+    word-break: keep-all;
+  }
+  .experience-dialog-body .s-storage__capacity-detail {
+    display: grid;
+    gap: var(--ui-space-3);
+  }
+  .experience-dialog-body .s-storage__capacity-detail .cap-row {
+    margin: 0;
+    gap: var(--ui-space-1);
+  }
+  .experience-dialog-body .s-storage__capacity-detail .cap-head {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--ui-space-1) var(--ui-space-2);
+  }
+  .experience-dialog-body .s-storage__legend h4 {
+    margin: 0 0 var(--ui-space-1);
+    font: var(--ui-label) var(--ui-font);
+  }
+  .experience-dialog-body .s-storage__legend .cap-legend {
+    margin: 0;
+  }
+  .service-experience .work-card-tabs.s-storage__mode-switch::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 2px 0;
+    border-radius: var(--storage-mode-switch-radius);
+    background: var(--soft);
+  }
+  :where(:where(.service-experience) :where(.work-card-tabs.s-storage__mode-switch) button)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 6px 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  :where(.service-experience) .work-card-tabs.s-storage__mode-switch button[aria-selected="true"] {
+    color: var(--storage-mode-switch-color);
+    font-weight: 550;
+    box-shadow: none;
+  }
+  :where(:where(.service-experience) :where(.work-card-tabs.s-storage__mode-switch) button[aria-selected="true"])::after {
+    background: var(--accent-on-light);
+    box-shadow: inset 0 0 0 var(--storage-mode-switch-shadow) var(--selection-border);
+  }
+  @media (hover: hover) {
+    :where(.service-experience) :where(.work-card-tabs.s-storage__mode-switch) button:hover:not([aria-selected="true"]) {
+      color: var(--text);
+    }
+    .work-card .s-storage__full-close:hover {
+      background: var(--soft);
+      color: var(--text);
+    }
+  }
+  .s-storage__workbench .s-storage__config-pane .seg {
+    gap: var(--ui-space-2);
+    width: 100%;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s-storage__config-pane .seg strong {
+    font-weight: 600;
+    font-size: var(--font-body);
+    line-height: var(--storage-capacity-label-line-height);
+  }
+  .s-storage__config-pane .seg small {
+    color: var(--muted);
+    font-weight: 450;
+    font-size: var(--font-caption);
+    line-height: var(--font-line-caption);
+  }
+  .s-storage__config-pane .seg button.on {
+    border-color: var(--selection-border);
+    box-shadow: var(--selection-inset);
+  }
+  .work-card .s-storage__capacity-label strong {
+    font-size: var(--font-body);
+  }
+  .s-storage__workbench .s-storage__config-pane > .controls {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--ui-space-6);
+  }
+  .s-storage__config-pane > .controls > .ctl {
+    margin: 0;
+  }
+  .s-storage__workbench .s-storage__capacity-choice .svc-enough-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    gap: var(--ui-space-2);
+  }
+  .s-storage__workbench .s-storage__capacity-choice .svc-enough-opt {
+    min-height: 48px;
+    padding: var(--ui-space-2) var(--ui-space-4);
+  }
+  .s-storage__capacity-choice .svc-enough-opt > span {
+    flex: 1;
+    min-width: 0;
+  }
+  .s-storage__workbench .s-storage__config-pane > h2 {
+    margin: 0;
+  }
+  .s-storage__workbench > .experience-config > .work-card-footer {
+    padding: var(--ui-space-3);
+  }
+  @media (min-width: 901px) and (max-height: 760px) {
+    .s-storage__workbench .s-storage__config-pane .s-storage__stor-file {
+      padding-block: var(--ui-space-1);
+    }
+    .s-storage__workbench .s-storage__config-pane > .controls {
+      gap: var(--ui-space-4);
+    }
+  }
+  .service-experience .s-storage__workbench .s-storage__capacity-choice {
+    position: relative;
+  }
+  :where(.ctl:has(> .seg[aria-label="옮길 파일"])) > .ctl-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :where(.work-card) [data-stage="storage-move"][data-status="over"] .s-storage__verdict,
+  :where(.s-storage__drives) .cap-row.st-full .cap-status {
+    color: var(--red);
+  }
+  .service-experience .s-storage__drives .cap-rows {
+    gap: var(--ui-space-2);
+  }
+  .service-experience .s-storage__drives .cap-row {
+    display: grid;
+    gap: var(--ui-space-1);
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .service-experience .s-storage__drives .cap-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ui-space-4);
+  }
+  .work-card .s-storage__drives .cap-label {
+    font-size: var(--font-table);
+    font-weight: 600;
+    line-height: var(--font-line-caption);
+    color: var(--muted);
+  }
+  :where(.s-storage__drives) .cap-row.hl .cap-label {
+    color: var(--text);
+  }
+  :where(.s-storage__drives) .cap-row.hl .cap-status {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .s-storage__drives :is(.cap-head .ev, .cap-detail, .cap-line, .cap-label::after) {
+    display: none;
+  }
+  .work-card .s-storage__drives .cap-track {
+    height: 8px;
+    border-radius: var(--storage-copy-fill-radius);
+  }
+  .service-experience .s-storage__drives .cap-seg {
+    top: 0;
+    bottom: 0;
+  }
+  .s-storage__config-pane .seg[aria-label="옮길 파일"] button {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+  }
+  .work-card [data-stage="storage-copy"] .c-copy__copy-lanes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ui-space-3);
+  }
+  .work-card [data-stage="storage-copy"] .c-copy__copy-lane {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) 64px;
+    grid-template-areas: "head track time"
+    "head state result";
+    align-items: center;
+    gap: var(--ui-space-1) var(--ui-space-3);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .work-card [data-stage="storage-copy"] .c-copy__copy-head {
+    grid-area: head;
+    align-self: start;
+  }
+  [data-stage="storage-copy"] .c-copy__copy-head strong {
+    font-size: var(--font-table);
+    font-weight: 600;
+    line-height: var(--font-line-caption);
+  }
+  [data-stage="storage-copy"] .c-copy__copy-head .ev,
+  .work-card [data-stage="storage-copy"] .c-copy__copy-result {
+    display: none;
+  }
+  .work-card [data-stage="storage-copy"] .c-copy__copy-track {
+    grid-area: track;
+    height: 12px;
+    border-radius: var(--storage-copy-track-radius-2);
+    background: var(--storage-copy-track-background);
+  }
+  .work-card [data-stage="storage-copy"] .c-copy__copy-fill {
+    border-radius: var(--storage-copy-track-radius-2);
+    background: var(--accent);
+  }
+  .work-card [data-stage="storage-copy"] .c-copy__copy-foot {
+    display: contents;
+  }
+  .work-card [data-stage="storage-copy"] .c-copy__copy-state {
+    grid-area: state;
+    color: var(--muted);
+    font-size: var(--storage-capacity-label-font);
+    line-height: var(--storage-config-pane-line-height-2);
+  }
+  .work-card [data-stage="storage-copy"] .c-copy__copy-time {
+    grid-area: time;
+    color: var(--text);
+    font-size: var(--font-table);
+    font-weight: 600;
+    line-height: var(--font-line-caption);
+    text-align: right;
+  }
+  :where([data-stage="storage-copy"]) .c-copy__copy-lane[data-state="done"] .c-copy__copy-state {
+    color: var(--text);
+  }
+  :where([data-stage="storage-copy"]) .c-copy__copy-lane[data-refused="true"] .c-copy__copy-state {
+    color: var(--red);
+  }
+  [data-stage="storage-move"] > .transport .c-copy__copy-clock {
+    margin: 0 0 0 auto;
+    color: var(--muted);
+    font-size: var(--storage-capacity-label-font);
+    line-height: var(--storage-config-pane-line-height-2);
+  }
+  @media (max-width: 900px) {
+    [data-stage="storage-move"] > .transport .c-copy__copy-clock {
+      flex-basis: 100%;
+      margin: 0;
+    }
+  }
+  [data-stage="storage-move"] .s-storage__verdict > span {
+    white-space: nowrap;
+  }
+  .work-card .s-storage__full-alert {
+    position: absolute;
+    z-index: 5;
+    top: var(--ui-space-6);
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    align-items: start;
+    gap: var(--ui-space-3);
+    width: min(440px, calc(100% - 32px));
+    padding: var(--ui-space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--storage-full-alert-radius);
+    background: var(--bg);
+    box-shadow: var(--storage-full-alert-shadow);
+    color: var(--text);
+  }
+  .work-card .s-storage__full-alert[hidden] {
+    display: none;
+  }
+  .work-card .s-storage__full-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--storage-mode-switch-color);
+    font-size: var(--font-body);
+    font-weight: 700;
+  }
+  .work-card .s-storage__full-body {
+    display: grid;
+    gap: var(--ui-space-1);
+  }
+  .work-card .s-storage__full-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ui-space-2);
+    margin-top: var(--ui-space-2);
+  }
+  .work-card .s-storage__full-actions .btn {
+    min-height: 40px;
+    margin: 0;
+    font-size: var(--font-caption);
+  }
+  .work-card .s-storage__full-close {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: var(--storage-config-pane-font);
+    cursor: pointer;
+  }
+  [data-stage="storage-move"] > .transport .s-storage__realtime {
+    min-height: 44px;
+    margin: 0 0 0 auto;
+    padding: 0 var(--ui-space-2);
+    font-size: var(--font-caption);
+  }
+  .s-storage__realtime + .c-copy__copy-clock {
+    margin-left: 0;
+  }
+  @media (max-width: 900px) {
+    [data-stage="storage-move"] > .transport .s-storage__realtime {
+      margin-left: 0;
+    }
+  }
+  [data-stage="storage-move"] > .transport .s-storage__realtime,
+  :where([data-stage="storage-move"]) > .transport .s-storage__realtime[aria-pressed] {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 901px) and (min-height: 761px) {
+    .service-experience .s-storage__workbench > :is(.experience-visual, .experience-config) {
+      min-height: 544px;
+    }
+  }
+  .s-storage__capacity-choice [data-enough] .svc-enough-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ui-space-2);
+  }
+  .s-storage__capacity-choice [data-enough] .svc-enough-opt {
+    min-width: 0;
+    min-height: 68px;
+    padding: var(--ui-space-2) var(--ui-space-3);
+  }
+  .s-storage__capacity-choice [data-enough] .s-storage__capacity-label {
+    display: grid;
+    justify-items: start;
+    gap: 0;
+    width: 100%;
+    min-width: 0;
+  }
+  [data-enough] .s-storage__capacity-label strong {
+    font-size: var(--font-body);
+    font-weight: 600;
+    line-height: var(--storage-capacity-label-line-height);
+  }
+  [data-enough] .s-storage__capacity-label small {
+    margin: 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: var(--storage-capacity-label-font);
+    line-height: var(--font-line-caption);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .s-storage__capacity-choice [data-enough="storage-speed"] .svc-enough-opt {
+    padding-inline: var(--ui-space-2);
+  }
+  [data-enough="storage-speed"] .s-storage__capacity-label strong {
+    font-size: var(--font-caption);
+    white-space: nowrap;
+  }
+  .compact .c-copy__copy-lane {
+    grid-template-columns: 96px 1fr;
+  }
+  @media (max-width: 640px) {
+    .compact .c-copy__copy-lane {
+      grid-template-columns: 1fr;
+    }
+  }
+  .work-card .s-storage__full-body strong {
+    font-size: var(--font-body);
+    line-height: var(--storage-capacity-label-line-height);
+  }
+  .work-card .s-storage__full-body p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--font-caption);
+    line-height: var(--font-line-caption);
+  }
 }
