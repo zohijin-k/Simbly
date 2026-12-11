@@ -52,10 +52,12 @@ export function memoryTab(el, ctx, refresh) {
       value: choices.memory?.capacityGb ?? null,
       onPick: (cap) => {
         memory.focusCap = cap;
-        choices.memory = {
-          capacityGb: cap,
-          workspace: structuredClone(ws),
-        };
+        if (ws.open.length) {
+          choices.memory = {
+            capacityGb: cap,
+            workspace: structuredClone(ws),
+          };
+        }
         save();
         refresh();
       },

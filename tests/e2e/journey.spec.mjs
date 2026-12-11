@@ -267,6 +267,27 @@ test("첫 용량 화면은 장면의 기본값만 보여 주고, 메모리 기�
   expect((await stored(page)).service.choices.storage).toEqual({ capacityGb: 512, lib: STORAGE.lib });
 });
 
+test("열린 앱이 없으면 메모리 체험에서 보는 용량만 바뀐다", async ({ page }) => {
+  await open(page, "#/studio/memory");
+  await page.getByRole("button", { name: "선택 해제" }).click();
+  expect((await stored(page)).service.memory.workspace.open).toEqual([]);
+
+  // 빈 작업에서는 숨겨지는 용량 선택의 클릭 경로를 직접 확인한다.
+  await page.locator('input[name="memory-capacity"][data-capacity="24"]').dispatchEvent("click");
+  await expect(page.locator(".memory-verdict")).toContainText("24GB 기준");
+  expect((await stored(page)).service.choices.memory).toBeUndefined();
+});
+
+test("열린 앱이 없으면 상세 비교에서 메모리 용량을 눌러도 기준이 저장되지 않는다", async ({ page }) => {
+  await open(page, "#/studio/memory");
+  await page.getByRole("button", { name: "선택 해제" }).click();
+  await page.getByRole("link", { name: "상세 비교표" }).click();
+  await waitRoute(page, "#/compare/memory");
+
+  await page.locator('[data-enough="cmp-memory"]').getByText("32GB", { exact: true }).click();
+  expect((await stored(page)).service.choices.memory).toBeUndefined();
+});
+
 test("복사 속도만 고른 기록은 용량 없이 저장되며 작업과 기준에서 파일 옮기기로 돌아간다", async ({ page }) => {
   const errors = collectErrors(page);
   await open(page, "#/studio/storage");

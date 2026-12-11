@@ -153,6 +153,7 @@ export function memoryStudio(page, ctx) {
     set({ ...emptyWorkspace(), overrides: ws().overrides });
   // Like CPU, GPU and storage, picking a capacity saves it; the line below shows the next step.
   function saveChoice(cap) {
+    if (!ws().open.length) return;
     sv(ctx).choices.memory = {
       capacityGb: cap,
       workspace: structuredClone(ws()),
