@@ -28,18 +28,18 @@ function simTabs(current) {
   return h(
     "nav",
     { class: "r-research__sim-tabs", "aria-label": "시뮬레이션 선택" },
-    ORDER.map((id) => h("a", { href: `#/studio/${id}`, "data-sim": id, "data-status": SIMULATIONS[id].status, "aria-current": id === current ? "page" : null }, SIMULATIONS[id].label, SIMULATIONS[id].status !== "available" ? h("span", { class: "small muted" }, " · 검증 대기") : null)),
+    ORDER.map((id) => h("a", { href: `#/studio/${id}`, "data-sim": id, "data-status": SIMULATIONS[id].status, "aria-current": id === current ? "page" : null }, SIMULATIONS[id].label, SIMULATIONS[id].status !== "available" ? h("span", { class: "c-text--small c-text--muted muted" }, " · 검증 대기") : null)),
   );
 }
 
 export function renderStudio(root, ctx, [simId]) {
   const id = SIMULATIONS[simId] ? simId : SIMULATIONS[ctx.state.simulation] ? ctx.state.simulation : "frame-experience";
   if (SIMULATIONS[id].status === "available") ctx.state.simulation = id; // a pending simulation never becomes the current one
-  const page = h("section", { class: "page studio", "data-sim": id });
+  const page = h("section", { class: "l-page page studio", "data-sim": id });
   root.append(page);
   page.append(simTabs(id));
   if (SIMULATIONS[id].status !== "available") {
-    add(page, h("h1", {}, SIMULATIONS[id].label), h("p", { class: "notice", "data-status": SIMULATIONS[id].status }, SIMULATIONS[id].pendingNote ?? "아직 제공하지 않는 시뮬레이션입니다."), h("a", { class: "btn", href: "#/simulations" }, "지원 범위 보기"));
+    add(page, h("h1", {}, SIMULATIONS[id].label), h("p", { class: "c-notice", "data-status": SIMULATIONS[id].status }, SIMULATIONS[id].pendingNote ?? "아직 제공하지 않는 시뮬레이션입니다."), h("a", { class: "c-button", href: "#/simulations" }, "지원 범위 보기"));
     return;
   }
   if (!ctx.state.experienced.includes(id)) ctx.state.experienced.push(id); // My Specs: "체험한 시뮬레이션"
@@ -90,7 +90,7 @@ const KIND = {
 };
 
 function ctl(label, el) {
-  return h("div", { class: "ctl" }, h("span", { class: "ctl-label" }, label), el);
+  return h("div", { class: "c-ctl" }, h("span", { class: "c-ctl-label" }, label), el);
 }
 
 function taskStudio(page, ctx, simId) {
@@ -99,7 +99,7 @@ function taskStudio(page, ctx, simId) {
   let sel = (ctx.state.packSel[simId] ?? []).filter((id) => ctx.packsById.has(id));
   if (sel.length < 2) sel = offered().suggested.slice(0, 3);
   if (sel.length < 2) {
-    page.append(h("h1", {}, K.title), h("p", { class: "notice" }, "이 시뮬레이션은 아직 비교할 근거가 있는 사양팩이 2개 미만입니다."), h("a", { class: "btn", href: `#/packs/${simId}` }, "사양팩 보기"));
+    page.append(h("h1", {}, K.title), h("p", { class: "c-notice" }, "이 시뮬레이션은 아직 비교할 근거가 있는 사양팩이 2개 미만입니다."), h("a", { class: "c-button", href: `#/packs/${simId}` }, "사양팩 보기"));
     return;
   }
   let run = null,
@@ -112,8 +112,8 @@ function taskStudio(page, ctx, simId) {
   const summary = h("p", { class: "r-research__run-summary", "aria-live": "polite" });
   const changePanel = h("section", { class: "r-research__change-panel", "aria-live": "polite", hidden: true });
   const evidenceBox = h("div", { class: "evidence-body" });
-  const liveOut = h("div", { class: "live-out", "aria-live": "polite" });
-  const focusSlot = h("div", { class: "ctl focus-ctl" });
+  const liveOut = h("div", { class: "c-live-out", "aria-live": "polite" });
+  const focusSlot = h("div", { class: "c-ctl focus-ctl" });
   const T = transport({
     onRun: () => {
       if (live?.running) return;
@@ -132,7 +132,7 @@ function taskStudio(page, ctx, simId) {
         h("span", {}, "재생 속도"),
         h(
           "select",
-          { class: "select", "aria-label": "재생 속도", "data-control": "speed", onchange: (e) => ((speed = Number(e.target.value)), lanes.setSpeed(speed)) },
+          { class: "c-select", "aria-label": "재생 속도", "data-control": "speed", onchange: (e) => ((speed = Number(e.target.value)), lanes.setSpeed(speed)) },
           h("option", { value: "1" }, "실제 속도"),
           h("option", { value: "0.25" }, "4배 느리게"),
         ),
@@ -145,10 +145,10 @@ function taskStudio(page, ctx, simId) {
     return h(
       "label",
       { class: "c-frame__lane-swap" },
-      h("span", { class: "small muted" }, "사양 바꾸기"),
+      h("span", { class: "c-text--small c-text--muted muted" }, "사양 바꾸기"),
       h(
         "select",
-        { class: "select small", "aria-label": `레인 ${i + 1} 사양 변경`, "data-lane-swap": String(i), onchange: (e) => swap(i, e.target.value) },
+        { class: "c-select c-text--small", "aria-label": `레인 ${i + 1} 사양 변경`, "data-lane-swap": String(i), onchange: (e) => swap(i, e.target.value) },
         o.offered.map((r) =>
           h("option", { value: r.pack.id, selected: r.pack.id === sel[i], disabled: r.pack.id !== sel[i] && sel.includes(r.pack.id) }, `${r.pack.tier}${r.completion.class === "Unknown" ? " (기록 없음)" : r.completion.class === "Illustrative" ? " (예시)" : ""}`),
         ),
@@ -198,8 +198,8 @@ function taskStudio(page, ctx, simId) {
             ` ${fmtS(c.before.completion.value)} → ${fmtS(c.after.completion.value)}`,
             c.verdict.delta !== null && c.verdict.verdict !== "unknown" ? ` (${signedPct(c.verdict.delta)})` : "",
             " ",
-            h("span", { class: `verdict v-${tone}` }, label),
-            c.verdict.reasons.length ? h("div", { class: "small muted" }, c.verdict.reasons.join(" ")) : null,
+            h("span", { class: `c-verdict c-verdict--${tone}` }, label),
+            c.verdict.reasons.length ? h("div", { class: "c-text--small c-text--muted muted" }, c.verdict.reasons.join(" ")) : null,
           );
         }),
       ),
@@ -224,7 +224,7 @@ function taskStudio(page, ctx, simId) {
   function renderFocus(specs) {
     fill(
       focusSlot,
-      h("span", { class: "ctl-label" }, "보기"),
+      h("span", { class: "c-ctl-label" }, "보기"),
       viewToggle({
         value: focus === null ? "side" : "focus",
         onChange: (v) => {
@@ -236,7 +236,7 @@ function taskStudio(page, ctx, simId) {
       focus !== null
         ? h(
             "select",
-            { class: "select", "aria-label": "집중할 레인", "data-control": "focus-lane", onchange: (e) => ((focus = e.target.value), lanes.setFocus(focus)) },
+            { class: "c-select", "aria-label": "집중할 레인", "data-control": "focus-lane", onchange: (e) => ((focus = e.target.value), lanes.setFocus(focus)) },
             specs.map((s) => h("option", { value: s.id, selected: s.id === focus }, s.title)),
           )
         : null,
@@ -275,18 +275,18 @@ function taskStudio(page, ctx, simId) {
             " ",
             result.completion.value !== null ? fmtS(result.completion.value, 3) : result.completion.reason ?? "—",
             result.measured ? ` · n=${result.measured.n} · 범위 ${result.measured.min.toFixed(3)}–${result.measured.max.toFixed(3)} s · ${sessionLabel(result.measured.session)}${result.measured.quality ? " · " + qualityText(result.measured.quality) : ""}` : "",
-            prov ? h("div", { class: "small muted mono" }, `${prov.source?.path ?? ""} · sha256 ${prov.source?.sha256?.slice(0, 12) ?? "—"}…`) : null,
-            prov ? h("div", { class: "small muted" }, prov.scope) : null,
+            prov ? h("div", { class: "c-text--small c-text--muted muted c-text--mono" }, `${prov.source?.path ?? ""} · sha256 ${prov.source?.sha256?.slice(0, 12) ?? "—"}…`) : null,
+            prov ? h("div", { class: "c-text--small c-text--muted muted" }, prov.scope) : null,
           );
         }),
       ),
-      h("p", { class: "small" }, h("strong", {}, "지원하지 않음: "), SIMULATIONS[simId].unsupported.join(" · ")),
+      h("p", { class: "c-text--small" }, h("strong", {}, "지원하지 않음: "), SIMULATIONS[simId].unsupported.join(" · ")),
     );
   }
 
   // ---- actual execution on this device
-  const repeatSel = h("select", { class: "select", "aria-label": "실제 실행 횟수", "data-control": "repeat" }, h("option", { value: "1" }, "1회"), h("option", { value: "3" }, "3회 반복"));
-  const liveBtn = h("button", { type: "button", class: "btn", "data-action": "live", onclick: runOnDevice }, K.liveLabel);
+  const repeatSel = h("select", { class: "c-select", "aria-label": "실제 실행 횟수", "data-control": "repeat" }, h("option", { value: "1" }, "1회"), h("option", { value: "3" }, "3회 반복"));
+  const liveBtn = h("button", { type: "button", class: "c-button", "data-action": "live", onclick: runOnDevice }, K.liveLabel);
 
   async function runOnDevice() {
     if (liveBtn.disabled) return;
@@ -327,7 +327,7 @@ function taskStudio(page, ctx, simId) {
       showLiveResults(results, cond);
     } catch (e) {
       toast("실제 실행을 하지 못했습니다: " + e.message);
-      liveOut.replaceChildren(h("p", { class: "notice" }, `실제 실행 불가: ${e.message}`));
+      liveOut.replaceChildren(h("p", { class: "c-notice" }, `실제 실행 불가: ${e.message}`));
       live = null;
       compute();
     } finally {
@@ -347,13 +347,13 @@ function taskStudio(page, ctx, simId) {
       const cmp = liveComparable({ fixtureSha256: results[0].fixtureSha256, typescript: results[0].typescript, scenario: cond.scenario, background: cond.background }, wl ? { fixtureSha256: wl.fixtureSha256, typescript: wl.typescript, scenario: cond.scenario, background: cond.background } : null);
       liveOut.replaceChildren(
         h("p", {}, h("strong", {}, "이 기기 실제 실행: "), `${times.map((x) => x.toFixed(2)).join(" · ")} s`, results.length > 1 ? ` (중앙 ${med.toFixed(2)} s, n=${results.length})` : " (n=1)", " ", evTag("Measured", "이 기기")),
-        h("p", { class: "small muted" }, cmp.comparable ? "기록과 같은 작업(같은 코드·같은 TypeScript 버전·같은 조건)이라 비교할 수 있습니다. 단, 실행 횟수가 적고 다른 프로그램의 영향이 통제되지 않았습니다." : `기록과 비교할 수 없습니다: ${cmp.reasons.join(", ")}.`),
+        h("p", { class: "c-text--small c-text--muted muted" }, cmp.comparable ? "기록과 같은 작업(같은 코드·같은 TypeScript 버전·같은 조건)이라 비교할 수 있습니다. 단, 실행 횟수가 적고 다른 프로그램의 영향이 통제되지 않았습니다." : `기록과 비교할 수 없습니다: ${cmp.reasons.join(", ")}.`),
       );
     } else {
       ctx.state.lastRender.live = results.at(-1);
       liveOut.replaceChildren(
         h("p", {}, h("strong", {}, "이 기기 실제 실행: "), `${times.map((x) => x.toFixed(2)).join(" · ")} s`, results.length > 1 ? ` (중앙 ${med.toFixed(2)} s, n=${results.length})` : " (n=1)", " ", evTag("Measured", "이 기기")),
-        h("p", { class: "small muted" }, "브라우저 런타임은 기준 측정(Node)과 달라 기록과 직접 비교하지 않습니다 (차이 미검증)."),
+        h("p", { class: "c-text--small c-text--muted muted" }, "브라우저 런타임은 기준 측정(Node)과 달라 기록과 직접 비교하지 않습니다 (차이 미검증)."),
       );
     }
   }
@@ -371,7 +371,7 @@ function taskStudio(page, ctx, simId) {
           h(
             "select",
             {
-              class: "select",
+              class: "c-select",
               "aria-label": `${dev} 측정 세션`,
               "data-device": dev,
               onchange: (e) => {
@@ -393,31 +393,31 @@ function taskStudio(page, ctx, simId) {
   const wl = ctx.registry.doc.workloads?.["dev-tsc"];
   add(
     page,
-    h("div", { class: "studio-head" }, h("h1", {}, K.title), h("p", { class: "lede" }, K.lede)),
-    h("div", { class: "controls" }, K.conditionControls(ctx, setCondition), sessionCtl(), focusSlot),
+    h("div", { class: "l-studio-head" }, h("h1", {}, K.title), h("p", { class: "c-lede" }, K.lede)),
+    h("div", { class: "l-controls" }, K.conditionControls(ctx, setCondition), sessionCtl(), focusSlot),
     T.el,
     summary,
     stage,
-    h("div", { class: "r-research__live-bar" }, liveBtn, repeatSel, h("span", { class: "small muted" }, simId === "dev-build" ? "로컬 서버(node v3/server.mjs)에서 실행할 때만 작동합니다." : "브라우저에서 같은 커널을 계산합니다 (CPU를 몇 초간 사용).")),
+    h("div", { class: "r-research__live-bar" }, liveBtn, repeatSel, h("span", { class: "c-text--small c-text--muted muted" }, simId === "dev-build" ? "로컬 서버(node v3/server.mjs)에서 실행할 때만 작동합니다." : "브라우저에서 같은 커널을 계산합니다 (CPU를 몇 초간 사용).")),
     liveOut,
     changePanel,
     simId === "dev-build" && wl?.fixture
       ? h(
           "details",
-          { class: "explain", "data-section": "workload" },
+          { class: "c-explain", "data-section": "workload" },
           h("summary", {}, `작업 입력 (고정): ${wl.fixture.totals.files}개 파일 · ${wl.fixture.totals.lines.toLocaleString()}줄 · TypeScript ${wl.typescript}`),
-          h("p", { class: "small muted" }, wl.fixture.origin),
-          h("ul", { class: "r-research__files mono small" }, wl.fixture.files.map((f) => h("li", {}, `${f.path} · ${f.lines}줄`))),
-          h("p", { class: "small muted mono" }, `fixture sha256 ${wl.fixtureSha256.slice(0, 16)}… · ${wl.command}`),
+          h("p", { class: "c-text--small c-text--muted muted" }, wl.fixture.origin),
+          h("ul", { class: "r-research__files c-text--mono c-text--small" }, wl.fixture.files.map((f) => h("li", {}, `${f.path} · ${f.lines}줄`))),
+          h("p", { class: "c-text--small c-text--muted muted c-text--mono" }, `fixture sha256 ${wl.fixtureSha256.slice(0, 16)}… · ${wl.command}`),
         )
       : null,
-    h("details", { class: "explain", "data-section": "evidence" }, h("summary", {}, "측정 근거와 지원 범위"), evidenceBox),
-    h("p", { class: "fine" }, K.scope),
+    h("details", { class: "c-explain", "data-section": "evidence" }, h("summary", {}, "측정 근거와 지원 범위"), evidenceBox),
+    h("p", { class: "c-fine" }, K.scope),
     h(
       "div",
-      { class: "actions" },
-      h("a", { class: "btn", href: `#/packs/${simId}` }, "사양팩 다시 고르기"),
-      h("a", { class: "btn primary", href: `#/compare/${simId}`, "data-action": "to-compare" }, "수치와 근거 비교 →"),
+      { class: "l-actions" },
+      h("a", { class: "c-button", href: `#/packs/${simId}` }, "사양팩 다시 고르기"),
+      h("a", { class: "c-button c-button--primary", href: `#/compare/${simId}`, "data-action": "to-compare" }, "수치와 근거 비교 →"),
     ),
   );
   compute();

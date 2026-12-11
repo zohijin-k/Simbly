@@ -13,16 +13,16 @@ export function createBlenderLanes(root, { lanes, onFinish, speed = 1 }) {
   const views = lanes.map((l) => {
     const known = l.timeline && l.timeline.mode !== "none";
     const img = l.image ? h("img", { class: "r-research__bl-img", src: l.image, alt: `Blender가 렌더한 결과 이미지 (${l.presetText})`, loading: "lazy", hidden: true }) : null;
-    const status = h("span", { class: "bl-status small" }, known ? "대기" : "기록 없음 — 실행하지 않음");
-    const clock = h("span", { class: "r-research__bl-clock mono" }, known ? "0.00 s" : "—");
+    const status = h("span", { class: "bl-status c-text--small" }, known ? "대기" : "기록 없음 — 실행하지 않음");
+    const clock = h("span", { class: "r-research__bl-clock c-text--mono" }, known ? "0.00 s" : "—");
     const bar = h("span", { class: "r-research__bl-bar" });
-    const result = h("span", { class: "bl-result small" });
+    const result = h("span", { class: "bl-result c-text--small" });
     const row = h(
       "div",
-      { class: `r-research__blane ${known ? "" : "unknown"}`, "data-lane": l.id, "data-mode": l.timeline?.mode ?? "none" },
-      h("div", { class: "bl-head" }, h("strong", {}, l.title), " ", evTag(l.completion.class), h("div", { class: "small muted" }, l.subtitle)),
+      { class: "r-research__blane", "data-state": known ? "known" : "unknown", "data-lane": l.id, "data-mode": l.timeline?.mode ?? "none" },
+      h("div", { class: "bl-head" }, h("strong", {}, l.title), " ", evTag(l.completion.class), h("div", { class: "c-text--small c-text--muted muted" }, l.subtitle)),
       h("div", { class: "r-research__bl-view", "aria-hidden": known ? null : "true" }, img, h("span", { class: "r-research__bl-overlay" }, status), known && l.timeline.mode === "measured-progress-replay" ? h("span", { class: "r-research__bl-track" }, bar) : null),
-      h("div", { class: "r-research__bl-foot" }, clock, result, l.flag ? h("span", { class: "small muted", "data-flag": "repeatability" }, l.flag) : null),
+      h("div", { class: "r-research__bl-foot" }, clock, result, l.flag ? h("span", { class: "c-text--small c-text--muted muted", "data-flag": "repeatability" }, l.flag) : null),
     );
     root.append(row);
     return { l, known, row, img, status, clock, bar, result };
@@ -34,8 +34,8 @@ export function createBlenderLanes(root, { lanes, onFinish, speed = 1 }) {
     for (const v of views) {
       if (!v.known) continue;
       const s = blenderLifecycleAt(v.l.timeline, t);
-      v.row.classList.toggle("running", s.jobState === "running");
-      v.row.classList.toggle("finished", s.jobState === "completed");
+      v.row.classList.toggle("c-running", s.jobState === "running");
+      v.row.classList.toggle("c-finished", s.jobState === "completed");
       v.clock.textContent = `${Math.max(0, Math.min(t, v.l.timeline.end)).toFixed(2)} s`;
       if (s.jobState === "waiting" || t < 0) {
         v.status.textContent = "대기";

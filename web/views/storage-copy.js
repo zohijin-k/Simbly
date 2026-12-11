@@ -17,7 +17,7 @@ export function createStorageCopy({
   let copyRealTime = false;
   const copySpeedToggle = h("button", {
     type: "button",
-    class: "btn text s-storage__realtime",
+    class: "c-button c-button--text text s-storage__realtime",
     "aria-pressed": "false",
     onclick: () => {
       copyRealTime = !copyRealTime;
@@ -60,17 +60,17 @@ export function createStorageCopy({
       const node = h(
         "div",
         {
-          class: `workspace-window s-storage__window storage-window-${file.id}`,
+          class: `c-workspace__window workspace-window s-storage__window storage-window-${file.id}`,
           role: "group",
           "aria-label": `옮길 파일 ${file.label}`,
           "data-front": "true",
         },
         h(
           "div",
-          { class: "workspace-window-bar" },
+          { class: "c-workspace__window-bar" },
           h(
             "span",
-            { class: "workspace-raise storage-move-title" },
+            { class: "c-workspace__raise storage-move-title" },
             taskIcon(
               { photos: "photo", video: "video", game: "game" }[file.id] ??
                 "code",
@@ -129,7 +129,7 @@ export function createStorageCopy({
         "전송 속도별 복사 시간",
         h(
           "table",
-          { class: "svc-table", "data-table": "storage" },
+          { class: "c-svc-table", "data-table": "storage" },
           h(
             "thead",
             {},
@@ -153,7 +153,7 @@ export function createStorageCopy({
                 h(
                   "td",
                   {
-                    class: "mono",
+                    class: "c-text--mono",
                     "data-seconds": r.refused ? "" : r.seconds.toFixed(1),
                   },
                   r.refused ? "용량 부족" : `${r.seconds.toFixed(1)}초`,
@@ -175,7 +175,7 @@ export function createStorageCopy({
       ),
       h(
         "p",
-        { class: "small muted" },
+        { class: "c-text--small c-text--muted muted" },
         `복사 시간 = 크기 ÷ 속도 (${size().gb}GB = ${(size().gb * 1000).toLocaleString("en-US")}MB). 실제 전송은 파일 개수·크기, 발열, 연결 방식에 따라 일정하지 않을 수 있습니다.`,
       ),
     );
@@ -185,8 +185,8 @@ export function createStorageCopy({
     copyCtl.replaceChildren(
       h(
         "div",
-        { class: "ctl" },
-        h("span", { class: "ctl-label" }, "옮길 파일"),
+        { class: "c-ctl" },
+        h("span", { class: "c-ctl-label" }, "옮길 파일"),
         segmented({
           label: "옮길 파일",
           name: "copy-size",
@@ -204,7 +204,7 @@ export function createStorageCopy({
           "button",
           {
             type: "button",
-            class: "btn primary",
+            class: "c-button c-button--primary",
             "data-action": "copy-run",
             onclick: () => {
               copyResult.hidden = true;
@@ -219,7 +219,7 @@ export function createStorageCopy({
           "button",
           {
             type: "button",
-            class: "btn",
+            class: "c-button",
             "data-action": "copy-reset",
             onclick: () => {
               copyResult.hidden = true;

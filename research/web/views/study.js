@@ -158,7 +158,7 @@ export function allocateConditions(seed, n) {
 }
 
 export function renderStudy(root, ctx) {
-  const page = h("section", { class: "page study" });
+  const page = h("section", { class: "l-page page study" });
   root.append(page);
   let comp = null;
   const cleanup = () => comp?.destroy();
@@ -169,7 +169,7 @@ export function renderStudy(root, ctx) {
     fill(
       page,
       h("h1", {}, "사용자 가치 검증 실험 환경"),
-      h("p", { class: "notice" }, "연구 진행자용 화면입니다. 참가자 모집과 개인정보 수집은 별도 승인 전까지 하지 않습니다. 지금은 진행 절차를 점검하는 ‘리허설’만 할 수 있으며, 리허설 결과는 사용자 가치의 근거로 쓰지 않습니다."),
+      h("p", { class: "c-notice" }, "연구 진행자용 화면입니다. 참가자 모집과 개인정보 수집은 별도 승인 전까지 하지 않습니다. 지금은 진행 절차를 점검하는 ‘리허설’만 할 수 있으며, 리허설 결과는 사용자 가치의 근거로 쓰지 않습니다."),
       h(
         "dl",
         { class: "r-research__facts" },
@@ -182,31 +182,31 @@ export function renderStudy(root, ctx) {
       ),
       h(
         "div",
-        { class: "actions" },
-        h("button", { type: "button", class: "btn primary", "data-action": "rehearse-a", onclick: () => start("A") }, "리허설 시작 · 조건 A"),
-        h("button", { type: "button", class: "btn primary", "data-action": "rehearse-b", onclick: () => start("B") }, "리허설 시작 · 조건 B"),
-        h("button", { type: "button", class: "btn", disabled: !STUDY.approved, title: "승인 전에는 비활성" }, "실제 참가자 세션 (승인 필요)"),
+        { class: "l-actions" },
+        h("button", { type: "button", class: "c-button c-button--primary", "data-action": "rehearse-a", onclick: () => start("A") }, "리허설 시작 · 조건 A"),
+        h("button", { type: "button", class: "c-button c-button--primary", "data-action": "rehearse-b", onclick: () => start("B") }, "리허설 시작 · 조건 B"),
+        h("button", { type: "button", class: "c-button", disabled: !STUDY.approved, title: "승인 전에는 비활성" }, "실제 참가자 세션 (승인 필요)"),
       ),
-      h("p", { class: "small muted" }, `프로토콜 초안: ${STUDY.protocol} (등록·실행 전)`),
-      h("h2", { class: "section-title" }, `저장된 리허설 ${sessions.length}개`),
+      h("p", { class: "c-text--small c-text--muted muted" }, `프로토콜 초안: ${STUDY.protocol} (등록·실행 전)`),
+      h("h2", { class: "c-section-title" }, `저장된 리허설 ${sessions.length}개`),
       sessions.length
         ? h(
             "div",
-            { class: "table-wrap" },
+            { class: "c-table-wrap" },
             h(
               "table",
               { class: "cmp-table" },
               h("thead", {}, h("tr", {}, ["세션", "조건", "이해도", "한계 이해", "과도한 사양", "부족한 사양", "이유 설명", "충분 기준", "확신도", "총 시간"].map((t) => h("th", { scope: "col" }, t)))),
-              h("tbody", {}, sessions.map((s) => h("tr", { "data-session": s.id }, h("th", { scope: "row" }, s.id), h("td", {}, s.condition), h("td", { class: "num" }, `${Math.round(s.score.comprehension * 100)}%`), h("td", { class: "num" }, s.score.limitsUnderstanding === null ? "—" : `${Math.round(s.score.limitsUnderstanding * 100)}%`), h("td", {}, s.score.overspec ? "예" : "아니요"), h("td", {}, s.score.underspec ? "예" : "아니요"), h("td", {}, s.score.explanationValid ? "근거 기반" : "근거 아님"), h("td", {}, s.score.foundSufficient ? "찾음" : "못 찾음"), h("td", { class: "num" }, s.score.confidence ?? "—"), h("td", { class: "num" }, fmtS(s.totalSeconds, 0))))),
+              h("tbody", {}, sessions.map((s) => h("tr", { "data-session": s.id }, h("th", { scope: "row" }, s.id), h("td", {}, s.condition), h("td", { class: "c-num" }, `${Math.round(s.score.comprehension * 100)}%`), h("td", { class: "c-num" }, s.score.limitsUnderstanding === null ? "—" : `${Math.round(s.score.limitsUnderstanding * 100)}%`), h("td", {}, s.score.overspec ? "예" : "아니요"), h("td", {}, s.score.underspec ? "예" : "아니요"), h("td", {}, s.score.explanationValid ? "근거 기반" : "근거 아님"), h("td", {}, s.score.foundSufficient ? "찾음" : "못 찾음"), h("td", { class: "c-num" }, s.score.confidence ?? "—"), h("td", { class: "c-num" }, fmtS(s.totalSeconds, 0))))),
             ),
           )
         : null,
       sessions.length
         ? h(
             "div",
-            { class: "actions" },
-            h("button", { type: "button", class: "btn", onclick: () => download("simbly-uv1-rehearsal.json", JSON.stringify({ study: STUDY, mode: "rehearsal", note: "Not participant data. Not evidence of user value.", sessions }, null, 2)) }, "리허설 기록 내보내기"),
-            h("button", { type: "button", class: "btn text danger", onclick: () => (storeSessions([]), home(), toast("리허설 기록을 지웠습니다.")) }, "리허설 기록 지우기"),
+            { class: "l-actions" },
+            h("button", { type: "button", class: "c-button", onclick: () => download("simbly-uv1-rehearsal.json", JSON.stringify({ study: STUDY, mode: "rehearsal", note: "Not participant data. Not evidence of user value.", sessions }, null, 2)) }, "리허설 기록 내보내기"),
+            h("button", { type: "button", class: "c-button c-button--text text c-danger", onclick: () => (storeSessions([]), home(), toast("리허설 기록을 지웠습니다.")) }, "리허설 기록 지우기"),
           )
         : null,
     );
@@ -233,16 +233,16 @@ export function renderStudy(root, ctx) {
 
     function shell(title, ...children) {
       cleanup();
-      fill(page, h("p", { class: "small muted" }, `리허설 · 조건 ${condition} · ${s.id} · 단계 ${i + 1}/${steps.length}`), h("h1", {}, title), ...children);
+      fill(page, h("p", { class: "c-text--small c-text--muted muted" }, `리허설 · 조건 ${condition} · ${s.id} · 단계 ${i + 1}/${steps.length}`), h("h1", {}, title), ...children);
     }
 
     function experience() {
       const stage = h("div", { class: "r-research__study-stage" });
       shell(
         "체험",
-        h("p", { class: "lede" }, "두 화면을 직접 움직여 보고, 아래 빌드 재생을 끝까지 보세요."),
+        h("p", { class: "c-lede" }, "두 화면을 직접 움직여 보고, 아래 빌드 재생을 끝까지 보세요."),
         stage,
-        h("div", { class: "actions" }, h("button", { type: "button", class: "btn primary", "data-action": "next", onclick: () => next("experience") }, "체험을 마쳤어요")),
+        h("div", { class: "l-actions" }, h("button", { type: "button", class: "c-button c-button--primary", "data-action": "next", onclick: () => next("experience") }, "체험을 마쳤어요")),
       );
       const f = h("div", {});
       const d = h("div", {});
@@ -265,15 +265,15 @@ export function renderStudy(root, ctx) {
       const table = (title, rows) =>
         h(
           "div",
-          { class: "table-wrap" },
-          h("table", { class: "cmp-table" }, h("caption", {}, title), h("thead", {}, h("tr", {}, ["구성", "시간", "근거"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, rows.map((r) => h("tr", {}, h("th", { scope: "row" }, `${r.tier} · ${r.headline}`), h("td", { class: "num" }, r.completion.value === null ? "—" : fmtS(r.completion.value, 2)), h("td", {}, evTag(r.completion.class)))))),
+          { class: "c-table-wrap" },
+          h("table", { class: "cmp-table" }, h("caption", {}, title), h("thead", {}, h("tr", {}, ["구성", "시간", "근거"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, rows.map((r) => h("tr", {}, h("th", { scope: "row" }, `${r.tier} · ${r.headline}`), h("td", { class: "c-num" }, r.completion.value === null ? "—" : fmtS(r.completion.value, 2)), h("td", {}, evTag(r.completion.class)))))),
         );
       shell(
         "성능 수치",
-        h("p", { class: "lede" }, "아래 표를 보고 다음 단계의 질문에 답합니다. 언제든 다시 볼 수 있습니다."),
+        h("p", { class: "c-lede" }, "아래 표를 보고 다음 단계의 질문에 답합니다. 언제든 다시 볼 수 있습니다."),
         table("렌더 작업 · 다른 작업 ‘많음’ (32타일)", render.rows),
         table("TypeScript 전체 빌드 · 다른 작업 없음", dev.rows),
-        h("div", { class: "actions" }, h("button", { type: "button", class: "btn primary", "data-action": "next", onclick: () => next("numbers") }, "질문으로")),
+        h("div", { class: "l-actions" }, h("button", { type: "button", class: "c-button c-button--primary", "data-action": "next", onclick: () => next("numbers") }, "질문으로")),
       );
       s.numbersShown = { render: render.runFingerprint, dev: dev.runFingerprint };
     }
@@ -310,12 +310,12 @@ export function renderStudy(root, ctx) {
         form,
         h(
           "div",
-          { class: "actions" },
+          { class: "l-actions" },
           h(
             "button",
             {
               type: "button",
-              class: "btn primary",
+              class: "c-button c-button--primary",
               "data-action": "submit",
               onclick: () => {
                 const fd = new FormData(form);
@@ -341,8 +341,8 @@ export function renderStudy(root, ctx) {
       shell(
         "리허설 완료",
         h("p", {}, `이해도 ${Math.round(s.score.comprehension * 100)}% · 한계 이해 ${s.score.limitsUnderstanding === null ? "—" : Math.round(s.score.limitsUnderstanding * 100) + "%"} · 과도한 사양 ${s.score.overspec ? "예" : "아니요"} · 부족한 사양 ${s.score.underspec ? "예" : "아니요"} · 결정 ${s.decisionSeconds?.toFixed(0) ?? "—"}초 · 총 ${s.totalSeconds.toFixed(0)}초`),
-        h("p", { class: "notice" }, "리허설 결과입니다. 사용자 가치의 근거로 보고하지 않습니다."),
-        h("div", { class: "actions" }, h("button", { type: "button", class: "btn", "data-action": "home", onclick: home }, "처음으로")),
+        h("p", { class: "c-notice" }, "리허설 결과입니다. 사용자 가치의 근거로 보고하지 않습니다."),
+        h("div", { class: "l-actions" }, h("button", { type: "button", class: "c-button", "data-action": "home", onclick: home }, "처음으로")),
       );
     }
 

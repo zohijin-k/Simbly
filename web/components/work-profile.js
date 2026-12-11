@@ -27,16 +27,16 @@ export function createWorkProfile(
   ctx,
   { onApply = () => {}, action = "선택 반영", buttonLabel = null } = {},
 ) {
-  const body = h("div", { class: "purchase-dialog-body" });
+  const body = h("div", { class: "c-purchase-dialog-body" });
   const dialog = h(
     "dialog",
     {
-      class: "purchase-dialog work-profile-dialog",
+      class: "c-purchase-dialog c-work-profile-dialog work-profile-dialog",
       "aria-labelledby": "work-profile-title",
     },
     h(
       "header",
-      { class: "purchase-dialog-head" },
+      { class: "c-purchase-dialog-head" },
       h(
         "div",
         {},
@@ -49,7 +49,7 @@ export function createWorkProfile(
       ),
       h(
         "button",
-        { type: "button", class: "btn text", onclick: () => dialog.close() },
+        { type: "button", class: "c-button c-button--text text", onclick: () => dialog.close() },
         "닫기",
       ),
     ),
@@ -61,7 +61,7 @@ export function createWorkProfile(
   });
   const button = h("button", {
     type: "button",
-    class: "btn work-profile-button",
+    class: "c-button c-work-profile-button work-profile-button",
     onclick: () => open(),
   });
   function update() {
@@ -76,7 +76,7 @@ export function createWorkProfile(
   function open() {
     const p = selectionProfile(ctx),
       checks = new Map();
-    const appChoices = h("div", { class: "work-profile-apps" });
+    const appChoices = h("div", { class: "c-work-profile-apps" });
     const options = [
       ...ctx.appRequirements.apps,
       ...p.apps
@@ -85,7 +85,7 @@ export function createWorkProfile(
     ];
     for (const app of options) {
       const input = h("input", {
-        class: "sr",
+        class: "c-sr-only",
         type: "checkbox",
         value: app.id,
         checked: p.apps.includes(app.id),
@@ -99,7 +99,7 @@ export function createWorkProfile(
       appChoices.append(
         h(
           "label",
-          { class: "work-profile-app" },
+          { class: "c-work-profile-app work-profile-app" },
           input,
           h(
             "span",
@@ -133,13 +133,13 @@ export function createWorkProfile(
       "aria-describedby": "work-file-help",
     });
     const error = h("p", {
-      class: "work-profile-error c-review-error review-error",
+      class: "c-work-profile-error work-profile-error c-review-error review-error",
       role: "alert",
     });
     const form = h(
       "form",
       {
-        class: "work-profile-form",
+        class: "c-work-profile-form",
         onsubmit: (event) => {
           event.preventDefault();
           if (!form.reportValidity()) return;
@@ -170,31 +170,31 @@ export function createWorkProfile(
       h("fieldset", {}, h("legend", {}, "주로 쓰는 app"), appChoices),
       h(
         "label",
-        { class: "work-profile-field", for: "work-other-app" },
+        { class: "c-work-profile-field", for: "work-other-app" },
         h("span", {}, "다른 app", h("small", {}, "선택")),
         other,
       ),
       h(
         "p",
-        { class: "purchase-note" },
+        { class: "c-purchase-note" },
         "목록에 없는 app의 요구 사양은 미확인으로 남깁니다.",
       ),
       h(
         "label",
-        { class: "work-profile-field", for: "work-file-size" },
+        { class: "c-work-profile-field", for: "work-file-size" },
         h("span", {}, "노트북에 보관할 파일", h("small", {}, "GB · 선택")),
         files,
       ),
       h(
         "p",
-        { class: "purchase-note", id: "work-file-help" },
+        { class: "c-purchase-note", id: "work-file-help" },
         "현재 파일과 앞으로 보관할 양을 직접 입력하세요. 파일을 읽거나 업로드하지 않습니다.",
       ),
       h(
         "div",
-        { class: "purchase-dialog-actions" },
-        h("p", { class: "purchase-note" }, "선택은 이 브라우저에 보관됩니다."),
-        h("button", { type: "submit", class: "btn primary" }, action),
+        { class: "c-purchase-dialog-actions" },
+        h("p", { class: "c-purchase-note" }, "선택은 이 브라우저에 보관됩니다."),
+        h("button", { type: "submit", class: "c-button c-button--primary" }, action),
       ),
       error,
     );

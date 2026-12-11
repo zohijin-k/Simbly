@@ -13,7 +13,7 @@ export function cpuTab(el, ctx, refresh) {
     multipliers: ms,
   });
   const cx = ctx.svc.cpu.complexity.find((c) => c.id === st.complexity);
-  const stage = h("div", { class: "svc-stage" });
+  const stage = h("div", { class: "c-svc-stage" });
   const lanes = createRenderLanes(stage, {
     secondUnit: "초",
     lanes: cpuLaneSpecs(ctx, ms, st.complexity),
@@ -28,17 +28,17 @@ export function cpuTab(el, ctx, refresh) {
   el.append(
     h(
       "p",
-      { class: "lede" },
+      { class: "c-lede" },
       `같은 사진 32장 보정·내보내기 (보정 수준 ${{ simple: "기본", normal: "보통", detailed: "정밀" }[cx.id] ?? cx.label}) · 조건 ${ms.map(mult).join(" · ")}`,
     ),
     h(
       "div",
-      { class: "actions" },
+      { class: "l-actions" },
       h(
         "button",
         {
           type: "button",
-          class: "btn primary",
+          class: "c-button c-button--primary",
           "data-action": "cmp-run",
           onclick: () => lanes.run(),
         },
@@ -48,7 +48,7 @@ export function cpuTab(el, ctx, refresh) {
         "button",
         {
           type: "button",
-          class: "btn",
+          class: "c-button",
           "data-action": "cmp-reset",
           onclick: () => lanes.reset(),
         },
@@ -66,7 +66,7 @@ export function cpuTab(el, ctx, refresh) {
           h("th", { scope: "row" }, `가상 처리량 ${mult(r.multiplier)}`),
           h(
             "td",
-            { class: "mono", "data-seconds": r.seconds.toFixed(2) },
+            { class: "c-text--mono", "data-seconds": r.seconds.toFixed(2) },
             `${r.seconds.toFixed(2)}초`,
           ),
           h(

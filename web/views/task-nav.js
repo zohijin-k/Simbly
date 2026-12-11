@@ -27,7 +27,7 @@ export function taskIcon(name) {
     "stroke-linecap": "round",
     "stroke-linejoin": "round",
     "aria-hidden": "true",
-    class: "task-icon",
+    class: "c-task-icon",
   }))
     svg.setAttribute(key, value);
   const path = document.createElementNS(svg.namespaceURI, "path");
@@ -44,7 +44,7 @@ export function taskNav(current) {
   ];
   return h(
     "nav",
-    { class: "studio-experiences", "aria-label": "사양 체험 메뉴" },
+    { class: "c-studio-experiences studio-experiences", "aria-label": "사양 체험 메뉴" },
     ...tasks.map(([id, title]) =>
       h(
         "a",

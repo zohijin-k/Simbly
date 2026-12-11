@@ -23,8 +23,8 @@ export function experienceHeading(id) {
   const [title, description] = HEADINGS[id];
   return h(
     "header",
-    { class: "studio-head experience-heading" },
-    h("h1", { class: "experience-title" }, title),
-    h("p", { class: "experience-description" }, description),
+    { class: "l-studio-head c-experience-heading" },
+    h("h1", { class: "c-experience-title" }, title),
+    h("p", { class: "c-experience-description" }, description),
   );
 }

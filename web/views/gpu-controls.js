@@ -22,7 +22,7 @@ export function createGpuControls({
             "button",
             {
               type: "button",
-              class: `btn ${i === state.cur ? "on" : ""}`,
+              class: `c-button ${i === state.cur ? "on" : ""}`,
               "aria-pressed": String(i === state.cur),
               "data-seq": String(i),
               onclick: () => {
@@ -43,7 +43,7 @@ export function createGpuControls({
         "button",
         {
           type: "button",
-          class: "btn text",
+          class: "c-button c-button--text text",
           "data-action": "seq-new",
           onclick: () => (
             (state.seqLog = null),
@@ -70,11 +70,11 @@ export function createGpuControls({
 
   function renderPair() {
     pairSlot.replaceChildren(
-      h("span", { class: "ctl-label" }, "비교 항목"),
+      h("span", { class: "c-ctl-label" }, "비교 항목"),
       segmented({
         label: "비교할 차이",
         name: "pair",
-        className: "experience-switch",
+        className: "c-experience-switch experience-switch",
         value: st.pair,
         options: [
           ...Object.entries(g.pairs).map(([value, p]) => ({
@@ -117,7 +117,7 @@ export function createGpuControls({
       h(
         "div",
         { class: "s-gpu__svc-axis" },
-        h("span", { class: "ctl-label" }, "초당 프레임"),
+        h("span", { class: "c-ctl-label" }, "초당 프레임"),
         segmented({
           label: `${L[i]} 초당 프레임`,
           name: `fps-${i}`,
@@ -129,7 +129,7 @@ export function createGpuControls({
       h(
         "div",
         { class: "s-gpu__svc-axis" },
-        h("span", { class: "ctl-label" }, "추가 입력 지연"),
+        h("span", { class: "c-ctl-label" }, "추가 입력 지연"),
         segmented({
           label: `${L[i]} 추가 입력 지연`,
           name: `lat-${i}`,
@@ -141,7 +141,7 @@ export function createGpuControls({
       h(
         "div",
         { class: "s-gpu__svc-axis" },
-        h("span", { class: "ctl-label" }, "프레임 간격"),
+        h("span", { class: "c-ctl-label" }, "프레임 간격"),
         segmented({
           label: `${L[i]} 프레임 간격`,
           name: `pace-${i}`,
@@ -161,7 +161,7 @@ export function createGpuControls({
             "button",
             {
               type: "button",
-              class: "btn text",
+              class: "c-button c-button--text text",
               "data-action": "remove-lane",
               onclick: () => (
                 (st.lanes = st.lanes.filter((_, k) => k !== i)),
@@ -188,7 +188,7 @@ export function createGpuControls({
             "button",
             {
               type: "button",
-              class: "btn svc-add-lane",
+              class: "c-button c-svc-add-lane",
               "data-action": "add-lane",
               onclick: () => (
                 (st.lanes = [
@@ -216,7 +216,7 @@ export function createGpuControls({
       segmented({
         label: "장면",
         name: "gpu-scene",
-        className: "experience-switch",
+        className: "c-experience-switch experience-switch",
         value: state.sceneChoice,
         options: SCENES,
         onChange: (v) => {
@@ -231,10 +231,10 @@ export function createGpuControls({
 
   function renderView() {
     viewSlot.replaceChildren(
-      h("span", { class: "ctl-label" }, "보기"),
+      h("span", { class: "c-ctl-label" }, "보기"),
       viewToggle({
         value: st.view,
-        className: "experience-switch",
+        className: "c-experience-switch experience-switch",
         options: [
           { value: "side", label: "나란히" },
           { value: "sequential", label: "하나씩" },

@@ -6,12 +6,12 @@ export function buildFrameViews({resizeObserver, grid, views, conditions, laneLa
     views.length = 0;
     conditions.forEach((c, i) => {
       const canvas = h("canvas", {
-        class: "scene",
+        class: "c-scene scene",
         tabindex: 0,
         "aria-label": `장면 ${i + 1}: ${laneLabel(c)}. 드래그 또는 W A S D와 방향키로 움직이기`,
         role: "img",
       });
-      const statLine = h("p", { class: "c-frame__lane-stats mono" }, "측정 중…");
+      const statLine = h("p", { class: "c-frame__lane-stats c-text--mono" }, "측정 중…");
       const warn = h("p", { class: "c-frame__lane-warn", hidden: true });
       // "How it works": one mark per display refresh, newest on the right (filled: a new frame; outline: the
       // previous frame repeated), and each input linked to the first frame that reflects it.

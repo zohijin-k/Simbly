@@ -1,148 +1,3 @@
-@layer legacy {
-/* 저장 공간 체험 (#/studio/storage): capacity fill and file copy.
-   Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
-   can style the same element with the same property and specificity in its original order. */
-
-/* ---------------------------------------------------------------- capacity rows */
-
-/* ---------------------------------------------------------------- copy lanes */
-
-@media (max-width: 640px) {
-  /* ---------------------------------------------------------------- responsive */
-
-}
-
-.tool-content [data-stage="storage-fill"] .cap-track {
-  height: 8px;
-}
-
-/* Segments read as one control instead of a stack of equally prominent actions. */
-
-.experience-visual .svc-enough legend,
-.inline-decision .svc-enough legend {
-  font-size: 20px;
-  font-weight: 550;
-  line-height: 1.5;
-  margin: 0 0 14px;
-  padding: 0;
-}
-
-@media (max-width: 640px) {
-  .experience-visual .svc-enough legend,
-  .inline-decision .svc-enough legend {
-    font-size: 18px;
-  }
-
-}
-
-.work-card-footer .svc-enough legend {
-  font-size: 13px;
-  font-weight: 550;
-  line-height: 1.5;
-  margin: 0 0 6px;
-  padding: 0;
-}
-
-/* Storage modes occupy the same bounded surface. */
-
-.work-card [data-stage="storage-fill"] .cap-head {
-  flex-direction: row;
-  align-items: baseline;
-  gap: 14px;
-}
-
-.work-card [data-stage="storage-fill"] .cap-track {
-  height: 12px;
-}
-
-.work-card [data-copy-note] {
-  font-size: 12px;
-  line-height: 1.5;
-  margin: 8px 0 0;
-}
-
-/* Storage uses the same stacked work surface as memory. */
-/* Simulation layer for the storage experience: what the user should feel, on top of service-surfaces.css. */
-/* Fill tab: when a file no longer fits, the scene answers the way a full computer does. */
-
-.service-experience .work-card .work-card-tabs {
-  padding: 0;
-  gap: 8px;
-  border: 0;
-  background: transparent;
-}
-.service-experience .work-card .work-card-tabs button {
-  min-height: 44px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  font-size: 14px;
-  line-height: 24px;
-}
-
-/* Storage mode tabs use the same switch as the experience menu: one track, filled selection, white text. */
-
-@media (min-width: 901px) {
-  /* Both storage card columns end on one line: the shorter side gives the space to the scene or under the file list. */
-  /* Desktop: both storage tabs share one cell, so switching tabs never changes the card height. */
-
-  /* The fill/move switch opens the right column like the CPU and GPU switches (2026-12-09), so every
-     experience card starts on the same line; the panes keep sharing one cell below it. */
-
-  /* Both mode footers share one cell (so switching tabs never resizes the card); each starts at the top. */
-
-}
-
-/* Copy choices use the same even three-column cards as the capacity choices. */
-/* The copy tab mirrors the fill tab: title, then full-width 48px rows (name left, size right); result rows match the capacity rows. */
-
-/* Storage capacity choices stack as full-width rows: capacity on the left, space left on the right. */
-
-/* The save confirmation sits on the title row, so choosing a capacity never changes the card height. */
-
-/* Storage scenes: the file scene, the amount, then the rows (capacity rows when filling, speed lanes when moving). */
-
-.tool-content [data-stage="storage-fill"] .cap-detail,
-.tool-content [data-stage="storage-fill"] .cap-head .ev,
-.tool-content [data-stage="storage-fill"] .cap-label::after,
-.tool-content [data-stage="storage-fill"] .cap-line {
-  display: none;
-}
-
-.tool-content [data-stage="storage-fill"] .cap-seg {
-  top: 0;
-  bottom: 0;
-}
-
-/* Copy tab: the file choices fill the column down to the capacity card, each showing name over size like the fill rows. */
-
-/* Move tab: the file being copied, whether it fits, then one lane per transfer speed on a shared clock. */
-
-/* Move tab: a real-time option next to the shared clock, so the actual wait can be felt. */
-
-@media (min-width: 901px) and (min-height: 761px) {
-  /* Tall desktop screens: the storage card matches the CPU and GPU cards (544px); the scene and the file list take the extra room. */
-
-}
-
-/* Capacity and copy-time choices: three columns like the memory capacity cards (value above, outcome below),
-   so the save line that follows the pick stays on the first screen. */
-
-/* Copy speeds read "1,500 MB/s" on one line in the narrow column. */
-
-/* Fold menus: one summary pattern — 15px title, accent chevron, 44px target — matching 공식 조건 대조 on the MacBook page.
-   Section folds (보관함, 연구 시뮬레이션 기록) run the full width under a 1px rule with the chevron at the end;
-   the fold inside the criteria card sits beside its link with the chevron right after the words. */
-
-/* Site footer fold: the same summary, smaller since it closes every page. */
-
-@media (min-width: 901px) {
-  /* Same lines on every experience: the link row under each card is 44px like the memory card's, and the
-     shared card height (544px, sim-memory/cpu/gpu/storage.css) holds the tallest scene, GPU (2026-12-09). */
-
-}
-
-}
-
 /* storage — 화면이 소유하는 작업 장면, 조작 및 결과. */
 @layer screens {
   :root {
@@ -193,11 +48,11 @@
     --storage-full-alert-radius: 16px;
     --storage-full-alert-shadow: 0 16px 40px rgb(0 0 0 / 0.18);
   }
-  .s-storage__workbench .svc-stage {
+  .s-storage__workbench .c-svc-stage {
     padding: 0;
   }
   @media (min-width: 901px) {
-    .service-experience .s-storage__workbench > .experience-config {
+    .l-service-experience .s-storage__workbench > .l-experience-config:where(:not([hidden])) {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       row-gap: var(--ui-space-4);
@@ -205,26 +60,26 @@
     }
   }
   @media (min-width: 901px) and (max-height: 760px) {
-    .service-experience .s-storage__workbench > .experience-config {
+    .l-service-experience .s-storage__workbench > .l-experience-config {
       row-gap: var(--space-2);
     }
   }
   @media (min-width: 901px) and (min-height: 761px) {
-    .service-experience .s-storage__workbench > .experience-config {
+    .l-service-experience .s-storage__workbench > .l-experience-config {
       grid-template-rows: auto minmax(0, 1fr) auto;
     }
   }
-  .work-card.s-storage__workbench > .work-card-scope {
+  .l-work-card.s-storage__workbench > .l-work-card-scope {
     grid-row: 4;
   }
   @media (min-width: 901px) {
-    .service-experience :is(.s-storage__workbench) > .work-card-scope {
+    .l-service-experience :is(.s-storage__workbench) > .l-work-card-scope {
       grid-column: 1;
       grid-row: 2;
       align-self: start;
     }
   }
-  .service-experience :is(.s-storage__workbench .work-card-footer) {
+  .l-service-experience :is(.s-storage__workbench .l-work-card-footer):where(:not([hidden])) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--ui-space-2);
@@ -233,16 +88,16 @@
     background: var(--soft);
   }
   @media (max-width: 640px) {
-    .service-experience .s-storage__workbench > .experience-visual {
+    .l-service-experience .s-storage__workbench > .l-experience-visual {
       gap: var(--space-2);
     }
   }
   @media (max-width: 900px) {
-    .work-card.s-storage__workbench > .work-card-scope {
+    .l-work-card.s-storage__workbench > .l-work-card-scope {
       grid-row: 5;
     }
   }
-  .tool-content .c-copy__copy-head .ev {
+  .l-tool-content .c-copy__copy-head .c-evidence {
     display: none;
   }
   .s-storage__stepper button:disabled {
@@ -250,35 +105,35 @@
     cursor: default;
   }
   @media (hover: hover) {
-    :where(.s-storage__config-pane .seg button:not(.on):hover:not(:disabled, :focus-visible, :has(:focus-visible))) {
+    :where(.s-storage__config-pane .c-seg button:not([aria-checked="true"]):hover:not(:disabled, :focus-visible, :has(:focus-visible))) {
       border-color: var(--hover-ring);
       box-shadow: inset 0 0 0 var(--storage-workbench-shadow) var(--hover-ring);
     }
   }
-  .work-card .s-storage__file-scene {
+  .l-work-card .s-storage__file-scene {
     padding: 0 0 var(--space-3);
     margin: 0 0 var(--space-3);
     min-height: 70px;
     gap: var(--space-5);
   }
   @media (min-width: 901px) {
-    :where(.service-experience) .tool-content > .work-card:is(.s-storage__workbench) {
+    :where(.l-service-experience) .l-tool-content > .l-work-card:is(.s-storage__workbench) {
       grid-template-rows: auto auto;
       row-gap: var(--ui-space-3);
     }
-    .service-experience :is(.s-storage__workbench) > .experience-detail-actions {
+    .l-service-experience :is(.s-storage__workbench) > .c-experience-detail-actions {
       grid-column: 2;
       grid-row: 2;
       column-gap: var(--space-3);
     }
   }
-  .work-card .s-storage__capacity-detail .cap-detail {
+  .l-work-card .s-storage__capacity-detail .c-capacity__detail {
     font-size: var(--storage-capacity-detail-font);
   }
-  .work-card-footer .s-storage__capacity-choice .svc-enough-opt {
+  .l-work-card-footer .s-storage__capacity-choice .c-svc-enough-opt {
     border-width: var(--storage-capacity-choice-border-width);
   }
-  .work-card .s-storage__capacity-label small {
+  .l-work-card .s-storage__capacity-label small:where(:not([hidden])) {
     display: block;
     font-variant-numeric: tabular-nums;
     color: var(--text);
@@ -288,18 +143,18 @@
     font-weight: 450;
     white-space: nowrap;
   }
-  :where(.work-card) .svc-enough-opt:has(.s-storage__capacity-label[data-status="over"]) {
+  :where(.l-work-card) .c-svc-enough-opt:has(.s-storage__capacity-label[data-status="over"]) {
     background: var(--bg);
   }
-  .work-card .s-storage__capacity-label[data-status="over"] small {
+  .l-work-card .s-storage__capacity-label[data-status="over"] small {
     color: var(--red);
     font-weight: 650;
   }
-  :where(.work-card) .s-storage__capacity-choice .svc-enough-opt:has(input:checked) {
+  :where(.l-work-card) .s-storage__capacity-choice .c-svc-enough-opt:has(input:checked) {
     border-color: var(--selection-border);
     box-shadow: var(--selection-inset);
   }
-  .s-storage__capacity-choice .svc-enough-opt input {
+  .s-storage__capacity-choice .c-svc-enough-opt input {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -309,26 +164,26 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  :where(.work-card) .s-storage__capacity-choice .svc-enough-opt:has(input:focus-visible) {
+  :where(.l-work-card) .s-storage__capacity-choice .c-svc-enough-opt:has(input:focus-visible) {
     outline: var(--storage-capacity-choice-outline) solid var(--focus);
     outline-offset: var(--storage-capacity-choice-outline-offset);
   }
-  .work-card .s-storage__capacity-label {
+  .l-work-card .s-storage__capacity-label {
     width: 100%;
   }
-  .work-card .s-storage__capacity-label {
+  .l-work-card .s-storage__capacity-label:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: var(--storage-capacity-label-space);
   }
-  .work-card .s-storage__capacity-label strong {
+  .l-work-card .s-storage__capacity-label strong {
     font-size: var(--font-heading-3);
     font-weight: 600;
     line-height: var(--storage-capacity-label-line-height);
   }
   @container capacity-choice (min-width: 210px) {
-    .work-card .s-storage__capacity-label {
+    .l-work-card .s-storage__capacity-label {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
@@ -336,16 +191,16 @@
     }
   }
   @media (max-width: 900px) {
-    .work-card .s-storage__capacity-label small {
+    .l-work-card .s-storage__capacity-label small {
       font-size: var(--storage-capacity-label-font);
     }
   }
-  .service-experience .work-card :is(.s-storage__verdict) {
+  .l-service-experience .l-work-card :is(.s-storage__verdict) {
     font-size: var(--font-body);
     line-height: var(--storage-capacity-label-line-height);
   }
   @media (max-width: 900px) {
-    .service-experience .work-card :is(.s-storage__verdict) {
+    .l-service-experience .l-work-card :is(.s-storage__verdict) {
       max-width: 160px;
       white-space: normal;
       text-align: right;
@@ -353,16 +208,16 @@
       line-height: var(--storage-capacity-label-line-height);
     }
   }
-  :where(.service-experience) .work-card-tabs.s-storage__mode-switch button:focus-visible {
+  :where(.l-service-experience) .l-work-card-tabs.s-storage__mode-switch button:focus-visible {
     box-shadow: none;
     outline: var(--storage-capacity-choice-outline) dashed var(--focus);
     outline-offset: var(--storage-mode-switch-outline-offset);
   }
-  :where(.service-experience) :where(.work-card-tabs.s-storage__mode-switch) button[aria-selected="true"]:focus-visible {
+  :where(.l-service-experience) :where(.l-work-card-tabs.s-storage__mode-switch) button[aria-selected="true"]:focus-visible {
     outline: var(--storage-mode-switch-outline) solid var(--focus);
     outline-offset: var(--storage-mode-switch-outline-offset-2);
   }
-  .work-card .s-storage__window-desktop.workspace-desktop {
+  .l-work-card .s-storage__window-desktop.c-workspace__desktop {
     flex: 1;
     min-height: 130px;
     padding: 0;
@@ -370,13 +225,13 @@
     border: 0;
   }
   @media (max-width: 900px) {
-    .work-card .s-storage__window-desktop.workspace-desktop {
+    .l-work-card .s-storage__window-desktop.c-workspace__desktop {
       flex: none;
       min-height: 0;
       height: 190px;
     }
   }
-  .work-card-footer .s-storage__capacity-choice .svc-enough-opt {
+  .l-work-card-footer .s-storage__capacity-choice .c-svc-enough-opt:where(:not([hidden])) {
     position: relative;
     container: capacity-choice / inline-size;
     display: flex;
@@ -389,12 +244,12 @@
     box-shadow: none;
   }
   @media (max-width: 900px) {
-    .work-card-footer .s-storage__capacity-choice .svc-enough-opt {
+    .l-work-card-footer .s-storage__capacity-choice .c-svc-enough-opt {
       min-height: 80px;
       padding: var(--space-3) var(--space-2-half);
     }
   }
-  .s-storage__file-scene {
+  .s-storage__file-scene:where(:not([hidden])) {
     padding: var(--space-1) 0 var(--space-7);
     margin-bottom: var(--space-7);
     border-bottom: 1px solid var(--border);
@@ -410,22 +265,22 @@
       gap: var(--space-6);
     }
   }
-  .s-storage__mode-footer > .inline-decision {
+  .s-storage__mode-footer > .c-inline-decision {
     flex: 1;
     min-width: 0;
   }
   @media (max-width: 900px) {
-    .work-card .s-storage__file-scene {
+    .l-work-card .s-storage__file-scene {
       flex-direction: row;
       align-items: center;
       gap: var(--space-4);
       margin-bottom: var(--space-1);
     }
-    .s-storage__mode-footer > .inline-decision {
+    .s-storage__mode-footer > .c-inline-decision {
       flex-basis: 100%;
     }
   }
-  .service-experience .s-storage__config-pane [data-action="clear-files"] {
+  .l-service-experience .s-storage__config-pane [data-action="clear-files"] {
     position: absolute;
     right: 0;
     top: -8px;
@@ -437,10 +292,10 @@
     font-size: var(--storage-capacity-label-font);
     line-height: var(--font-line-caption);
   }
-  .experience-dialog-body .s-storage__capacity-detail h3 {
+  .c-experience-dialog-body .s-storage__capacity-detail h3 {
     margin: 0;
   }
-  .s-storage__config-pane .seg button {
+  .s-storage__config-pane .c-seg button:where(:not([hidden])) {
     display: flex;
     border: 1px solid;
     border-color: var(--border);
@@ -459,54 +314,54 @@
     min-height: 48px;
     padding: var(--ui-space-2) var(--ui-space-4);
   }
-  .service-experience .s-storage__drives .cap-status {
+  .l-service-experience .s-storage__drives .c-capacity__status {
     font-size: var(--font-caption);
     line-height: var(--font-line-caption);
     color: var(--muted);
   }
-  .service-experience .s-storage__move-scene .s-storage__window {
+  .l-service-experience .s-storage__move-scene .s-storage__window {
     inset: 0;
     width: 100%;
     height: 100%;
   }
-  .work-card [data-stage="storage-move"] > .s-storage__move-scene {
+  .l-work-card [data-stage="storage-move"] > .s-storage__move-scene {
     flex: 1 1 0;
     min-height: 136px;
   }
   @media (max-width: 900px) {
-    .work-card [data-stage="storage-move"] > .s-storage__move-scene {
+    .l-work-card [data-stage="storage-move"] > .s-storage__move-scene {
       flex: 0 0 auto;
       height: 180px;
     }
   }
-  .work-card [data-stage="storage-move"] .s-storage__verdict {
+  .l-work-card [data-stage="storage-move"] .s-storage__verdict {
     text-wrap: balance;
     word-break: keep-all;
   }
-  .work-card .s-storage__verdict {
+  .l-work-card .s-storage__verdict {
     font-size: var(--font-body);
     font-weight: 650;
     font-variant-numeric: tabular-nums;
   }
   @media (max-width: 900px) {
-    .work-card .s-storage__verdict {
+    .l-work-card .s-storage__verdict {
       font-size: var(--font-table);
       white-space: normal;
     }
   }
   @media (min-width: 901px) and (max-height: 760px) {
-    :where(.tool-content) > .work-card:is(.s-storage__workbench) > :is(.experience-visual, .experience-config) {
+    :where(.l-tool-content) > .l-work-card:is(.s-storage__workbench) > :is(.l-experience-visual, .l-experience-config) {
       min-height: 504px;
     }
   }
-  .s-storage__stor-file .btn + .btn {
+  .s-storage__stor-file .c-button + .c-button {
     min-width: 36px;
     padding: var(--space-2) var(--space-2-half);
   }
   .c-copy__copy-head strong {
     font-size: var(--font-heading-3);
   }
-  .s-storage__layout > [aria-label="파일 추가"] {
+  .s-storage__layout > [aria-label="파일 추가"]:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -524,7 +379,7 @@
     cursor: pointer;
     min-height: 32px;
   }
-  .s-storage__workbench [aria-label="파일 추가"] {
+  .s-storage__workbench [aria-label="파일 추가"]:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -562,21 +417,21 @@
       margin: var(--space-4) var(--space-5);
     }
   }
-  .work-card.s-storage__workbench > .work-card-footer {
+  .l-work-card.s-storage__workbench > .l-work-card-footer {
     grid-row: 3;
   }
   :where(.s-storage__file-scene) > :where(p) > span {
     font-size: var(--storage-capacity-detail-font);
   }
   @media (max-width: 900px) {
-    .work-card.s-storage__workbench > .work-card-footer {
+    .l-work-card.s-storage__workbench > .l-work-card-footer {
       grid-row: 4;
     }
   }
-  .s-storage__capacity-choice .svc-enough-row:has(> :nth-child(4)) {
+  .s-storage__capacity-choice .c-svc-enough-row:has(> :nth-child(4)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .s-storage__workbench .s-storage__capacity-choice .decision-outcome {
+  .s-storage__workbench .s-storage__capacity-choice .c-decision-outcome {
     position: absolute;
     top: 0;
     right: 0;
@@ -584,10 +439,10 @@
     margin: 0;
     align-items: center;
   }
-  :where(.service-experience) .s-storage__drives .cap-seg.kind-move {
+  :where(.l-service-experience) .s-storage__drives .c-capacity__seg.c-kind--move {
     background: var(--accent);
   }
-  .s-storage__file-scene > p {
+  .s-storage__file-scene > p:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
@@ -604,7 +459,7 @@
       font-size: var(--font-table);
     }
   }
-  .tool-content .c-copy__copy-head strong {
+  .l-tool-content .c-copy__copy-head strong {
     font-size: var(--storage-copy-head-font);
     font-weight: 600;
   }
@@ -614,22 +469,22 @@
   .s-storage__workbench .s-storage__stor-file-name strong {
     font-size: var(--font-body);
   }
-  .work-card .s-storage__file-scene strong {
+  .l-work-card .s-storage__file-scene strong {
     font-size: var(--storage-file-scene-font-3);
   }
-  .c-copy__copy-lanes {
+  .c-copy__copy-lanes:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     gap: var(--space-7);
   }
-  .c-copy__copy-lane {
+  .c-copy__copy-lane:where(:not([hidden])) {
     display: grid;
     grid-template-columns: 150px 1fr;
     grid-template-areas: "head track" ". foot";
     gap: var(--space-1) var(--space-3-half);
     align-items: center;
   }
-  .c-copy__copy-head {
+  .c-copy__copy-head:where(:not([hidden])) {
     grid-area: head;
     display: flex;
     gap: var(--space-1-half);
@@ -652,7 +507,7 @@
     background: var(--storage-copy-lane-background);
     opacity: 0.5;
   }
-  .c-copy__copy-foot {
+  .c-copy__copy-foot:where(:not([hidden])) {
     grid-area: foot;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 8ch;
@@ -693,19 +548,19 @@
     }
   }
   .c-copy__copy-track,
-  .compact .c-copy__copy-track {
+  .c-compact .c-copy__copy-track {
     height: 28px;
   }
   .c-copy__copy-lane[data-state="done"] .c-copy__copy-fill {
     background: var(--accent);
   }
-  .s-storage__layout {
+  .s-storage__layout:where(:not([hidden])) {
     display: grid;
     grid-template-columns: 300px minmax(0, 1fr);
     gap: var(--space-10);
     align-items: start;
   }
-  .s-storage__stor-file {
+  .s-storage__stor-file:where(:not([hidden])) {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -713,12 +568,12 @@
     border-bottom: 1px solid var(--border);
     padding: var(--space-4) 0;
   }
-  .s-storage__stor-file-name {
+  .s-storage__stor-file-name:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     gap: var(--storage-capacity-label-space);
   }
-  .s-storage__stepper {
+  .s-storage__stepper:where(:not([hidden])) {
     display: flex;
     align-items: center;
     border: 1px solid var(--product-line);
@@ -750,20 +605,20 @@
     color: var(--muted);
     margin-top: var(--space-6);
   }
-  .tool-content .c-copy__copy-time {
+  .l-tool-content .c-copy__copy-time {
     font-family: inherit;
     font-size: var(--storage-copy-time-font);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  .tool-content .c-copy__copy-fill {
+  .l-tool-content .c-copy__copy-fill {
     background: var(--product-fill);
   }
-  .tool-content .c-copy__copy-track {
+  .l-tool-content .c-copy__copy-track {
     height: 10px;
     border-radius: var(--storage-copy-track-radius);
   }
-  .tool-content .c-copy__copy-clock {
+  .l-tool-content .c-copy__copy-clock {
     font-family: inherit;
     font-size: var(--storage-capacity-label-font);
   }
@@ -779,12 +634,12 @@
       gap: var(--space-6);
     }
   }
-  .s-storage__workbench .c-copy__copy-lanes {
+  .s-storage__workbench .c-copy__copy-lanes:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
   }
-  .s-storage__workbench [data-stage="storage-copy"] .c-copy__copy-lanes {
+  .s-storage__workbench [data-stage="storage-copy"] .c-copy__copy-lanes:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
   }
@@ -799,7 +654,7 @@
   .s-storage__workbench .s-storage__stor-file-name > span {
     font-size: var(--font-table);
   }
-  .s-storage__workbench .cap-label {
+  .s-storage__workbench .c-capacity__label {
     font-size: var(--storage-workbench-font);
   }
   .s-storage__workbench [data-copy-note] {
@@ -811,21 +666,21 @@
     display: none;
   }
   @media (max-width: 640px) {
-    .service-experience .s-storage__workbench .c-copy__copy-lanes {
+    .l-service-experience .s-storage__workbench .c-copy__copy-lanes {
       gap: var(--space-1);
     }
-    .service-experience .s-storage__workbench .c-copy__copy-lane {
+    .l-service-experience .s-storage__workbench .c-copy__copy-lane {
       padding-block: var(--space-1);
     }
   }
-  .work-card.s-storage__workbench {
+  .l-work-card.s-storage__workbench {
     grid-template-rows: 42px minmax(0, 1fr) auto auto;
   }
-  .work-card.s-storage__workbench > .experience-visual,
-  .work-card.s-storage__workbench > .experience-config {
+  .l-work-card.s-storage__workbench > .l-experience-visual,
+  .l-work-card.s-storage__workbench > .l-experience-config {
     grid-row: 2;
   }
-  .s-storage__mode-pane {
+  .s-storage__mode-pane:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -834,91 +689,91 @@
     min-height: 0;
     min-width: 0;
   }
-  .s-storage__config-pane {
+  .s-storage__config-pane:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
   }
-  .s-storage__mode-footer {
+  .s-storage__mode-footer:where(:not([hidden])) {
     display: flex;
     gap: var(--storage-mode-footer-space);
     align-items: center;
     width: 100%;
     min-width: 0;
   }
-  .work-card .s-storage__stor-file {
+  .l-work-card .s-storage__stor-file {
     padding: var(--space-2) 0;
     gap: var(--space-2);
   }
-  .work-card .s-storage__stor-file-name strong {
+  .l-work-card .s-storage__stor-file-name strong {
     font-size: var(--font-caption);
   }
-  .work-card .s-storage__stor-file-name > span {
+  .l-work-card .s-storage__stor-file-name > span {
     font-size: var(--storage-capacity-detail-font);
   }
-  .work-card .s-storage__stepper {
+  .l-work-card .s-storage__stepper {
     gap: var(--storage-stepper-space);
   }
-  .work-card .s-storage__stepper button {
+  .l-work-card .s-storage__stepper button {
     min-width: 32px;
     min-height: 36px;
     width: 32px;
     height: 36px;
   }
-  .work-card .s-storage__stepper > [data-count] {
+  .l-work-card .s-storage__stepper > [data-count] {
     min-width: 18px;
     font-size: var(--font-caption);
   }
-  .work-card .c-copy__copy-lanes {
+  .l-work-card .c-copy__copy-lanes {
     gap: var(--space-2-half);
   }
-  .work-card .c-copy__copy-lane {
+  .l-work-card .c-copy__copy-lane {
     padding: var(--space-2-half) var(--space-3);
     border-radius: var(--storage-copy-lane-radius);
   }
-  .work-card .c-copy__copy-head strong {
+  .l-work-card .c-copy__copy-head strong {
     font-size: var(--font-caption);
   }
-  .work-card .c-copy__copy-foot {
+  .l-work-card .c-copy__copy-foot {
     font-size: var(--storage-capacity-label-font);
   }
-  .work-card .c-copy__copy-track {
+  .l-work-card .c-copy__copy-track {
     height: 10px;
   }
-  .work-card .c-copy__copy-clock {
+  .l-work-card .c-copy__copy-clock {
     font-size: var(--storage-capacity-label-font);
     line-height: 1.5;
     margin: var(--space-2) 0 0;
   }
   @media (max-width: 900px) {
-    .work-card.s-storage__workbench {
+    .l-work-card.s-storage__workbench {
       grid-template-rows: 40px auto auto auto auto;
     }
-    .work-card.s-storage__workbench > .experience-visual {
+    .l-work-card.s-storage__workbench > .l-experience-visual {
       grid-row: 2;
     }
-    .work-card.s-storage__workbench > .experience-config {
+    .l-work-card.s-storage__workbench > .l-experience-config {
       grid-row: 3;
     }
     .s-storage__mode-footer {
       gap: var(--space-3);
       flex-wrap: wrap;
     }
-    .work-card .s-storage__verdict {
+    .l-work-card .s-storage__verdict {
       text-align: right;
     }
   }
-  .work-card .s-storage__config-pane [aria-label="파일 추가"] {
+  .l-work-card .s-storage__config-pane [aria-label="파일 추가"]:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
     gap: 0;
   }
-  .work-card .s-storage__legend {
+  .l-work-card .s-storage__legend {
     margin: 0;
   }
-  .work-card .s-storage__file-caption {
+  .l-work-card .s-storage__file-caption {
     flex: none;
     padding: var(--space-1-half) var(--space-3);
     font-size: var(--storage-capacity-detail-font);
@@ -926,16 +781,16 @@
     color: var(--muted);
     border-top: 1px solid var(--border);
   }
-  :where(.work-card) .s-storage__window[data-refused="true"] .s-storage__file-caption {
+  :where(.l-work-card) .s-storage__window[data-refused="true"] .s-storage__file-caption {
     color: var(--red);
   }
-  .work-card .s-storage__verdict {
+  .l-work-card .s-storage__verdict {
     line-height: 1.5;
   }
-  :where(.work-card) [data-stage="storage-fill"][data-status="over"] .s-storage__verdict {
+  :where(.l-work-card) [data-stage="storage-fill"][data-status="over"] .s-storage__verdict {
     color: var(--red);
   }
-  .s-storage__capacity-label {
+  .s-storage__capacity-label:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     gap: var(--storage-capacity-label-space-2);
@@ -945,36 +800,36 @@
     font-size: var(--storage-capacity-detail-font);
     color: var(--muted);
   }
-  .work-card-footer .s-storage__capacity-choice .svc-enough-opt {
+  .l-work-card-footer .s-storage__capacity-choice .c-svc-enough-opt {
     gap: var(--storage-capacity-choice-space-2);
   }
-  .work-card .s-storage__capacity-detail {
+  .l-work-card .s-storage__capacity-detail {
     padding: 0;
   }
-  .work-card .s-storage__capacity-detail .cap-row {
+  .l-work-card .s-storage__capacity-detail .c-capacity__row {
     margin-top: var(--space-3);
   }
-  .work-card .s-storage__capacity-detail .cap-label {
+  .l-work-card .s-storage__capacity-detail .c-capacity__label {
     font-size: var(--font-body);
   }
   @media (max-width: 900px) {
-    .work-card .s-storage__file-caption {
+    .l-work-card .s-storage__file-caption {
       padding: var(--space-1) var(--storage-capacity-choice-space-2);
       font-size: var(--storage-file-caption-font);
     }
     .s-storage__capacity-label small {
       font-size: var(--storage-file-caption-font);
     }
-    .work-card-footer .s-storage__capacity-choice .svc-enough-opt {
+    .l-work-card-footer .s-storage__capacity-choice .c-svc-enough-opt {
       gap: var(--storage-capacity-label-space);
     }
   }
-  .work-card .s-storage__config-pane > h2 {
+  .l-work-card .s-storage__config-pane > h2 {
     margin-bottom: var(--space-4);
     font-size: var(--storage-config-pane-font);
     line-height: var(--storage-config-pane-line-height);
   }
-  .service-experience .work-card-tabs.s-storage__mode-switch {
+  .l-service-experience .l-work-card-tabs.s-storage__mode-switch:where(:not([hidden])) {
     display: flex;
     margin: 0;
     border: 0;
@@ -985,7 +840,7 @@
     border-radius: var(--storage-mode-switch-radius);
     background: transparent;
   }
-  .service-experience .work-card-tabs.s-storage__mode-switch button {
+  .l-service-experience .l-work-card-tabs.s-storage__mode-switch button {
     border: 0;
     border-radius: var(--storage-mode-switch-radius);
     font: inherit;
@@ -1002,74 +857,74 @@
     line-height: var(--font-line-caption);
     flex: 1 1 0;
   }
-  :where(.service-experience) .work-card.s-storage__workbench > :is(.experience-visual, .experience-config) {
+  :where(.l-service-experience) .l-work-card.s-storage__workbench > :is(.l-experience-visual, .l-experience-config) {
     grid-row: 1;
   }
-  .service-experience .s-storage__workbench > .experience-visual {
+  .l-service-experience .s-storage__workbench > .l-experience-visual {
     align-self: start;
     width: 100%;
   }
   @media (min-width: 901px) {
-    .service-experience .s-storage__workbench > .experience-visual {
+    .l-service-experience .s-storage__workbench > .l-experience-visual:where(:not([hidden])) {
       align-self: stretch;
       display: grid;
       grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     }
-    .s-storage__workbench .s-storage__mode-pane .workspace-desktop {
+    .s-storage__workbench .s-storage__mode-pane .c-workspace__desktop {
       flex: 1 1 0;
       height: auto;
       min-height: 160px;
     }
-    .s-storage__workbench > .experience-visual > .s-storage__mode-pane {
+    .s-storage__workbench > .l-experience-visual > .s-storage__mode-pane {
       grid-area: 1 / 1;
     }
-    .s-storage__workbench > .experience-config > .work-card-footer {
+    .s-storage__workbench > .l-experience-config > .l-work-card-footer {
       align-self: end;
       margin-top: 0;
       align-items: start;
       grid-area: 3 / 1;
     }
-    .s-storage__workbench .work-card-footer > .s-storage__mode-footer {
+    .s-storage__workbench .l-work-card-footer > .s-storage__mode-footer {
       grid-area: 1 / 1;
     }
-    :where(.service-experience) .s-storage__workbench :is(.s-storage__mode-pane, .s-storage__config-pane, .s-storage__mode-footer)[hidden] {
-      display: flex;
+    :where(.l-service-experience) .s-storage__workbench :is(.s-storage__mode-pane, .s-storage__config-pane, .s-storage__mode-footer)[hidden] {
+      display: none;
       visibility: hidden;
     }
-    :where(.service-experience) .s-storage__workbench .s-storage__mode-footer[hidden] {
-      display: grid;
+    :where(.l-service-experience) .s-storage__workbench .s-storage__mode-footer[hidden] {
+      display: none;
     }
-    :where(.s-storage__workbench) :where(.s-storage__config-pane:has(.seg[aria-label="옮길 파일"])) > .controls,
-    :where(.s-storage__config-pane) .ctl:has(> .seg[aria-label="옮길 파일"]) {
+    :where(.s-storage__workbench) :where(.s-storage__config-pane:has(.c-seg[aria-label="옮길 파일"])) > .l-controls,
+    :where(.s-storage__config-pane) .c-ctl:has(> .c-seg[aria-label="옮길 파일"]) {
       flex: 1 1 auto;
       min-height: 0;
     }
-    :where(.s-storage__config-pane) .ctl:has(> .seg[aria-label="옮길 파일"]) {
+    :where(.s-storage__config-pane) .c-ctl:has(> .c-seg[aria-label="옮길 파일"]) {
       flex-direction: column;
     }
-    :where(.s-storage__workbench) .s-storage__config-pane .seg[aria-label="옮길 파일"] {
+    :where(.s-storage__workbench) .s-storage__config-pane .c-seg[aria-label="옮길 파일"] {
       flex: 1 1 auto;
       grid-auto-rows: minmax(64px, 1fr);
     }
-    .s-storage__workbench > .experience-config > .s-storage__mode-switch {
+    .s-storage__workbench > .l-experience-config > .s-storage__mode-switch {
       grid-area: 1 / 1;
     }
-    .s-storage__workbench > .experience-config > .s-storage__config-pane {
+    .s-storage__workbench > .l-experience-config > .s-storage__config-pane {
       grid-area: 2 / 1;
     }
   }
-  .service-experience .s-storage__config-pane {
+  .l-service-experience .s-storage__config-pane {
     position: relative;
   }
-  .service-experience .s-storage__config-pane [aria-label="파일 추가"] {
+  .l-service-experience .s-storage__config-pane [aria-label="파일 추가"] {
     gap: 0;
     margin: 0;
   }
-  .service-experience .s-storage__config-pane .s-storage__stor-file {
+  .l-service-experience .s-storage__config-pane .s-storage__stor-file {
     padding-block: var(--space-2);
     gap: var(--space-2);
   }
-  .service-experience .s-storage__config-pane .s-storage__stor-file-name {
+  .l-service-experience .s-storage__config-pane .s-storage__stor-file-name {
     gap: var(--space-1);
   }
   .s-storage__config-pane .s-storage__stor-file-name strong {
@@ -1080,26 +935,26 @@
     font-size: var(--storage-capacity-label-font);
     line-height: var(--storage-config-pane-line-height-2);
   }
-  :where(.service-experience) .s-storage__config-pane [data-action="clear-files"]:focus {
+  :where(.l-service-experience) .s-storage__config-pane [data-action="clear-files"]:focus {
     outline: none;
   }
-  :where(.service-experience) .s-storage__config-pane [data-action="clear-files"]:focus-visible {
+  :where(.l-service-experience) .s-storage__config-pane [data-action="clear-files"]:focus-visible {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
   }
-  .service-experience .s-storage__mode-footer {
+  .l-service-experience .s-storage__mode-footer:where(:not([hidden])) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--ui-space-2);
   }
-  .s-storage__capacity-choice .svc-enough legend {
+  .s-storage__capacity-choice .c-svc-enough legend {
     margin-block-end: var(--ui-space-2);
     font-size: var(--storage-config-pane-font);
     line-height: var(--storage-config-pane-line-height);
     font-weight: 600;
   }
-  .service-experience .s-storage__capacity-choice .svc-enough-row {
+  .l-service-experience .s-storage__capacity-choice .c-svc-enough-row:where(:not([hidden])) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--ui-space-2);
@@ -1109,34 +964,34 @@
     white-space: normal;
     word-break: keep-all;
   }
-  .s-storage__workbench .s-storage__mode-footer .svc-enough-row {
+  .s-storage__workbench .s-storage__mode-footer .c-svc-enough-row {
     flex-wrap: wrap;
   }
-  .s-storage__workbench .s-storage__mode-footer .svc-enough-opt {
+  .s-storage__workbench .s-storage__mode-footer .c-svc-enough-opt {
     white-space: normal;
     word-break: keep-all;
   }
-  .experience-dialog-body .s-storage__capacity-detail {
+  .c-experience-dialog-body .s-storage__capacity-detail:where(:not([hidden])) {
     display: grid;
     gap: var(--ui-space-3);
   }
-  .experience-dialog-body .s-storage__capacity-detail .cap-row {
+  .c-experience-dialog-body .s-storage__capacity-detail .c-capacity__row {
     margin: 0;
     gap: var(--ui-space-1);
   }
-  .experience-dialog-body .s-storage__capacity-detail .cap-head {
+  .c-experience-dialog-body .s-storage__capacity-detail .c-capacity__head {
     flex-direction: row;
     align-items: baseline;
     gap: var(--ui-space-1) var(--ui-space-2);
   }
-  .experience-dialog-body .s-storage__legend h4 {
+  .c-experience-dialog-body .s-storage__legend h4 {
     margin: 0 0 var(--ui-space-1);
     font: var(--ui-label) var(--ui-font);
   }
-  .experience-dialog-body .s-storage__legend .cap-legend {
+  .c-experience-dialog-body .s-storage__legend .c-capacity__legend {
     margin: 0;
   }
-  .service-experience .work-card-tabs.s-storage__mode-switch::before {
+  .l-service-experience .l-work-card-tabs.s-storage__mode-switch::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -1144,7 +999,7 @@
     border-radius: var(--storage-mode-switch-radius);
     background: var(--soft);
   }
-  :where(:where(.service-experience) :where(.work-card-tabs.s-storage__mode-switch) button)::after {
+  :where(:where(.l-service-experience) :where(.l-work-card-tabs.s-storage__mode-switch) button)::after {
     content: "";
     position: absolute;
     z-index: -1;
@@ -1152,25 +1007,25 @@
     border-radius: inherit;
     pointer-events: none;
   }
-  :where(.service-experience) .work-card-tabs.s-storage__mode-switch button[aria-selected="true"] {
+  :where(.l-service-experience) .l-work-card-tabs.s-storage__mode-switch button[aria-selected="true"] {
     color: var(--storage-mode-switch-color);
     font-weight: 550;
     box-shadow: none;
   }
-  :where(:where(.service-experience) :where(.work-card-tabs.s-storage__mode-switch) button[aria-selected="true"])::after {
+  :where(:where(.l-service-experience) :where(.l-work-card-tabs.s-storage__mode-switch) button[aria-selected="true"])::after {
     background: var(--accent-on-light);
     box-shadow: inset 0 0 0 var(--storage-mode-switch-shadow) var(--selection-border);
   }
   @media (hover: hover) {
-    :where(.service-experience) :where(.work-card-tabs.s-storage__mode-switch) button:hover:not([aria-selected="true"]) {
+    :where(.l-service-experience) :where(.l-work-card-tabs.s-storage__mode-switch) button:hover:not([aria-selected="true"]) {
       color: var(--text);
     }
-    .work-card .s-storage__full-close:hover {
+    .l-work-card .s-storage__full-close:hover {
       background: var(--soft);
       color: var(--text);
     }
   }
-  .s-storage__workbench .s-storage__config-pane .seg {
+  .s-storage__workbench .s-storage__config-pane .c-seg {
     gap: var(--ui-space-2);
     width: 100%;
     padding: 0;
@@ -1178,65 +1033,65 @@
     background: transparent;
     grid-template-columns: minmax(0, 1fr);
   }
-  .s-storage__config-pane .seg strong {
+  .s-storage__config-pane .c-seg strong {
     font-weight: 600;
     font-size: var(--font-body);
     line-height: var(--storage-capacity-label-line-height);
   }
-  .s-storage__config-pane .seg small {
+  .s-storage__config-pane .c-seg small {
     color: var(--muted);
     font-weight: 450;
     font-size: var(--font-caption);
     line-height: var(--font-line-caption);
   }
-  .s-storage__config-pane .seg button.on {
+  .s-storage__config-pane .c-seg button[aria-checked="true"] {
     border-color: var(--selection-border);
     box-shadow: var(--selection-inset);
   }
-  .work-card .s-storage__capacity-label strong {
+  .l-work-card .s-storage__capacity-label strong {
     font-size: var(--font-body);
   }
-  .s-storage__workbench .s-storage__config-pane > .controls {
+  .s-storage__workbench .s-storage__config-pane > .l-controls {
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
     gap: var(--ui-space-6);
   }
-  .s-storage__config-pane > .controls > .ctl {
+  .s-storage__config-pane > .l-controls > .c-ctl {
     margin: 0;
   }
-  .s-storage__workbench .s-storage__capacity-choice .svc-enough-row {
+  .s-storage__workbench .s-storage__capacity-choice .c-svc-enough-row:where(:not([hidden])) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-auto-flow: row;
     gap: var(--ui-space-2);
   }
-  .s-storage__workbench .s-storage__capacity-choice .svc-enough-opt {
+  .s-storage__workbench .s-storage__capacity-choice .c-svc-enough-opt {
     min-height: 48px;
     padding: var(--ui-space-2) var(--ui-space-4);
   }
-  .s-storage__capacity-choice .svc-enough-opt > span {
+  .s-storage__capacity-choice .c-svc-enough-opt > span {
     flex: 1;
     min-width: 0;
   }
   .s-storage__workbench .s-storage__config-pane > h2 {
     margin: 0;
   }
-  .s-storage__workbench > .experience-config > .work-card-footer {
+  .s-storage__workbench > .l-experience-config > .l-work-card-footer {
     padding: var(--ui-space-3);
   }
   @media (min-width: 901px) and (max-height: 760px) {
     .s-storage__workbench .s-storage__config-pane .s-storage__stor-file {
       padding-block: var(--ui-space-1);
     }
-    .s-storage__workbench .s-storage__config-pane > .controls {
+    .s-storage__workbench .s-storage__config-pane > .l-controls {
       gap: var(--ui-space-4);
     }
   }
-  .service-experience .s-storage__workbench .s-storage__capacity-choice {
+  .l-service-experience .s-storage__workbench .s-storage__capacity-choice {
     position: relative;
   }
-  :where(.ctl:has(> .seg[aria-label="옮길 파일"])) > .ctl-label {
+  :where(.c-ctl:has(> .c-seg[aria-label="옮길 파일"])) > .c-ctl-label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1244,63 +1099,63 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  :where(.work-card) [data-stage="storage-move"][data-status="over"] .s-storage__verdict,
-  :where(.s-storage__drives) .cap-row.st-full .cap-status {
+  :where(.l-work-card) [data-stage="storage-move"][data-status="over"] .s-storage__verdict,
+  :where(.s-storage__drives) .c-capacity__row.c-status--full .c-capacity__status {
     color: var(--red);
   }
-  .service-experience .s-storage__drives .cap-rows {
+  .l-service-experience .s-storage__drives .c-capacity__rows {
     gap: var(--ui-space-2);
   }
-  .service-experience .s-storage__drives .cap-row {
+  .l-service-experience .s-storage__drives .c-capacity__row:where(:not([hidden])) {
     display: grid;
     gap: var(--ui-space-1);
     padding: 0;
     border: 0;
     background: transparent;
   }
-  .service-experience .s-storage__drives .cap-head {
+  .l-service-experience .s-storage__drives .c-capacity__head:where(:not([hidden])) {
     display: flex;
     flex-direction: row;
     align-items: baseline;
     justify-content: space-between;
     gap: var(--ui-space-4);
   }
-  .work-card .s-storage__drives .cap-label {
+  .l-work-card .s-storage__drives .c-capacity__label {
     font-size: var(--font-table);
     font-weight: 600;
     line-height: var(--font-line-caption);
     color: var(--muted);
   }
-  :where(.s-storage__drives) .cap-row.hl .cap-label {
+  :where(.s-storage__drives) .c-capacity__row.c-hl .c-capacity__label {
     color: var(--text);
   }
-  :where(.s-storage__drives) .cap-row.hl .cap-status {
+  :where(.s-storage__drives) .c-capacity__row.c-hl .c-capacity__status {
     color: var(--text);
     font-weight: 600;
   }
-  .s-storage__drives :is(.cap-head .ev, .cap-detail, .cap-line, .cap-label::after) {
+  .s-storage__drives :is(.c-capacity__head .c-evidence, .c-capacity__detail, .c-capacity__line, .c-capacity__label::after) {
     display: none;
   }
-  .work-card .s-storage__drives .cap-track {
+  .l-work-card .s-storage__drives .c-capacity__track {
     height: 8px;
     border-radius: var(--storage-copy-fill-radius);
   }
-  .service-experience .s-storage__drives .cap-seg {
+  .l-service-experience .s-storage__drives .c-capacity__seg {
     top: 0;
     bottom: 0;
   }
-  .s-storage__config-pane .seg[aria-label="옮길 파일"] button {
+  .s-storage__config-pane .c-seg[aria-label="옮길 파일"] button {
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     gap: 0;
   }
-  .work-card [data-stage="storage-copy"] .c-copy__copy-lanes {
+  .l-work-card [data-stage="storage-copy"] .c-copy__copy-lanes:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     gap: var(--ui-space-3);
   }
-  .work-card [data-stage="storage-copy"] .c-copy__copy-lane {
+  .l-work-card [data-stage="storage-copy"] .c-copy__copy-lane:where(:not([hidden])) {
     display: grid;
     grid-template-columns: 96px minmax(0, 1fr) 64px;
     grid-template-areas: "head track time"
@@ -1312,7 +1167,7 @@
     border-radius: 0;
     background: transparent;
   }
-  .work-card [data-stage="storage-copy"] .c-copy__copy-head {
+  .l-work-card [data-stage="storage-copy"] .c-copy__copy-head {
     grid-area: head;
     align-self: start;
   }
@@ -1321,30 +1176,30 @@
     font-weight: 600;
     line-height: var(--font-line-caption);
   }
-  [data-stage="storage-copy"] .c-copy__copy-head .ev,
-  .work-card [data-stage="storage-copy"] .c-copy__copy-result {
+  [data-stage="storage-copy"] .c-copy__copy-head .c-evidence,
+  .l-work-card [data-stage="storage-copy"] .c-copy__copy-result {
     display: none;
   }
-  .work-card [data-stage="storage-copy"] .c-copy__copy-track {
+  .l-work-card [data-stage="storage-copy"] .c-copy__copy-track {
     grid-area: track;
     height: 12px;
     border-radius: var(--storage-copy-track-radius-2);
     background: var(--storage-copy-track-background);
   }
-  .work-card [data-stage="storage-copy"] .c-copy__copy-fill {
+  .l-work-card [data-stage="storage-copy"] .c-copy__copy-fill {
     border-radius: var(--storage-copy-track-radius-2);
     background: var(--accent);
   }
-  .work-card [data-stage="storage-copy"] .c-copy__copy-foot {
+  .l-work-card [data-stage="storage-copy"] .c-copy__copy-foot:where(:not([hidden])) {
     display: contents;
   }
-  .work-card [data-stage="storage-copy"] .c-copy__copy-state {
+  .l-work-card [data-stage="storage-copy"] .c-copy__copy-state {
     grid-area: state;
     color: var(--muted);
     font-size: var(--storage-capacity-label-font);
     line-height: var(--storage-config-pane-line-height-2);
   }
-  .work-card [data-stage="storage-copy"] .c-copy__copy-time {
+  .l-work-card [data-stage="storage-copy"] .c-copy__copy-time {
     grid-area: time;
     color: var(--text);
     font-size: var(--font-table);
@@ -1358,14 +1213,14 @@
   :where([data-stage="storage-copy"]) .c-copy__copy-lane[data-refused="true"] .c-copy__copy-state {
     color: var(--red);
   }
-  [data-stage="storage-move"] > .transport .c-copy__copy-clock {
+  [data-stage="storage-move"] > .c-transport .c-copy__copy-clock {
     margin: 0 0 0 auto;
     color: var(--muted);
     font-size: var(--storage-capacity-label-font);
     line-height: var(--storage-config-pane-line-height-2);
   }
   @media (max-width: 900px) {
-    [data-stage="storage-move"] > .transport .c-copy__copy-clock {
+    [data-stage="storage-move"] > .c-transport .c-copy__copy-clock {
       flex-basis: 100%;
       margin: 0;
     }
@@ -1373,7 +1228,7 @@
   [data-stage="storage-move"] .s-storage__verdict > span {
     white-space: nowrap;
   }
-  .work-card .s-storage__full-alert {
+  .l-work-card .s-storage__full-alert:where(:not([hidden])) {
     position: absolute;
     z-index: 5;
     top: var(--ui-space-6);
@@ -1391,10 +1246,10 @@
     box-shadow: var(--storage-full-alert-shadow);
     color: var(--text);
   }
-  .work-card .s-storage__full-alert[hidden] {
+  .l-work-card .s-storage__full-alert[hidden] {
     display: none;
   }
-  .work-card .s-storage__full-icon {
+  .l-work-card .s-storage__full-icon:where(:not([hidden])) {
     display: grid;
     place-items: center;
     width: 32px;
@@ -1405,22 +1260,22 @@
     font-size: var(--font-body);
     font-weight: 700;
   }
-  .work-card .s-storage__full-body {
+  .l-work-card .s-storage__full-body:where(:not([hidden])) {
     display: grid;
     gap: var(--ui-space-1);
   }
-  .work-card .s-storage__full-actions {
+  .l-work-card .s-storage__full-actions:where(:not([hidden])) {
     display: flex;
     flex-wrap: wrap;
     gap: var(--ui-space-2);
     margin-top: var(--ui-space-2);
   }
-  .work-card .s-storage__full-actions .btn {
+  .l-work-card .s-storage__full-actions .c-button {
     min-height: 40px;
     margin: 0;
     font-size: var(--font-caption);
   }
-  .work-card .s-storage__full-close {
+  .l-work-card .s-storage__full-close:where(:not([hidden])) {
     display: grid;
     place-items: center;
     width: 32px;
@@ -1433,7 +1288,7 @@
     font-size: var(--storage-config-pane-font);
     cursor: pointer;
   }
-  [data-stage="storage-move"] > .transport .s-storage__realtime {
+  [data-stage="storage-move"] > .c-transport .s-storage__realtime {
     min-height: 44px;
     margin: 0 0 0 auto;
     padding: 0 var(--ui-space-2);
@@ -1443,12 +1298,12 @@
     margin-left: 0;
   }
   @media (max-width: 900px) {
-    [data-stage="storage-move"] > .transport .s-storage__realtime {
+    [data-stage="storage-move"] > .c-transport .s-storage__realtime {
       margin-left: 0;
     }
   }
-  [data-stage="storage-move"] > .transport .s-storage__realtime,
-  :where([data-stage="storage-move"]) > .transport .s-storage__realtime[aria-pressed] {
+  [data-stage="storage-move"] > .c-transport .s-storage__realtime,
+  :where([data-stage="storage-move"]) > .c-transport .s-storage__realtime[aria-pressed] {
     border: 0;
     background: transparent;
     box-shadow: none;
@@ -1457,20 +1312,20 @@
     text-underline-offset: 3px;
   }
   @media (min-width: 901px) and (min-height: 761px) {
-    .service-experience .s-storage__workbench > :is(.experience-visual, .experience-config) {
+    .l-service-experience .s-storage__workbench > :is(.l-experience-visual, .l-experience-config) {
       min-height: 544px;
     }
   }
-  .s-storage__capacity-choice [data-enough] .svc-enough-row {
+  .s-storage__capacity-choice [data-enough] .c-svc-enough-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--ui-space-2);
   }
-  .s-storage__capacity-choice [data-enough] .svc-enough-opt {
+  .s-storage__capacity-choice [data-enough] .c-svc-enough-opt {
     min-width: 0;
     min-height: 68px;
     padding: var(--ui-space-2) var(--ui-space-3);
   }
-  .s-storage__capacity-choice [data-enough] .s-storage__capacity-label {
+  .s-storage__capacity-choice [data-enough] .s-storage__capacity-label:where(:not([hidden])) {
     display: grid;
     justify-items: start;
     gap: 0;
@@ -1491,26 +1346,26 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .s-storage__capacity-choice [data-enough="storage-speed"] .svc-enough-opt {
+  .s-storage__capacity-choice [data-enough="storage-speed"] .c-svc-enough-opt {
     padding-inline: var(--ui-space-2);
   }
   [data-enough="storage-speed"] .s-storage__capacity-label strong {
     font-size: var(--font-caption);
     white-space: nowrap;
   }
-  .compact .c-copy__copy-lane {
+  .c-compact .c-copy__copy-lane {
     grid-template-columns: 96px 1fr;
   }
   @media (max-width: 640px) {
-    .compact .c-copy__copy-lane {
+    .c-compact .c-copy__copy-lane {
       grid-template-columns: 1fr;
     }
   }
-  .work-card .s-storage__full-body strong {
+  .l-work-card .s-storage__full-body strong {
     font-size: var(--font-body);
     line-height: var(--storage-capacity-label-line-height);
   }
-  .work-card .s-storage__full-body p {
+  .l-work-card .s-storage__full-body p {
     margin: 0;
     color: var(--muted);
     font-size: var(--font-caption);

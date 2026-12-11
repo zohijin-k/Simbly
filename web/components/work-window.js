@@ -11,7 +11,7 @@ const landscape = () =>
     block("s-memory__preview-mountain s-memory__mountain-front"),
   );
 export function workWindowContent(id) {
-  const body = block(`workspace-window-content app-surface s-memory__app-surface-${id}`);
+  const body = block(`c-workspace__window-content c-app-surface s-memory__app-surface-${id}`);
   body.setAttribute("aria-hidden", "true");
   if (id === "code") {
     const lines = [
@@ -128,17 +128,17 @@ export function workWindowContent(id) {
   } else if (id === "messenger") {
     body.append(
       block(
-        "message-sidebar",
-        block("message-avatar"),
-        block("message-avatar"),
-        block("message-avatar"),
+        "c-message-sidebar",
+        block("c-message-avatar"),
+        block("c-message-avatar"),
+        block("c-message-avatar"),
       ),
       block(
-        "message-thread",
-        block("message-bubble", "초안 확인"),
-        block("message-bubble mine", "수정 사항 2개"),
-        block("message-bubble", "함께 작업 중"),
-        block("message-input", text("", "메시지"), text("", "↑")),
+        "c-message-thread",
+        block("c-message-bubble", "초안 확인"),
+        block("c-message-bubble c-mine", "수정 사항 2개"),
+        block("c-message-bubble", "함께 작업 중"),
+        block("c-message-input", text("", "메시지"), text("", "↑")),
       ),
     );
   } else if (id === "docs") {
@@ -150,12 +150,12 @@ export function workWindowContent(id) {
         text("s-memory__document-subtitle", "함께 만드는 다음 계획"),
         block("s-memory__document-rule"),
         block("s-memory__document-paragraph"),
-        block("s-memory__document-paragraph short"),
+        block("s-memory__document-paragraph c-short"),
         block(
           "s-memory__document-chart",
-          block("chart-bar"),
-          block("chart-bar"),
-          block("chart-bar"),
+          block("c-chart-bar"),
+          block("c-chart-bar"),
+          block("c-chart-bar"),
         ),
       ),
     );
@@ -164,7 +164,7 @@ export function workWindowContent(id) {
       block(
         "s-memory__music-cover",
         block("s-memory__music-orbit"),
-        block("s-memory__music-orbit second"),
+        block("s-memory__music-orbit c-second"),
         text("s-memory__music-cover-title", "FOCUS"),
       ),
       block(
@@ -178,20 +178,20 @@ export function workWindowContent(id) {
   } else if (id === "vm") {
     body.append(
       block(
-        "vm-desktop",
-        block("vm-grid", ...Array.from({ length: 4 }, () => block("vm-tile"))),
+        "c-vm-desktop",
+        block("c-vm-grid", ...Array.from({ length: 4 }, () => block("c-vm-tile"))),
         block(
-          "vm-console",
-          block("vm-title", "Virtual workspace"),
-          text("vm-prompt", "guest@workspace:~$"),
+          "c-vm-console",
+          block("c-vm-title", "Virtual workspace"),
+          text("c-vm-prompt", "guest@workspace:~$"),
           text("vm-command", "_"),
         ),
       ),
       block(
-        "vm-dock",
-        block("vm-dock-icon"),
-        block("vm-dock-icon"),
-        block("vm-dock-icon"),
+        "c-vm-dock",
+        block("c-vm-dock-icon"),
+        block("c-vm-dock-icon"),
+        block("c-vm-dock-icon"),
       ),
     );
   }

@@ -20,14 +20,14 @@ export function storageStudio(page, ctx) {
   const st = sv(ctx).storage;
   const s = ctx.svc.storage;
   const fillStage = h("div", {
-    class: "svc-stage",
+    class: "c-svc-stage",
     "data-stage": "storage-fill",
   });
   const fileScene = h("div", {
-    class: "workspace-desktop s-storage__file-scene s-storage__window-desktop",
+    class: "c-workspace__desktop s-storage__file-scene s-storage__window-desktop",
     "aria-label": "현재 담은 파일",
   });
-  const fileChange = h("p", { class: "workload-feedback", role: "status" });
+  const fileChange = h("p", { class: "c-workload-feedback", role: "status" });
   const storageTotal = h("strong", { class: "c-usage__total memory-number" });
   const storageVerdict = h("p", {
     class: "s-storage__verdict",
@@ -37,7 +37,7 @@ export function storageStudio(page, ctx) {
   const fillDrives = createCapacityBars(fillDrivesBody, {
     ariaLabel: "같은 파일을 용량별로 담은 결과",
   });
-  const meterCaption = h("p", { class: "workspace-caption" });
+  const meterCaption = h("p", { class: "c-workspace__caption" });
   fillStage.append(
     fileScene,
     h(
@@ -74,20 +74,20 @@ export function storageStudio(page, ctx) {
     legendBody,
   );
   const fileBar = h("div", {
-    class: "actions",
+    class: "l-actions",
     role: "group",
     "aria-label": "파일 추가",
   });
   const copyStage = h("div", {
-    class: "svc-stage",
+    class: "c-svc-stage",
     "data-stage": "storage-copy",
     tabindex: -1,
     role: "region",
     "aria-label": "파일 옮기는 과정",
   });
-  const copyCtl = h("div", { class: "controls" });
+  const copyCtl = h("div", { class: "l-controls" });
   const moveScene = h("div", {
-    class: "workspace-desktop s-storage__window-desktop s-storage__move-scene",
+    class: "c-workspace__desktop s-storage__window-desktop s-storage__move-scene",
     "aria-label": "옮길 파일",
   });
   const moveTotal = h("strong", { class: "c-usage__total memory-number" });
@@ -96,13 +96,13 @@ export function storageStudio(page, ctx) {
     "aria-live": "polite",
   });
   const copyTransport = h("div", {
-    class: "transport",
+    class: "c-transport transport",
     role: "toolbar",
     "aria-label": "복사 제어",
   });
   const moveStage = h(
     "div",
-    { class: "svc-stage", "data-stage": "storage-move" },
+    { class: "c-svc-stage", "data-stage": "storage-move" },
     moveScene,
     h(
       "div",
@@ -119,22 +119,22 @@ export function storageStudio(page, ctx) {
     copyTransport,
   );
   const copyResult = h("div", {
-    class: "svc-result",
+    class: "c-svc-result",
     "data-result": "storage",
     hidden: true,
   });
   const copyNote = h("p", {
-    class: "small muted",
+    class: "c-text--small c-text--muted muted",
     "aria-live": "polite",
     "data-copy-note": "",
   });
   const enoughSlot = h("div", { class: "s-storage__decisions" });
   const capacityChoice = h("section", {
-    class: "inline-decision s-storage__capacity-choice",
+    class: "c-inline-decision s-storage__capacity-choice",
   });
   // The speed card reuses the capacity card's rows so both tabs end on the same card.
   const speedChoice = h("section", {
-    class: "inline-decision s-storage__capacity-choice storage-speed-choice",
+    class: "c-inline-decision s-storage__capacity-choice storage-speed-choice",
   });
   enoughSlot.append(capacityChoice, speedChoice);
   const comparisonBody = h("div");
@@ -257,7 +257,7 @@ export function storageStudio(page, ctx) {
     enoughSlot,
     h(
       "section",
-      { class: "experience-evidence", "data-section": "units" },
+      { class: "c-experience-evidence", "data-section": "units" },
       h("h3", {}, "용량 표기와 실제로 보이는 숫자가 다른 이유"),
       h(
         "ul",

@@ -1,281 +1,3 @@
-@layer legacy {
-/* 작업과 기준 (#/my-specs) and the detailed comparison (#/compare/*).
-   Rule order inside and across files is part of the cascade: the restructure kept every pair of rules that
-   can style the same element with the same property and specificity in its original order. */
-
-:is(.s-home, .svc-studio, .s-compare__svc-compare, .s-my-specs__records-page) {
-  --product-canvas: var(--soft);
-  --product-line: var(--border);
-  letter-spacing: normal;
-}
-
-:is(.tool-shell, .s-home) :is(button, .btn):not(:disabled) {
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  :is(.tool-shell, .s-home) .btn.primary:not(:disabled):hover {
-    border-color: var(--primary-action-hover);
-    box-shadow: inset 0 0 0 1px var(--primary-action-hover);
-  }
-}
-
-:is(.service-experience) :is(.btn, summary) {
-  word-break: keep-all;
-}
-
-.section-title {
-  margin-top: 16px;
-}
-
-.table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-.prov ul {
-  margin: 6px 0 0;
-  padding-left: 16px;
-  max-width: 420px;
-}
-.spec-list {
-  display: flex;
-  flex-direction: column;
-}
-.spec {
-  border-top: 1px solid var(--border);
-  padding: 14px 0;
-}
-
-.chip {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 0 6px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 500;
-  background: var(--blue-soft);
-  color: var(--blue);
-  vertical-align: 1px;
-}
-.studio-head .lede {
-  margin-bottom: 12px;
-  max-width: 70ch;
-}
-/* ---------------------------------------------------------------- phase 4: specification intelligence */
-.verdict {
-  font-size: 13px;
-  padding: 1px 6px;
-  border-radius: var(--radius);
-  font-weight: 600;
-}
-
-.tl.cmd {
-  color: #9fd3ff;
-}
-.tl.ok {
-  color: #a8e0b8;
-}
-.tl.run {
-  color: #f4cf86;
-}
-.tl.done {
-  color: #fff;
-  font-weight: 600;
-}
-
-/* My Specs */
-.spec-doc {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  padding: 16px 20px;
-}
-.spec-sec {
-  border-top: 1px solid var(--border);
-  padding-top: 8px;
-  margin-top: 12px;
-}
-.spec-sec ul {
-  margin: 0;
-  padding-left: 18px;
-}
-.findings ul {
-  padding-left: 18px;
-  margin: 4px 0;
-}
-
-.v-meets {
-  color: var(--green);
-}
-.v-does-not-meet {
-  color: var(--red);
-}
-.v-uncertain {
-  color: var(--amber);
-}
-.v-illustrative,
-.v-unknown,
-.v-not-comparable {
-  color: var(--unknown);
-  font-weight: 500;
-}
-.diff-table,
-.spec-matrix {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 14px;
-}
-.diff-table th,
-.diff-table td,
-.spec-matrix th,
-.spec-matrix td {
-  padding: 6px 8px;
-  border-bottom: 1px solid var(--border);
-  text-align: left;
-  vertical-align: top;
-}
-
-/* Phase 5 · My Specs summary */
-
-/* Studios: generous stages, limited control groups, details below the experience. */
-.svc-tabbar {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--border);
-  gap: 16px;
-}
-
-/* ---------------------------------------------------------------- summary */
-
-@media (max-width: 900px) {
-  .svc-tabbar {
-    gap: 0;
-  }
-
-}
-
-.tool-content .studio-head .lede {
-  color: var(--muted);
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.7;
-  max-width: 52em;
-}
-
-@media (max-width: 640px) {
-  .tool-content .studio-head .lede {
-    font-size: 16px;
-  }
-
-}
-
-/* Configuration Experience: extends the existing product design, without new brand tokens. */
-
-:is(.studio-experiences, .experience-switch) {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding-inline: 4px;
-  justify-self: start;
-}
-
-.experience-switch {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-}
-
-:is(.experience-dialog) {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  bottom: auto;
-  right: auto;
-  margin: 0;
-  transform: translate(-50%, -50%);
-  width: min(640px, calc(100vw - 48px));
-  max-height: calc(100dvh - 48px);
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 24px 80px #0002;
-  overflow: hidden;
-}
-.work-card .experience-dialog-header h2 {
-  margin: 0;
-  font-size: 20px;
-  line-height: 28px;
-}
-
-@media (max-width: 600px) {
-  :is(.experience-dialog) {
-    width: calc(100vw - 32px);
-    max-height: calc(100dvh - 32px);
-    border-radius: 20px;
-  }
-}
-
-.experience-dialog {
-  width: min(896px, calc(100% - var(--ui-space-12)));
-}
-.experience-dialog-compact {
-  width: min(480px, calc(100% - var(--ui-space-12)));
-}
-
-@media (max-width: 600px) {
-  :is(.experience-dialog, .experience-dialog-compact) {
-    width: calc(100% - var(--ui-space-8));
-  }
-}
-
-/* Spec menu: a local navigation bar. Plain text items on one divider line; the current item is underlined. */
-.studio-experiences {
-  gap: var(--ui-space-8);
-  padding-inline: 0;
-  align-self: stretch;
-}
-
-@media (max-width: 600px) {
-  .studio-experiences {
-    gap: var(--ui-space-6);
-  }
-}
-
-/* Work summary: two cards on the same grid as the criteria cards below (no outer panel). */
-
-/* Experience criteria: a 2 × 2 grid; each card reads title → value with its evidence tag → detail → link. */
-
-/* Empty criteria: the same card as the others, with a card-sized title rather than a page-sized one. */
-
-@media (max-width: 640px) {
-
-  /* Three narrow columns wrap every note; on a phone each goal is one row: name and value, note beneath. */
-
-}
-
-/* Section folds: the rule above, a quiet count or note beside the title. */
-
-/* The fold inside the criteria card: the summary lines up with its link; opened, the facts read as rows. */
-
-/* Opening the facts in the criteria card must not stretch the work card beside it into an empty panel. */
-
-/* Research fold, nothing saved: a short note and its action, at the fold's text size. */
-
-/* A goal that is not set reads "없음" in the muted value style, never a bold 0GB. */
-
-/* The work card's choose-work button sits in the action row like the links beside it. */
-
-/* Criteria not chosen yet keep their place in the 2 × 2 grid: same card, a muted state, one link. */
-
-}
-
 /* my-specs — 화면이 소유하는 작업 장면, 조작 및 결과. */
 @layer screens {
   :root {
@@ -320,7 +42,7 @@
     max-width: 1360px;
     padding: 0 var(--space-10) var(--records-my-specs-records-page-space);
   }
-  .page.s-my-specs__records-page {
+  .l-page.s-my-specs__records-page {
     max-width: var(--service-width);
     margin-inline: auto;
   }
@@ -333,7 +55,7 @@
     padding: var(--ui-space-6) var(--ui-gutter) var(--ui-space-12);
     overflow: visible;
   }
-  .page:is(.s-my-specs__records-page) {
+  .l-page:is(.s-my-specs__records-page) {
     width: 100%;
     max-width: none;
     min-height: 0;
@@ -367,11 +89,11 @@
       padding-top: var(--space-4);
     }
   }
-  :where(:is(.s-my-specs__records-page)) :is(.btn.text:not(.danger), a:not(.btn, .studio-experiences a)) {
+  :where(:is(.s-my-specs__records-page)) :is(.c-button.c-button--text:not(.c-danger), a:not(.c-button, .c-studio-experiences a)) {
     color: var(--accent);
   }
   @media (prefers-reduced-motion: reduce) {
-    :is(.s-my-specs__records-page) :is(button, .btn, .svc-enough-opt) {
+    :is(.s-my-specs__records-page) :is(button, .c-button, .c-svc-enough-opt) {
       transition: none !important;
       transform: none !important;
     }
@@ -379,12 +101,12 @@
   .s-my-specs__svc-sum-list a {
     color: var(--text);
   }
-  .s-my-specs__svc-sum-text a {
+  .s-my-specs__svc-sum-text a:where(:not([hidden])) {
     display: inline-block;
     font-size: var(--font-table);
     margin-top: var(--space-2);
   }
-  .s-my-specs__records-page .btn {
+  .s-my-specs__records-page .c-button {
     min-height: 44px;
     border-radius: var(--records-my-specs-records-page-radius);
     font-size: var(--font-table);
@@ -396,16 +118,16 @@
     margin: 0 0 var(--space-4-half);
     font-weight: 650;
   }
-  .s-my-specs__records-page .btn.primary {
+  .s-my-specs__records-page .c-button.c-button--primary {
     background: var(--primary-action);
     border-color: var(--primary-action);
     color: var(--on-primary-action);
   }
-  :is(.s-my-specs__records-page) :is(button, .btn, select, summary, .svc-enough-opt) {
+  :is(.s-my-specs__records-page) :is(button, .c-button, select, summary, .c-svc-enough-opt) {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
-  :is(.s-my-specs__records-page) :is(button, .btn, .svc-enough-opt) {
+  :is(.s-my-specs__records-page) :is(button, .c-button, .c-svc-enough-opt) {
     transition: background-color 140ms ease,
     border-color 140ms ease,
     box-shadow 140ms ease,
@@ -414,7 +136,7 @@
   :is(.s-my-specs__records-page) button:disabled {
     cursor: default;
   }
-  :is(.s-my-specs__records-page) .btn {
+  :is(.s-my-specs__records-page) .c-button {
     border-radius: var(--records-my-specs-records-page-radius-2);
     font-weight: 550;
     min-height: 46px;
@@ -422,22 +144,22 @@
     line-height: 1.5;
     box-shadow: none;
   }
-  :is(.s-my-specs__records-page) .btn.primary {
+  :is(.s-my-specs__records-page) .c-button.c-button--primary {
     background: var(--primary-action);
     border-color: var(--primary-action);
     color: var(--on-primary-action);
   }
-  :is(.s-my-specs__records-page) .btn.text {
+  :is(.s-my-specs__records-page) .c-button.c-button--text {
     border-color: transparent;
     background: transparent;
     text-decoration: none;
     color: var(--muted);
   }
   @media (hover: hover) {
-    :where(.s-my-specs__records-page) :is(.btn, button):not(:disabled):hover {
+    :where(.s-my-specs__records-page) :is(.c-button, button):not(:disabled):hover {
       border-color: var(--muted);
     }
-    :is(.s-my-specs__records-page) :is(.svc-enough-opt):hover {
+    :is(.s-my-specs__records-page) :is(.c-svc-enough-opt):hover {
       border-color: var(--muted);
     }
   }
@@ -446,7 +168,7 @@
     letter-spacing: 0;
     margin: 0;
   }
-  :is(.s-my-specs__records-page) .btn.primary {
+  :is(.s-my-specs__records-page) .c-button.c-button--primary {
     min-height: 44px;
     padding: var(--space-2-half) var(--space-5);
     border-radius: var(--records-my-specs-records-page-radius-3);
@@ -464,13 +186,13 @@
     font-size: var(--font-table);
     line-height: var(--records-my-specs-records-page-line-height);
   }
-  :is(.s-my-specs__records-page) .btn:not(.text) {
+  :is(.s-my-specs__records-page) .c-button:not(.c-button--text) {
     border-radius: var(--surface-control-radius);
   }
-  :is(.s-my-specs__records-page) .btn.primary {
+  :is(.s-my-specs__records-page) .c-button.c-button--primary {
     border-radius: var(--records-my-specs-records-page-radius-3);
   }
-  .s-my-specs__records-page :is(.s-my-specs__personal-scope, .s-my-specs__research-goals) > summary {
+  .s-my-specs__records-page :is(.s-my-specs__personal-scope, .s-my-specs__research-goals) > summary:where(:not([hidden])) {
     display: flex;
     align-items: center;
     gap: var(--ui-space-2);
@@ -523,13 +245,13 @@
     font-size: var(--records-my-specs-svc-summary-font);
     font-weight: 600;
   }
-  .s-my-specs__svc-summary {
+  .s-my-specs__svc-summary:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     padding-top: var(--space-8);
     gap: var(--space-5);
   }
-  .s-my-specs__svc-sum-list {
+  .s-my-specs__svc-sum-list:where(:not([hidden])) {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -537,7 +259,7 @@
     flex-direction: column;
     gap: 0;
   }
-  .s-my-specs__svc-sum-list li {
+  .s-my-specs__svc-sum-list li:where(:not([hidden])) {
     display: grid;
     border-bottom: 1px solid var(--border);
     align-items: baseline;
@@ -550,7 +272,7 @@
     font-size: var(--records-my-specs-records-page-font);
     line-height: 1.8;
   }
-  .s-my-specs__svc-myspecs {
+  .s-my-specs__svc-myspecs:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
@@ -559,7 +281,7 @@
     font-size: var(--font-body);
     font-weight: 600;
   }
-  .s-my-specs__svc-summary .notice {
+  .s-my-specs__svc-summary .c-notice {
     margin-top: var(--space-2);
     border: 0;
     background: transparent;
@@ -612,7 +334,7 @@
       padding: var(--space-7) var(--space-6);
     }
   }
-  .s-my-specs__saved-condition-detail {
+  .s-my-specs__saved-condition-detail:where(:not([hidden])) {
     display: block;
     font-size: var(--font-table);
     font-weight: 400;
@@ -633,12 +355,12 @@
     color: var(--muted);
     font-size: var(--font-table);
   }
-  .s-my-specs__records-page .s-my-specs__records-heading .lede {
+  .s-my-specs__records-page .s-my-specs__records-heading .c-lede {
     font: var(--ui-body) var(--ui-font);
     color: var(--muted);
     margin: 0;
   }
-  :where(.s-my-specs__records-page) .s-my-specs__personal-specification-footer > .btn.text {
+  :where(.s-my-specs__records-page) .s-my-specs__personal-specification-footer > .c-button.c-button--text {
     min-height: 44px;
     padding: 0;
     color: var(--accent);
@@ -656,15 +378,15 @@
       padding-top: var(--space-10);
     }
   }
-  .page.s-my-specs__records-page {
+  .l-page.s-my-specs__records-page:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
   }
-  .page.s-my-specs__records-page {
+  .l-page.s-my-specs__records-page {
     gap: var(--ui-space-12, 48px);
   }
   @media (max-width: 640px) {
-    .page.s-my-specs__records-page {
+    .l-page.s-my-specs__records-page {
       gap: var(--space-10);
     }
   }
@@ -676,11 +398,11 @@
     cursor: pointer;
     font-size: var(--font-body);
   }
-  :is(.s-my-specs__records-page) :is(button, .btn):not(:disabled) {
+  :is(.s-my-specs__records-page) :is(button, .c-button):not(:disabled) {
     cursor: pointer;
   }
   @media (hover: hover) {
-    :where(:where(:is(.s-my-specs__records-page)) .btn.primary:not(:disabled):hover) {
+    :where(:where(:is(.s-my-specs__records-page)) .c-button.c-button--primary:not(:disabled):hover) {
       border-color: var(--primary-action-hover);
       box-shadow: inset 0 0 0 var(--records-my-specs-records-page-shadow) var(--primary-action-hover);
     }
@@ -688,17 +410,17 @@
   .s-my-specs__records-page .s-my-specs__purchase-profile-record p {
     margin: 0;
   }
-  .s-my-specs__records-page .s-my-specs__personal-specification > .small {
+  .s-my-specs__records-page .s-my-specs__personal-specification > .c-text--small {
     margin: var(--space-4) 0 var(--space-2);
     font-size: var(--records-my-specs-records-page-font-2);
     line-height: var(--font-line-caption);
   }
-  .s-my-specs__records-page .s-my-specs__personal-specification > .btn {
+  .s-my-specs__records-page .s-my-specs__personal-specification > .c-button {
     padding: var(--space-2) 0;
     font-size: var(--font-table);
     line-height: var(--records-my-specs-records-page-line-height);
   }
-  :is(.s-my-specs__records-page) :is(.btn, summary) {
+  :is(.s-my-specs__records-page) :is(.c-button, summary) {
     word-break: keep-all;
   }
   :where(:where(.s-my-specs__records-page) :where(:is(.s-my-specs__personal-scope, .s-my-specs__research-goals)) > summary)::after {
@@ -731,7 +453,7 @@
     margin: var(--space-4) 0 0;
     padding: var(--space-3) 0 0;
   }
-  .s-my-specs__records-page .s-my-specs__svc-summary > :is(.notice, [data-missing]) {
+  .s-my-specs__records-page .s-my-specs__svc-summary > :is(.c-notice, [data-missing]) {
     margin: var(--space-4) 0 0;
     padding: 0;
     border: 0;
@@ -744,7 +466,7 @@
     margin: 0;
     padding: var(--space-4) 0;
   }
-  .s-my-specs__records-page .s-my-specs__personal-specification-footer > .btn {
+  .s-my-specs__records-page .s-my-specs__personal-specification-footer > .c-button {
     min-height: 44px;
     padding: var(--space-3) 0;
     font-size: var(--font-table);
@@ -758,12 +480,12 @@
     padding: var(--space-4) 0;
     border-top: 1px solid var(--border);
   }
-  .s-my-specs__sum-list {
+  .s-my-specs__sum-list:where(:not([hidden])) {
     display: grid;
     gap: var(--space-2);
     margin: 0;
   }
-  .s-my-specs__sum-row {
+  .s-my-specs__sum-row:where(:not([hidden])) {
     display: grid;
     grid-template-columns: minmax(150px, 210px) 1fr;
     gap: var(--space-3);
@@ -788,14 +510,14 @@
   .s-my-specs__research-goals {
     margin-top: var(--space-7);
   }
-  .s-my-specs__records-page > .lede {
+  .s-my-specs__records-page > .c-lede {
     color: var(--muted);
     margin: 0;
     font-size: var(--font-heading-3);
     line-height: 1.7;
     max-width: 52em;
   }
-  .s-my-specs__records-page .s-my-specs__svc-sum-list > li {
+  .s-my-specs__records-page .s-my-specs__svc-sum-list > li:where(:not([hidden])) {
     grid-template-columns: 1fr 1fr;
     border: 0;
     display: flex;
@@ -813,7 +535,7 @@
     font-size: var(--font-table);
     line-height: var(--records-my-specs-records-page-line-height);
   }
-  .s-my-specs__records-page .s-my-specs__svc-sum-text a {
+  .s-my-specs__records-page .s-my-specs__svc-sum-text a:where(:not([hidden])) {
     display: inline-block;
     min-height: 44px;
     margin-top: var(--space-2);
@@ -822,7 +544,7 @@
     line-height: var(--font-line-caption);
   }
   @media (max-width: 640px) {
-    .s-my-specs__records-page > .lede {
+    .s-my-specs__records-page > .c-lede {
       font-size: var(--font-body);
     }
     .s-my-specs__records-page .s-my-specs__svc-sum-list > li {
@@ -845,7 +567,7 @@
     line-height: 1.8;
     color: var(--muted);
   }
-  .s-my-specs__personal-capacity-goals {
+  .s-my-specs__personal-capacity-goals:where(:not([hidden])) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-8);
@@ -869,7 +591,7 @@
     font-size: var(--records-my-specs-records-page-font);
     line-height: 1.8;
   }
-  :where(.s-my-specs__personal-scope) :where(dl) > div {
+  :where(.s-my-specs__personal-scope) :where(dl) > div:where(:not([hidden])) {
     display: grid;
     grid-template-columns: 130px minmax(0, 1fr);
     gap: var(--space-6);
@@ -892,12 +614,12 @@
       font-size: var(--records-my-specs-personal-specification-font-2);
     }
   }
-  .s-my-specs__records-page .s-my-specs__records-heading {
+  .s-my-specs__records-page .s-my-specs__records-heading:where(:not([hidden])) {
     display: grid;
     gap: var(--space-2);
     padding: 0;
   }
-  .s-my-specs__records-page .s-my-specs__records-overview {
+  .s-my-specs__records-page .s-my-specs__records-overview:where(:not([hidden])) {
     display: grid;
   }
   .s-my-specs__records-page .s-my-specs__purchase-profile-record {
@@ -923,7 +645,7 @@
   .s-my-specs__records-page .s-my-specs__svc-summary > h2 {
     font: var(--ui-section) var(--ui-font);
   }
-  .s-my-specs__records-page .s-my-specs__purchase-profile-record {
+  .s-my-specs__records-page .s-my-specs__purchase-profile-record:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -948,10 +670,10 @@
   .s-my-specs__records-page .s-my-specs__records-local-note {
     color: var(--muted);
   }
-  .s-my-specs__records-page .s-my-specs__records-profile-actions {
+  .s-my-specs__records-page .s-my-specs__records-profile-actions:where(:not([hidden])) {
     display: flex;
   }
-  .s-my-specs__records-page .s-my-specs__personal-capacity-goals {
+  .s-my-specs__records-page .s-my-specs__personal-capacity-goals:where(:not([hidden])) {
     padding: 0;
     background: transparent;
     border-radius: 0;
@@ -970,7 +692,7 @@
     padding: 0;
     border: 0;
   }
-  .s-my-specs__records-page .s-my-specs__svc-sum-list {
+  .s-my-specs__records-page .s-my-specs__svc-sum-list:where(:not([hidden])) {
     display: grid;
     padding: 0;
     margin: 0;
@@ -982,12 +704,12 @@
     font-size: var(--records-my-specs-records-page-font-3);
     line-height: var(--records-my-specs-records-page-line-height-3);
   }
-  .s-my-specs__records-page .s-my-specs__saved-entry-name .small {
+  .s-my-specs__records-page .s-my-specs__saved-entry-name .c-text--small {
     margin: var(--space-2) 0 0;
     font-size: var(--records-my-specs-records-page-font-2);
     line-height: var(--font-line-caption);
   }
-  .s-my-specs__records-page .s-my-specs__svc-sum-cond {
+  .s-my-specs__records-page .s-my-specs__svc-sum-cond:where(:not([hidden])) {
     display: block;
     font-size: var(--records-my-specs-records-page-font-4);
     line-height: var(--records-my-specs-records-page-line-height-5);
@@ -998,11 +720,11 @@
     font-size: var(--font-table);
     line-height: var(--font-line-caption);
   }
-  .s-my-specs__records-page .s-my-specs__svc-summary .actions {
+  .s-my-specs__records-page .s-my-specs__svc-summary .l-actions {
     gap: var(--space-2);
     margin-top: var(--space-6);
   }
-  .s-my-specs__records-page .s-my-specs__summary-empty {
+  .s-my-specs__records-page .s-my-specs__summary-empty:where(:not([hidden])) {
     padding: var(--ui-space-6);
     border-radius: var(--surface-radius);
     background: var(--soft);
@@ -1014,7 +736,7 @@
     margin-bottom: var(--space-4);
   }
   @media (max-width: 1100px) and (min-width: 901px) {
-    .s-my-specs__records-page .s-my-specs__purchase-profile-record {
+    .s-my-specs__records-page .s-my-specs__purchase-profile-record:where(:not([hidden])) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
     }
@@ -1032,7 +754,7 @@
     }
   }
   @media (max-width: 600px) {
-    .s-my-specs__records-page .s-my-specs__personal-capacity-goals > div {
+    .s-my-specs__records-page .s-my-specs__personal-capacity-goals > div:where(:not([hidden])) {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: var(--space-1) var(--space-4);
@@ -1053,13 +775,13 @@
   .s-my-specs__records-page .s-my-specs__summary-empty > :is(h2, p) {
     margin: 0;
   }
-  .s-my-specs__records-page .s-my-specs__svc-summary {
+  .s-my-specs__records-page .s-my-specs__svc-summary:where(:not([hidden])) {
     display: block;
   }
-  .s-my-specs__records-page .s-my-specs__svc-sum-list .s-my-specs__saved-entry-name {
+  .s-my-specs__records-page .s-my-specs__svc-sum-list .s-my-specs__saved-entry-name:where(:not([hidden])) {
     display: contents;
   }
-  .s-my-specs__svc-sum-list .s-my-specs__saved-entry-name strong {
+  .s-my-specs__svc-sum-list .s-my-specs__saved-entry-name strong:where(:not([hidden])) {
     order: 0;
     display: block;
     color: var(--muted);
@@ -1067,7 +789,7 @@
     font-weight: 600;
     line-height: var(--records-my-specs-records-page-line-height);
   }
-  .s-my-specs__records-page .s-my-specs__svc-sum-list .s-my-specs__svc-sum-cond {
+  .s-my-specs__records-page .s-my-specs__svc-sum-list .s-my-specs__svc-sum-cond:where(:not([hidden])) {
     order: 1;
     display: flex;
     flex-wrap: wrap;
@@ -1078,14 +800,14 @@
     line-height: var(--records-my-specs-records-page-line-height-6);
     font-variant-numeric: tabular-nums;
   }
-  .s-my-specs__svc-sum-list .s-my-specs__saved-entry-name .small {
+  .s-my-specs__svc-sum-list .s-my-specs__saved-entry-name .c-text--small {
     order: 2;
     margin: var(--ui-space-1) 0 0;
     color: var(--muted);
     font-size: var(--records-my-specs-records-page-font-2);
     line-height: var(--records-my-specs-records-page-line-height-2);
   }
-  .s-my-specs__records-page .s-my-specs__svc-sum-list .s-my-specs__svc-sum-text {
+  .s-my-specs__records-page .s-my-specs__svc-sum-list .s-my-specs__svc-sum-text:where(:not([hidden])) {
     order: 3;
     display: flex;
     flex-direction: column;
@@ -1107,7 +829,7 @@
     .s-my-specs__records-page .s-my-specs__personal-specification {
       padding: var(--space-4);
     }
-    .s-my-specs__records-page .s-my-specs__personal-capacity-goals > div {
+    .s-my-specs__records-page .s-my-specs__personal-capacity-goals > div:where(:not([hidden])) {
       flex-direction: column;
       gap: var(--space-1);
       padding-bottom: 0;
@@ -1129,7 +851,7 @@
     border-radius: 0;
     background: transparent;
   }
-  .s-my-specs__records-page .s-my-specs__records-overview > :is(.s-my-specs__purchase-profile-record, .s-my-specs__personal-specification) {
+  .s-my-specs__records-page .s-my-specs__records-overview > :is(.s-my-specs__purchase-profile-record, .s-my-specs__personal-specification):where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -1154,7 +876,7 @@
     margin-top: auto;
     padding-top: var(--ui-space-6);
   }
-  :where(.s-my-specs__records-page) .s-my-specs__records-profile-actions > .btn.text {
+  :where(.s-my-specs__records-page) .s-my-specs__records-profile-actions > .c-button.c-button--text {
     min-height: 44px;
     padding: 0;
     color: var(--accent);
@@ -1175,13 +897,13 @@
     font-weight: 500;
     line-height: var(--font-line-caption);
   }
-  .s-my-specs__records-page .s-my-specs__personal-capacity-goals strong {
+  .s-my-specs__records-page .s-my-specs__personal-capacity-goals strong:where(:not([hidden])) {
     display: block;
     font-size: var(--records-my-specs-personal-specification-font);
     font-weight: 700;
     line-height: var(--records-my-specs-records-page-line-height-6);
   }
-  .s-my-specs__records-page .s-my-specs__personal-specification-footer {
+  .s-my-specs__records-page .s-my-specs__personal-specification-footer:where(:not([hidden])) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -1192,7 +914,7 @@
   .s-my-specs__records-page .s-my-specs__svc-summary > h2 {
     margin: 0 0 var(--ui-space-4);
   }
-  .s-my-specs__svc-sum-list .s-my-specs__svc-sum-cond .ev {
+  .s-my-specs__svc-sum-list .s-my-specs__svc-sum-cond .c-evidence {
     font-size: var(--records-my-specs-records-page-font-2);
     font-weight: 500;
     line-height: var(--records-my-specs-records-page-line-height-2);
@@ -1208,7 +930,7 @@
   .s-my-specs__svc-sum-list .s-my-specs__svc-sum-text br {
     display: none;
   }
-  .s-my-specs__svc-sum-list .s-my-specs__svc-sum-text a {
+  .s-my-specs__svc-sum-list .s-my-specs__svc-sum-text a:where(:not([hidden])) {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -1222,13 +944,13 @@
   }
   @media (hover: hover) {
     :where(.s-my-specs__svc-sum-text a:hover),
-    :where(.s-my-specs__records-profile-actions > .btn.text:hover),
-    :where(.s-my-specs__personal-specification-footer > .btn.text:hover) {
+    :where(.s-my-specs__records-profile-actions > .c-button.c-button--text:hover),
+    :where(.s-my-specs__personal-specification-footer > .c-button.c-button--text:hover) {
       text-decoration: underline;
       text-underline-offset: 3px;
     }
   }
-  .s-my-specs__records-page .s-my-specs__svc-summary.s-my-specs__summary-empty {
+  .s-my-specs__records-page .s-my-specs__svc-summary.s-my-specs__summary-empty:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -1306,7 +1028,7 @@
     min-height: 44px;
     padding: 0;
   }
-  .s-my-specs__records-page .s-my-specs__personal-specification-footer:has(details[open]) {
+  .s-my-specs__records-page .s-my-specs__personal-specification-footer:has(details[open]):where(:not([hidden])) {
     display: flex;
   }
   :where(.s-my-specs__records-page) .s-my-specs__personal-specification-footer .s-my-specs__personal-scope[open] {
@@ -1340,7 +1062,7 @@
   :where(.s-my-specs__records-page) .s-my-specs__records-overview:has(.s-my-specs__personal-scope[open]) {
     align-items: start;
   }
-  .s-my-specs__research-goals .spec-doc-wrap > .empty {
+  .s-my-specs__research-goals .c-spec-doc-wrap > .c-empty {
     margin: 0 0 var(--ui-space-3);
     padding: 0;
     color: var(--muted);
@@ -1352,7 +1074,7 @@
     font-size: var(--records-my-specs-records-page-font-3);
     font-weight: 600;
   }
-  :where(.s-my-specs__records-page) .s-my-specs__records-profile-actions > .work-profile-button.text {
+  :where(.s-my-specs__records-page) .s-my-specs__records-profile-actions > .c-work-profile-button.c-button--text {
     min-height: 44px;
     padding: 0;
     border: 0;
@@ -1360,7 +1082,7 @@
     color: var(--accent);
     font-weight: 600;
   }
-  :where(.s-my-specs__records-page) .s-my-specs__records-profile-actions > a.btn.text {
+  :where(.s-my-specs__records-page) .s-my-specs__records-profile-actions > a.c-button.c-button--text {
     min-height: 44px;
     padding: 0;
     color: var(--accent);
@@ -1371,7 +1093,7 @@
     font-size: var(--font-table);
     line-height: var(--font-line-caption);
   }
-  .s-my-specs__records-page .s-my-specs__svc-sum-missing a {
+  .s-my-specs__records-page .s-my-specs__svc-sum-missing a:where(:not([hidden])) {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
@@ -1416,7 +1138,7 @@
     max-width: 1360px;
     padding: 0 var(--space-10) var(--records-compare-svc-compare-space);
   }
-  .page.s-compare__svc-compare {
+  .l-page.s-compare__svc-compare {
     max-width: var(--service-width);
     margin-inline: auto;
   }
@@ -1432,7 +1154,7 @@
     padding: var(--ui-space-6) var(--ui-gutter) var(--ui-space-12);
     overflow: visible;
   }
-  .page:is(.s-compare__svc-compare) {
+  .l-page:is(.s-compare__svc-compare) {
     width: 100%;
     max-width: none;
     min-height: 0;
@@ -1440,14 +1162,14 @@
     margin: 0;
     padding: 0;
   }
-  .page.s-compare__svc-compare {
+  .l-page.s-compare__svc-compare {
     gap: var(--ui-space-6);
   }
   @media (min-width: 901px) and (max-height: 760px) {
     main:has(> :is(.s-compare__svc-compare)) {
       padding-top: var(--space-4);
     }
-    .page.s-compare__svc-compare {
+    .l-page.s-compare__svc-compare {
       gap: var(--space-4);
     }
     :where(body) main:has(> :is(.s-compare__svc-compare)) {
@@ -1458,7 +1180,7 @@
     :where(body) main:has(> :is(.s-compare__svc-compare)) {
       padding-block: var(--ui-space-3) var(--ui-space-8);
     }
-    .page.s-compare__svc-compare {
+    .l-page.s-compare__svc-compare {
       gap: var(--space-3);
     }
   }
@@ -1479,33 +1201,33 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    :is(.s-compare__svc-compare) :is(button, .btn, .svc-enough-opt) {
+    :is(.s-compare__svc-compare) :is(button, .c-button, .c-svc-enough-opt) {
       transition: none !important;
       transform: none !important;
     }
   }
-  .s-compare__replay .btn.primary {
+  .s-compare__replay .c-button.c-button--primary {
     background: var(--surface);
     border-color: var(--border-strong);
     color: var(--text);
   }
-  .svc-next .s-compare__svc-research {
+  .c-svc-next .s-compare__svc-research {
     margin-left: auto;
     padding: 0;
   }
   @media (max-width: 640px) {
-    .svc-next .s-compare__svc-research {
+    .c-svc-next .s-compare__svc-research {
       margin: var(--space-2) 0 0;
       width: auto;
     }
   }
-  .s-compare__svc-compare .btn {
+  .s-compare__svc-compare .c-button {
     min-height: 44px;
     border-radius: var(--records-compare-svc-compare-radius);
     font-size: var(--font-table);
     padding: var(--space-2-half) var(--space-4-half);
   }
-  .s-compare__svc-compare .btn.text {
+  .s-compare__svc-compare .c-button.c-button--text {
     padding-inline: var(--space-1);
   }
   .s-compare__svc-compare h1 {
@@ -1523,13 +1245,13 @@
     cursor: pointer;
     color: var(--muted);
   }
-  .s-compare__layout {
+  .s-compare__layout:where(:not([hidden])) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
     gap: var(--service-gap);
     align-items: start;
   }
-  .s-compare__comparison-outcome strong {
+  .s-compare__comparison-outcome strong:where(:not([hidden])) {
     display: block;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -1544,24 +1266,24 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  .s-compare__selection .svc-enough-row {
+  .s-compare__selection .c-svc-enough-row:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     align-items: stretch;
   }
-  .s-compare__selection .svc-enough-opt {
+  .s-compare__selection .c-svc-enough-opt {
     width: 100%;
   }
-  .s-compare__svc-compare .btn.primary {
+  .s-compare__svc-compare .c-button.c-button--primary {
     background: var(--primary-action);
     border-color: var(--primary-action);
     color: var(--on-primary-action);
   }
-  :is(.s-compare__svc-compare) :is(button, .btn, select, summary, .svc-enough-opt) {
+  :is(.s-compare__svc-compare) :is(button, .c-button, select, summary, .c-svc-enough-opt) {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
-  :is(.s-compare__svc-compare) :is(button, .btn, .svc-enough-opt) {
+  :is(.s-compare__svc-compare) :is(button, .c-button, .c-svc-enough-opt) {
     transition: background-color 140ms ease,
     border-color 140ms ease,
     box-shadow 140ms ease,
@@ -1570,7 +1292,7 @@
   :is(.s-compare__svc-compare) button:disabled {
     cursor: default;
   }
-  :is(.s-compare__svc-compare) .btn {
+  :is(.s-compare__svc-compare) .c-button {
     border-radius: var(--records-compare-svc-compare-radius-2);
     font-weight: 550;
     min-height: 46px;
@@ -1578,31 +1300,31 @@
     line-height: 1.5;
     box-shadow: none;
   }
-  :is(.s-compare__svc-compare) .btn.primary {
+  :is(.s-compare__svc-compare) .c-button.c-button--primary {
     background: var(--primary-action);
     border-color: var(--primary-action);
     color: var(--on-primary-action);
   }
-  :is(.s-compare__svc-compare) .btn.text {
+  :is(.s-compare__svc-compare) .c-button.c-button--text {
     border-color: transparent;
     background: transparent;
     text-decoration: none;
     color: var(--muted);
   }
   @media (hover: hover) {
-    :where(.s-compare__svc-compare) :is(.btn, button):not(:disabled):hover {
+    :where(.s-compare__svc-compare) :is(.c-button, button):not(:disabled):hover {
       border-color: var(--muted);
     }
-    :is(.s-compare__svc-compare) :is(.svc-enough-opt):hover {
+    :is(.s-compare__svc-compare) :is(.c-svc-enough-opt):hover {
       border-color: var(--muted);
     }
   }
-  .s-compare__svc-compare .studio-head h1 {
+  .s-compare__svc-compare .l-studio-head h1 {
     font: var(--ui-heading) var(--ui-font);
     letter-spacing: 0;
     margin: 0;
   }
-  :is(.s-compare__svc-compare) .btn.primary {
+  :is(.s-compare__svc-compare) .c-button.c-button--primary {
     min-height: 44px;
     padding: var(--space-2-half) var(--space-5);
     border-radius: var(--records-compare-svc-compare-radius-3);
@@ -1610,29 +1332,29 @@
     line-height: var(--records-compare-svc-compare-line-height);
     font-weight: 500;
   }
-  :is(.s-compare__svc-compare) :is(.svc-enough-opt, .svc-check) > input {
+  :is(.s-compare__svc-compare) :is(.c-svc-enough-opt, .c-svc-check) > input {
     position: absolute;
     width: 1px;
     height: 1px;
     margin: var(--records-compare-svc-compare-space-3);
     clip-path: inset(50%);
   }
-  .s-compare__svc-compare .svc-enough-opt:has(input:checked) {
+  .s-compare__svc-compare .c-svc-enough-opt:has(input:checked) {
     border-color: var(--selection-border);
     box-shadow: var(--selection-inset);
     color: var(--text);
   }
-  .s-compare__svc-compare .svc-enough-opt:has(input:focus-visible) {
+  .s-compare__svc-compare .c-svc-enough-opt:has(input:focus-visible) {
     border-color: transparent;
     box-shadow: none;
     outline: var(--records-compare-svc-compare-outline) dashed var(--focus);
     outline-offset: var(--records-compare-svc-compare-outline-offset);
   }
-  :where(.s-compare__svc-compare) .svc-enough-opt:has(input:checked:focus-visible) {
+  :where(.s-compare__svc-compare) .c-svc-enough-opt:has(input:checked:focus-visible) {
     outline: var(--records-compare-svc-compare-outline-2) solid var(--focus);
     outline-offset: var(--records-compare-svc-compare-outline-offset-2);
   }
-  .s-compare__svc-compare .svc-enough-opt {
+  .s-compare__svc-compare .c-svc-enough-opt {
     position: relative;
     border: 1px solid var(--border);
     border-radius: var(--surface-control-radius);
@@ -1666,7 +1388,7 @@
       padding-top: var(--space-2-half);
     }
   }
-  .s-compare__comparison-highlights {
+  .s-compare__comparison-highlights:where(:not([hidden])) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     background: var(--product-canvas);
@@ -1693,7 +1415,7 @@
     }
   }
   @media (max-width: 640px) {
-    .s-compare__svc-research {
+    .s-compare__svc-research:where(:not([hidden])) {
       display: inline-block;
       margin-top: var(--space-3-half);
     }
@@ -1719,54 +1441,54 @@
     margin: var(--space-1) 0 0;
     line-height: var(--font-line-caption);
   }
-  .s-compare__svc-compare .studio-head .lede {
+  .s-compare__svc-compare .l-studio-head .c-lede {
     font: var(--ui-body) var(--ui-font);
     color: var(--muted);
     margin: 0;
   }
-  .s-compare__svc-compare .studio-head h1 {
+  .s-compare__svc-compare .l-studio-head h1 {
     margin-bottom: var(--space-2);
   }
   @media (max-width: 900px) {
-    .s-compare__svc-compare .studio-head .lede {
+    .s-compare__svc-compare .l-studio-head .c-lede {
       font-size: var(--font-table);
       line-height: var(--records-compare-svc-compare-line-height);
     }
   }
-  .s-compare__svc-compare > .studio-head {
+  .s-compare__svc-compare > .l-studio-head {
     margin: 0;
     padding: var(--space-2) 0 0;
     padding-top: 0;
   }
-  .s-compare__svc-compare .s-compare__svc-cmp-body > .svc-stage {
+  .s-compare__svc-compare .s-compare__svc-cmp-body > .c-svc-stage {
     background: var(--product-canvas);
     border-radius: var(--records-compare-comparison-highlights-radius);
     padding: var(--space-7);
   }
-  :is(.s-compare__svc-compare) :is(button, .btn):not(:disabled) {
+  :is(.s-compare__svc-compare) :is(button, .c-button):not(:disabled) {
     cursor: pointer;
   }
   @media (hover: hover) {
-    :where(:where(:is(.s-compare__svc-compare)) .btn.primary:not(:disabled):hover) {
+    :where(:where(:is(.s-compare__svc-compare)) .c-button.c-button--primary:not(:disabled):hover) {
       border-color: var(--primary-action-hover);
       box-shadow: inset 0 0 0 var(--records-compare-svc-compare-shadow) var(--primary-action-hover);
     }
   }
-  .s-compare__selection .svc-enough-opt {
+  .s-compare__selection .c-svc-enough-opt {
     font-size: var(--font-body);
     min-height: 60px;
     padding: var(--space-4);
   }
-  .s-compare__selection .svc-enough {
+  .s-compare__selection .c-svc-enough {
     margin: 0;
     padding: 0;
     border: 0;
   }
-  .s-compare__selection .svc-enough legend {
+  .s-compare__selection .c-svc-enough legend {
     font-size: var(--records-compare-selection-font);
     margin-bottom: var(--space-4);
   }
-  .s-compare__svc-cmp-body {
+  .s-compare__svc-cmp-body:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     gap: var(--space-4-half);
@@ -1774,35 +1496,35 @@
   .s-compare__replay {
     margin-top: var(--space-2);
   }
-  .s-compare__replay[open] {
+  .s-compare__replay[open]:where(:not([hidden])) {
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
   }
-  .s-compare__replay .actions {
+  .s-compare__replay .l-actions {
     margin: var(--space-5) 0;
   }
-  .s-compare__svc-compare .lede {
+  .s-compare__svc-compare .c-lede {
     color: var(--muted);
     margin: 0;
     font-size: var(--font-heading-3);
     line-height: 1.7;
     max-width: 52em;
   }
-  .s-compare__selection {
+  .s-compare__selection:where(:not([hidden])) {
     padding-top: var(--records-compare-selection-space);
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
     min-width: 0;
   }
-  .s-compare__svc-cmp-body > .lede {
+  .s-compare__svc-cmp-body > .c-lede {
     font-size: var(--font-body);
   }
   .s-compare__svc-compare .s-compare__svc-research {
     font-size: var(--font-caption);
   }
-  .s-compare__svc-compare .svc-tabbar {
+  .s-compare__svc-compare .l-svc-tabbar {
     align-items: center;
   }
   @media (max-width: 900px) {
@@ -1811,10 +1533,10 @@
     }
   }
   @media (max-width: 640px) {
-    .s-compare__svc-compare .lede {
+    .s-compare__svc-compare .c-lede {
       font-size: var(--font-body);
     }
-    .s-compare__svc-compare .svc-tabbar {
+    .s-compare__svc-compare .l-svc-tabbar:where(:not([hidden])) {
       display: block;
       margin-bottom: 0;
     }
@@ -1822,12 +1544,12 @@
   .s-compare__layout {
     margin-top: 0;
   }
-  .s-compare__svc-compare .svc-tabs a {
+  .s-compare__svc-compare .l-svc-tabs a {
     min-height: 44px;
     padding-block: var(--space-2);
     line-height: var(--records-compare-svc-compare-line-height);
   }
-  .s-compare__details {
+  .s-compare__details:where(:not([hidden])) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 232px), 1fr));
     gap: var(--space-2) var(--space-4);
@@ -1858,7 +1580,7 @@
       padding-top: 0;
       gap: var(--space-4);
     }
-    .s-compare__svc-compare .s-compare__selection .svc-enough-opt {
+    .s-compare__svc-compare .s-compare__selection .c-svc-enough-opt {
       min-height: 48px;
       padding: var(--space-2) var(--space-3);
     }
@@ -1891,12 +1613,12 @@
       gap: var(--space-3);
       padding-top: 0;
     }
-    .s-compare__svc-compare .s-compare__selection .svc-enough-row {
+    .s-compare__svc-compare .s-compare__selection .c-svc-enough-row:where(:not([hidden])) {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
       gap: var(--space-2);
     }
-    .s-compare__svc-compare .s-compare__selection .svc-enough-opt {
+    .s-compare__svc-compare .s-compare__selection .c-svc-enough-opt {
       min-height: 44px;
       padding: var(--space-2);
       font-size: var(--font-caption);

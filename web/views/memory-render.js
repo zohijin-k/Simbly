@@ -44,7 +44,7 @@ export function createMemoryRenderer({
       const node = h(
         "div",
         {
-          class: `workspace-window workspace-${id}`,
+          class: `c-workspace__window workspace-window c-workspace--${id}`,
           id: `workspace-panel-${id}`,
           role: "group",
           "aria-label": NAMES[id] ?? id,
@@ -53,12 +53,12 @@ export function createMemoryRenderer({
         },
         h(
           "div",
-          { class: "workspace-window-bar" },
+          { class: "c-workspace__window-bar" },
           h(
             "button",
             {
               type: "button",
-              class: "workspace-raise",
+              class: "c-workspace__raise",
               "aria-label": `${NAMES[id] ?? id} 앞으로`,
               onclick: () => bringToFront(id),
               onkeydown: (event) => {
@@ -79,7 +79,7 @@ export function createMemoryRenderer({
                   bringToFront(next);
                   windowNodes
                     .get(next)
-                    ?.querySelector(".workspace-raise")
+                    ?.querySelector(".c-workspace__raise")
                     .focus({ preventScroll: true });
                 }
               },
@@ -91,7 +91,7 @@ export function createMemoryRenderer({
             "button",
             {
               type: "button",
-              class: "workspace-close",
+              class: "c-workspace__close",
               "aria-label": `${NAMES[id] ?? id} 닫기`,
               onclick: () => {
                 set(closeProgram(ctx.svc, ws(), id));
@@ -177,6 +177,7 @@ export function createMemoryRenderer({
     for (const [cap, { input, visual, label, status }] of capacityButtons) {
       const on = cap === capacity;
       input.checked = on;
+      label.dataset.state = on ? "selected" : "unselected";
       label.classList.toggle("on", on);
       label.dataset.status = rows.find(
         (row) => row.capacity === cap,

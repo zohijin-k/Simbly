@@ -11,7 +11,7 @@ export function gpuTab(el, ctx, refresh) {
   el.append(
     h(
       "p",
-      { class: "lede" },
+      { class: "c-lede" },
       "선택한 프레임과 응답 조건을 같은 장면에서 비교합니다. 아래 상세 수치는 10초 동안의 엔진 계산입니다.",
     ),
     table(
@@ -36,23 +36,23 @@ export function gpuTab(el, ctx, refresh) {
             { scope: "row" },
             gpuLaneLabel(r.lane),
             r.representable === false
-              ? h("span", { class: "svc-warn-chip" }, " 이 화면에서 볼 수 없음")
+              ? h("span", { class: "c-svc-warn-chip" }, " 이 화면에서 볼 수 없음")
               : null,
           ),
           h(
             "td",
-            { class: "mono" },
+            { class: "c-text--mono" },
             fmtMs(r.intervalMeanMs.value),
             " ",
             evTag("Illustrative"),
           ),
-          h("td", { class: "mono" }, `±${num(r.intervalSdMs.value, 1)} ms`),
-          h("td", { class: "mono" }, fmtMs(r.intervalMaxMs.value)),
-          h("td", { class: "mono" }, `${r.longFrames}회`),
+          h("td", { class: "c-text--mono" }, `±${num(r.intervalSdMs.value, 1)} ms`),
+          h("td", { class: "c-text--mono" }, fmtMs(r.intervalMaxMs.value)),
+          h("td", { class: "c-text--mono" }, `${r.longFrames}회`),
           h(
             "td",
             {
-              class: "mono",
+              class: "c-text--mono",
               "data-input-ms": r.inputToFrameMedianMs.value.toFixed(0),
             },
             `${r.inputToFrameMedianMs.value.toFixed(0)} ms`,
@@ -63,7 +63,7 @@ export function gpuTab(el, ctx, refresh) {
     h(
       "p",
       {
-        class: "small muted",
+        class: "c-text--small c-text--muted muted",
         "data-display": hz ? String(Math.round(hz)) : "",
       },
       hz
@@ -75,10 +75,10 @@ export function gpuTab(el, ctx, refresh) {
     ),
     h(
       "div",
-      { class: "actions" },
+      { class: "l-actions" },
       h(
         "a",
-        { class: "btn", href: "#/studio/gpu", "data-action": "back-gpu" },
+        { class: "c-button", href: "#/studio/gpu", "data-action": "back-gpu" },
         "화면 움직임 다시 비교",
       ),
     ),

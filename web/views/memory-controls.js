@@ -120,7 +120,7 @@ export function createMemoryControls({
   const settingsTotal = h("strong", { role: "status" });
   const noCurrentDemands = h(
     "p",
-    { class: "small muted" },
+    { class: "c-text--small c-text--muted muted" },
     "앱을 열거나 파일을 추가하면 여기에 사용량이 표시됩니다.",
   );
   for (const item of [...cfg.programs, ...cfg.data]) {
@@ -169,7 +169,7 @@ export function createMemoryControls({
       class: "s-memory__capacity-visual",
       "aria-hidden": "true",
     });
-    const status = h("span", { class: "sr", id: `capacity-status-${cap}` });
+    const status = h("span", { class: "c-sr-only", id: `capacity-status-${cap}` });
     const label = h(
       "label",
       { class: "s-memory__capacity-option" },
@@ -194,7 +194,7 @@ export function createMemoryControls({
         "button",
         {
           type: "button",
-          class: "btn text",
+          class: "c-button c-button--text text",
           "data-action": "clear",
           onclick: clearWorkspace,
         },
@@ -228,16 +228,16 @@ export function createMemoryControls({
   );
   const emptyScene = h(
     "div",
-    { class: "workspace-empty novice-empty" },
+    { class: "c-workspace__empty c-novice-empty" },
     h("p", {}, "앱을 열면 여기에 작업 창이 쌓입니다."),
     h(
       "button",
       {
         type: "button",
-        class: "btn",
+        class: "c-button",
         onclick: () => {
           set(openProgram(ws(), "browser"));
-          workDesktop.querySelector(".workspace-raise")?.focus({ preventScroll: true });
+          workDesktop.querySelector(".c-workspace__raise")?.focus({ preventScroll: true });
         },
       },
       "브라우저 열어보기",

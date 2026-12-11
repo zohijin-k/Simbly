@@ -2,21 +2,21 @@ import { h } from "../ui.js";
 
 export function experienceDialog({ id, title, label = title, compact = undefined }, ...content) {
   const heading = h("h2", { id: `${id}-title` }, title);
-  const body = h("div", { class: "experience-dialog-body" }, content);
+  const body = h("div", { class: "c-experience-dialog-body" }, content);
   const dialog = h(
     "dialog",
     {
       id,
-      class: compact ? "experience-dialog experience-dialog-compact" : "experience-dialog",
+      class: compact ? "c-experience-dialog c-experience-dialog-compact" : "c-experience-dialog",
       "aria-labelledby": heading.id,
     },
     h(
       "header",
-      { class: "experience-dialog-header" },
+      { class: "c-experience-dialog-header" },
       heading,
       h(
         "button",
-        { class: "btn text", type: "button", autofocus: true, onclick: () => dialog.close() },
+        { class: "c-button c-button--text text", type: "button", autofocus: true, onclick: () => dialog.close() },
         "닫기",
       ),
     ),
@@ -25,7 +25,7 @@ export function experienceDialog({ id, title, label = title, compact = undefined
   const button = h(
     "button",
     {
-      class: "btn text",
+      class: "c-button c-button--text text",
       type: "button",
       "aria-haspopup": "dialog",
       "aria-controls": id,

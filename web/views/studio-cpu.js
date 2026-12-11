@@ -26,14 +26,14 @@ let howOn = false;
 export function cpuStudio(page, ctx) {
   const st = sv(ctx).cpu;
   const cfg = ctx.svc.cpu;
-  const stage = h("div", { class: "svc-stage", "data-stage": "cpu" });
+  const stage = h("div", { class: "c-svc-stage", "data-stage": "cpu" });
   const resultBox = h("div", {
-    class: "svc-result",
+    class: "c-svc-result",
     "data-result": "cpu",
     hidden: true,
   });
-  const criterionSlot = h("div", { class: "experience-criterion" });
-  const condBox = h("div", { class: "ctl" });
+  const criterionSlot = h("div", { class: "c-experience-criterion" });
+  const condBox = h("div", { class: "c-ctl" });
   let lanes = null;
 
   const sel = () => cfg.multipliers.filter((m) => st.multipliers.includes(m));
@@ -105,7 +105,7 @@ export function cpuStudio(page, ctx) {
         "CPU 조건별 완료 시간",
         h(
           "table",
-          { class: "svc-table", "data-table": "cpu" },
+          { class: "c-svc-table", "data-table": "cpu" },
           h(
             "thead",
             {},
@@ -129,7 +129,7 @@ export function cpuStudio(page, ctx) {
                 h("th", { scope: "row" }, `가상 처리량 ${mult(r.multiplier)}`),
                 h(
                   "td",
-                  { class: "mono", "data-seconds": r.seconds.toFixed(2) },
+                  { class: "c-text--mono", "data-seconds": r.seconds.toFixed(2) },
                   `${r.seconds.toFixed(2)}초`,
                 ),
                 h(
@@ -154,7 +154,7 @@ export function cpuStudio(page, ctx) {
       ),
       h(
         "p",
-        { class: "small muted" },
+        { class: "c-text--small c-text--muted muted" },
         "모든 조건에서 같은 사진 32장을 같은 보정으로 처리했습니다.",
       ),
       enoughPicker({
@@ -178,15 +178,15 @@ export function cpuStudio(page, ctx) {
         journey: { ctx, exp: "cpu" },
       }),
     );
-    criterionSlot.replaceChildren(resultBox.querySelector(".svc-enough"));
+    criterionSlot.replaceChildren(resultBox.querySelector(".c-svc-enough"));
   }
 
   function renderCond() {
     condBox.replaceChildren(
-      h("span", { class: "ctl-label" }, "비교할 처리 성능 조건 (2개 이상)"),
+      h("span", { class: "c-ctl-label" }, "비교할 처리 성능 조건 (2개 이상)"),
       h(
         "div",
-        { class: "svc-checks", role: "group", "aria-label": "비교할 조건" },
+        { class: "c-svc-checks", role: "group", "aria-label": "비교할 조건" },
         cfg.multipliers.map((m) => {
           const input = h("input", {
             type: "checkbox",
@@ -206,7 +206,7 @@ export function cpuStudio(page, ctx) {
             save();
             mount();
           });
-          return h("label", { class: "svc-check" }, input, ` ${mult(m)}`);
+          return h("label", { class: "c-svc-check" }, input, ` ${mult(m)}`);
         }),
       ),
     );
@@ -238,7 +238,7 @@ export function cpuStudio(page, ctx) {
       "section",
       { class: "experience-result-slot" },
       resultBox,
-      h("p", { class: "experience-result-placeholder" }, "내보내기를 마치면 조건별 완료 시간이 여기에 표시됩니다."),
+      h("p", { class: "c-experience-result-placeholder" }, "내보내기를 마치면 조건별 완료 시간이 여기에 표시됩니다."),
     ),
     evidenceList(
       ctx,
@@ -251,7 +251,7 @@ export function cpuStudio(page, ctx) {
     // Photo used by the export scene; source and license are recorded in assets/work-scenes/credits.json.
     h(
       "p",
-      { class: "small muted" },
+      { class: "c-text--small c-text--muted muted" },
       "예시 사진 · ",
       h(
         "a",
@@ -269,7 +269,7 @@ export function cpuStudio(page, ctx) {
   const complexity = segmented({
     label: "보정 수준",
     name: "complexity",
-    className: "experience-switch",
+    className: "c-experience-switch experience-switch",
     value: st.complexity,
     options: cfg.complexity.map((c) => ({
       value: c.id,
@@ -288,11 +288,11 @@ export function cpuStudio(page, ctx) {
     ),
     h(
       "div",
-      { class: "controls" },
+      { class: "l-controls" },
       h(
         "div",
-        { class: "ctl" },
-        h("span", { class: "ctl-label" }, "보정 수준"),
+        { class: "c-ctl" },
+        h("span", { class: "c-ctl-label" }, "보정 수준"),
         complexity,
       ),
     ),
@@ -300,7 +300,7 @@ export function cpuStudio(page, ctx) {
     stage,
     h(
       "div",
-      { class: "experience-detail-actions" },
+      { class: "c-experience-detail-actions" },
       howItWorksToggle({
         on: howOn,
         onChange: (on) => {

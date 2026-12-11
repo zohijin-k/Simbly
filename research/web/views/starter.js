@@ -18,7 +18,7 @@ const FRAME_PAIRS = {
 };
 const rank = (c) => STARTER_PRIORITY.indexOf(c.kind ?? "virtual");
 const available = () => CATEGORIES.filter((c) => c.status === "available").sort((a, b) => rank(a) - rank(b));
-const kindChip = (c) => (c.kind ? h("span", { class: `chip kind-${c.kind}`, "data-kind": c.kind, title: KINDS[c.kind].note }, KINDS[c.kind].label) : null);
+const kindChip = (c) => (c.kind ? h("span", { class: `c-chip c-kind--${c.kind}`, "data-kind": c.kind, title: KINDS[c.kind].note }, KINDS[c.kind].label) : null);
 const notYet = () => CATEGORIES.filter((c) => c.status !== "available");
 
 /** Open a category in Studio with evidence-first suggested packs (minimal steps: one click). */
@@ -56,7 +56,7 @@ export function categoryList(ctx) {
           { type: "button", class: "r-research__cat-btn", disabled: !available, "aria-describedby": `cat-${c.id}-note`, onclick: () => openCategory(ctx, c.id) },
           h("span", { class: "r-research__cat-name" }, c.label, " ", kindChip(c)),
           h("span", { class: "r-research__cat-q" }, c.question),
-          h("span", { class: `r-research__cat-status st-${c.status}` }, available ? "체험하기 →" : c.status === "pending" ? "검증 대기" : "준비 중"),
+          h("span", { class: `r-research__cat-status c-status--${c.status}` }, available ? "체험하기 →" : c.status === "pending" ? "검증 대기" : "준비 중"),
         ),
         h("p", { class: "r-research__cat-note", id: `cat-${c.id}-note` }, available ? [evTag(c.evidenceClass), " ", c.evidence] : c.status === "pending" ? "실제 측정 검증이 판정되기 전이라 아직 제공하지 않습니다." : c.scopeNote),
       );
@@ -71,7 +71,7 @@ function facts(c) {
     h("div", {}, h("dt", {}, "프로그램·작업"), h("dd", {}, kindChip(c), " ", c.kind ? c.program.replace(/\s*\(실제 프로그램\)/, "") : c.program)),
     h("div", {}, h("dt", {}, "체험"), h("dd", {}, c.experience)),
     h("div", {}, h("dt", {}, "확인할 수 있는 차이"), h("dd", {}, c.difference)),
-    h("div", {}, h("dt", {}, "지원 상태·근거"), h("dd", {}, h("span", { class: "st-ok" }, "작동함"), " · ", evTag(c.evidenceClass), " ", c.evidence)),
+    h("div", {}, h("dt", {}, "지원 상태·근거"), h("dd", {}, h("span", { class: "c-status--ok" }, "작동함"), " · ", evTag(c.evidenceClass), " ", c.evidence)),
   );
 }
 
@@ -86,7 +86,7 @@ export function renderStarter(root, ctx) {
   const stage = h("div", { class: "r-research__preview-stage" });
   const sub = h("div", { class: "r-research__preview-sub" });
   const factsBox = h("div", { class: "preview-facts" });
-  const status = h("p", { class: "r-research__preview-note small muted", "aria-live": "polite" });
+  const status = h("p", { class: "r-research__preview-note c-text--small c-text--muted muted", "aria-live": "polite" });
 
   function stop() {
     clearTimeout(loopTimer);
@@ -115,7 +115,7 @@ export function renderStarter(root, ctx) {
           options: Object.entries(FRAME_PAIRS).map(([value, x]) => ({ value, label: x.label })),
           onChange: (v) => ((frameMode = v), mount()),
         }),
-        h("p", { class: "hint" }, "장면을 드래그하거나 W A S D · 방향키로 움직여 보세요. 두 화면은 같은 입력을 받습니다."),
+        h("p", { class: "c-hint" }, "장면을 드래그하거나 W A S D · 방향키로 움직여 보세요. 두 화면은 같은 입력을 받습니다."),
       );
       status.textContent =
         frameMode === "pacing"
@@ -131,7 +131,7 @@ export function renderStarter(root, ctx) {
       const rows = BLENDER_WORKLOAD.conditions.background.values.map((b) => ({ id: `R1-b${b}`, pack: r1, result: evaluateBlender(r1, { preset, background: b }, ctx.registry) }));
       comp = createBlenderLanes(stage, { lanes: blenderLaneSpecs(ctx, rows, { titleOf: (p, r) => `${p.tier} · 동시 작업 ${BLENDER_WORKLOAD.conditions.background.names[r.condition.background]}` }), onFinish: autoLoop });
       status.textContent = `실제 Blender 4.5.17 렌더 기록(${BLENDER_WORKLOAD.conditions.preset.names[preset]})을 재생합니다. 기준 기기 R1 한 대의 기록이며 다른 장면·GPU·뷰포트는 다루지 않습니다.`;
-      sub.append(h("button", { type: "button", class: "btn", "data-action": "preview-run", onclick: () => (clearTimeout(loopTimer), comp?.run()) }, "다시 재생"));
+      sub.append(h("button", { type: "button", class: "c-button", "data-action": "preview-run", onclick: () => (clearTimeout(loopTimer), comp?.run()) }, "다시 재생"));
       if (!reduced) comp.run();
       return;
     }
@@ -140,7 +140,7 @@ export function renderStarter(root, ctx) {
     const ids = s.suggested.slice(0, sim === "dev-build" ? 2 : 3);
     const packs = ids.map((id) => ctx.packsById.get(id));
     if (packs.length < 2) {
-      stage.append(h("p", { class: "empty" }, "이 작업은 아직 비교할 실측 기록이 부족합니다."));
+      stage.append(h("p", { class: "c-empty empty" }, "이 작업은 아직 비교할 실측 기록이 부족합니다."));
       comp = null;
       return;
     }
@@ -154,8 +154,8 @@ export function renderStarter(root, ctx) {
       status.textContent = c.id === "multitasking" ? `다른 작업 ${cond.background}개를 함께 돌리는 조건입니다. 자체 CPU 부하이며 실제 프로그램 부하가 아닙니다.` : "자체 제작 CPU 타일 작업입니다. Blender 등 상용 렌더러의 시간이 아닙니다.";
     }
     sub.append(
-      h("button", { type: "button", class: "btn", "data-action": "preview-run", onclick: () => (clearTimeout(loopTimer), comp?.run()) }, "다시 재생"),
-      h("p", { class: "hint" }, "모든 화면이 같은 시작 신호로 함께 출발합니다."),
+      h("button", { type: "button", class: "c-button", "data-action": "preview-run", onclick: () => (clearTimeout(loopTimer), comp?.run()) }, "다시 재생"),
+      h("p", { class: "c-hint" }, "모든 화면이 같은 시작 신호로 함께 출발합니다."),
     );
     if (!reduced) comp.run();
   }
@@ -163,16 +163,16 @@ export function renderStarter(root, ctx) {
   root.append(
     h(
       "section",
-      { class: "page r-research__starter" },
+      { class: "l-page page r-research__starter" },
       h(
         "div",
         { class: "r-research__hero" },
         h("h1", {}, "작업으로 사양 차이 보기"),
-        h("p", { class: "lede" }, "하고 싶은 작업을 고르고, 서로 다른 사양에서 어떻게 달라지는지 직접 보고 움직여 보세요. 부품 이름을 몰라도 됩니다."),
+        h("p", { class: "c-lede" }, "하고 싶은 작업을 고르고, 서로 다른 사양에서 어떻게 달라지는지 직접 보고 움직여 보세요. 부품 이름을 몰라도 됩니다."),
       ),
       h(
         "div",
-        { class: "preview" },
+        { class: "c-preview" },
         h(
           "div",
           { class: "r-research__preview-bar" },
@@ -184,12 +184,12 @@ export function renderStarter(root, ctx) {
         factsBox,
         h(
           "div",
-          { class: "actions" },
-          h("button", { type: "button", class: "btn primary", "data-action": "open-studio", onclick: () => openCategory(ctx, cat) }, "시뮬레이션에서 자세히 비교하기"),
-          h("a", { class: "btn text", href: "#/simulations" }, "모든 시뮬레이션과 지원 범위"),
+          { class: "l-actions" },
+          h("button", { type: "button", class: "c-button c-button--primary", "data-action": "open-studio", onclick: () => openCategory(ctx, cat) }, "시뮬레이션에서 자세히 비교하기"),
+          h("a", { class: "c-button c-button--text text", href: "#/simulations" }, "모든 시뮬레이션과 지원 범위"),
         ),
       ),
-      h("p", { class: "r-research__planned small muted", "data-planned": PLANNED.map((c) => c.id).join(",") }, `준비 중: ${PLANNED.map((c) => (c.status === "pending" ? `${c.label}(측정 전)` : c.label)).join(" · ")} — 측정 근거를 확보한 뒤 지원합니다.`),
+      h("p", { class: "r-research__planned c-text--small c-text--muted muted", "data-planned": PLANNED.map((c) => c.id).join(",") }, `준비 중: ${PLANNED.map((c) => (c.status === "pending" ? `${c.label}(측정 전)` : c.label)).join(" · ")} — 측정 근거를 확보한 뒤 지원합니다.`),
     ),
   );
   mount();

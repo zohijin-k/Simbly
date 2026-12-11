@@ -8,25 +8,25 @@ const experienceClass = { storage: "s-storage__workbench", gpu: "s-gpu__workbenc
 export function arrangeExperience(page, id) {
   if (id === "memory") return;
   if (id === "gpu") return arrangeGpuExperience(page);
-  const heading = page.querySelector(".studio-head");
+  const heading = page.querySelector(".l-studio-head");
   const card = h("div", {
-    class: `experience-layout work-card ${experienceClass[id] ?? `experience-${id}`}`,
+    class: `l-experience-layout l-work-card ${experienceClass[id] ?? `experience-${id}`}`,
   });
   const visual = h("section", {
-    class: "experience-visual",
+    class: "l-experience-visual",
     "aria-label": "체험과 결과",
     tabindex: -1,
   });
   const config = h("section", {
-    class: "experience-config",
+    class: "l-experience-config",
     "aria-label": "작업과 비교 조건",
     tabindex: -1,
   });
-  const footer = h("div", { class: "work-card-footer" });
-  const scope = page.querySelector(":scope > .svc-virtual");
+  const footer = h("div", { class: "l-work-card-footer" });
+  const scope = page.querySelector(":scope > .c-svc-virtual");
   heading.after(card);
   card.append(visual, config);
-  const deck = page.querySelector(".studio-control-deck");
+  const deck = page.querySelector(".l-studio-control-deck");
   if (id === "storage") {
     const old = page.querySelector(".s-storage__layout");
     const files = old.querySelector('[aria-label="파일 추가"]'),
@@ -34,7 +34,7 @@ export function arrangeExperience(page, id) {
     const move = page.querySelector('[data-stage="storage-move"]'),
       // studio.js may already have grouped the controls into a deck.
       controls = page.querySelector(
-        ":scope > .controls, :scope > .studio-control-deck > .controls",
+        ":scope > .l-controls, :scope > .l-studio-control-deck > .l-controls",
       );
     const decisions = page.querySelector(".s-storage__decisions");
     const capacity = decisions.querySelector(
@@ -86,7 +86,7 @@ export function arrangeExperience(page, id) {
     const note = page.querySelector("[data-copy-note]");
     const fillDetails = h(
       "div",
-      { class: "experience-storage-details" },
+      { class: "c-experience-storage-details" },
       fill.querySelector(".s-storage__capacity-detail"),
       page.querySelector('[data-section="units"]'),
     );
@@ -97,12 +97,12 @@ export function arrangeExperience(page, id) {
       h("h3", {}, "전송 속도 비교"),
       h(
         "p",
-        { class: "small muted" },
+        { class: "c-text--small c-text--muted muted" },
         "전송 속도는 저장 용량과 별개입니다. 같은 파일도 저장장치와 연결 방식의 속도에 따라 옮기는 시간이 달라집니다. 이 속도는 가상 예시입니다.",
       ),
       note,
       page.querySelector('[data-result="storage"]'),
-      h("p", { class: "experience-result-placeholder" }, "복사를 마치면 전송 속도별 완료 시간이 여기에 표시됩니다."),
+      h("p", { class: "c-experience-result-placeholder" }, "복사를 마치면 전송 속도별 완료 시간이 여기에 표시됩니다."),
     );
     const evidence = experienceDialog(
       { id: "storage-evidence", title: "저장 공간 비교 근거", label: "용량과 근거" },
@@ -110,10 +110,10 @@ export function arrangeExperience(page, id) {
       copyDetails,
       page.querySelector('[data-section="evidence"]'),
       specGuide("storage", { inline: true }),
-      page.querySelector(".svc-next"),
+      page.querySelector(".c-svc-next"),
     );
     const tabs = h("div", {
-      class: "work-card-tabs s-storage__mode-switch",
+      class: "l-work-card-tabs s-storage__mode-switch",
       role: "tablist",
       "aria-label": "저장 공간 체험",
     });
@@ -161,29 +161,29 @@ export function arrangeExperience(page, id) {
     config.append(tabs, fillConfig, copyConfig, footer);
     // Like CPU and GPU, detail links sit below the card so both card columns end on one line.
     card.append(
-      h("div", { class: "experience-detail-actions" }, evidence.button, evidence.dialog),
+      h("div", { class: "c-experience-detail-actions" }, evidence.button, evidence.dialog),
     );
     old.remove();
     decisions.remove();
     deck?.remove();
     page.querySelectorAll(":scope > .svc-step").forEach((el) => el.remove());
   } else {
-    config.append(deck ?? page.querySelector(":scope > .controls"));
+    config.append(deck ?? page.querySelector(":scope > .l-controls"));
     const transport =
-      deck?.querySelector(".transport") ?? page.querySelector(":scope > .transport");
+      deck?.querySelector(".c-transport") ?? page.querySelector(":scope > .c-transport");
     const reset = transport.querySelector('[data-action="reset"]');
-    reset.classList.add("text");
+    reset.classList.add("c-button--text", "text");
     footer.append(
       transport,
-      page.querySelector(":scope > .experience-criterion"),
+      page.querySelector(":scope > .c-experience-criterion"),
       reset,
     );
     config.append(footer);
-    card.append(page.querySelector(":scope > .experience-detail-actions"));
+    card.append(page.querySelector(":scope > .c-experience-detail-actions"));
     visual.append(page.querySelector(':scope > [data-stage="cpu"]'));
   }
   if (scope) {
-    scope.classList.add("work-card-scope");
+    scope.classList.add("l-work-card-scope");
     card.append(scope);
   }
 }

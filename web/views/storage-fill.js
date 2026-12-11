@@ -44,7 +44,7 @@ export function createStorageFill({
           "button",
           {
             type: "button",
-            class: "workspace-raise",
+            class: "c-workspace__raise",
             "aria-label": `${f.label} 앞으로`,
             onclick: () => bringFileForward(f.id),
             onkeydown: (event) => {
@@ -67,7 +67,7 @@ export function createStorageFill({
                 bringFileForward(next);
                 fileNodes
                   .get(next)
-                  .querySelector(".workspace-raise")
+                  .querySelector(".c-workspace__raise")
                   .focus({ preventScroll: true });
               }
             },
@@ -83,12 +83,12 @@ export function createStorageFill({
           "button",
           {
             type: "button",
-            class: "workspace-close",
+            class: "c-workspace__close",
             "aria-label": `${f.label} 한 묶음 제거`,
             onclick: () => {
               setLib(removeFile(st.lib, f.id));
               const front = fileScene.querySelector(
-                '[data-front="true"] .workspace-raise',
+                '[data-front="true"] .c-workspace__raise',
               );
               const picker = fileBar.querySelector('[data-action="add-file"]');
               const fallback = picker?.closest("[inert]")
@@ -102,13 +102,13 @@ export function createStorageFill({
         const node = h(
           "div",
           {
-            class: `workspace-window s-storage__window storage-window-${f.id}`,
+            class: `c-workspace__window workspace-window s-storage__window storage-window-${f.id}`,
             role: "group",
             "aria-label": f.label,
             onpointerdown: () => bringFileForward(f.id),
             onfocusin: () => bringFileForward(f.id),
           },
-          h("div", { class: "workspace-window-bar" }, handle, remove),
+          h("div", { class: "c-workspace__window-bar" }, handle, remove),
           fileWindowContent(f.id),
           h("p", { class: "s-storage__file-caption" }),
         );
@@ -130,17 +130,17 @@ export function createStorageFill({
       fileScene.append(
         h(
           "div",
-          { class: "workspace-empty novice-empty" },
+          { class: "c-workspace__empty c-novice-empty" },
           h("p", {}, "파일을 담고 용량에 따른 여유를 비교해 보세요."),
           h(
             "button",
             {
               type: "button",
-              class: "btn",
+              class: "c-button",
               onclick: () => {
                 setLib(addFile(ctx.svc, st.lib, s.files[0].id));
                 fileScene
-                  .querySelector(".workspace-raise")
+                  .querySelector(".c-workspace__raise")
                   ?.focus({ preventScroll: true });
               },
             },
@@ -159,7 +159,7 @@ export function createStorageFill({
     meterCaption.textContent = `${capacityLabel(st.capacityGb)} 기준 저장됨 ${gb(usage.filesGb.value)} · 시스템 ${s.systemReserveGb}GB (예시)`;
     const shown = rows.find((r) => r.highlight) ?? rows[0];
     legendBody.replaceChildren(
-      h("p", { class: "small muted" }, `${shown.label} 기준 내용:`),
+      h("p", { class: "c-text--small c-text--muted muted" }, `${shown.label} 기준 내용:`),
       segLegend(shown.segments),
     );
     fileBar.replaceChildren(
@@ -209,7 +209,7 @@ export function createStorageFill({
         "button",
         {
           type: "button",
-          class: "btn text",
+          class: "c-button c-button--text text",
           "data-action": "clear-files",
           onclick: () => setLib([]),
         },

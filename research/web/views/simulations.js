@@ -7,10 +7,10 @@ export function renderSimulations(root, ctx) {
   root.append(
     h(
       "section",
-      { class: "page" },
+      { class: "l-page page" },
       h("h1", {}, "연구 시뮬레이션"),
-      h("p", { class: "lede" }, "지금 실제로 작동하는 시뮬레이션과 지원 범위입니다. 준비되지 않은 항목은 작동하는 것처럼 보여주지 않습니다."),
-      ctx.excluded.length ? h("p", { class: "small muted" }, "제공하지 않는 사양팩: ", ctx.excluded.map((x) => `${x.tier} (${x.reason})`).join(", ")) : null,
+      h("p", { class: "c-lede" }, "지금 실제로 작동하는 시뮬레이션과 지원 범위입니다. 준비되지 않은 항목은 작동하는 것처럼 보여주지 않습니다."),
+      ctx.excluded.length ? h("p", { class: "c-text--small c-text--muted muted" }, "제공하지 않는 사양팩: ", ctx.excluded.map((x) => `${x.tier} (${x.reason})`).join(", ")) : null,
       h(
         "div",
         { class: "r-research__sim-table sim-table" },
@@ -20,17 +20,17 @@ export function renderSimulations(root, ctx) {
             { class: "r-research__sim-row sim-row", "data-sim": s.id },
             h("h2", {}, s.label),
             h("p", {}, s.evidenceSummary),
-            h("p", { class: "muted" }, "지원하지 않음: ", s.unsupported.join(" · ")),
-            h("a", { class: "btn", href: `#/studio/${s.id}`, onclick: () => (ctx.state.simulation = s.id) }, "시뮬레이션 열기"),
+            h("p", { class: "c-text--muted muted" }, "지원하지 않음: ", s.unsupported.join(" · ")),
+            h("a", { class: "c-button", href: `#/studio/${s.id}`, onclick: () => (ctx.state.simulation = s.id) }, "시뮬레이션 열기"),
           ),
         ),
       ),
-      h("h2", { class: "section-title" }, "작업 유형"),
+      h("h2", { class: "c-section-title" }, "작업 유형"),
       categoryList(ctx),
       h(
         "section",
-        { class: "legend", "aria-label": "근거 표시" },
-        h("h2", { class: "section-title" }, "숫자 옆 표시의 뜻"),
+        { class: "c-legend", "aria-label": "근거 표시" },
+        h("h2", { class: "c-section-title" }, "숫자 옆 표시의 뜻"),
         h(
           "dl",
           {},

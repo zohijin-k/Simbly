@@ -17,9 +17,9 @@ export function createCopyLanes(
     labelOf = (j) => `${j.speedMBps.toLocaleString("en-US")} MB/s`,
   },
 ) {
-  const list = h("div", { class: `c-copy__copy-lanes${compact ? " compact" : ""}` });
+  const list = h("div", { class: `c-copy__copy-lanes${compact ? " c-compact" : ""}` });
   const clockLine = h("p", {
-    class: "c-copy__copy-clock small muted mono",
+    class: "c-copy__copy-clock c-text--small c-text--muted muted c-text--mono",
     "aria-live": "off",
   });
   root.append(list, clockLine);
@@ -35,7 +35,7 @@ export function createCopyLanes(
   function build() {
     views = jobs.map((j) => {
       const fill = h("div", { class: "c-copy__copy-fill" });
-      const time = h("span", { class: "c-copy__copy-time mono" }, "0.0초");
+      const time = h("span", { class: "c-copy__copy-time c-text--mono" }, "0.0초");
       const result = h("span", { class: "c-copy__copy-result copy-result" });
       const row = h(
         "div",

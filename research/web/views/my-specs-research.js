@@ -83,7 +83,7 @@ function summaryBlock(ctx, x, t, k) {
       {},
       SIM_LABEL[t.simulation] ?? t.simulation,
       " ",
-      h("span", { class: "chip" }, KIND_OF[t.simulation] ?? ""),
+      h("span", { class: "c-chip" }, KIND_OF[t.simulation] ?? ""),
     ),
     h(
       "dl",
@@ -132,7 +132,7 @@ function summaryBlock(ctx, x, t, k) {
               ),
               h(
                 "p",
-                { class: "small muted" },
+                { class: "c-text--small c-text--muted muted" },
                 "모델은 측정한 기준 기기와 측정한 조건 범위 안에서만 씁니다. 다른 기기로 옮기는 검증은 실패했습니다.",
               ),
             ]
@@ -168,10 +168,10 @@ export function renderResearchRecords(body, ctx) {
       body.append(
         h(
           "p",
-          { class: "empty" },
+          { class: "c-empty empty" },
           "아직 저장한 기준이 없습니다. 시뮬레이션을 실행한 뒤 비교 화면에서 ‘충분하다’고 느낀 기준을 저장하세요.",
         ),
-        h("a", { class: "btn primary", href: "#/lab" }, "연구 시작 화면 열기"),
+        h("a", { class: "c-button c-button--primary", href: "#/lab" }, "연구 시작 화면 열기"),
       );
       return;
     }
@@ -207,7 +207,7 @@ export function renderResearchRecords(body, ctx) {
         { class: "spec-summary", "data-section": "summary" },
         h(
           "p",
-          { class: "notice" },
+          { class: "c-notice" },
           purchaseGrade
             ? "승인된 지원 범위에 해당하는 목표에만 사양 요구조건을 적었습니다."
             : "구매용 사양 명세서가 아닙니다. 내가 정한 목표를, 실제로 측정한 기기에서 확인할 수 있는 것과 없는 것으로 나눠 보여 줍니다.",
@@ -215,12 +215,12 @@ export function renderResearchRecords(body, ctx) {
         targets.map((t, k) => summaryBlock(ctx, x, t, k)),
         h(
           "div",
-          { class: "actions" },
+          { class: "l-actions" },
           h(
             "button",
             {
               type: "button",
-              class: "btn",
+              class: "c-button",
               "data-action": "export",
               onclick: () =>
                 download(
@@ -246,7 +246,7 @@ export function renderResearchRecords(body, ctx) {
             "button",
             {
               type: "button",
-              class: "btn",
+              class: "c-button",
               "data-action": "print",
               onclick: () => window.print(),
             },
@@ -256,12 +256,12 @@ export function renderResearchRecords(body, ctx) {
       ),
       h(
         "details",
-        { class: "explain spec-doc-details", "data-section": "detail-doc" },
+        { class: "c-explain spec-doc-details", "data-section": "detail-doc" },
         h("summary", {}, "자세한 명세서 (판정표 · 근거 · 출처)"),
         h(
           "article",
           {
-            class: "spec-doc",
+            class: "c-spec-doc",
             "data-kind": purchaseGrade
               ? "limited-requirement"
               : "personal-performance-target",
@@ -278,7 +278,7 @@ export function renderResearchRecords(body, ctx) {
             ),
             h(
               "p",
-              { class: "notice", "data-section": "status" },
+              { class: "c-notice", "data-section": "status" },
               purchaseGrade
                 ? "승인된 지원 범위에 해당하는 목표에만 하드웨어 요구조건을 적었습니다. 나머지는 성능 목표입니다."
                 : "구매용 사양 명세서가 아닙니다. ",
@@ -286,7 +286,7 @@ export function renderResearchRecords(body, ctx) {
             ),
             h(
               "p",
-              { class: "small muted" },
+              { class: "c-text--small c-text--muted muted" },
               `작성: 엔진 ${SPEC_INTEL_VERSION}가 지금 근거로 다시 계산 · 목표 ${targets.length}개 · 작업 ${sims.length}개`,
             ),
           ),
@@ -317,8 +317,8 @@ export function renderResearchRecords(body, ctx) {
                   {},
                   SIMULATIONS[sim]?.label ?? sim,
                   ctx.state.specs.some((s) => s.simulation === sim)
-                    ? h("span", { class: "chip" }, "기준 저장함")
-                    : h("span", { class: "muted small" }, " (기준 저장 안 함)"),
+                    ? h("span", { class: "c-chip" }, "기준 저장함")
+                    : h("span", { class: "c-text--muted muted c-text--small" }, " (기준 저장 안 함)"),
                 ),
               ),
             ),
@@ -336,7 +336,7 @@ export function renderResearchRecords(body, ctx) {
                   " — ",
                   t.statement,
                   " ",
-                  h("span", { class: "chip" }, "내가 정한 목표"),
+                  h("span", { class: "c-chip" }, "내가 정한 목표"),
                   t.metric === "frame"
                     ? [" ", evTag("Illustrative", "체험한 조건")]
                     : null,
@@ -345,7 +345,7 @@ export function renderResearchRecords(body, ctx) {
             ),
             h(
               "p",
-              { class: "small muted" },
+              { class: "c-text--small c-text--muted muted" },
               "성능 목표는 체험하며 고른 기준입니다. 측정값도 하드웨어 사양도 아닙니다. 같은 작업·조건의 기준은 마지막에 저장한 것만 씁니다.",
             ),
           ),
@@ -353,10 +353,10 @@ export function renderResearchRecords(body, ctx) {
             "4. 목표를 충족하는 검증된 참조 프로파일",
             h(
               "div",
-              { class: "table-wrap" },
+              { class: "c-table-wrap" },
               h(
                 "table",
-                { class: "spec-matrix", "data-section": "profiles" },
+                { class: "c-spec-matrix", "data-section": "profiles" },
                 h(
                   "caption",
                   {},
@@ -377,7 +377,7 @@ export function renderResearchRecords(body, ctx) {
                           t.simulation,
                         h(
                           "div",
-                          { class: "small muted" },
+                          { class: "c-text--small c-text--muted muted" },
                           t.metric === "frame"
                             ? t.statement.split(" · ")[0]
                             : `≤ ${fmtS(t.limit)}`,
@@ -400,7 +400,7 @@ export function renderResearchRecords(body, ctx) {
                         m.tier,
                         h(
                           "div",
-                          { class: "small muted" },
+                          { class: "c-text--small c-text--muted muted" },
                           m.kind === "reference"
                             ? `실측 참조 기기 ${m.device}`
                             : "가상 사양팩",
@@ -412,13 +412,13 @@ export function renderResearchRecords(body, ctx) {
                           { "data-verdict": c.verdict },
                           h(
                             "span",
-                            { class: `verdict v-${c.verdict}` },
+                            { class: `c-verdict c-verdict--${c.verdict}` },
                             VERDICT_TEXT[c.verdict],
                           ),
                           c.profile.value !== null
                             ? h(
                                 "div",
-                                { class: "small" },
+                                { class: "c-text--small" },
                                 fmtS(c.profile.value),
                                 " ",
                                 evTag(c.profile.class),
@@ -446,19 +446,19 @@ export function renderResearchRecords(body, ctx) {
                     .join(", "),
                   h(
                     "span",
-                    { class: "small muted" },
+                    { class: "c-text--small c-text--muted muted" },
                     " — 기준 기기의 실행 결과이며 제품 추천이 아닙니다.",
                   ),
                 )
               : h(
                   "p",
-                  { class: "notice", "data-section": "candidates" },
+                  { class: "c-notice", "data-section": "candidates" },
                   "모든 목표를 검증된 근거로 충족한 참조 프로파일이 없습니다.",
                 ),
             x.gaps.length
               ? h(
                   "ul",
-                  { class: "small", "data-section": "gaps" },
+                  { class: "c-text--small", "data-section": "gaps" },
                   x.gaps.map((g) =>
                     h(
                       "li",
@@ -474,12 +474,12 @@ export function renderResearchRecords(body, ctx) {
                   { "data-section": "tradeoffs" },
                   h(
                     "p",
-                    { class: "small" },
+                    { class: "c-text--small" },
                     h("strong", {}, "작업별 상충 관계"),
                   ),
                   h(
                     "ul",
-                    { class: "small" },
+                    { class: "c-text--small" },
                     x.tradeoffs.map((t) =>
                       h(
                         "li",
@@ -510,7 +510,7 @@ export function renderResearchRecords(body, ctx) {
             x.hardware.referenceObservations.length
               ? h(
                   "details",
-                  { class: "explain", open: true },
+                  { class: "c-explain", open: true },
                   h(
                     "summary",
                     {},
@@ -518,7 +518,7 @@ export function renderResearchRecords(body, ctx) {
                   ),
                   h(
                     "ul",
-                    { class: "small", "data-section": "observations" },
+                    { class: "c-text--small", "data-section": "observations" },
                     x.hardware.referenceObservations.map((o) =>
                       h(
                         "li",
@@ -530,7 +530,7 @@ export function renderResearchRecords(body, ctx) {
                   ),
                   h(
                     "p",
-                    { class: "small muted" },
+                    { class: "c-text--small c-text--muted muted" },
                     x.hardware.referenceObservations[0].scopeNote,
                   ),
                 )
@@ -538,7 +538,7 @@ export function renderResearchRecords(body, ctx) {
             x.hardware.sameDeviceContrasts.length
               ? h(
                   "ul",
-                  { class: "small" },
+                  { class: "c-text--small" },
                   x.hardware.sameDeviceContrasts.map((c) =>
                     h(
                       "li",
@@ -546,7 +546,7 @@ export function renderResearchRecords(body, ctx) {
                       c.text,
                       " ",
                       evTag(c.class),
-                      h("div", { class: "muted" }, c.scopeNote),
+                      h("div", { class: "c-text--muted muted" }, c.scopeNote),
                     ),
                   ),
                 )
@@ -574,14 +574,14 @@ export function renderResearchRecords(body, ctx) {
             "7. 데이터 출처 및 적용 범위",
             h(
               "p",
-              { class: "small mono", "data-section": "evidence" },
+              { class: "c-text--small c-text--mono", "data-section": "evidence" },
               evidence.length
                 ? evidence.join(" · ")
                 : "판정에 쓴 실측 근거 없음",
             ),
             h(
               "ul",
-              { class: "small muted" },
+              { class: "c-text--small c-text--muted muted" },
               sims.map((sim) =>
                 h(
                   "li",
@@ -596,16 +596,16 @@ export function renderResearchRecords(body, ctx) {
             ),
             h(
               "p",
-              { class: "small muted" },
+              { class: "c-text--small c-text--muted muted" },
               "출처 파일·SHA256·측정 조건은 비교 화면의 ‘출처’에서 확인할 수 있습니다. 예시 값은 근거로 쓰지 않습니다.",
             ),
           ),
         ),
       ),
-      h("h2", { class: "section-title" }, "저장한 기준"),
+      h("h2", { class: "c-section-title" }, "저장한 기준"),
       h(
         "div",
-        { class: "spec-list" },
+        { class: "c-spec-list" },
         [...ctx.state.specs].reverse().map((spec) => {
           const r = spec.result;
           const stale =
@@ -614,33 +614,33 @@ export function renderResearchRecords(body, ctx) {
             spec.engine !== CURRENT_ENGINE[spec.simulation];
           return h(
             "article",
-            { class: "spec", "data-spec": spec.id },
+            { class: "c-spec", "data-spec": spec.id },
             h(
               "header",
               {},
               h("h3", {}, SIM_LABEL[spec.simulation]),
               h(
                 "span",
-                { class: "muted small" },
+                { class: "c-text--muted muted c-text--small" },
                 new Date(spec.createdAt).toLocaleString("ko-KR"),
               ),
             ),
             stale
               ? h(
                   "p",
-                  { class: "notice warn" },
+                  { class: "c-notice c-warn" },
                   `저장할 때의 엔진(${spec.engine})과 지금 엔진(${CURRENT_ENGINE[spec.simulation]})이 다릅니다. 위 명세서는 지금 엔진으로 다시 계산했습니다.`,
                 )
               : null,
             h("p", {}, h("strong", {}, "기준: "), r.requirement.statement),
             h(
               "div",
-              { class: "actions" },
+              { class: "l-actions" },
               h(
                 "button",
                 {
                   type: "button",
-                  class: "btn text danger",
+                  class: "c-button c-button--text text c-danger",
                   onclick: () => {
                     confirmArchive({
                       title: "이 연구 체험 기록을 보관할까요?",
@@ -672,5 +672,5 @@ export function renderResearchRecords(body, ctx) {
 }
 
 function section(title, ...children) {
-  return h("section", { class: "spec-sec" }, h("h3", {}, title), ...children);
+  return h("section", { class: "c-spec-sec" }, h("h3", {}, title), ...children);
 }

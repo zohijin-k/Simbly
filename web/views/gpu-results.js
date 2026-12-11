@@ -27,7 +27,7 @@ export function createGpuResults({
         "화면별 프레임 간격",
         h(
           "table",
-          { class: "svc-table", "data-table": "gpu" },
+          { class: "c-svc-table", "data-table": "gpu" },
           h(
             "thead",
             {},
@@ -61,31 +61,31 @@ export function createGpuResults({
                   r.representable === false
                     ? h(
                         "span",
-                        { class: "svc-warn-chip" },
+                        { class: "c-svc-warn-chip" },
                         " 이 화면에서 볼 수 없음",
                       )
                     : null,
                 ),
                 h(
                   "td",
-                  { class: "mono" },
+                  { class: "c-text--mono" },
                   fmtMs(r.intervalMeanMs.value),
                   " ",
                   evTag("Illustrative"),
                 ),
-                h("td", { class: "mono" }, `±${num(r.intervalSdMs.value, 1)} ms`),
-                h("td", { class: "mono" }, `${r.longFrames}회`),
+                h("td", { class: "c-text--mono" }, `±${num(r.intervalSdMs.value, 1)} ms`),
+                h("td", { class: "c-text--mono" }, `${r.longFrames}회`),
                 h(
                   "td",
                   {
-                    class: "mono",
+                    class: "c-text--mono",
                     "data-input-ms": r.inputToFrameMedianMs.value.toFixed(0),
                   },
                   `${r.inputToFrameMedianMs.value.toFixed(0)} ms`,
                 ),
                 h(
                   "td",
-                  { class: "mono" },
+                  { class: "c-text--mono" },
                   m
                     ? [
                         fmtMs(m.presentedIntervalMedianMs),
@@ -103,7 +103,7 @@ export function createGpuResults({
       ),
       h(
         "p",
-        { class: "small muted" },
+        { class: "c-text--small c-text--muted muted" },
         "평균 간격·흔들림·긴 프레임·입력→프레임은 같은 조건과 같은 시드로 엔진이 계산한 값(예시)입니다. 입력→프레임은 입력이 반영된 첫 프레임이 완성되기까지의 엔진 시간이며 모니터·운영체제 지연은 포함하지 않습니다. 표시 간격은 이 브라우저의 화면 갱신 시각으로 잰 값(실측)이며 이 브라우저·이 화면에만 해당합니다.",
       ),
     );

@@ -2,12 +2,12 @@
 const HANGUL = /\p{Script=Hangul}/u;
 const HANGUL_RUN = /\p{Script=Hangul}+/gu;
 const EXCLUDED =
-  "script, style, noscript, textarea, input, select, option, optgroup, svg, math, canvas, pre, code, kbd, samp, .ko-text, [contenteditable]:not([contenteditable=false])";
+  "script, style, noscript, textarea, input, select, option, optgroup, svg, math, canvas, pre, code, kbd, samp, .c-ko-text, [contenteditable]:not([contenteditable=false])";
 
 function trackText(node) {
   const parent = node.parentElement;
   // A caller may update a text node in place instead of replacing its parent content.
-  if (parent?.classList.contains("ko-text")) {
+  if (parent?.classList.contains("c-ko-text")) {
     if (/^\p{Script=Hangul}+$/u.test(parent.textContent)) return;
     const replacement = node.ownerDocument.createTextNode(parent.textContent);
     parent.replaceWith(replacement);
@@ -29,7 +29,7 @@ function trackText(node) {
     if (match.index > offset)
       fragment.append(doc.createTextNode(node.data.slice(offset, match.index)));
     const run = doc.createElement("span");
-    run.className = "ko-text";
+    run.className = "c-ko-text";
     run.textContent = match[0];
     fragment.append(run);
     offset = match.index + match[0].length;

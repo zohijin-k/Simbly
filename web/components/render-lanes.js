@@ -30,7 +30,7 @@ export function createRenderLanes(
     view = "photos",
   },
 ) {
-  const list = h("div", { class: `c-render__rlanes${compact ? " compact" : ""}` });
+  const list = h("div", { class: `c-render__rlanes${compact ? " c-compact" : ""}` });
   root.append(list);
   let views = [];
   const live = (l) => l.timeline.mode === "live";
@@ -60,10 +60,10 @@ export function createRenderLanes(
       });
       const time = h(
         "span",
-        { class: "c-render__rl-time mono", "aria-live": "off" },
+        { class: "c-render__rl-time c-text--mono", "aria-live": "off" },
         "0.00 s",
       );
-      const prog = h("span", { class: "c-render__rl-prog mono" }, "");
+      const prog = h("span", { class: "c-render__rl-prog c-text--mono" }, "");
       const result = h("span", { class: "c-render__rl-result" });
       const note = h("p", { class: "c-render__rl-note" });
       const row = h(
@@ -81,7 +81,7 @@ export function createRenderLanes(
             "div",
             {},
             h(/** @type {keyof HTMLElementTagNameMap} */ (`h${headingLevel}`), {}, l.title),
-            compact ? null : h("p", { class: "muted" }, l.subtitle),
+            compact ? null : h("p", { class: "c-text--muted muted" }, l.subtitle),
             l.control ?? null,
           ),
           evTag(l.completion.class),
@@ -143,7 +143,7 @@ export function createRenderLanes(
             : progressText
               ? progressText(done, 32)
               : `${progressLabel} ${done}/32`;
-      v.row.classList.toggle("finished", finished);
+      v.row.classList.toggle("c-finished", finished);
       v.result.textContent = finished
         ? `완료 ${fmtS(l.completion.value ?? end)}`
         : l.timeline.mode === "none"

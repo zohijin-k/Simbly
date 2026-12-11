@@ -21,7 +21,7 @@ export function gpuStudio(page, ctx) {
   const g = ctx.svc.gpu;
   const latencyOk = ctx.validation["frame.inputLatency"]?.status === "pass";
   const stage = h("div", {
-    class: "svc-stage c-frame__frame-stage frame-stage",
+    class: "c-svc-stage c-frame__frame-stage frame-stage",
     "data-stage": "gpu",
   });
   const gestureText = h(
@@ -46,15 +46,15 @@ export function gpuStudio(page, ctx) {
     stage.dataset.demo = String(demoRunning);
   }
   const editors = h("div", { class: "s-gpu__svc-lane-editors" });
-  const pairSlot = h("div", { class: "ctl" });
-  const viewSlot = h("div", { class: "ctl s-gpu__view" });
+  const pairSlot = h("div", { class: "c-ctl" });
+  const viewSlot = h("div", { class: "c-ctl s-gpu__view" });
   // The scene switch sits with the drag hint under the scenes, so the right column keeps its height.
   const sceneSlot = h("div", { class: "s-gpu__scene" });
   // In "작동 원리" the drag hint gives way to the timeline legend (same row, same height).
-  const swatch = (kind) => h("span", { class: "how-swatch", "data-kind": kind, "aria-hidden": "true" });
+  const swatch = (kind) => h("span", { class: "c-how-swatch", "data-kind": kind, "aria-hidden": "true" });
   const howLegend = h(
     "p",
-    { class: "how-legend", hidden: !howOn },
+    { class: "c-how-legend", hidden: !howOn },
     swatch("new"),
     "새 장면",
     swatch("repeat"),
@@ -66,14 +66,14 @@ export function gpuStudio(page, ctx) {
   const sceneRow = h("div", { class: "s-gpu__scene-row" }, gestureHint, howLegend, sceneSlot);
   const seqBar = h("div", { class: "s-gpu__seq-bar" });
   const limits = h("p", {
-    class: "svc-limits small",
+    class: "c-svc-limits c-text--small",
     "data-limits": "",
     hidden: true,
     "aria-live": "polite",
   });
-  const numbers = h("div", { class: "svc-result", "data-result": "gpu" });
-  const fullLimits = h("p", { class: "small muted" });
-  const enoughSlot = h("div", { class: "experience-criterion" });
+  const numbers = h("div", { class: "c-svc-result", "data-result": "gpu" });
+  const fullLimits = h("p", { class: "c-text--small c-text--muted muted" });
+  const enoughSlot = h("div", { class: "c-experience-criterion" });
   let lanes = null;
   let cur = 0;
   let seqLog = null;
@@ -253,7 +253,7 @@ export function gpuStudio(page, ctx) {
   const transport = h(
     "div",
     {
-      class: "transport s-gpu__play-controls",
+      class: "c-transport transport s-gpu__play-controls",
       role: "toolbar",
       "aria-label": "움직임 조작",
     },
@@ -261,7 +261,7 @@ export function gpuStudio(page, ctx) {
       "button",
       {
         type: "button",
-        class: "btn primary",
+        class: "c-button c-button--primary",
         "data-action": "demo",
         onclick: () => {
           if (demoRunning) {
@@ -281,7 +281,7 @@ export function gpuStudio(page, ctx) {
       "button",
       {
         type: "button",
-        class: "btn text",
+        class: "c-button c-button--text text",
         "data-action": "reset",
         onclick: () => {
           demoRunning = false;
@@ -298,7 +298,7 @@ export function gpuStudio(page, ctx) {
   );
   const evidence = experienceDialog(
     { id: "gpu-evidence", title: "프레임 간격과 근거", label: "측정과 근거" },
-    h("section", { class: "experience-diagnostics" }, numbers, fullLimits, liveDiagnostics),
+    h("section", { class: "c-experience-diagnostics" }, numbers, fullLimits, liveDiagnostics),
     evidenceList(
       ctx,
       g.evidence,
@@ -319,13 +319,13 @@ export function gpuStudio(page, ctx) {
     virtualBanner(
       "움직임을 가정한 조건입니다. 특정 그래픽 칩의 실제 성능이 아닙니다.",
     ),
-    h("div", { class: "controls" }, pairSlot, viewSlot),
+    h("div", { class: "l-controls" }, pairSlot, viewSlot),
     transport,
     stage,
     limits,
     h(
       "div",
-      { class: "experience-detail-actions" },
+      { class: "c-experience-detail-actions" },
       howItWorksToggle({
         on: howOn,
         onChange: (on) => {

@@ -3,7 +3,7 @@ import { h } from "../ui.js";
 export const table = (name, head, rows) =>
   h(
     "table",
-    { class: "svc-table", "data-table": name },
+    { class: "c-svc-table", "data-table": name },
     h(
       "thead",
       {},

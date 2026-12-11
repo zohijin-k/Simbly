@@ -26,7 +26,7 @@ import {
 import { downloadReview } from "../components/review-store.js";
 export function renderUsability(root, ctx, [sub]) {
   const store = pilotStore(ctx),
-    page = h("section", { class: "page r-research__usability-page" });
+    page = h("section", { class: "l-page page r-research__usability-page" });
   root.append(page);
   function render(...nodes) {
     page.replaceChildren(...nodes.filter((n) => n !== null && n !== undefined));
@@ -43,7 +43,7 @@ export function renderUsability(root, ctx, [sub]) {
       "header",
       { class: "r-research__review-page-head" },
       h("div", {}, h("h1", {}, t), lead ? h("p", {}, lead) : null),
-      h("a", { class: "btn text", href: "#/" }, "서비스로"),
+      h("a", { class: "c-button c-button--text text", href: "#/" }, "서비스로"),
     );
   }
   function start(mode, consent) {
@@ -78,7 +78,7 @@ export function renderUsability(root, ctx, [sub]) {
         ),
         h(
           "a",
-          { class: "btn primary", href: "?qaStore=isolated#/usability" },
+          { class: "c-button c-button--primary", href: "?qaStore=isolated#/usability" },
           "별도 점검 화면 열기",
         ),
       );
@@ -150,7 +150,7 @@ export function renderUsability(root, ctx, [sub]) {
           "기록할 내용을 확인했고 자발적으로 참여합니다",
         ),
         error,
-        h("button", { type: "submit", class: "btn primary" }, "점검 시작"),
+        h("button", { type: "submit", class: "c-button c-button--primary" }, "점검 시작"),
       ),
       h(
         "p",
@@ -159,7 +159,7 @@ export function renderUsability(root, ctx, [sub]) {
       ),
       h(
         "a",
-        { class: "btn text", href: "#/usability/results" },
+        { class: "c-button c-button--text text", href: "#/usability/results" },
         "진행자 결과 보기",
       ),
     );
@@ -233,7 +233,7 @@ export function renderUsability(root, ctx, [sub]) {
       error,
       h(
         "button",
-        { type: "submit", class: "btn primary" },
+        { type: "submit", class: "c-button c-button--primary" },
         phase === "before" ? "체험으로" : "선택 이유로",
       ),
     );
@@ -256,7 +256,7 @@ export function renderUsability(root, ctx, [sub]) {
       "button",
       {
         type: "button",
-        class: "btn text",
+        class: "c-button c-button--text text",
         onclick: () => {
           const s = store.value.active;
           if (s) {
@@ -304,9 +304,9 @@ export function renderUsability(root, ctx, [sub]) {
         ),
         h(
           "div",
-          { class: "actions" },
-          h("a", { class: "btn primary", href: "#/" }, "사양 체험 열기"),
-          h("a", { class: "btn", href: "#/my-specs" }, "작업과 기준"),
+          { class: "l-actions" },
+          h("a", { class: "c-button c-button--primary", href: "#/" }, "사양 체험 열기"),
+          h("a", { class: "c-button", href: "#/my-specs" }, "작업과 기준"),
         ),
       ),
       h(
@@ -318,7 +318,7 @@ export function renderUsability(root, ctx, [sub]) {
         "button",
         {
           type: "button",
-          class: "btn primary",
+          class: "c-button c-button--primary",
           disabled: !exposureComplete(s),
           onclick: () => {
             if (!exposureComplete(store.value.active)) return;
@@ -421,7 +421,7 @@ export function renderUsability(root, ctx, [sub]) {
         ["other", "그 외"],
       ]),
       error,
-      h("button", { class: "btn primary", type: "submit" }, "점검 완료"),
+      h("button", { class: "c-button c-button--primary", type: "submit" }, "점검 완료"),
     );
     render(
       title(
@@ -471,7 +471,7 @@ export function renderUsability(root, ctx, [sub]) {
         { class: "c-table-scroll", tabindex: 0 },
         h(
           "table",
-          { class: "svc-table" },
+          { class: "c-svc-table" },
           h(
             "thead",
             {},
@@ -501,12 +501,12 @@ export function renderUsability(root, ctx, [sub]) {
       ),
       h(
         "div",
-        { class: "actions" },
+        { class: "l-actions" },
         h(
           "button",
           {
             type: "button",
-            class: "btn",
+            class: "c-button",
             onclick: () =>
               downloadReview(
                 `${s.id}.json`,
@@ -521,12 +521,12 @@ export function renderUsability(root, ctx, [sub]) {
         ),
         h(
           "a",
-          { class: "btn primary", href: "#/usability/results" },
+          { class: "c-button c-button--primary", href: "#/usability/results" },
           "진행자 결과로",
         ),
         h(
           "button",
-          { type: "button", class: "btn text", onclick: () => draw() },
+          { type: "button", class: "c-button c-button--text text", onclick: () => draw() },
           "다음 점검 준비",
         ),
       ),
@@ -571,7 +571,7 @@ export function renderUsability(root, ctx, [sub]) {
         "리허설과 미완료 기록을 빼고, 참가자 모드의 완료 기록만 집계합니다.",
       ),
       store.message
-        ? h("p", { class: "notice", role: "status" }, store.message)
+        ? h("p", { class: "c-notice", role: "status" }, store.message)
         : null,
       h(
         "div",
@@ -620,7 +620,7 @@ export function renderUsability(root, ctx, [sub]) {
       h("p", { class: "r-research__review-scope" }, result.claim),
       h(
         "p",
-        { class: "muted" },
+        { class: "c-text--muted muted" },
         `리허설 제외 ${result.rehearsalExcluded} / 미완료 제외 ${result.incompleteExcluded} / 잘못된 기록 제외 ${result.invalidExcluded}` +
           (result.previousProtocolExcluded
             ? ` / 이전 문항(MacBook 구성 포함) 기록 제외 ${result.previousProtocolExcluded}`
@@ -632,7 +632,7 @@ export function renderUsability(root, ctx, [sub]) {
             { class: "c-table-scroll", tabindex: 0 },
             h(
               "table",
-              { class: "svc-table" },
+              { class: "c-svc-table" },
               h(
                 "thead",
                 {},
@@ -687,12 +687,12 @@ export function renderUsability(root, ctx, [sub]) {
       ),
       h(
         "div",
-        { class: "actions" },
+        { class: "l-actions" },
         h(
           "button",
           {
             type: "button",
-            class: "btn primary",
+            class: "c-button c-button--primary",
             onclick: () =>
               downloadReview(
                 "simbly-pilot-results.json",
@@ -705,7 +705,7 @@ export function renderUsability(root, ctx, [sub]) {
           "button",
           {
             type: "button",
-            class: "btn",
+            class: "c-button",
             onclick: () =>
               downloadReview(
                 "simbly-pilot-results.csv",
@@ -715,7 +715,7 @@ export function renderUsability(root, ctx, [sub]) {
           },
           "참가자 집계 CSV",
         ),
-        h("a", { class: "btn", href: "#/usability" }, "새 점검 시작"),
+        h("a", { class: "c-button", href: "#/usability" }, "새 점검 시작"),
       ),
       h(
         "label",

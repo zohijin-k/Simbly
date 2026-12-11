@@ -17,13 +17,13 @@ export function renderServiceStarter(root, ctx) {
   let current = "memory",
     dispose = null;
   const panel = h("div", {
-    class: "tool-content s-home__content",
+    class: "l-tool-content tool-content s-home__content",
     id: "home-experience",
     role: "tabpanel",
     "aria-label": "사양 체험",
   });
   const tabs = h("div", {
-    class: "studio-experiences",
+    class: "c-studio-experiences studio-experiences",
     role: "tablist",
     "aria-label": "체험 유형",
   });
@@ -82,12 +82,12 @@ export function renderServiceStarter(root, ctx) {
   root.append(
     h(
       "section",
-      { class: "page s-home service-experience" },
+      { class: "l-page page s-home l-service-experience" },
       h(
         "div",
         { class: "s-home__toolbar" },
         tabs,
-        h("div", { class: "journey-studio-actions" }, work.button),
+        h("div", { class: "l-journey-studio-actions" }, work.button),
       ),
       panel,
     ),

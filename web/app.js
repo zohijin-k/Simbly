@@ -150,11 +150,11 @@ async function route(ctx) {
       app.replaceChildren(
         h(
           "section",
-          { class: "page" },
+          { class: "l-page page" },
           h("h1", {}, "화면을 불러오지 못했습니다"),
           h("p", {}, "네트워크 연결을 확인한 뒤 다시 시도해 주세요."),
-          h("p", { class: "error small" }, String(e.message ?? e)),
-          h("button", { type: "button", class: "btn primary", onclick: () => location.reload() }, "다시 시도"),
+          h("p", { class: "error c-text--small" }, String(e.message ?? e)),
+          h("button", { type: "button", class: "c-button c-button--primary", onclick: () => location.reload() }, "다시 시도"),
         ),
       );
       console.error(e);
@@ -197,14 +197,14 @@ async function route(ctx) {
     app.append(
       h(
         "section",
-        { class: "page" },
+        { class: "l-page page" },
         h("h1", {}, "페이지를 찾을 수 없습니다"),
         h("p", {}, "주소가 바뀌었거나 없는 화면입니다. 사양 체험이나 작업과 기준에서 이어서 보세요."),
         h(
           "div",
-          { class: "actions" },
-          h("a", { class: "btn primary", href: "#/studio/memory" }, "사양 체험"),
-          h("a", { class: "btn", href: "#/my-specs" }, "작업과 기준"),
+          { class: "l-actions" },
+          h("a", { class: "c-button c-button--primary", href: "#/studio/memory" }, "사양 체험"),
+          h("a", { class: "c-button", href: "#/my-specs" }, "작업과 기준"),
         ),
       ),
     );
@@ -215,7 +215,7 @@ async function route(ctx) {
   // Dynamic result tables retain their column headers on mobile and scroll within a named region.
   const adaptTables = () => {
     enhanceRadioGroups(app);
-    app.querySelectorAll(".svc-table").forEach((table) => {
+    app.querySelectorAll(".c-svc-table").forEach((table) => {
       if (table.parentElement.classList.contains("c-table-scroll")) return;
       const wrap = h("div", {
         class: "c-table-scroll",
@@ -283,7 +283,7 @@ export async function startApp(adapter = null) {
           "button",
           {
             type: "button",
-            class: "btn",
+            class: "c-button",
             onclick: () =>
               download("simbly-original-recovery.json", recoveryBytes()),
           },
@@ -302,7 +302,7 @@ export async function startApp(adapter = null) {
       app.before(
         h(
           "aside",
-          { class: "preview-notice", "aria-label": "예시 기록 미리보기" },
+          { class: "c-preview-notice preview-notice", "aria-label": "예시 기록 미리보기" },
           h(
             "p",
             {},
@@ -311,11 +311,11 @@ export async function startApp(adapter = null) {
           ),
           h(
             "div",
-            { class: "preview-notice-actions" },
+            { class: "c-preview-notice-actions" },
             ...other.map(([id, r]) =>
-              h("button", { type: "button", class: "btn text", onclick: withPreview(id) }, `${r.label} 보기`),
+              h("button", { type: "button", class: "c-button c-button--text text", onclick: withPreview(id) }, `${r.label} 보기`),
             ),
-            h("button", { type: "button", class: "btn", onclick: withPreview(null) }, "미리보기 끝내기"),
+            h("button", { type: "button", class: "c-button", onclick: withPreview(null) }, "미리보기 끝내기"),
           ),
         ),
       );
@@ -352,7 +352,7 @@ export async function startApp(adapter = null) {
     app.replaceChildren(
       h(
         "section",
-        { class: "page" },
+        { class: "l-page page" },
         h("h1", {}, "데이터를 불러오지 못했습니다"),
         h("p", { class: "error" }, String(e.message ?? e)),
       ),

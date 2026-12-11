@@ -33,11 +33,11 @@ export function memoryStudio(page, ctx) {
     "data-stage": "memory",
   });
   const workDesktop = h("div", {
-    class: "workspace-desktop",
+    class: "c-workspace__desktop",
     "aria-label": "열어 둔 작업",
   });
   const capacityMeter = h("div", {
-    class: "workspace-meter",
+    class: "c-workspace__meter",
     role: "meter",
     "aria-label": "선택한 메모리 사용량",
     "aria-valuemin": 0,
@@ -46,7 +46,7 @@ export function memoryStudio(page, ctx) {
   capacityMeter.append(capacityFill);
   const capacityCaption = h(
     "p",
-    { class: "workspace-caption" },
+    { class: "c-workspace__caption" },
     PRESSURE.fine.caption,
   );
   const pressureSteps = h(
@@ -63,7 +63,7 @@ export function memoryStudio(page, ctx) {
     pressureSteps,
   );
   // One polite announcement for the virtual pause, so screen readers hear it once.
-  const loadStatus = h("p", { class: "sr", role: "status" });
+  const loadStatus = h("p", { class: "c-sr-only", role: "status" });
   let pressure = "fine";
   let ready = false;
   const loadTimers = new Map();
@@ -72,7 +72,7 @@ export function memoryStudio(page, ctx) {
     const node = windowNodes.get(id);
     if (!ready || !delay || !node) return;
     const text = kind === "open" ? "여는 중" : "다시 불러오는 중";
-    const bar = node.querySelector(".workspace-window-bar");
+    const bar = node.querySelector(".c-workspace__window-bar");
     node.style.setProperty("--memory-reload-top", `${bar.offsetHeight}px`);
     node.dataset.loading = kind;
     node.dataset.pressure = pressure;
@@ -203,7 +203,7 @@ export function memoryStudio(page, ctx) {
   apps.before(appDetails);
   appDetails.append(apps);
   const card = h("div", {
-    class: "s-memory__workbench experience-layout work-card",
+    class: "s-memory__workbench l-experience-layout l-work-card",
   });
   const capacityCard = h(
     "section",
@@ -249,7 +249,7 @@ export function memoryStudio(page, ctx) {
   live.replaceChildren(workDesktop, summary, meterBlock);
   const extra = h(
     "details",
-    { class: "work-card-info" },
+    { class: "l-work-card-info" },
     h("summary", {}, "사용량과 계산 기준"),
     breakdown,
     scope,
@@ -263,7 +263,7 @@ export function memoryStudio(page, ctx) {
       "메모리가 부족하면 실제 컴퓨터는 메모리를 압축하거나 일부를 저장 장치로 옮깁니다(스왑). 체험의 ‘다시 불러오는 중’ 표시는 이 현상을 보여 주는 가상 예시일 뿐, 그때의 지연이나 앱 실행 속도를 예측하지 않습니다. 메모리 압박 단계(여유·빠듯함·부족)도 사용량이 용량에서 차지하는 비율로 나눈 가상 기준입니다.",
     ]),
   );
-  const outerEvidence = page.querySelector(":scope > .explain");
+  const outerEvidence = page.querySelector(":scope > .c-explain");
   if (outerEvidence) extra.append(outerEvidence);
   const { settings } = createMemorySettings({
     presets, files, settingsTotal, cfg, demandList, noCurrentDemands, otherDemands,

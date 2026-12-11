@@ -45,7 +45,7 @@ export function evTag(cls, extra = "") {
   const i = CLASS_INFO[cls] ?? CLASS_INFO.Unknown;
   return h(
     "span",
-    { class: `ev ev-${cls.toLowerCase()}`, title: i.tip, "data-class": cls },
+    { class: `c-evidence c-evidence--${cls.toLowerCase()}`, title: i.tip, "data-class": cls },
     `${i.sym} ${i.ko}${extra ? " · " + extra : ""}`,
   );
 }
@@ -65,12 +65,12 @@ let toastTimer;
 export function toast(msg) {
   const t = document.getElementById("toast");
   t.textContent = msg;
-  t.classList.add("show");
+  t.dataset.state = "shown";
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  toastTimer = setTimeout(() => { t.dataset.state = "hidden"; }, 2600);
 }
 
-export function segmented({ label, options, value, onChange, name = undefined, className = "seg" }) {
+export function segmented({ label, options, value, onChange, name = undefined, className = "c-seg seg" }) {
   const wrap = h("div", {
     class: className,
     role: "radiogroup",
@@ -158,7 +158,7 @@ export function transport({
     "button",
     {
       type: "button",
-      class: "btn",
+      class: "c-button",
       "data-action": "pause",
       disabled: true,
       hidden: singleAction,
@@ -167,19 +167,19 @@ export function transport({
   );
   const runBtn = h(
     "button",
-    { type: "button", class: "btn primary", "data-action": "run" },
+    { type: "button", class: "c-button c-button--primary", "data-action": "run" },
     "실행",
   );
   const bar = h(
     "div",
-    { class: "transport", role: "toolbar", "aria-label": "실행 제어" },
+    { class: "c-transport transport", role: "toolbar", "aria-label": "실행 제어" },
     runBtn,
     pauseBtn,
     h(
       "button",
       {
         type: "button",
-        class: "btn",
+        class: "c-button",
         "data-action": "reset",
         onclick: () => (onReset(), sync("idle")),
       },

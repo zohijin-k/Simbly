@@ -21,7 +21,7 @@ export function createMemorySettings({
       { class: "s-memory__file-section", "aria-labelledby": "memory-files-title" },
       h("h3", { id: "memory-files-title" }, "작업 파일 추가"),
       files,
-      h("p", { class: "small muted" }, "파일을 추가하면 해당 앱도 함께 열립니다."),
+      h("p", { class: "c-text--small c-text--muted muted" }, "파일을 추가하면 해당 앱도 함께 열립니다."),
     ),
     h(
       "section",
@@ -32,14 +32,14 @@ export function createMemorySettings({
         h("h3", { id: "memory-usage-title" }, "가상 메모리 사용량"),
         settingsTotal,
       ),
-      h("p", { class: "small muted" }, `운영체제 ${gb(cfg.systemGb)} 포함`),
+      h("p", { class: "c-text--small c-text--muted muted" }, `운영체제 ${gb(cfg.systemGb)} 포함`),
       demandList,
       noCurrentDemands,
       otherDemands,
       h(
         "button",
         {
-          class: "btn text",
+          class: "c-button c-button--text text",
           type: "button",
           "data-action": "reset-demands",
           onclick: () => {
@@ -88,7 +88,7 @@ export function createMemorySettings({
       h("h2", { id: "memory-settings-title" }, "작업 · 사용량 설정"),
       h(
         "button",
-        { type: "button", class: "btn text", onclick: closeSettings },
+        { type: "button", class: "c-button c-button--text text", onclick: closeSettings },
         "닫기",
       ),
     ),
@@ -100,7 +100,7 @@ export function createMemorySettings({
         "button",
         {
           type: "button",
-          class: "btn primary",
+          class: "c-button c-button--primary",
           onclick: closeSettings,
         },
         "완료",

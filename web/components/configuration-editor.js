@@ -129,12 +129,12 @@ export function createConfigurationEditor(ctx, onChange) {
     ),
     h(
       "p",
-      { class: "small muted" },
+      { class: "c-text--small c-text--muted muted" },
       "함께 쓰는 프로그램과 프로그램별 가상 사용량은 메모리 체험에서 바꿀 수 있습니다.",
     ),
     h(
       "a",
-      { class: "btn text", href: "#/studio/memory" },
+      { class: "c-button c-button--text text", href: "#/studio/memory" },
       "프로그램과 사용량 수정",
     ),
     h(
@@ -157,7 +157,7 @@ export function createConfigurationEditor(ctx, onChange) {
     ),
     h(
       "p",
-      { class: "small muted" },
+      { class: "c-text--small c-text--muted muted" },
       "아래 값은 추가로 보관할 용량입니다. 같은 파일을 중복해서 더하지 않도록 확인하세요.",
     ),
     h(
@@ -174,7 +174,7 @@ export function createConfigurationEditor(ctx, onChange) {
     reserve,
     h(
       "p",
-      { class: "small muted" },
+      { class: "c-text--small c-text--muted muted" },
       "시스템 공간은 직접 정한 값만 반영합니다. 비워 두면 사용 가능한 공간은 미확인으로 남습니다.",
     ),
     h("h3", {}, "남겨 둘 여유"),

@@ -4,24 +4,24 @@ export function confirmArchive({ title, onConfirm }) {
   const dialog = h(
     "dialog",
     {
-      class: "configuration-confirm",
+      class: "c-configuration-confirm configuration-confirm",
       "aria-labelledby": "archive-dialog-title",
     },
     h("h2", { id: "archive-dialog-title" }, title),
     h("p", {}, "기록은 보관함으로 이동하며 다시 복원할 수 있습니다."),
     h(
       "div",
-      { class: "actions" },
+      { class: "l-actions" },
       h(
         "button",
-        { type: "button", class: "btn", onclick: () => dialog.close() },
+        { type: "button", class: "c-button", onclick: () => dialog.close() },
         "취소",
       ),
       h(
         "button",
         {
           type: "button",
-          class: "btn primary",
+          class: "c-button c-button--primary",
           onclick: () => {
             onConfirm();
             dialog.close();

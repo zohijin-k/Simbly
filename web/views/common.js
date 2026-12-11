@@ -50,7 +50,7 @@ function nextStep(ctx, current) {
     : { href: "#/my-specs", label: "작업과 기준 보기 →" };
 }
 export function journeyStep(ctx, exp) {
-  const el = /** @type {HTMLParagraphElement & {update:(saved:boolean)=>void}} */ (h("p", { class: "journey-step", role: "status", "data-saved": "false" }));
+  const el = /** @type {HTMLParagraphElement & {update:(saved:boolean)=>void}} */ (h("p", { class: "c-journey-step journey-step", role: "status", "data-saved": "false" }));
   el.update = (saved) => {
     el.dataset.saved = String(Boolean(saved));
     // Before a pick the line stays empty at its full height, so nothing moves when "저장됨" · next step appear.
@@ -59,7 +59,7 @@ export function journeyStep(ctx, exp) {
     } else {
       const next = nextStep(ctx, exp);
       el.replaceChildren(
-        h("span", { class: "journey-step-state" }, "저장됨"),
+        h("span", { class: "c-journey-step-state" }, "저장됨"),
         h(
           "a",
           {
@@ -83,8 +83,8 @@ export function markVisited(ctx, id) {
 export function virtualBanner(text) {
   return h(
     "p",
-    { class: "svc-virtual", "data-virtual": "true" },
-    h("span", { class: "example-label" }, "가상 예시"),
+    { class: "c-svc-virtual", "data-virtual": "true" },
+    h("span", { class: "c-example-label" }, "가상 예시"),
     " · ",
     text,
   );
@@ -93,7 +93,7 @@ export function virtualBanner(text) {
 export function expTabs(current, base = "#/studio/") {
   return h(
     "nav",
-    { class: "svc-tabs", "aria-label": "체험 선택" },
+    { class: "l-svc-tabs", "aria-label": "체험 선택" },
     Object.entries(EXP).map(([id, e]) =>
       h(
         "a",
@@ -102,8 +102,8 @@ export function expTabs(current, base = "#/studio/") {
           "data-exp": id,
           "aria-current": id === current ? "page" : null,
         },
-        h("span", { class: "svc-tab-k" }, e.label),
-        h("span", { class: "svc-tab-t" }, e.title),
+        h("span", { class: "c-svc-tab-k" }, e.label),
+        h("span", { class: "c-svc-tab-t" }, e.title),
       ),
     ),
   );
@@ -122,9 +122,9 @@ export function enoughPicker({
   journey = null,
   same = (a, b) => JSON.stringify(a) === JSON.stringify(b),
 }) {
-  const box = h("fieldset", { class: "svc-enough", "data-enough": name });
+  const box = h("fieldset", { class: "c-svc-enough", "data-enough": name });
   box.append(h("legend", {}, legend));
-  const row = h("div", { class: "svc-enough-row" });
+  const row = h("div", { class: "c-svc-enough-row" });
   options.forEach((o, i) => {
     const id = `enough-${name}-${i}`;
     const input = h("input", {
@@ -142,13 +142,13 @@ export function enoughPicker({
         [...(current?.querySelectorAll("input") ?? [])]
           .find((x) => x.dataset.value === JSON.stringify(o.value))
           ?.focus({ preventScroll: true });
-      current?.querySelector(".decision-outcome")?.removeAttribute("hidden");
-      /** @type {HTMLElement & {update?:(saved:boolean)=>void}} */ (current?.querySelector(".journey-step"))?.update?.(true);
+      current?.querySelector(".c-decision-outcome")?.removeAttribute("hidden");
+      /** @type {HTMLElement & {update?:(saved:boolean)=>void}} */ (current?.querySelector(".c-journey-step"))?.update?.(true);
     });
     row.append(
       h(
         "label",
-        { for: id, class: "svc-enough-opt" },
+        { for: id, class: "c-svc-enough-opt" },
         input,
         h("span", {}, o.label),
       ),
@@ -168,7 +168,7 @@ export function enoughPicker({
     h(
       "div",
       {
-        class: "decision-outcome",
+        class: "c-decision-outcome",
         hidden: !(confirmed ?? hasChoice),
         role: "status",
       },
@@ -183,11 +183,11 @@ export function nextLinks(id, ctx = null) {
   const n = EXP[id].next;
   return h(
     "div",
-    { class: "actions svc-next" },
+    { class: "l-actions c-svc-next" },
     h(
       "a",
       {
-        class: "btn primary",
+        class: "c-button c-button--primary",
         href: `#/compare/${id}`,
         "data-action": "to-compare",
       },
@@ -196,12 +196,12 @@ export function nextLinks(id, ctx = null) {
     n
       ? h(
           "a",
-          { class: "btn", href: `#/studio/${n}`, "data-action": "next-exp" },
+          { class: "c-button", href: `#/studio/${n}`, "data-action": "next-exp" },
           `${EXP[n].title}도 살펴보기 →`,
         )
       : h(
           "a",
-          { class: "btn", href: "#/my-specs", "data-action": "to-records" },
+          { class: "c-button", href: "#/my-specs", "data-action": "to-records" },
           "작업과 기준 보기 →",
         ),
   );
@@ -218,7 +218,7 @@ export const mult = (m) => `${+m.toFixed(1)}배`;
 export function evidenceList(ctx, ids, extra = [], { inline = false } = {}) {
   return h(
     inline ? "section" : "details",
-    { class: inline ? "experience-evidence" : "explain", "data-section": "evidence" },
+    { class: inline ? "c-experience-evidence" : "c-explain", "data-section": "evidence" },
     h(inline ? "h3" : "summary", {}, "계산 기준과 출처"),
     h(
       "ul",
@@ -232,7 +232,7 @@ export function evidenceList(ctx, ids, extra = [], { inline = false } = {}) {
           " ",
           r.description,
           h("br"),
-          h("span", { class: "small muted" }, r.scope),
+          h("span", { class: "c-text--small c-text--muted muted" }, r.scope),
         );
       }),
       extra.map((x) => h("li", {}, x)),
@@ -259,7 +259,7 @@ export function howItWorksToggle({ on = false, onChange }) {
     "button",
     {
       type: "button",
-      class: "btn text how-toggle",
+      class: "c-button c-button--text text c-how-toggle how-toggle",
       "aria-pressed": String(on),
       "data-action": "how-it-works",
       onclick: () => {

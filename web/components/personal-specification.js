@@ -24,7 +24,7 @@ export function personalSpecificationBlock(ctx) {
     h("summary", {}, "확인한 것과 아직 모르는 것"),
     h(
       "p",
-      { class: "small muted" },
+      { class: "c-text--small c-text--muted muted" },
       "개인 성능 목표와 가상 용량 조건입니다. 실제 제품의 성능 판정이 아닙니다.",
     ),
     h(
@@ -94,7 +94,7 @@ export function personalSpecificationBlock(ctx) {
       { class: "s-my-specs__personal-specification-footer" },
       h(
         "a",
-        { class: "btn text", href: "#/studio/memory" },
+        { class: "c-button c-button--text text", href: "#/studio/memory" },
         "메모리 체험 다시 열기",
       ),
       capabilities,

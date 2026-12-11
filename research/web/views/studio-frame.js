@@ -15,8 +15,8 @@ export function frameStudio(page, ctx) {
   const stage = h("div", { class: "c-frame__frame-stage frame-stage" });
   const editors = h("div", { class: "c-frame__lane-editors" });
   const seqBar = h("div", { class: "s-gpu__seq-bar" });
-  const selfLoadLine = h("p", { class: "r-research__selfload small muted", "aria-live": "off" });
-  const viewSlot = h("div", { class: "ctl" });
+  const selfLoadLine = h("p", { class: "r-research__selfload c-text--small c-text--muted muted", "aria-live": "off" });
+  const viewSlot = h("div", { class: "c-ctl" });
   let lanes = null;
 
   function publishFrame(s) {
@@ -59,7 +59,7 @@ export function frameStudio(page, ctx) {
             "button",
             {
               type: "button",
-              class: `btn ${i === cur ? "on" : ""}`,
+              class: `c-button ${i === cur ? "on" : ""}`,
               "aria-pressed": String(i === cur),
               "data-seq": String(i),
               onclick: () => {
@@ -76,7 +76,7 @@ export function frameStudio(page, ctx) {
       ),
       h(
         "p",
-        { class: "small muted" },
+        { class: "c-text--small c-text--muted muted" },
         seqLog
           ? `${LETTERS[0]}에서 기록한 입력 ${seqLog.events.length}개를 그대로 다시 적용합니다 (입력 지문 ${inputFingerprint(seqLog).slice(0, 8)}). 다른 조건을 눌러 같은 움직임을 비교하세요.`
           : `먼저 ${LETTERS[cur]} 조건에서 장면을 몇 초 움직인 뒤 다음 조건을 누르세요. 같은 입력이 그대로 다시 적용됩니다.`,
@@ -85,7 +85,7 @@ export function frameStudio(page, ctx) {
         "button",
         {
           type: "button",
-          class: "btn text",
+          class: "c-button c-button--text text",
           "data-action": "seq-new",
           onclick: () => {
             seqLog = null;
@@ -100,7 +100,7 @@ export function frameStudio(page, ctx) {
 
   function renderView() {
     viewSlot.replaceChildren(
-      h("span", { class: "ctl-label" }, "보기"),
+      h("span", { class: "c-ctl-label" }, "보기"),
       viewToggle({
         value: view,
         options: [
@@ -167,7 +167,7 @@ export function frameStudio(page, ctx) {
         c.id === "custom" ? h("option", { value: "custom", selected: true, disabled: true }, "사용자 조건") : null,
       ),
       ctx.state.expert
-        ? h("div", { class: "nums" }, num("targetFps", "목표 fps", 5, 240, 1), num("latencyMs", "추가 지연 ms", 0, 500, 10), num("jitter", "흔들림 (0–0.9)", 0, 0.9, 0.05), num("spikeMs", "끊김 ms", 0, 500, 10), num("pacing", "간격 엇갈림 (0–0.9)", 0, 0.9, 0.05))
+        ? h("div", { class: "c-nums" }, num("targetFps", "목표 fps", 5, 240, 1), num("latencyMs", "추가 지연 ms", 0, 500, 10), num("jitter", "흔들림 (0–0.9)", 0, 0.9, 0.05), num("spikeMs", "끊김 ms", 0, 500, 10), num("pacing", "간격 엇갈림 (0–0.9)", 0, 0.9, 0.05))
         : null,
     );
   }
@@ -177,17 +177,17 @@ export function frameStudio(page, ctx) {
 
   add(
     page,
-    h("div", { class: "studio-head" }, h("h1", {}, "프레임 체험"), h("p", { class: "lede" }, "직접 움직여 보세요. 드래그하거나 W A S D · 방향키(Q/E 옆걸음)로 이동합니다. 모든 화면이 같은 입력을 받습니다.")),
-    h("div", { class: "controls" }, viewSlot),
+    h("div", { class: "l-studio-head" }, h("h1", {}, "프레임 체험"), h("p", { class: "c-lede" }, "직접 움직여 보세요. 드래그하거나 W A S D · 방향키(Q/E 옆걸음)로 이동합니다. 모든 화면이 같은 입력을 받습니다.")),
+    h("div", { class: "l-controls" }, viewSlot),
     h(
       "div",
-      { class: "transport", role: "toolbar", "aria-label": "체험 제어" },
-      h("button", { type: "button", class: "btn", "data-action": "reset", onclick: () => (seqLog = null, mount(), toast("처음 상태로 돌아갔습니다.")) }, "초기화"),
+      { class: "c-transport transport", role: "toolbar", "aria-label": "체험 제어" },
+      h("button", { type: "button", class: "c-button", "data-action": "reset", onclick: () => (seqLog = null, mount(), toast("처음 상태로 돌아갔습니다.")) }, "초기화"),
       h(
         "button",
         {
           type: "button",
-          class: "btn",
+          class: "c-button",
           "data-action": "replay",
           onclick: () => {
             const n = lanes.replay();
@@ -203,7 +203,7 @@ export function frameStudio(page, ctx) {
     editors,
     h(
       "details",
-      { class: "explain", "data-section": "evidence" },
+      { class: "c-explain", "data-section": "evidence" },
       h("summary", {}, "측정 근거와 지원 범위"),
       h(
         "ul",
@@ -216,7 +216,7 @@ export function frameStudio(page, ctx) {
         h("li", {}, "화면 주사율보다 높은 프레임은 표시할 수 없으며 해당 화면에 ‘볼 수 없음’을 표시합니다."),
       ),
     ),
-    h("div", { class: "actions" }, h("a", { class: "btn primary", href: "#/compare/frame-experience", "data-action": "to-compare" }, "수치 비교 →")),
+    h("div", { class: "l-actions" }, h("a", { class: "c-button c-button--primary", href: "#/compare/frame-experience", "data-action": "to-compare" }, "수치 비교 →")),
   );
   renderView();
   mount();

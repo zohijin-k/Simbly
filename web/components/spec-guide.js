@@ -45,10 +45,10 @@ export function specGuide(id, { inline = false } = {}) {
   const t = TERMS[id];
   return h(
     inline ? "section" : "details",
-    { class: inline ? "experience-spec-guide" : "work-card-info work-card-guide" },
+    { class: inline ? "c-experience-spec-guide" : "l-work-card-info l-work-card-guide" },
     h(inline ? "h3" : "summary", {}, "사양 설명"),
     h("p", {}, t.definition),
-    h("p", { class: "small muted" }, t.example),
+    h("p", { class: "c-text--small c-text--muted muted" }, t.example),
     inline ? h("p", {}, t.detail)
       : h("details", {}, h("summary", {}, "자세히"), h("p", {}, t.detail)),
   );

@@ -20,7 +20,7 @@ export function storageTab(el, ctx, refresh) {
     }),
   }));
   const cur = perCap.find((x) => x.cap === st.capacityGb) ?? perCap[0];
-  const stage = h("div", { class: "svc-stage" });
+  const stage = h("div", { class: "c-svc-stage" });
   const lanes = createCopyLanes(stage, {
     jobs: cur.cmp.jobs,
     playbackSpeed: s.playbackSpeed,
@@ -29,17 +29,17 @@ export function storageTab(el, ctx, refresh) {
   el.append(
     h(
       "p",
-      { class: "lede" },
+      { class: "c-lede" },
       `같은 파일 ${size.label}(${size.gb}GB)을 ${capacityLabel(cur.cap)} 저장 장치에서 복사 · 내 파일 ${st.lib.length}개`,
     ),
     h(
       "div",
-      { class: "actions" },
+      { class: "l-actions" },
       h(
         "button",
         {
           type: "button",
-          class: "btn primary",
+          class: "c-button c-button--primary",
           "data-action": "cmp-copy",
           onclick: () => lanes.run(),
         },
@@ -47,7 +47,7 @@ export function storageTab(el, ctx, refresh) {
       ),
       h(
         "button",
-        { type: "button", class: "btn", onclick: () => lanes.reset() },
+        { type: "button", class: "c-button", onclick: () => lanes.reset() },
         "초기화",
       ),
     ),
@@ -64,7 +64,7 @@ export function storageTab(el, ctx, refresh) {
             h(
               "td",
               {
-                class: "mono",
+                class: "c-text--mono",
                 "data-speed": String(r.speedMBps),
                 "data-seconds": r.refused ? "" : r.seconds.toFixed(1),
               },
@@ -76,7 +76,7 @@ export function storageTab(el, ctx, refresh) {
     ),
     h(
       "p",
-      { class: "small muted" },
+      { class: "c-text--small c-text--muted muted" },
       "같은 열(속도)에서는 용량이 달라도 시간이 같습니다. 용량은 ‘들어가는지’만 바꿉니다. ",
       evTag("Illustrative"),
     ),

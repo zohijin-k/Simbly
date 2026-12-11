@@ -95,7 +95,7 @@ export function summaryBlock(
       h(
         "a",
         {
-          class: "btn primary",
+          class: "c-button c-button--primary",
           href: "#/studio/memory",
           "data-action": "start-first-record",
         },
@@ -132,7 +132,7 @@ export function summaryBlock(
                 x.id === "memory"
                   ? h(
                       "p",
-                      { class: "small muted" },
+                      { class: "c-text--small c-text--muted muted" },
                       sv(ctx)
                         .choices.memory.workspace.open.map(
                           (id) =>
@@ -176,7 +176,7 @@ export function summaryBlock(
     missing.length && currentPage !== "my-specs"
       ? h(
           "p",
-          { class: "small muted s-my-specs__svc-sum-missing", "data-missing": missing.join(",") },
+          { class: "c-text--small c-text--muted muted s-my-specs__svc-sum-missing", "data-missing": missing.join(",") },
           "아직 고르지 않은 체험: ",
           missing.map((id, i) => [
             i ? " · " : "",
@@ -190,7 +190,7 @@ export function summaryBlock(
       : null,
     h(
       "p",
-      { class: "notice", "data-section": "not-recommendation" },
+      { class: "c-notice", "data-section": "not-recommendation" },
       s.items.length
         ? "가상 체험에서 고른 기준입니다. 실제 제품의 성능이나 구매 추천을 의미하지 않습니다."
         : "Apple 공식 사양에서 고른 구성입니다. 구입 시점의 판매 구성은 Apple에서 확인할 수 있습니다.",
@@ -199,13 +199,13 @@ export function summaryBlock(
       ? null
       : h(
           "div",
-          { class: "actions" },
+          { class: "l-actions" },
           currentPage === "my-specs"
             ? null
             : h(
                 "a",
                 {
-                  class: "btn",
+                  class: "c-button",
                   href: "#/my-specs",
                   "data-action": "to-my-specs",
                 },
@@ -215,7 +215,7 @@ export function summaryBlock(
             "button",
             {
               type: "button",
-              class: "btn",
+              class: "c-button",
               "data-action": "export-summary",
               // 예전 기록 파일 형식을 유지한다: MacBook 선택(macPicks)은 내보낼 때 불러와 채운다(legacy.js).
               onclick: async () => {
@@ -245,7 +245,7 @@ export function summaryBlock(
             "button",
             {
               type: "button",
-              class: "btn text danger",
+              class: "c-button c-button--text text c-danger",
               "data-action": "clear-choices",
               onclick: () =>
                 confirmArchive({

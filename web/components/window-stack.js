@@ -13,10 +13,10 @@ export function arrangeWindowStack(windowNodes, windowOrder, activeProgram) {
     node.style.zIndex = String(index + 1);
     const front = id === activeProgram;
     node.dataset.front = String(front);
-    const handle = node.querySelector(".workspace-raise");
+    const handle = node.querySelector(".c-workspace__raise");
     handle.setAttribute("aria-pressed", String(front));
     handle.disabled = !front;
     handle.tabIndex = front ? 0 : -1;
-    node.querySelector(".workspace-close").hidden = !front;
+    node.querySelector(".c-workspace__close").hidden = !front;
   });
 }

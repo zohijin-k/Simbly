@@ -34,7 +34,7 @@ export function blenderStudio(page, ctx) {
   if (!allowed.includes(st.preset)) st.preset = allowed[0];
   const r1 = ctx.packs.find((p) => p.anchor?.device === "R1" && p.profiles?.[BLENDER_WORKLOAD_ID]);
   const stage = h("div", { class: "r-research__blender-stage" });
-  const note = h("p", { class: "small muted", "aria-live": "polite" });
+  const note = h("p", { class: "c-text--small c-text--muted muted", "aria-live": "polite" });
   let lanes = null;
   const tp = transport({
     onRun: () => lanes?.run(),
@@ -45,7 +45,7 @@ export function blenderStudio(page, ctx) {
         "label",
         { class: "speed" },
         h("span", {}, "재생 속도"),
-        h("select", { class: "select", "aria-label": "재생 속도", "data-control": "speed", onchange: (e) => lanes?.setSpeed(Number(e.target.value)) }, h("option", { value: "1" }, "실제 속도"), h("option", { value: "4" }, "4배 빠르게")),
+        h("select", { class: "c-select", "aria-label": "재생 속도", "data-control": "speed", onchange: (e) => lanes?.setSpeed(Number(e.target.value)) }, h("option", { value: "1" }, "실제 속도"), h("option", { value: "4" }, "4배 빠르게")),
       ),
     ],
   });
@@ -72,26 +72,26 @@ export function blenderStudio(page, ctx) {
   }
   add(
     page,
-    h("h1", {}, "Blender 렌더 ", h("span", { class: "chip kind-real-program", "data-kind": "real-program" }, "실제 프로그램")),
-    h("p", { class: "lede" }, "실제 Blender 4.5.17이 Simbly가 만든 장면을 CPU로 렌더한 기록을 같은 시작 신호로 재생합니다. 완료되면 그때 Blender가 만든 이미지가 나타납니다."),
+    h("h1", {}, "Blender 렌더 ", h("span", { class: "c-chip c-kind--real-program", "data-kind": "real-program" }, "실제 프로그램")),
+    h("p", { class: "c-lede" }, "실제 Blender 4.5.17이 Simbly가 만든 장면을 CPU로 렌더한 기록을 같은 시작 신호로 재생합니다. 완료되면 그때 Blender가 만든 이미지가 나타납니다."),
     h(
       "div",
-      { class: "controls" },
-      h("div", { class: "ctl" }, h("span", { class: "ctl-label" }, "해상도 · 샘플"), segmented({ label: "해상도 · 샘플", value: st.preset, options: allowed.map((p) => ({ value: p, label: C.preset.names[p] })), onChange: (v) => ((st.preset = v), mount()) })),
-      h("div", { class: "ctl" }, h("span", { class: "ctl-label" }, "비교"), segmented({ label: "비교 방식", value: st.mode, options: [{ value: "background", label: "동시 작업 영향" }, { value: "packs", label: "사양팩별" }], onChange: (v) => ((st.mode = v), mount()) })),
+      { class: "l-controls" },
+      h("div", { class: "c-ctl" }, h("span", { class: "c-ctl-label" }, "해상도 · 샘플"), segmented({ label: "해상도 · 샘플", value: st.preset, options: allowed.map((p) => ({ value: p, label: C.preset.names[p] })), onChange: (v) => ((st.preset = v), mount()) })),
+      h("div", { class: "c-ctl" }, h("span", { class: "c-ctl-label" }, "비교"), segmented({ label: "비교 방식", value: st.mode, options: [{ value: "background", label: "동시 작업 영향" }, { value: "packs", label: "사양팩별" }], onChange: (v) => ((st.mode = v), mount()) })),
     ),
     tp.el,
     stage,
     note,
     h(
       "details",
-      { class: "explain" },
+      { class: "c-explain" },
       h("summary", {}, "측정 근거와 지원 범위"),
-      h("p", { class: "small" }, "기준 기기 R1(MacBook Air M2)에서 Blender 4.5.17 공식 빌드로 측정했습니다(BLD-1, 측정 전 등록). 각 조건 5회 반복의 중앙값에 가장 가까운 실제 기록을 재생합니다."),
-      h("p", { class: "small" }, "Blender가 백그라운드 실행에서 출력하는 진행 줄이 등록된 기준(8개 이상)에 못 미치면 진행률을 표시하지 않고 시작·완료만 재생합니다."),
-      h("p", { class: "small muted" }, "다루지 않음: ", BLENDER_WORKLOAD.unsupported.join(" · "), ". Blender 전체 사용 경험이나 뷰포트 성능을 검증한 것이 아닙니다."),
+      h("p", { class: "c-text--small" }, "기준 기기 R1(MacBook Air M2)에서 Blender 4.5.17 공식 빌드로 측정했습니다(BLD-1, 측정 전 등록). 각 조건 5회 반복의 중앙값에 가장 가까운 실제 기록을 재생합니다."),
+      h("p", { class: "c-text--small" }, "Blender가 백그라운드 실행에서 출력하는 진행 줄이 등록된 기준(8개 이상)에 못 미치면 진행률을 표시하지 않고 시작·완료만 재생합니다."),
+      h("p", { class: "c-text--small c-text--muted muted" }, "다루지 않음: ", BLENDER_WORKLOAD.unsupported.join(" · "), ". Blender 전체 사용 경험이나 뷰포트 성능을 검증한 것이 아닙니다."),
     ),
-    h("div", { class: "actions" }, h("a", { class: "btn primary", "data-action": "to-compare", href: "#/compare/blender-render" }, "수치와 근거 비교 →")),
+    h("div", { class: "l-actions" }, h("a", { class: "c-button c-button--primary", "data-action": "to-compare", href: "#/compare/blender-render" }, "수치와 근거 비교 →")),
   );
   mount();
   return () => lanes?.destroy();

@@ -195,7 +195,7 @@
   }
 
   /* The consumers of the service palette also include embedded experiences. */
-  body:has(:is(.s-home, .svc-studio, .s-compare__svc-compare, .s-my-specs__records-page)) {
+  body:has(:is(.s-home, .l-svc-studio, .s-compare__svc-compare, .s-my-specs__records-page)) {
     --ui-space-1: var(--space-1);
     --ui-space-2: var(--space-2);
     --ui-space-3: var(--space-3);
@@ -221,7 +221,7 @@
     --muted: #6e6e73;
     --border: #e5e5e7;
   }
-  :root[data-theme="dark"] :where(body:has(:is(.s-home, .svc-studio, .s-compare__svc-compare, .s-my-specs__records-page))) {
+  :root[data-theme="dark"] :where(body:has(:is(.s-home, .l-svc-studio, .s-compare__svc-compare, .s-my-specs__records-page))) {
     --bg: #171719;
     --surface: #1d1d1f;
     --soft: #232326;
@@ -230,7 +230,7 @@
     --border: #38383c;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) :where(body:has(:is(.s-home, .svc-studio, .s-compare__svc-compare, .s-my-specs__records-page))) {
+    :root:not([data-theme="light"]) :where(body:has(:is(.s-home, .l-svc-studio, .s-compare__svc-compare, .s-my-specs__records-page))) {
       --bg: #171719;
       --surface: #1d1d1f;
       --soft: #232326;
@@ -241,7 +241,7 @@
   }
 
   /* Shared workbench dimensions. Individual scene overrides belong to screens. */
-  :where(.service-experience .tool-content > .work-card) {
+  :where(.l-service-experience .l-tool-content > .l-work-card) {
     --workbench-scene-height: clamp(208px, calc(100dvh - 504px), 360px);
     --workbench-visual-gap: var(--ui-space-4);
     --workbench-summary-height: 40px;
@@ -256,29 +256,182 @@
   }
   @media (max-width: 900px) {
     :root { --service-gap: 28px; --service-title: 38px; }
-    body:has(> :where(main) > :is(.svc-studio, .s-home, .s-compare__svc-compare, .s-my-specs__records-page)) {
+    body:has(> :where(main) > :is(.l-svc-studio, .s-home, .s-compare__svc-compare, .s-my-specs__records-page)) {
       --ui-heading: 650 32px / 40px;
       --ui-section: 600 20px / 28px;
       --ui-body: 400 14px / 20px;
       --ui-gutter: var(--ui-space-4);
     }
-    :where(.service-experience .tool-content > .work-card) {
+    :where(.l-service-experience .l-tool-content > .l-work-card) {
       --workbench-scene-height: 240px;
       --workbench-summary-height: 64px;
     }
   }
   @media (max-width: 640px) {
     :root { --service-title: 32px; --service-gap: 32px; }
-    :where(.service-experience .tool-content > .work-card) {
+    :where(.l-service-experience .l-tool-content > .l-work-card) {
       --workbench-scene-height: clamp(148px, calc(100svh - 668px), 208px);
       --workbench-visual-gap: var(--ui-space-3);
     }
   }
   @media (min-width: 901px) and (max-height: 760px) {
-    body:has(> :where(main) > :is(.svc-studio, .s-home, .s-compare__svc-compare, .s-my-specs__records-page)) {
+    body:has(> :where(main) > :is(.l-svc-studio, .s-home, .s-compare__svc-compare, .s-my-specs__records-page)) {
       --ui-heading: 650 36px / 44px;
       --ui-gutter: var(--ui-space-8);
     }
-    :where(.service-experience .tool-content > .work-card) { --workbench-scene-height: 192px; }
+    :where(.l-service-experience .l-tool-content > .l-work-card) { --workbench-scene-height: 192px; }
+  }
+}
+
+@layer tokens {
+  :root {
+    --shared-detail-space: 36px;
+    --shared-detail-space-2: 80px;
+    --shared-detail-space-3: 72px;
+    --shared-c-svc-stage-radius: 18px;
+    --shared-c-svc-stage-radius-2: 14px;
+    --shared-detail-space-4: 22px;
+    --shared-detail-space-5: 9px;
+    --shared-detail-font: 10px;
+    --shared-detail-radius: 20px;
+    --shared-c-studio-experiences-radius: 999px;
+    --shared-c-button-font: 15px;
+    --shared-c-button-shadow: 1px;
+    --shared-c-svc-virtual-font: 12px;
+    --shared-detail-space-6: -1px;
+    --shared-label-letter-spacing: -0.03em;
+    --shared-label-font: 24px;
+    --shared-sw-radius: 2px;
+    --shared-detail-space-7: 2px;
+    --shared-seg-background: repeating-linear-gradient(
+    135deg,
+    var(--border-strong) 0 4px,
+    var(--soft) 4px 8px
+    );
+    --shared-c-seg-shadow: 2px;
+    --shared-label-font-2: 22px;
+    --shared-detail-font-2: 36px;
+    --shared-detail-font-3: 30px;
+    --shared-c-button-radius: 980px;
+    --shared-c-seg-radius: 8px;
+    --shared-c-seg-radius-2: 5px;
+    --shared-c-svc-enough-font: 17px;
+    --shared-c-svc-enough-opt-radius: 10px;
+    --shared-seg-background-2: #74747a;
+    --shared-seg-background-3: #8e8e94;
+    --shared-seg-background-4: #a5a5ab;
+    --shared-seg-background-5: #67676d;
+    --shared-seg-background-6: #b3b3b9;
+    --shared-seg-background-7: #c3c3c9;
+    --shared-detail-border-bottom: 2px;
+    --shared-c-svc-table-font: 11px;
+    --shared-window-shadow: 0 8px 22px #00000009;
+    --shared-window-content-radius: 3px;
+    --shared-c-workspace-photo-background: #c7d6ca;
+    --shared-c-workspace-photo-background-2: #9eb4a4;
+    --shared-c-svc-result-font: 21px;
+    --shared-c-preview-notice-border: 2px solid #2f6b52;
+    --shared-c-preview-notice-radius: 12px;
+    --shared-c-preview-notice-background: color-mix(in srgb, #2f6b52 6%, var(--bg));
+    --shared-c-preview-notice-color: #2f6b52;
+    --shared-c-preview-notice-color-2: #b0c9bb;
+    --shared-c-preview-notice-background-2: color-mix(in srgb, #b0c9bb 8%, var(--bg));
+    --shared-c-button-space: 11px;
+    --shared-c-seg-radius-3: 9px;
+    --shared-close-font: 20px;
+    --shared-close-radius: 7px;
+    --shared-detail-font-4: 28px;
+    --shared-c-seg-space: 7px;
+    --shared-window-shadow-2: 0 9px 28px #15233615,
+    0 1px 4px #1523360a;
+    --shared-window-shadow-3: 0 14px 36px #15233620,
+    0 1px 4px #1523360d;
+    --shared-raise-outline-offset: -3px;
+    --shared-c-experience-heading-font: 1.75rem;
+    --shared-c-experience-heading-font-2: 1rem;
+    --shared-c-experience-heading-font-3: 1.5rem;
+    --shared-c-experience-heading-font-4: 0.875rem;
+    --shared-c-purchase-dialog-shadow: 0 20px 80px #0003;
+    --shared-c-purchase-dialog-background: #11182766;
+    --shared-c-purchase-dialog-body-space: 26px;
+    --shared-c-work-profile-app-outline: 2px;
+    --shared-c-work-profile-app-outline-offset: 3px;
+    --shared-c-studio-experiences-color: #fff;
+    --shared-c-button-line-height: 24px;
+    --shared-c-seg-outline-offset: -2px;
+    --shared-c-seg-outline: 3px;
+    --shared-window-shadow-4: 0 8px 24px #0000000c;
+    --shared-c-how-toggle-background: color-mix(in srgb, var(--accent) 14%, transparent);
+    --shared-c-seg-radius-4: 13px;
+    --shared-detail-space-8: 5px;
+    --shared-c-file-photo-space: 3px;
+    --shared-c-file-photo-font: 9px;
+    --shared-seg-background-8: #97979d;
+    --shared-over-background: repeating-linear-gradient(
+    45deg,
+    var(--red) 0 3px,
+    transparent 3px 8px
+    );
+    --shared-meter-radius: 6px;
+    --shared-c-message-sidebar-space: 13px;
+    --shared-c-message-sidebar-space-2: 15px;
+    --shared-c-message-avatar-background: #a7b8c9;
+    --shared-c-message-avatar-background-2: #cab5a7;
+    --shared-c-message-avatar-background-3: #b7c8b5;
+    --shared-c-message-bubble-radius: 1px;
+    --shared-c-chart-bar-background: #8ea7b1;
+    --shared-c-chart-bar-background-2: #abc2ba;
+    --shared-c-chart-bar-background-3: #c1cbb4;
+    --shared-c-vm-tile-background: #b7d4e4a0;
+    --shared-c-vm-tile-radius: 4px;
+    --shared-c-vm-console-border: 1px solid #d8e3f755;
+    --shared-c-vm-console-shadow: 0 5px 14px #122e4d40;
+    --shared-c-vm-console-background: #182636f5;
+    --shared-c-vm-title-border-bottom: 1px solid #7895ad55;
+    --shared-c-vm-console-color: #b8d4b1;
+    --shared-c-vm-dock-background: #233b5c55;
+    --shared-c-vm-dock-icon-background: #d8e6ee99;
+    --shared-c-how-swatch-border: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+    --shared-c-file-photo-background: linear-gradient(
+    145deg,
+    #d5e1dd 30%,
+    #8eac9e 31%,
+    #5f7d6e 65%,
+    #d3d5c1 66%
+    );
+    --shared-c-file-photo-background-2: linear-gradient(
+    165deg,
+    #e6ccad 40%,
+    #b99b85 41%,
+    #827e72 70%,
+    #b3bda6 71%
+    );
+    --shared-c-file-photo-background-3: linear-gradient(
+    140deg,
+    #bacbd3 45%,
+    #6e9292 46%,
+    #3c6f73 72%,
+    #abbdba 73%
+    );
+    --shared-c-file-photo-background-4: #fff1ce;
+    --shared-c-file-app-icon-font: 26px;
+    --shared-c-file-app-icon-shadow: inset 0 1px #ffffff50,
+    0 4px 10px #00000015;
+    --shared-c-icon-blue-background: #3a679c;
+    --shared-c-icon-pink-background: #a67187;
+    --shared-c-icon-purple-background: #746395;
+    --shared-c-icon-green-background: #56847c;
+    --shared-c-file-application-font: 8px;
+    --shared-c-notice-border-left: 3px;
+    --shared-c-experience-dialog-background: #17171933;
+    --shared-c-configuration-confirm-background: #0006;
+    --shared-c-configuration-confirm-font: 25px;
+    --shared-c-verdict-space: 1px;
+    --shared-c-tl-color: #9fd3ff;
+    --shared-c-tl-color-2: #a8e0b8;
+    --shared-c-tl-color-3: #f4cf86;
+    --shared-c-experience-dialog-radius: 24px;
+    --shared-c-experience-dialog-shadow: 0 24px 80px #0002;
+    --shared-c-experience-dialog-header-line-height: 28px;
   }
 }

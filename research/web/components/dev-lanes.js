@@ -41,7 +41,7 @@ function drawBar(canvas, phases, end, t) {
  * lanes: [{ id, title, subtitle, completion, timeline: {mode, phases, end, log, command}, control? }]
  */
 export function createDevLanes(root, { lanes, speed = 1, onFinish, compact = false, focus = null }) {
-  const list = h("div", { class: `r-research__dlanes${compact ? " compact" : ""}` });
+  const list = h("div", { class: `r-research__dlanes${compact ? " c-compact" : ""}` });
   root.append(list);
   let views = [];
   const clock = createPlayback({
@@ -54,16 +54,16 @@ export function createDevLanes(root, { lanes, speed = 1, onFinish, compact = fal
   function build() {
     list.replaceChildren();
     views = lanes.map((l) => {
-      const term = h("div", { class: "r-research__term mono", role: "log", "aria-label": `${l.title} 터미널` });
+      const term = h("div", { class: "r-research__term c-text--mono", role: "log", "aria-label": `${l.title} 터미널` });
       const bar = h("canvas", { class: "r-research__phasebar", role: "img", "aria-label": `${l.title} 빌드 단계 진행` });
-      const time = h("span", { class: "c-render__rl-time mono" }, "0.00 s");
+      const time = h("span", { class: "c-render__rl-time c-text--mono" }, "0.00 s");
       const result = h("span", { class: "c-render__rl-result" });
-      const logBox = h("pre", { class: "r-research__term-log mono" });
-      const logDetails = l.timeline.log ? h("details", { class: "prov" }, h("summary", {}, "기록된 tsc 출력 전체 보기"), logBox) : null;
+      const logBox = h("pre", { class: "r-research__term-log c-text--mono" });
+      const logDetails = l.timeline.log ? h("details", { class: "c-prov" }, h("summary", {}, "기록된 tsc 출력 전체 보기"), logBox) : null;
       const row = h(
         "article",
         { class: "r-research__dlane", "data-lane": l.id, "data-mode": l.timeline.mode, hidden: focus !== null && focus !== l.id },
-        h("header", { class: "c-render__rl-head" }, h("div", {}, h("h3", {}, l.title), compact ? null : h("p", { class: "muted" }, l.subtitle), l.control ?? null), evTag(l.completion.class)),
+        h("header", { class: "c-render__rl-head" }, h("div", {}, h("h3", {}, l.title), compact ? null : h("p", { class: "c-text--muted muted" }, l.subtitle), l.control ?? null), evTag(l.completion.class)),
         term,
         bar,
         h("div", { class: "c-render__rl-foot" }, h("span", { class: "c-render__rl-mode" }, MODE_TEXT[l.timeline.mode] ?? l.timeline.mode), time, result),
@@ -104,13 +104,13 @@ export function createDevLanes(root, { lanes, speed = 1, onFinish, compact = fal
       const key = lines.map((x) => x.text).join("|");
       if (key !== v.key) {
         v.key = key;
-        v.term.replaceChildren(...lines.map((x) => h("div", { class: `tl ${x.cls}` }, h("span", {}, x.text), x.right ? h("span", { class: "tl-r" }, x.right) : null)));
+        v.term.replaceChildren(...lines.map((x) => h("div", { class: `c-tl ${x.cls === "muted" ? "c-text--muted" : ""}`, "data-state": x.cls }, h("span", {}, x.text), x.right ? h("span", { class: "c-terminal--r" }, x.right) : null)));
       }
       drawBar(v.bar, l.timeline.phases ?? [], l.timeline.end, simT);
       const end = l.timeline.end;
       const finished = end !== null && simT >= end;
       v.time.textContent = l.timeline.mode === "none" ? "—" : `${Math.max(0, end !== null ? Math.min(simT, end) : simT).toFixed(2)} s`;
-      v.row.classList.toggle("finished", finished);
+      v.row.classList.toggle("c-finished", finished);
       v.result.textContent = finished ? `완료 ${fmtS(l.completion.value ?? end)}` : l.timeline.mode === "none" ? "미확인" : "";
     });
   }

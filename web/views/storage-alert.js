@@ -45,7 +45,7 @@ export function createStorageAlert({
             "button",
             {
               type: "button",
-              class: "btn",
+              class: "c-button",
               "data-action": "undo-file",
               onclick: () => {
                 hideFullAlert();
@@ -59,7 +59,7 @@ export function createStorageAlert({
                 "button",
                 {
                   type: "button",
-                  class: "btn primary",
+                  class: "c-button c-button--primary",
                   "data-action": "bigger-capacity",
                   onclick: () => {
                     hideFullAlert();

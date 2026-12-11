@@ -33,15 +33,15 @@ function goalPanel(ctx, sim, cond, goal, picks, rerender) {
   return h(
     "section",
     { class: "r-research__goal-panel", "data-section": "goal", "data-mode": picks.mode },
-    h("label", { class: "r-research__goal-row" }, h("span", {}, `내 목표: 이 작업(${conditionText(sim.id, cond)})이`), input, h("span", {}, "초 안에 끝나면 충분"), h("button", { type: "button", class: "btn", "data-action": "apply-goal", onclick: apply }, "목표로 고르기")),
+    h("label", { class: "r-research__goal-row" }, h("span", {}, `내 목표: 이 작업(${conditionText(sim.id, cond)})이`), input, h("span", {}, "초 안에 끝나면 충분"), h("button", { type: "button", class: "c-button", "data-action": "apply-goal", onclick: apply }, "목표로 고르기")),
     h(
       "p",
-      { class: "small muted" },
+      { class: "c-text--small c-text--muted muted" },
       picks.mode === "goal"
         ? [goal.source === "my-specs" ? "작업과 기준에 저장한 목표입니다. " : "", picks.note]
         : picks.note,
     ),
-    picks.notJudged.length ? h("p", { class: "small muted", "data-section": "not-judged" }, `판정하지 않은 구성: ${picks.notJudged.map((n) => ctx.packsById.get(n.packId)?.tier ?? n.packId).join(" · ")} — 예시 값이거나 근거가 없습니다.`) : null,
+    picks.notJudged.length ? h("p", { class: "c-text--small c-text--muted muted", "data-section": "not-judged" }, `판정하지 않은 구성: ${picks.notJudged.map((n) => ctx.packsById.get(n.packId)?.tier ?? n.packId).join(" · ")} — 예시 값이거나 근거가 없습니다.`) : null,
   );
 }
 
@@ -65,17 +65,17 @@ function detailTable(ctx, packs) {
     h(
       "tr",
       {},
-      h("th", { scope: "row" }, h("span", { class: "muted" }, group), " ", label),
+      h("th", { scope: "row" }, h("span", { class: "c-text--muted muted" }, group), " ", label),
       packs.map((p) => {
         const src = group === "물리 사양" ? p.physical[key] : group === "성능 파라미터" ? p.parameters[key] : p.measured?.[key];
-        if (!src) return h("td", {}, h("span", { class: "muted" }, "—"), " ", evTag("Unknown"));
+        if (!src) return h("td", {}, h("span", { class: "c-text--muted muted" }, "—"), " ", evTag("Unknown"));
         const f = resolveField(src, ctx.registry);
         return h("td", { "data-field": key, "data-class": f.class }, fieldText(key, f, specOf[group][key]), " ", evTag(f.class));
       }),
     );
   return h(
     "div",
-    { class: "table-wrap" },
+    { class: "c-table-wrap" },
     h(
       "table",
       { class: "spec-table" },
@@ -94,7 +94,7 @@ function detailTable(ctx, packs) {
 
 function renderFrameConditions(root, ctx) {
   const sel = new Set(ctx.state.frameConditions);
-  const cont = h("button", { type: "button", class: "btn primary", onclick: go }, "시뮬레이션에서 비교하기");
+  const cont = h("button", { type: "button", class: "c-button c-button--primary", onclick: go }, "시뮬레이션에서 비교하기");
   function go() {
     if (sel.size < 2) return toast("비교할 조건을 2개 이상 고르세요.");
     ctx.state.frameConditions = FRAME_PRESETS.filter((p) => sel.has(p.id)).map((p) => p.id);
@@ -105,10 +105,10 @@ function renderFrameConditions(root, ctx) {
   root.append(
     h(
       "section",
-      { class: "page" },
+      { class: "l-page page" },
       h("p", { class: "r-research__crumb" }, h("a", { href: "#/simulations" }, "연구 시뮬레이션"), " / 프레임 체험"),
       h("h1", {}, "비교할 프레임 조건 고르기"),
-      h("p", { class: "notice" }, SIMULATIONS["frame-experience"].packBindingNote),
+      h("p", { class: "c-notice" }, SIMULATIONS["frame-experience"].packBindingNote),
       h(
         "ul",
         { class: "r-research__pick-list" },
@@ -138,7 +138,7 @@ function renderFrameConditions(root, ctx) {
           ),
         ),
       ),
-      h("div", { class: "actions" }, cont),
+      h("div", { class: "l-actions" }, cont),
     ),
   );
 }
@@ -150,7 +150,7 @@ export function renderPacks(root, ctx, [simId]) {
     return;
   }
   if (sim.status !== "available") {
-    root.append(h("section", { class: "page" }, h("h1", {}, sim.label), h("p", { class: "notice", "data-status": sim.status }, sim.pendingNote ?? "아직 제공하지 않는 시뮬레이션입니다."), h("a", { class: "btn", href: "#/simulations" }, "지원 범위 보기")));
+    root.append(h("section", { class: "l-page page" }, h("h1", {}, sim.label), h("p", { class: "c-notice", "data-status": sim.status }, sim.pendingNote ?? "아직 제공하지 않는 시뮬레이션입니다."), h("a", { class: "c-button", href: "#/simulations" }, "지원 범위 보기")));
     return;
   }
   if (sim.packBinding === "conditions") return renderFrameConditions(root, ctx);
@@ -203,22 +203,22 @@ export function renderPacks(root, ctx, [simId]) {
         h(
           "span",
           { class: "r-research__pick-main" },
-          h("strong", {}, p.tier, roleOf.has(p.id) ? h("span", { class: "chip", "data-role": roleOf.get(p.id).role }, ROLE[roleOf.get(p.id).role]) : null),
+          h("strong", {}, p.tier, roleOf.has(p.id) ? h("span", { class: "c-chip", "data-role": roleOf.get(p.id).role }, ROLE[roleOf.get(p.id).role]) : null),
           h("span", {}, p.headline),
           h(
             "span",
-            { class: "r-research__trait small", "data-trait": traitOf.get(p.id)?.trait ?? "none" },
-            h("span", { class: `chip kind ${p.anchor ? "ref" : "virtual"}` }, p.anchor ? `실측 참조 기기 ${p.anchor.device}` : "가상 사양팩"),
+            { class: "r-research__trait c-text--small", "data-trait": traitOf.get(p.id)?.trait ?? "none" },
+            h("span", { class: `c-chip c-kind ${p.anchor ? "c-ref" : "c-virtual"}` }, p.anchor ? `실측 참조 기기 ${p.anchor.device}` : "가상 사양팩"),
             " 이 작업에서: ",
             h("strong", {}, traitOf.get(p.id)?.label ?? "미확인"),
-            traitOf.get(p.id)?.sameDeviceOnly ? h("span", { class: "muted", "data-scope": "same-device" }, " (같은 기기 비교)") : null,
+            traitOf.get(p.id)?.sameDeviceOnly ? h("span", { class: "c-text--muted muted", "data-scope": "same-device" }, " (같은 기기 비교)") : null,
             " ",
             evTag(traitOf.get(p.id)?.class ?? "Unknown"),
           ),
-          h("span", { class: "muted" }, p.plain),
+          h("span", { class: "c-text--muted muted" }, p.plain),
           mine.length
-            ? h("span", { class: "r-research__adv small" }, "관측된 장점: ", mine.map((a) => `${a.conditionText}에서 ${a.vsTier}보다 ${((a.ratio - 1) * 100).toFixed(0)}% 빠름`).join(" · "), ` (${mine[0].caveat})`)
-            : h("span", { class: "r-research__adv small muted" }, r.completion.class === "Measured" ? "이 작업에서 다른 실측 구성과 확인된 차이 없음 (측정 범위 겹침)" : "예시 구성 — 관측된 장점 없음"),
+            ? h("span", { class: "r-research__adv c-text--small" }, "관측된 장점: ", mine.map((a) => `${a.conditionText}에서 ${a.vsTier}보다 ${((a.ratio - 1) * 100).toFixed(0)}% 빠름`).join(" · "), ` (${mine[0].caveat})`)
+            : h("span", { class: "r-research__adv c-text--small c-text--muted muted" }, r.completion.class === "Measured" ? "이 작업에서 다른 실측 구성과 확인된 차이 없음 (측정 범위 겹침)" : "예시 구성 — 관측된 장점 없음"),
         ),
         h("span", { class: "r-research__pick-ev" }, evTag(r.completion.class), " ", r.completion.value !== null ? `${unit} ${fmtS(r.completion.value)}` : ""),
       ),
@@ -228,32 +228,32 @@ export function renderPacks(root, ctx, [simId]) {
   root.append(
     h(
       "section",
-      { class: "page" },
+      { class: "l-page page" },
       h("p", { class: "r-research__crumb" }, h("a", { href: `#/studio/${sim.id}` }, "시뮬레이션"), ` / ${sim.label} 사양팩`),
       h("h1", {}, "비교할 사양팩 고르기"),
-      h("p", { class: "lede" }, `2–3개를 고르면 같은 작업(${conditionText(sim.id, cond)})을 동시에 실행해 비교합니다.`),
+      h("p", { class: "c-lede" }, `2–3개를 고르면 같은 작업(${conditionText(sim.id, cond)})을 동시에 실행해 비교합니다.`),
       goalPanel(ctx, sim, cond, goal, picks, rerender),
-      h("p", { class: "small muted" }, picks.picks.length >= 2 ? "목표 기준으로 고른 조합입니다." : info.why, " ", h("button", { type: "button", class: "btn text", "data-action": "use-suggested", onclick: () => { sel.clear(); suggested.forEach((id) => sel.add(id)); boxes.forEach((b, id) => (b.checked = sel.has(id))); } }, "이 조합으로 비교")),
+      h("p", { class: "c-text--small c-text--muted muted" }, picks.picks.length >= 2 ? "목표 기준으로 고른 조합입니다." : info.why, " ", h("button", { type: "button", class: "c-button c-button--text text", "data-action": "use-suggested", onclick: () => { sel.clear(); suggested.forEach((id) => sel.add(id)); boxes.forEach((b, id) => (b.checked = sel.has(id))); } }, "이 조합으로 비교")),
       h("ul", { class: "r-research__pick-list" }, usable.map(row)),
-      h("p", { class: "small muted" }, ctx.packNotice, " ", gate.reasons[1] ?? ""),
+      h("p", { class: "c-text--small c-text--muted muted" }, ctx.packNotice, " ", gate.reasons[1] ?? ""),
       h(
         "details",
-        { class: "explain", "data-section": "traits" },
+        { class: "c-explain", "data-section": "traits" },
         h("summary", {}, "사양팩 유형은 작업마다 다릅니다"),
-        h("p", { class: "small" }, `이 작업은 ${traits.demand.basis}입니다. 유형은 이름이나 등급이 아니라, 이 작업에서 다른 실측 구성보다 측정 범위가 겹치지 않게 빨랐는지로만 정합니다. 확인된 차이가 없으면 ‘특성 미확인’으로 둡니다.`),
+        h("p", { class: "c-text--small" }, `이 작업은 ${traits.demand.basis}입니다. 유형은 이름이나 등급이 아니라, 이 작업에서 다른 실측 구성보다 측정 범위가 겹치지 않게 빨랐는지로만 정합니다. 확인된 차이가 없으면 ‘특성 미확인’으로 둡니다.`),
         h(
           "ul",
-          { class: "small" },
-          traits.rows.map((t) => h("li", { "data-pack": t.packId }, h("strong", {}, t.tier), ` — ${t.label}: ${t.why} `, evTag(t.class), t.caveats?.length ? h("span", { class: "muted" }, ` (${t.caveats.join(", ")})`) : null)),
+          { class: "c-text--small" },
+          traits.rows.map((t) => h("li", { "data-pack": t.packId }, h("strong", {}, t.tier), ` — ${t.label}: ${t.why} `, evTag(t.class), t.caveats?.length ? h("span", { class: "c-text--muted muted" }, ` (${t.caveats.join(", ")})`) : null)),
         ),
         traits.unsupported.length
-          ? [h("p", { class: "small" }, h("strong", {}, "다루지 않는 유형")), h("ul", { class: "small", "data-section": "unsupported-traits" }, traits.unsupported.map((u) => h("li", { "data-trait": u.trait }, h("strong", {}, u.label), ` — ${u.reason} `, evTag("Unknown", "미지원"))))]
+          ? [h("p", { class: "c-text--small" }, h("strong", {}, "다루지 않는 유형")), h("ul", { class: "c-text--small", "data-section": "unsupported-traits" }, traits.unsupported.map((u) => h("li", { "data-trait": u.trait }, h("strong", {}, u.label), ` — ${u.reason} `, evTag("Unknown", "미지원"))))]
           : null,
       ),
       noEvidence.length || ctx.excluded.length
         ? h(
             "details",
-            { class: "explain", "data-section": "no-evidence" },
+            { class: "c-explain", "data-section": "no-evidence" },
             h("summary", {}, `이 작업의 근거가 없어 비교에서 뺀 구성 ${noEvidence.length + ctx.excluded.length}개`),
             h(
               "ul",
@@ -265,7 +265,7 @@ export function renderPacks(root, ctx, [simId]) {
         : null,
       h(
         "label",
-        { class: "toggle" },
+        { class: "c-toggle" },
         h("input", {
           type: "checkbox",
           checked: ctx.state.expert,
@@ -280,12 +280,12 @@ export function renderPacks(root, ctx, [simId]) {
       detail,
       h(
         "div",
-        { class: "actions" },
+        { class: "l-actions" },
         h(
           "button",
           {
             type: "button",
-            class: "btn primary",
+            class: "c-button c-button--primary",
             "data-action": "to-studio",
             onclick: () => {
               if (sel.size < 2) return toast("비교할 사양팩을 2개 이상 고르세요.");

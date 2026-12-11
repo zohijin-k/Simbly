@@ -154,7 +154,7 @@ export function installPilotBar(ctx) {
     const s = store.value.active;
     bar.hidden = !s || s.phase !== "explore";
     bar.replaceChildren();
-    document.body.classList.toggle("has-pilot-bar", !bar.hidden);
+    document.body.classList.toggle("l-has-pilot-bar", !bar.hidden);
     if (bar.hidden) return;
     const text = document.createElement("span");
     text.textContent = `${s.mode === "rehearsal" ? "리허설" : "사용성 점검"} 진행 중 · 체험을 마치면 질문으로 돌아오세요`;
@@ -174,7 +174,7 @@ export function installPilotBar(ctx) {
   function click(e) {
     const target = e.target.closest?.("input,button,a");
     if (!target) return;
-    const event = target.matches(".work-profile-app input")
+    const event = target.matches(".c-work-profile-app input")
       ? "app-choice"
       : target.matches(".mac-choice input")
         ? "capacity-choice"

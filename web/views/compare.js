@@ -21,7 +21,7 @@ const TABS = {
 
 export function renderServiceCompare(root, ctx, [id]) {
   const exp = EXPERIENCES.includes(id) ? id : (sv(ctx).visited.at(-1) ?? "cpu");
-  const page = h("section", { class: "page s-compare__svc-compare", "data-exp": exp });
+  const page = h("section", { class: "l-page page s-compare__svc-compare", "data-exp": exp });
   const body = h("div", { class: "s-compare__svc-cmp-body", "data-tab": exp });
   const details = h("div", { class: "s-compare__details" });
   const sumSlot = h("div");
@@ -34,21 +34,21 @@ export function renderServiceCompare(root, ctx, [id]) {
   page.append(
     h(
       "div",
-      { class: "studio-head" },
+      { class: "l-studio-head" },
       h("h1", {}, "상세 비교"),
       h(
         "p",
-        { class: "lede" },
+        { class: "c-lede" },
         "조건별 결과를 비교하고, 기억할 조건을 저장합니다.",
       ),
     ),
     h(
       "div",
-      { class: "svc-tabbar" },
+      { class: "l-svc-tabbar" },
       expTabs(exp, "#/compare/"),
       h(
         "a",
-        { class: "small s-compare__svc-research", href: "#/compare/render-job" },
+        { class: "c-text--small s-compare__svc-research", href: "#/compare/render-job" },
         "연구 Compare (실측 기반)",
       ),
     ),
@@ -57,14 +57,14 @@ export function renderServiceCompare(root, ctx, [id]) {
   );
   destroy = TABS[exp](body, ctx, refresh);
   // Results and the user's criterion come first. Replaying stays available as a deliberate next action.
-  const stage = body.querySelector(":scope > .svc-stage");
+  const stage = body.querySelector(":scope > .c-svc-stage");
   if (stage) {
     const replay = h(
       "details",
-      { class: "s-compare__replay compare-replay explain", "data-section": "replay" },
+      { class: "s-compare__replay compare-replay c-explain", "data-section": "replay" },
       h("summary", {}, "같은 조건으로 다시 체험하기"),
     );
-    const actions = body.querySelector(":scope > .actions");
+    const actions = body.querySelector(":scope > .l-actions");
     if (actions) replay.append(actions);
     replay.append(stage);
     details.append(replay);
@@ -127,7 +127,7 @@ export function renderServiceCompare(root, ctx, [id]) {
         h("p", {}, note),
       ),
     );
-  body.querySelector(":scope > .lede")?.after(highlights);
+  body.querySelector(":scope > .c-lede")?.after(highlights);
   const tables = h(
     "details",
     { class: "s-compare__comparison-details comparison-details" },
@@ -151,9 +151,9 @@ export function renderServiceCompare(root, ctx, [id]) {
   body.before(layout);
   layout.append(body, selection);
   for (const el of [...body.children])
-    if (el.matches(".svc-enough,.actions")) selection.append(el);
+    if (el.matches(".c-svc-enough,.l-actions")) selection.append(el);
   selection.append(
-    h("a", { class: "btn text", href: `#/studio/${exp}` }, "작업 조건 바꾸기"),
+    h("a", { class: "c-button c-button--text text", href: `#/studio/${exp}` }, "작업 조건 바꾸기"),
   );
   const stored = h(
     "details",
