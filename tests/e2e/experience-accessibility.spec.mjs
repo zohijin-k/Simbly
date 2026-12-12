@@ -5,14 +5,16 @@ import { config, open } from "./support.mjs";
 for (const [width, height, colorScheme] of [[1494, 948, "light"], [1280, 720, "light"], [390, 844, "dark"]]) {
   test.describe(`GPU ${width} ${colorScheme}`, () => {
     test.use({ viewport: { width, height }, colorScheme });
-    test("장면에 포커스를 주면 키 안내가 나타나고 방향키로 풍경이 움직인다", async ({ page }) => {
+    test("키보드로 포커스하면 안내가 나타나고, 장면을 움직이거나 마우스로 누르면 숨겨진다", async ({ page }) => {
       await open(page, "#/studio/gpu");
       await page.getByRole("radio", { name: "풍경", exact: true }).click();
       const stage = page.locator('[data-stage="gpu"]');
-      const scene = stage.locator("canvas.scene").first();
+      const scenes = stage.locator("canvas.scene");
+      const scene = scenes.first();
       const hint = stage.locator(".scene-key-hint").first();
       await expect(hint).toBeHidden();
-      await scene.focus();
+      await scenes.nth(1).focus();
+      await page.keyboard.press("Shift+Tab");
       await expect(scene).toBeFocused();
       await expect(hint).toBeVisible();
       await expect(hint).toHaveText("W A S D · 방향키로 이동");
@@ -34,8 +36,13 @@ for (const [width, height, colorScheme] of [[1494, 948, "light"], [1280, 720, "l
       } finally {
         await page.keyboard.up("ArrowRight");
       }
-      await expect(hint).toBeVisible();
-      await scene.blur();
+      await expect(scene).toBeFocused();
+      await expect(hint).toBeHidden();
+
+      await page.locator('.gpu-choice-row [data-action="reset"]').click();
+      await scene.click();
+      await expect(scene).toBeFocused();
+      await expect(stage).toHaveAttribute("data-interacted", "false");
       await expect(hint).toBeHidden();
     });
   });
