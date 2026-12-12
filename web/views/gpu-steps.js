@@ -9,6 +9,9 @@ import { sv } from "./common.js";
 import { createStepPanel } from "./step-panel.js";
 
 const ANSWER = { ok: "괜찮음", bad: "불편함", skipped: "이 화면에서 볼 수 없어 건너뜀" };
+// A scene refreshes its estimate at 10, 40, 70… frames. The first one covers the busy frames right after the
+// scene is drawn and can read far too low, so skipping waits for the second.
+const SETTLED_SAMPLES = 40;
 
 /**
  * @param {{ctx:import("../../engine/service/types.d.ts").ServiceContext,
@@ -91,18 +94,29 @@ export function createGpuSteps({ ctx, describe, remount, restartButton }) {
       moved = true;
       this.render();
     },
-    /** The measured refresh rate: a step this screen cannot show is skipped and announced. */
-    setHz(value) {
-      if (!value) return;
+    /**
+     * The measured refresh rate: a step this screen cannot show is skipped and announced.
+     * A busy page makes the estimate read low, never high, so the highest settled estimate of this visit counts.
+     * Until the user's first answer the skipped steps follow it back; after that steps are only skipped forward.
+     */
+    setHz(value, samples) {
+      if (!value || samples < SETTLED_SAMPLES || (hz && value <= hz)) return;
       hz = value;
-      if (!asking() || displayable(steps[stepIndex(run)])) return;
-      const from = stepIndex(run);
-      run = skipUndisplayable(run);
+      if (!run) return;
+      const untouched = run.answers.every((a) => a === "skipped");
+      if (!untouched && !asking()) return;
+      const from = run.answers.length;
+      const next = skipUndisplayable(untouched ? stepRun(steps.length) : run);
+      const to = next.answers.length;
+      if (to === from) return;
+      run = next;
       moved = false;
-      const skipped = steps.slice(from, run.answers.length).map((_, i) => `${from + i + 1}단계`).join("·");
       remount();
+      const skipped = steps.slice(from, to).map((_, i) => `${from + i + 1}단계`).join("·");
       panel.announce(
-        `이 화면은 초당 약 ${Math.round(hz)}번만 새로 그려 ${skipped}를 표시할 수 없어 건너뛰었습니다. ${stateText()}`,
+        to > from
+          ? `이 화면은 초당 약 ${Math.round(hz)}번만 새로 그려 ${skipped}를 표시할 수 없어 건너뛰었습니다. ${stateText()}`
+          : stateText(),
       );
     },
     /** The condition to show now: the open step, then the criterion (or the first step asked). */
