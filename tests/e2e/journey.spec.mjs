@@ -212,7 +212,7 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
   expect(errors).toEqual([]);
 });
 
-test("GPU 체험과 상세 비교에서 항목별로 기준을 저장하고 각각 다시 연다", async ({ page }) => {
+test("GPU 체험에서 항목별로 기준을 저장하고 각각 다시 연다. 상세 비교는 기준을 바꾸지 않는다", async ({ page }) => {
   const errors = collectErrors(page);
   const pacingSteps = gpuSteps(config, "pacing");
   const axis = (name) => page.getByRole("radio", { name, exact: true });
@@ -231,15 +231,14 @@ test("GPU 체험과 상세 비교에서 항목별로 기준을 저장하고 각�
   };
   expect((await stored(page)).service.choices.gpu).toEqual(choices);
 
-  // 상세 비교는 지금 두 조건(초당 60장 · 30장)만 보여 주므로, 단계에서 남긴 초당 45장은 선택 표시가 없다.
+  // 상세 비교는 수치만 비교한다: 고르는 칸이 없고, 열어도 기준이 바뀌지 않는다.
   await open(page, "#/compare/gpu");
-  const compare = 'input[name="enough-cmp-gpu"]';
-  await expect(page.locator(`${compare}:checked`)).toHaveCount(0);
-  await pick(page, compare, 0);
-  choices.fps = { lane: GPU_LANES[0], compared: GPU_LANES };
+  await expect(page.locator('input[name="enough-cmp-gpu"]')).toHaveCount(0);
+  await expect(page.locator('p[data-criterion-note="gpu"]')).toHaveText("기준은 체험 화면에서 단계로 정합니다.");
+  await expect(page.locator(`[data-table="gpu"] tr[data-lane]`)).toHaveCount(GPU_LANES.length);
   expect((await stored(page)).service.choices.gpu).toEqual(choices);
 
-  for (const [key, name, saved] of [["pacing", "끊김", "일정한 간격"], ["fps", "부드러움", "초당 60장"]]) {
+  for (const [key, name, saved] of [["pacing", "끊김", "일정한 간격"], ["fps", "부드러움", "초당 45장"]]) {
     await open(page, "#/my-specs");
     const gpu = page.locator('li[data-summary="gpu"]');
     await expect(gpu.locator("[data-gpu-criterion]")).toHaveCount(2);

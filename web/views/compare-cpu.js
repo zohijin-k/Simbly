@@ -1,11 +1,11 @@
 import { cpuComparison } from "../../engine/experience.mjs";
 import { h, evTag } from "../ui.js";
-import { save } from "../store/index.js";
 import { createRenderLanes } from "../components/render-lanes.js";
-import { sv, enoughPicker, mult, num } from "./common.js";
+import { sv, mult, num } from "./common.js";
 import { cpuLaneSpecs, CPU_MODE_TEXT } from "./rows.js";
-import { table } from "./compare-table.js";
-export function cpuTab(el, ctx, refresh) {
+import { table, stepCriterionNote } from "./compare-table.js";
+// Numbers only: the CPU criterion is set by the steps of the CPU experience, never here.
+export function cpuTab(el, ctx) {
   const st = sv(ctx).cpu;
   const ms = ctx.svc.cpu.multipliers.filter((m) => st.multipliers.includes(m));
   const cmp = cpuComparison(ctx.svc, {
@@ -80,26 +80,7 @@ export function cpuTab(el, ctx, refresh) {
         ),
       ),
     ),
-    enoughPicker({
-      name: "cmp-cpu",
-      options: cmp.rows.map((r) => ({
-        value: r.multiplier,
-        label: `${mult(r.multiplier)} · ${r.seconds.toFixed(2)}초`,
-      })),
-      value:
-        sv(ctx).choices.cpu?.complexity === st.complexity
-          ? sv(ctx).choices.cpu.multiplier
-          : null,
-      onPick: (m) => (
-        (sv(ctx).choices.cpu = {
-          complexity: st.complexity,
-          multiplier: m,
-          compared: ms,
-        }),
-        save(),
-        refresh()
-      ),
-    }),
+    ...stepCriterionNote("cpu", "CPU"),
   );
   return () => lanes.destroy();
 }
