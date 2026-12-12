@@ -138,8 +138,13 @@
 .gpu-workbench .grab-arrows {
   font-size: var(--font-20);
 }
-.gpu-workbench :is([data-interacted="true"],[data-demo="true"],[data-timing="true"]) .scene-grab-hint {
+.gpu-workbench :is([data-interacted="true"],[data-demo="true"],[data-timing="true"]) .scene-grab-hint,
+.gpu-workbench .scene-key-hint,
+.gpu-workbench :where(.scene:focus-visible) ~ .scene-grab-hint {
   display: none;
+}
+.gpu-workbench :where(.scene:focus-visible) ~ .scene-key-hint {
+  display: flex;
 }
 .gpu-scene-row {
   display: flex;
