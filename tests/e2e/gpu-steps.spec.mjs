@@ -282,22 +282,34 @@ for (const [width, height, colorScheme] of [[1280, 720, "light"], [390, 844, "da
   });
 }
 
+/**
+ * 화면 갱신 빈도를 정한다: requestAnimationFrame을 일정한 간격으로 바꾼다.
+ * frames를 주면 처음 그만큼의 프레임만 hz로 그리고, 그 뒤에는 thenHz로 그린다(페이지가 바쁜 동안 낮게 읽히는 추정).
+ */
+const display = (page, hz, frames = null, thenHz = hz) =>
+  page.addInitScript(
+    ([hz, frames, thenHz]) => {
+      let count = 0;
+      const interval = () => 1000 / (frames === null || count < frames ? hz : thenHz);
+      let next = performance.now() + interval();
+      window.requestAnimationFrame = (callback) => {
+        const wait = Math.max(0, next - performance.now());
+        return setTimeout(() => {
+          const now = next;
+          count += 1;
+          next += interval();
+          if (next < performance.now()) next = performance.now() + interval();
+          callback(now);
+        }, wait);
+      };
+      window.cancelAnimationFrame = (id) => clearTimeout(id);
+    },
+    [hz, frames, thenHz],
+  );
+
 test("화면 갱신 빈도보다 높은 fps 단계는 건너뛰고 알린다", async ({ page }) => {
-  // 초당 30번만 새로 그리는 화면: requestAnimationFrame을 33.3ms 간격으로 늦춘다.
-  await page.addInitScript(() => {
-    const interval = 1000 / 30;
-    let next = performance.now() + interval;
-    window.requestAnimationFrame = (callback) => {
-      const wait = Math.max(0, next - performance.now());
-      return setTimeout(() => {
-        const now = next;
-        next += interval;
-        if (next < performance.now()) next = performance.now() + interval;
-        callback(now);
-      }, wait);
-    };
-    window.cancelAnimationFrame = (id) => clearTimeout(id);
-  });
+  // 초당 30번만 새로 그리는 화면.
+  await display(page, 30);
   await open(page, "#/studio/gpu");
   const steps = gpuSteps(config, "fps");
   expect(steps.map((l) => l.fps)).toEqual([60, 45, 30]);
@@ -320,4 +332,32 @@ test("화면 갱신 빈도보다 높은 fps 단계는 건너뛰고 알린다", a
   await axisRadio(page, "반응 속도").click();
   await answer(page, true);
   await expect(panel(page).locator("[data-step-count]")).toHaveText("2단계 / 전체 3단계");
+});
+
+test("바쁜 동안 낮게 읽힌 추정으로 건너뛴 단계는, 답하기 전에 추정이 올라오면 되돌린다", async ({ page }) => {
+  // 처음 60프레임은 초당 30번, 그 뒤로는 초당 60번 새로 그린다.
+  await display(page, 30, 60, 60);
+  await open(page, "#/studio/gpu");
+  const steps = gpuSteps(config, "fps");
+  const count = panel(page).locator("[data-step-count]");
+  const live = panel(page).locator("[data-step-live]");
+  // 장면을 그린 직후의 첫 추정만으로는 건너뛰지 않고, 다음 추정에서도 볼 수 없을 때 건너뛴다.
+  await page.locator('[data-action="demo"]').click();
+  await expect(count).toHaveText("3단계 / 전체 3단계", { timeout: 15_000 });
+  await expect(live).toHaveText(/^이 화면은 초당 약 30번만 새로 그려 1단계·2단계를 표시할 수 없어 건너뛰었습니다\./);
+  expect(await gpuChoices(page)).toBeUndefined();
+
+  // 아직 답하지 않았으므로, 더 높은 추정이 나오면 1단계로 돌아가고 건너뛴 기록을 지운다.
+  await page.locator('[data-action="demo"]').click();
+  await expect(count).toHaveText("1단계 / 전체 3단계", { timeout: 15_000 });
+  await expect(live).toHaveText("1단계입니다. 전체 3단계.");
+  await expect(panel(page).locator('[data-step-history] [role="listitem"]')).toHaveCount(0);
+  await expect(ok(page)).toBeDisabled();
+
+  // 그 뒤로는 낮은 추정이 다시 나와도 건너뛰지 않는다: 모든 단계를 겪고 답한다.
+  await answer(page, true);
+  await expect(count).toHaveText("2단계 / 전체 3단계");
+  await answer(page, false);
+  await expect(panel(page).locator("[data-step-result]")).toHaveText("내 기준: 초당 60장");
+  expect(await gpuChoices(page)).toEqual({ fps: { lane: steps[0], compared: steps } });
 });

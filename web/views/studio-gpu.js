@@ -136,7 +136,7 @@ export function gpuStudio(page, ctx) {
     limits.textContent = warnings.join(" ");
     if (performance.now() - lastNumbersAt > 900) renderNumbers();
     // After this refresh has finished: a step the screen cannot show is skipped (the scene is remounted).
-    if (stepping() && hz) queueMicrotask(() => stepping() && steps.setHz(hz));
+    if (stepping() && hz) queueMicrotask(() => stepping() && steps.setHz(hz, s.display.samples));
   }
 
   const { renderNumbers, laneDescription, renderEnough } = createGpuResults({
