@@ -283,7 +283,8 @@ for (const [width, height, colorScheme] of [[1280, 720, "light"], [390, 844, "da
 }
 
 /**
- * 화면 갱신 빈도를 정한다: requestAnimationFrame을 일정한 간격으로 바꾼다.
+ * 화면 갱신 빈도를 정한다: requestAnimationFrame이 넘기는 시각을 정확히 일정한 간격으로 만든다.
+ * 실행 환경이 느려 콜백이 늦게 불려도 시각의 간격은 그대로이므로, 화면 갱신 추정이 부하에 흔들리지 않는다.
  * frames를 주면 처음 그만큼의 프레임만 hz로 그리고, 그 뒤에는 thenHz로 그린다(페이지가 바쁜 동안 낮게 읽히는 추정).
  */
 const display = (page, hz, frames = null, thenHz = hz) =>
@@ -291,16 +292,19 @@ const display = (page, hz, frames = null, thenHz = hz) =>
     ([hz, frames, thenHz]) => {
       let count = 0;
       const interval = () => 1000 / (frames === null || count < frames ? hz : thenHz);
-      let next = performance.now() + interval();
+      let next = 0;
+      let last = -Infinity;
       window.requestAnimationFrame = (callback) => {
-        const wait = Math.max(0, next - performance.now());
+        const real = performance.now();
+        // 한동안 그리지 않았다면 지금 시각에서 다시 시작한다. 이어서 그리는 동안에는 간격만큼만 나아간다.
+        if (real - last > 250) next = real + interval();
+        const at = next;
+        next += interval();
         return setTimeout(() => {
-          const now = next;
+          last = performance.now();
           count += 1;
-          next += interval();
-          if (next < performance.now()) next = performance.now() + interval();
-          callback(now);
-        }, wait);
+          callback(at);
+        }, Math.max(0, at - real));
       };
       window.cancelAnimationFrame = (id) => clearTimeout(id);
     },
