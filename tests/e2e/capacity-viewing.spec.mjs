@@ -25,12 +25,15 @@ const memoryRadio = (page, cap) => page.locator(`input[name="memory-capacity"][d
 const storageCard = (page, gb) => page.locator("label.svc-enough-opt").filter({ has: page.locator(`input[name="enough-storage-cap"][data-value="${gb}"]`) });
 const storageRadio = (page, gb) => page.locator(`input[name="enough-storage-cap"][data-value="${gb}"]`);
 const mark = (card) => card.locator(".viewing-mark");
-/** 문서 기준의 카드 위치와 크기(화면이 스크롤되어도 같다). */
+/** 문서 기준의 카드 크기와 위치 [너비, 높이, 왼쪽, 위] (화면이 스크롤되어도 같다). */
 const box = (card) =>
   card.evaluate((el) => {
     const r = el.getBoundingClientRect();
     return [r.width, r.height, r.left + scrollX, r.top + scrollY].map((n) => Math.round(n * 100) / 100);
   });
+// 기준을 처음 저장하면 카드 아래에 '저장됨 · 다음' 줄이 생겨 묶음이 위로 올라간다(이 표시와 무관한 기존 동작).
+// 그래서 처음 저장하는 흐름에서는 크기와 가로 위치만 비교한다.
+const sizeOf = async (card) => (await box(card)).slice(0, 3);
 
 /** 보는 중 표시는 정확히 한 카드에만 보인다. */
 async function expectViewing(page, cards, shown) {
@@ -55,7 +58,7 @@ for (const [width, height, colorScheme] of [[1280, 720, "light"], [390, 844, "da
       await expect(cards.get(16)).toHaveAttribute("data-viewing", "true");
       await expect(cards.get(16)).not.toHaveClass(/\bon\b/);
       expect((await choices(page)).memory).toBeUndefined();
-      const size = await box(cards.get(16));
+      const size = await sizeOf(cards.get(16));
 
       // 직접 고르면 그 용량을 보면서 기준으로 저장한다: 둘 다 같은 카드에 보인다.
       await pick(page, 'input[name="memory-capacity"][data-capacity="24"]');
@@ -65,8 +68,8 @@ for (const [width, height, colorScheme] of [[1280, 720, "light"], [390, 844, "da
       await expect(cards.get(24)).toHaveClass(/\bon\b/);
       await expect(memoryRadio(page, 16)).not.toBeChecked();
       expect((await choices(page)).memory.capacityGb).toBe(24);
-      // 표시가 옮겨 가도 카드 크기와 위치는 그대로다.
-      expect(await box(cards.get(16))).toEqual(size);
+      // 표시가 옮겨 가도 카드 크기는 그대로다.
+      expect(await sizeOf(cards.get(16))).toEqual(size);
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
     });
 
@@ -89,6 +92,13 @@ for (const [width, height, colorScheme] of [[1280, 720, "light"], [390, 844, "da
       await expect(page.getByRole("radio", { name: "16GB", exact: true })).toHaveAccessibleDescription(/보는 중$/);
       await expect(page.getByRole("radio", { name: "24GB", exact: true })).not.toHaveAccessibleDescription(/보는 중/);
       expect((await choices(page)).memory).toEqual(saved);
+
+      // 이미 기준이 있을 때 다른 용량을 고르면 표시만 옮겨 가고, 카드의 크기와 위치는 그대로다.
+      const before = await Promise.all([16, 24, 32].map((cap) => box(cards.get(cap))));
+      await pick(page, 'input[name="memory-capacity"][data-capacity="32"]');
+      await expectViewing(page, cards, 32);
+      await expect(memoryRadio(page, 32)).toBeChecked();
+      expect(await Promise.all([16, 24, 32].map((cap) => box(cards.get(cap))))).toEqual(before);
     });
 
     test("메모리: 열린 앱이 없으면 보는 용량만 바뀌고 기준은 생기지 않는다", async ({ page }) => {
@@ -113,7 +123,7 @@ for (const [width, height, colorScheme] of [[1280, 720, "light"], [390, 844, "da
       // 화면 읽기 프로그램: 카드 이름에 '보는 중'이 함께 읽힌다.
       await expect(page.getByRole("radio", { name: /^512GB.*보는 중$/ })).toHaveCount(1);
       await expect(page.getByRole("radio", { name: /보는 중/ })).toHaveCount(1);
-      const size = await box(cards.get(512));
+      const size = await sizeOf(cards.get(512));
 
       await pick(page, 'input[name="enough-storage-cap"][data-value="1000"]');
       await expect(page.locator('[data-stage="storage-fill"] .workspace-caption')).toContainText("1TB 기준");
@@ -122,7 +132,7 @@ for (const [width, height, colorScheme] of [[1280, 720, "light"], [390, 844, "da
       await expect(storageRadio(page, 512)).not.toBeChecked();
       expect((await choices(page)).storage).toEqual({ capacityGb: 1000, lib: LIB });
       await expect(page.getByRole("radio", { name: /^1TB.*보는 중$/, checked: true })).toHaveCount(1);
-      expect(await box(cards.get(512))).toEqual(size);
+      expect(await sizeOf(cards.get(512))).toEqual(size);
       expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
     });
 
