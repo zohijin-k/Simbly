@@ -641,6 +641,19 @@ td, th {
   color: color-mix(in srgb, var(--text) 86%, var(--muted));
   cursor: default;
 }
+.step-panel {
+  display: grid;
+  gap: var(--space-8);
+}
+.step-answers {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--space-8);
+}
+.step-answers > [aria-disabled="true"] {
+  opacity: .38;
+  cursor: not-allowed;
+}
 :is(.experience-cpu, .gpu-workbench) .experience-detail-actions {
   flex-wrap: wrap;
   min-height: 44px;

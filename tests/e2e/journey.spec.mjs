@@ -4,6 +4,7 @@ import { test, expect } from "@playwright/test";
 import {
   cpuComparison,
   gpuComparison,
+  gpuSteps,
   memoryComparison,
   storageUsage,
   copyComparison,
@@ -17,6 +18,15 @@ const GPU_LANES = [
   { fps: 60, latencyMs: 0, pacing: "steady" },
   { fps: 30, latencyMs: 0, pacing: "steady" },
 ];
+const FPS_STEPS = gpuSteps(config, "fps");
+const gpuPanel = (page) => page.locator('[data-steps="gpu"]');
+/** GPU 단계 하나를 '움직임 보기'로 겪은 뒤 괜찮음/불편함으로 답한다. */
+async function answerGpuStep(page, good) {
+  await page.locator('[data-action="demo"]').click();
+  const button = gpuPanel(page).locator(`[data-answer="${good ? "ok" : "bad"}"]`);
+  await expect(button).toBeEnabled();
+  await button.click();
+}
 const STORAGE = { lib: ["apps", "photos"], capacityGb: 512, copyGb: 45 };
 
 test.use({ viewport: { width: 1494, height: 948 }, colorScheme: "light" });
@@ -66,8 +76,11 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
   await page.locator("[data-enough='cpu'] [data-action='to-next']").click();
   await waitRoute(page, "#/studio/gpu");
 
-  // GPU: 두 화면의 평균 프레임 간격과 입력→프레임 시간을 엔진 계산과 비교하고 A 화면을 고른다.
-  const gpu = gpuComparison(config, GPU_LANES);
+  // GPU: 단계로 찾기 — 1단계 괜찮음, 2단계 불편함으로 답해 1단계를 기준으로 남긴다.
+  // 지나온 두 단계의 평균 프레임 간격과 입력→프레임 시간을 엔진 계산과 비교한다.
+  await answerGpuStep(page, true);
+  await answerGpuStep(page, false);
+  const gpu = gpuComparison(config, FPS_STEPS.slice(0, 2));
   for (const [i, row] of gpu.rows.entries()) {
     const tr = page.locator(`[data-table="gpu"] tr[data-lane="${i}"]`);
     await expect(tr).toHaveAttribute("data-interval", row.intervalMeanMs.value.toFixed(1));
@@ -76,9 +89,8 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
       row.inputToFrameMedianMs.value.toFixed(0),
     );
   }
-  await pick(page, 'input[name="enough-gpu"]', 0);
-  expect((await stored(page)).service.choices.gpu.fps).toEqual({ lane: GPU_LANES[0], compared: GPU_LANES });
-  await page.locator("[data-enough='gpu'] [data-action='to-next']").click();
+  expect((await stored(page)).service.choices.gpu.fps).toEqual({ lane: FPS_STEPS[0], compared: FPS_STEPS });
+  await gpuPanel(page).locator("[data-action='to-next']").click();
   await waitRoute(page, "#/studio/storage");
 
   // 저장 공간: 담은 파일의 사용량, 복사 시간을 엔진 계산과 비교하고 1TB · 1,500 MB/s를 고른다.
@@ -177,12 +189,9 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
 
   await backToRecords();
   await reopen("gpu");
-  await expect(page.locator('input[name="enough-gpu"]').first()).toBeChecked();
-  const gpuLanes=await page.locator("[data-lane-editor]").evaluateAll(editors=>editors.map((el,i)=>{
-    const selected=name=>el.querySelector(`[name="${name}-${i}"][aria-checked="true"]`).dataset.value;
-    return {fps:Number(selected("fps")),latencyMs:Number(selected("lat")),pacing:selected("pace")};
-  }));
-  expect(gpuLanes).toEqual(GPU_LANES);
+  await expect(page.getByRole("radio", { name: "부드러움", exact: true })).toHaveAttribute("aria-checked", "true");
+  await expect(gpuPanel(page).locator("[data-step-result]")).toHaveText("저장된 기준: 초당 60장");
+  expect((await stored(page)).service.gpu.lanes).toEqual(FPS_STEPS);
 
   await backToRecords();
   await reopen("storage");
@@ -198,28 +207,32 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
 
 test("GPU 체험과 상세 비교에서 항목별로 기준을 저장하고 각각 다시 연다", async ({ page }) => {
   const errors = collectErrors(page);
-  const pacingLanes = config.gpu.pairs.pacing.lanes;
+  const pacingSteps = gpuSteps(config, "pacing");
   const axis = (name) => page.getByRole("radio", { name, exact: true });
-  const selection = page.locator('input[name="enough-gpu"]');
+  const result = gpuPanel(page).locator("[data-step-result]");
   await open(page, "#/studio/gpu");
   await axis("끊김").click();
-  await pick(page, 'input[name="enough-gpu"]', 0);
+  await answerGpuStep(page, true);
+  await answerGpuStep(page, false);
   await axis("부드러움").click();
-  await pick(page, 'input[name="enough-gpu"]', 1);
+  await answerGpuStep(page, true);
+  await answerGpuStep(page, true);
+  await answerGpuStep(page, false);
   const choices = {
-    fps: { lane: GPU_LANES[1], compared: GPU_LANES },
-    pacing: { lane: pacingLanes[0], compared: pacingLanes },
+    fps: { lane: FPS_STEPS[1], compared: FPS_STEPS },
+    pacing: { lane: pacingSteps[0], compared: pacingSteps },
   };
   expect((await stored(page)).service.choices.gpu).toEqual(choices);
 
+  // 상세 비교는 지금 두 조건(초당 60장 · 30장)만 보여 주므로, 단계에서 남긴 초당 45장은 선택 표시가 없다.
   await open(page, "#/compare/gpu");
   const compare = 'input[name="enough-cmp-gpu"]';
-  await expect(page.locator(compare).nth(1)).toBeChecked();
+  await expect(page.locator(`${compare}:checked`)).toHaveCount(0);
   await pick(page, compare, 0);
-  choices.fps.lane = GPU_LANES[0];
+  choices.fps = { lane: GPU_LANES[0], compared: GPU_LANES };
   expect((await stored(page)).service.choices.gpu).toEqual(choices);
 
-  for (const [key, name] of [["pacing", "끊김"], ["fps", "부드러움"]]) {
+  for (const [key, name, saved] of [["pacing", "끊김", "일정한 간격"], ["fps", "부드러움", "초당 60장"]]) {
     await open(page, "#/my-specs");
     const gpu = page.locator('li[data-summary="gpu"]');
     await expect(gpu.locator("[data-gpu-criterion]")).toHaveCount(2);
@@ -228,10 +241,11 @@ test("GPU 체험과 상세 비교에서 항목별로 기준을 저장하고 각�
     await item.getByRole("link", { name: "체험으로 돌아가기" }).click();
     await waitRoute(page, "#/studio/gpu");
     await expect(axis(name)).toHaveAttribute("aria-checked", "true");
-    await expect(selection.first()).toBeChecked();
+    await expect(result).toHaveText(`저장된 기준: ${saved}`);
   }
+  // 아직 답하지 않은 항목은 1단계부터 묻고, 다른 항목의 기준은 그대로 둔다.
   await axis("반응 속도").click();
-  await expect(page.locator('input[name="enough-gpu"]:checked')).toHaveCount(0);
+  await expect(gpuPanel(page).locator("[data-step-count]")).toHaveText("1단계 / 전체 3단계");
   expect((await stored(page)).service.choices.gpu).toEqual(choices);
   expect(errors).toEqual([]);
 });

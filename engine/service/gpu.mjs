@@ -111,6 +111,22 @@ export function validGpuCompared(lanes) {
   return Array.isArray(lanes) && lanes.length >= 2 && lanes.length <= 3 && lanes.every(validGpuLane);
 }
 
+/**
+ * Step ladder of one comparison axis, read from the config: the best condition first. The other two settings stay
+ * at the first condition of that axis's pair.
+ * @param {import("./types.d.ts").ServiceConfig} config
+ * @param {GpuAxis} axis
+ * @returns {GpuLane[]}
+ */
+export function gpuSteps(config, axis) {
+  const g = config.gpu;
+  const base = g.pairs[axis]?.lanes[0];
+  if (!base) throw Error("axis must be fps, latency or pacing");
+  if (axis === "fps") return [...g.fps].sort((a, b) => b - a).map((fps) => ({ ...base, fps }));
+  if (axis === "latency") return [...g.latencyMs].sort((a, b) => a - b).map((latencyMs) => ({ ...base, latencyMs }));
+  return /** @type {const} */ (["steady", "irregular"]).filter((pacing) => g.pacing[pacing]).map((pacing) => ({ ...base, pacing }));
+}
+
 /** @param {GpuLane} a @param {GpuLane} [b] */
 export function sameGpuLane(a, b) {
   return Boolean(b && a.fps === b.fps && a.latencyMs === b.latencyMs && a.pacing === b.pacing);

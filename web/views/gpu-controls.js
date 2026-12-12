@@ -10,7 +10,7 @@ const SCENES = [
 ];
 
 export function createGpuControls({
-  st, g, seqBar, pairSlot, editors, sceneSlot, viewSlot, mount, state,
+  st, g, seqBar, pairSlot, modeSlot, editors, sceneSlot, viewSlot, mount, state,
 }) {
   function renderSeq() {
     seqBar.replaceChildren(
@@ -75,7 +75,8 @@ export function createGpuControls({
         label: "비교할 차이",
         name: "pair",
         className: "experience-switch",
-        value: st.pair,
+        // "단계로 찾기" always works on one item, also when the stored conditions are a custom set.
+        value: state.mode === "steps" ? state.stepAxis : st.pair,
         options: [
           ...Object.entries(g.pairs).map(([value, p]) => ({
             value,
@@ -229,6 +230,30 @@ export function createGpuControls({
     );
   }
 
+  function renderMode() {
+    modeSlot.replaceChildren(
+      h("span", { class: "ctl-label" }, "방식"),
+      segmented({
+        label: "기준을 찾는 방식",
+        name: "gpu-mode",
+        className: "experience-switch",
+        value: state.mode,
+        options: [
+          { value: "steps", label: "단계로 찾기" },
+          { value: "direct", label: "직접 비교" },
+        ],
+        onChange: (v) => {
+          state.mode = v;
+          state.demoRunning = false;
+          state.cur = 0;
+          state.seqLog = null;
+          renderPair();
+          mount();
+        },
+      }),
+    );
+  }
+
   function renderView() {
     viewSlot.replaceChildren(
       h("span", { class: "ctl-label" }, "보기"),
@@ -251,5 +276,5 @@ export function createGpuControls({
     );
   }
 
-  return { renderSeq, renderPair, renderEditors, renderScene, renderView };
+  return { renderSeq, renderPair, renderMode, renderEditors, renderScene, renderView };
 }

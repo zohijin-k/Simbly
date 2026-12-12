@@ -5,4 +5,5 @@ export * from "./cpu.mjs";
 export * from "./gpu.mjs";
 export * from "./memory.mjs";
 export * from "./storage.mjs";
+export * from "./steps.mjs";
 export * from "./summary.mjs";

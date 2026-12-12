@@ -1,12 +1,15 @@
-import { createGpuResults } from "./gpu-results.js";
+import { createGpuResults, describeGpuLane } from "./gpu-results.js";
 import { createGpuControls, L } from "./gpu-controls.js";
+import { createGpuSteps } from "./gpu-steps.js";
+import { sceneHints } from "./gpu-layout.js";
 import { experienceHeading } from "./experience-heading.js";
 import { experienceDialog } from "./experience-dialog.js";
 import { specGuide } from "../components/spec-guide.js";
 import { createGpuDemoLog } from "../components/gpu-demo.js";
-// GPU Experience Studio: frame rate, frame pacing and added input latency set independently per lane,
-// run on the v3 Frame Experience Engine with one shared input log (synchronized). Side-by-side or one at a time.
-import { gpuChoiceForComparison, gpuCondition, sameGpuLane } from "../../engine/experience.mjs";
+// GPU Experience Studio, run on the v3 Frame Experience Engine. "단계로 찾기" (default) shows one condition at a
+// time and stores the last step the user called 괜찮음. "직접 비교" keeps the side-by-side lanes with one shared
+// input log and the per-lane settings, and stores nothing.
+import { gpuComparisonAxis, gpuCondition } from "../../engine/experience.mjs";
 import { h } from "../ui.js";
 import { createFrameLanes } from "../components/frame-lanes.js";
 import { sv, virtualBanner, nextLinks, evidenceList, howItWorksToggle } from "./common.js";
@@ -34,11 +37,12 @@ export function gpuStudio(page, ctx) {
   function syncDemoButton() {
     const demo = transport.querySelector('[data-action="demo"]');
     demo.textContent = demoRunning ? "직접 움직이기" : "움직임 보기";
-    demoStatus.hidden = !demoRunning || howOn;
+    demoStatus.hidden = !demoRunning || (howOn && !stepping());
     stage.dataset.demo = String(demoRunning);
   }
   const editors = h("div", { class: "svc-lane-editors" });
   const pairSlot = h("div", { class: "ctl" });
+  const modeSlot = h("div", { class: "ctl gpu-mode" });
   const viewSlot = h("div", { class: "ctl gpu-view" });
   // Keep the scene switch and replay status below the scenes.
   const sceneSlot = h("div", { class: "gpu-scene" });
@@ -69,14 +73,32 @@ export function gpuStudio(page, ctx) {
   let seqLog = null;
   let lastStats = null;
   let lastNumbersAt = 0;
+  // The comparison item of the stored conditions; a custom set that changes several settings has none.
+  const laneAxis = () => (st.pair !== "custom" ? st.pair : gpuComparisonAxis(st.lanes));
+  // Each visit starts in "단계로 찾기"; only a custom multi-setting comparison opens in "직접 비교".
+  let mode = laneAxis() === "custom" ? "direct" : "steps";
+  const stepping = () => mode === "steps";
+  const stepAxis = () => {
+    const axis = laneAxis();
+    return axis === "custom" ? "fps" : axis;
+  };
 
   const conditions = () => st.lanes.map((l, i) => gpuCondition(ctx.svc, l, i));
+  // Conditions on screen now: the open step, the side-by-side lanes, or one lane of them.
+  const shownConditions = () =>
+    stepping()
+      ? [gpuCondition(ctx.svc, steps.lane())]
+      : st.view === "side"
+        ? conditions()
+        : [conditions()[cur]];
 
   function onUpdate(s) {
     lastStats = s;
-    ctx.state.lastFrame = { conditions: conditions(), stats: s, view: st.view };
+    ctx.state.lastFrame = { conditions: stepping() ? shownConditions() : conditions(), stats: s, view: st.view };
     const hz = s.display?.hz;
-    const over = hz ? st.lanes.filter((l) => l.fps > hz * 1.02) : [];
+    // In "단계로 찾기" only answered steps are named, so the open step's numbers stay hidden.
+    const listed = stepping() ? steps.revealed().map((r) => r.lane) : st.lanes;
+    const over = hz ? listed.filter((l) => l.fps > hz * 1.02) : [];
     limits.dataset.hz = hz ? String(Math.round(hz)) : "";
     limits.dataset.limited = String(
       over.length > 0 || Boolean(s.browser?.degraded),
@@ -89,7 +111,7 @@ export function gpuStudio(page, ctx) {
           : `화면 한계 확인: 이 화면(약 ${Math.round(hz)} Hz)에서 모든 조건의 프레임을 표시할 수 있습니다.`,
       // A rate that does not divide the refresh rate is shown with alternating 1- and 2-refresh frames (display limit, not the condition).
       ...(hz
-        ? st.lanes
+        ? listed
             .filter(
               (l, k, a) =>
                 l.fps < hz * 0.98 &&
@@ -113,15 +135,19 @@ export function gpuStudio(page, ctx) {
     limits.hidden = warnings.length === 0;
     limits.textContent = warnings.join(" ");
     if (performance.now() - lastNumbersAt > 900) renderNumbers();
+    // After this refresh has finished: a step the screen cannot show is skipped (the scene is remounted).
+    if (stepping() && hz) queueMicrotask(() => stepping() && steps.setHz(hz));
   }
 
   const { renderNumbers, laneDescription, renderEnough } = createGpuResults({
-    ctx, st, numbers, enoughSlot, stage,
+    ctx, st, numbers, enoughSlot,
     state: {
       get lastNumbersAt() { return lastNumbersAt; },
       set lastNumbersAt(value) { lastNumbersAt = value; },
       get lastStats() { return lastStats; },
       get cur() { return cur; },
+      get stepping() { return stepping(); },
+      get steps() { return steps; },
     },
   });
 
@@ -129,93 +155,64 @@ export function gpuStudio(page, ctx) {
     if (!initialLog) demoRunning = false;
     lanes?.destroy();
     stage.replaceChildren();
-    const conds = conditions();
+    if (stepping() && steps.axis !== stepAxis()) steps.enter(stepAxis());
+    stage.dataset.mode = mode;
     lastStats = null;
     lanes = createFrameLanes(stage, {
       sceneStyle: sceneChoice,
-      timing: howOn,
+      // The timeline notes carry frame numbers, so "작동 원리" belongs to "직접 비교".
+      timing: howOn && !stepping(),
       onInput: (event) => {
         if (event.kind !== "look" && event.kind !== "axes") return;
         stage.dataset.interacted = "true";
+        if (stepping()) steps.moved();
       },
       onReplayEnd: () => {
         demoRunning = false;
         syncDemoButton();
       },
-      conditions: st.view === "side" ? conds : [conds[cur]],
+      conditions: shownConditions(),
       seed: 11,
       detailsStats: true,
       showLaneWarnings: false,
       latencyValidated: latencyOk,
       onUpdate,
       initialLog,
-      big: st.view === "sequential",
+      big: stepping() || st.view === "sequential",
     });
     stage.dataset.scene = sceneChoice;
     stage.append(sceneRow);
     stage.dataset.interacted = "false";
-    const choice = gpuChoiceForComparison(sv(ctx).choices.gpu, st.lanes);
-    const hand = () => {
-      const ns = "http://www.w3.org/2000/svg";
-      const icon = document.createElementNS(ns, "svg");
-      for (const [key, value] of Object.entries({
-        viewBox: "0 0 32 32",
-        width: "32",
-        height: "32",
-        "aria-hidden": "true",
-      }))
-        icon.setAttribute(key, value);
-      const path = document.createElementNS(ns, "path");
-      for (const [key, value] of Object.entries({
-        d: "M12 16V6a3 3 0 0 1 6 0v8l2-1 3 2 3 1v7c0 5-3 7-7 7-3 0-5-1-7-4l-6-8a2 2 0 0 1 3-3l3 3",
-        fill: "none",
-        stroke: "currentColor",
-        "stroke-width": "2",
-        "stroke-linejoin": "round",
-        "stroke-linecap": "round",
-      }))
-        path.setAttribute(key, value);
-      icon.append(path);
-      return icon;
-    };
     /** @type {NodeListOf<HTMLElement>} */ (stage.querySelectorAll(".lane")).forEach((node, i) => {
       const index = st.view === "side" ? i : cur;
-      const description = laneDescription(st.lanes[index]);
+      const step = stepping() ? steps.caption() : null;
+      const description = step ?? laneDescription(st.lanes[index]);
+      if (step?.label) node.querySelector("canvas.scene").setAttribute("aria-label", step.label);
+      const id = step ? step.id : `${L[index]} 화면`;
       node
         .querySelector(".lane-cap")
         .replaceChildren(
-          h("span", { class: "gpu-lane-id" }, `${L[index]} 화면`),
+          ...(id ? [h("span", { class: "gpu-lane-id" }, id)] : []),
           h(
             "div",
             { class: "gpu-lane-description" },
             h("strong", {}, description.title),
             h("span", {}, description.detail),
           ),
-          lanes.timingFor(i),
+          // The timeline note carries frame numbers: "단계로 찾기" leaves it out of the page.
+          ...(step ? [] : [lanes.timingFor(i)]),
         );
-      node
-        .querySelector(".lane-media")
-        .append(
-          h(
-            "div",
-            { class: "scene-grab-hint", "aria-hidden": "true" },
-            hand(),
-            h("span", {}, "누른 채 좌우로"),
-            h("span", { class: "grab-arrows" }, "↔"),
-          ),
-          h(
-            "div",
-            { class: "scene-grab-hint scene-key-hint", "aria-hidden": "true" },
-            "W A S D · 방향키로 이동",
-          ),
-        );
-      node.dataset.chosen = String(sameGpuLane(st.lanes[index], choice?.lane));
+      node.querySelector(".lane-media").append(...sceneHints());
+      // Only a criterion found in "단계로 찾기" is marked; "직접 비교" has no chosen side.
+      node.dataset.chosen = String(Boolean(step?.chosen));
     });
-    liveDiagnostics.replaceChildren(
-      ...stage.querySelectorAll(".lane-diagnostics"),
-    );
+    // The live display interval would give away the open step's frame rate, so it joins the page once answered.
+    const diagnostics = [...stage.querySelectorAll(".lane-diagnostics")];
+    diagnostics.forEach((node) => node.remove());
+    liveDiagnostics.replaceChildren(...(stepping() && steps.asking() ? [] : diagnostics));
     syncDemoButton();
-    if (st.view === "sequential") {
+    syncMode();
+    if (!stepping() && st.view === "sequential") {
       renderSeq();
       stage.querySelector(".lane-cap").append(seqBar);
     }
@@ -223,8 +220,8 @@ export function gpuStudio(page, ctx) {
     renderEnough();
   }
 
-  const { renderSeq, renderPair, renderEditors, renderScene, renderView } = createGpuControls({
-    st, g, seqBar, pairSlot, editors, sceneSlot, viewSlot, mount,
+  const { renderSeq, renderPair, renderMode, renderEditors, renderScene, renderView } = createGpuControls({
+    st, g, seqBar, pairSlot, modeSlot, editors, sceneSlot, viewSlot, mount,
     state: {
       get cur() { return cur; },
       set cur(value) { cur = value; },
@@ -235,6 +232,9 @@ export function gpuStudio(page, ctx) {
       get sceneChoice() { return sceneChoice; },
       set sceneChoice(value) { sceneChoice = value; },
       get lanes() { return lanes; },
+      get mode() { return mode; },
+      set mode(value) { mode = value; },
+      get stepAxis() { return stepAxis(); },
     },
   });
 
@@ -258,8 +258,9 @@ export function gpuStudio(page, ctx) {
             mount();
           } else {
             demoRunning = true;
-            seqLog = st.view === "sequential" ? createGpuDemoLog() : null;
+            seqLog = !stepping() && st.view === "sequential" ? createGpuDemoLog() : null;
             mount(createGpuDemoLog());
+            if (stepping()) steps.moved();
           }
         },
       },
@@ -274,12 +275,24 @@ export function gpuStudio(page, ctx) {
         onclick: () => {
           demoRunning = false;
           seqLog = null;
+          if (stepping()) steps.restart();
           mount();
         },
       },
       "처음으로",
     ),
   );
+  const resetButton = /** @type {HTMLElement} */ (transport.querySelector('[data-action="reset"]'));
+  const steps = createGpuSteps({
+    ctx,
+    describe: describeGpuLane,
+    restartButton: resetButton,
+    remount: () => {
+      demoRunning = false;
+      seqLog = null;
+      mount();
+    },
+  });
   const settings = experienceDialog(
     { id: "gpu-conditions", title: "프레임과 입력 지연 설정", label: "프레임·지연 설정" },
     editors,
@@ -307,7 +320,7 @@ export function gpuStudio(page, ctx) {
     virtualBanner(
       "움직임을 가정한 조건입니다. 특정 그래픽 칩의 실제 성능이 아닙니다.",
     ),
-    h("div", { class: "controls" }, pairSlot, viewSlot),
+    h("div", { class: "controls" }, pairSlot, modeSlot, viewSlot),
     transport,
     stage,
     limits,
@@ -330,7 +343,15 @@ export function gpuStudio(page, ctx) {
     ),
     enoughSlot,
   );
+  const how = /** @type {HTMLElement} */ (page.querySelector(".how-toggle"));
+  // "단계로 찾기" hides what would show the open step's numbers or belongs to the side-by-side lanes.
+  function syncMode() {
+    resetButton.textContent = stepping() ? "다시 시작" : "처음으로";
+    viewSlot.hidden = settings.button.hidden = how.hidden = stepping();
+    howLegend.hidden = stepping() || !howOn;
+  }
   renderPair();
+  renderMode();
   renderScene();
   renderView();
   renderEditors();
