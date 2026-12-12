@@ -55,17 +55,29 @@ for (const [width, height, colorScheme] of [[1494, 948, "light"], [1280, 720, "l
  }
 }
 
-test("CPU 내보내기는 완료 시에만 조건별 시간을 라이브 영역에 넣는다", async ({ page }) => {
+test("CPU 내보내기는 완료 시에만 시간을 라이브 영역에 넣는다: 단계마다 그 단계의 시간, 직접 비교는 조건별 시간", async ({ page }) => {
+  test.setTimeout(60_000);
   await open(page, "#/studio/cpu");
   const completion = page.locator("[data-cpu-completion]");
+  const running = page.locator('[data-stage="cpu"] [data-phase="running"]').first();
   await expect(completion).toHaveAttribute("aria-live", "polite");
   await expect(completion).toBeEmpty();
+  const { rows } = cpuComparison(config, { complexity: "normal", multipliers: config.cpu.multipliers });
 
+  // 단계로 찾기: 가장 빠른 조건부터 한 단계씩, 끝났을 때 그 단계의 완료 시간만 한 번 넣는다.
+  const fastest = [...rows].sort((a, b) => b.multiplier - a.multiplier)[0];
   await page.locator('[data-action="run"]').click();
-  await expect(page.locator('[data-stage="cpu"] [data-phase="running"]').first()).toBeVisible();
+  await expect(running).toBeVisible();
+  await expect(completion).toBeEmpty();
+  await expect(completion).toHaveText(`1단계 사진 내보내기 완료. ${fastest.seconds.toFixed(2)}초`, { timeout: 30_000 });
+  await page.locator('[data-steps="cpu"] [data-answer="ok"]').click();
   await expect(completion).toBeEmpty();
 
-  const { rows } = cpuComparison(config, { complexity: "normal", multipliers: config.cpu.multipliers });
+  // 직접 비교: 지금처럼 조건별 시간을 한 문장으로 넣는다.
+  await page.getByRole("radio", { name: "직접 비교", exact: true }).click();
+  await page.locator('[data-action="run"]').click();
+  await expect(running).toBeVisible();
+  await expect(completion).toBeEmpty();
   const times = rows.map(({ multiplier, seconds }) => {
     const label = multiplier === 1 ? "기준 속도" : `${multiplier}배 빠른 처리`;
     return `${label} ${seconds.toFixed(2)}초`;

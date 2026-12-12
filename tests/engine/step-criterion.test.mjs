@@ -1,9 +1,9 @@
-// "단계로 찾기": the criterion is the last step the user answered 괜찮음, and GPU steps come from the config.
+// "단계로 찾기": the criterion is the last step the user answered 괜찮음, and GPU · CPU steps come from the config.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readJson } from "../helpers.mjs";
 import {
-  loadServiceConfig, gpuSteps, gpuComparisonAxis, validGpuCompared, normalizeGpuChoices,
+  loadServiceConfig, cpuSteps, cpuComparison, gpuSteps, gpuComparisonAxis, validGpuCompared, normalizeGpuChoices,
   stepRun, stepAnswer, stepDone, stepIndex, stepCriterion, stepOutcome,
 } from "../../engine/experience.mjs";
 import { validChoice } from "../../engine/configuration/validation.mjs";
@@ -101,4 +101,32 @@ test("GPU 기준 기록: 단계 세 개짜리 compared를 저장·검증·복원
   assert.deepEqual(state.service.choices.gpu, stored);
   // 항목을 모르는 예전 단일 기록은 그대로 unknown으로 읽는다.
   assert.deepEqual(normalizeGpuChoices({ lane: steps[2] }), { unknown: { lane: steps[2] } });
+});
+
+test("CPU 단계: 설정의 배율만 쓰고 가장 빠른 조건부터 나열하며, 뒤로 갈수록 완료 시간이 길어진다", () => {
+  const steps = cpuSteps(cfg);
+  assert.deepEqual(steps, [...cfg.cpu.multipliers].sort((a, b) => b - a));
+  assert.deepEqual([...steps].sort(), [...cfg.cpu.multipliers].sort());
+  for (const { id } of cfg.cpu.complexity) {
+    const seconds = new Map(cpuComparison(cfg, { complexity: id }).rows.map((r) => [r.multiplier, r.seconds]));
+    for (let i = 1; i < steps.length; i++) assert.ok(seconds.get(steps[i]) > seconds.get(steps[i - 1]));
+  }
+  // 설정을 바꾸면 단계도 따라 바뀌고, 설정의 원래 순서는 건드리지 않는다.
+  const other = structuredClone(doc);
+  other.cpu.multipliers = [1, 2];
+  const otherCfg = loadServiceConfig(other);
+  assert.deepEqual(cpuSteps(otherCfg), [2, 1]);
+  assert.deepEqual(otherCfg.cpu.multipliers, [1, 2]);
+});
+
+test("CPU 기준 기록: 단계로 정한 기준은 기존 choices.cpu 형식 그대로이고, 예전 기록(두 조건 비교)도 읽는다", () => {
+  const steps = cpuSteps(cfg);
+  // 2단계까지 괜찮음, 3단계 불편함 → 2단계가 기준.
+  const run = answer(["ok", "ok", "bad"], steps.length);
+  const record = { complexity: "normal", multiplier: steps[stepCriterion(run)], compared: [...cfg.cpu.multipliers] };
+  assert.deepEqual(record, { complexity: "normal", multiplier: 1.5, compared: [1, 1.5, 2] });
+  assert.equal(validChoice("cpu", record), true);
+  const old = { complexity: "detailed", multiplier: 2, compared: [1, 2] };
+  assert.equal(validChoice("cpu", old), true);
+  assert.equal(validChoice("cpu", { ...record, multiplier: 3 }), false);
 });

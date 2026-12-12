@@ -67,7 +67,9 @@ test("예전 형식 기록: 경고 없이 열고 기준과 보관 데이터를 �
   await expect(page.locator('li[data-summary="storage"]')).toContainText("512GB · 1500 MB/s");
   // 화면을 옮겨 저장이 일어난 뒤에도 MacBook 선택과 구성 기록은 지워지지 않는다.
   await page.locator('li[data-summary="cpu"] a[href="#/studio/cpu"]').click();
-  await expect(page.locator('input[name="enough-cpu"][data-value="2"]')).toBeChecked();
+  await expect(page.locator('[data-steps="cpu"] [data-step-result]')).toHaveText(
+    `저장된 기준: ${seconds.toFixed(2)}초 (2배 빠른 처리)`,
+  );
   const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STORE_KEY);
   expect(saved.service.mac.modelId).toBe("air13-m5");
   expect(saved.service.mac.picks).toEqual(legacy.service.mac.picks);

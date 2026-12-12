@@ -86,3 +86,9 @@ export function cpuComparison(config, { complexity, multipliers = config.cpu.mul
   }));
   return { job: lanes[0].job, jobFingerprint: lanes[0].jobFingerprint, lanes, rows, fingerprint: fingerprint(rows.map((r) => [r.multiplier, r.seconds])) };
 }
+
+/** "단계로 찾기" steps: the configured multipliers, fastest first. No values outside the config. */
+/** @param {import("./types.d.ts").ServiceConfig} config */
+export function cpuSteps(config) {
+  return [...config.cpu.multipliers].sort((a, b) => b - a);
+}
