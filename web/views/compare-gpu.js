@@ -1,10 +1,10 @@
-import { gpuChoiceForComparison, gpuComparison, gpuLaneLabel, sameGpuLane } from "../../engine/experience.mjs";
+import { gpuComparison, gpuLaneLabel } from "../../engine/experience.mjs";
 import { h, evTag, fmtMs } from "../ui.js";
-import { saveGpuChoice } from "../store/index.js";
-import { sv, enoughPicker, num } from "./common.js";
-import { table } from "./compare-table.js";
-export function gpuTab(el, ctx, refresh) {
-  const { gpu: st, choices } = sv(ctx);
+import { sv, num } from "./common.js";
+import { table, stepCriterionNote } from "./compare-table.js";
+// Numbers only: the GPU criterion is set by the steps of the GPU experience, never here.
+export function gpuTab(el, ctx) {
+  const { gpu: st } = sv(ctx);
   const hz = ctx.state.lastFrame?.stats?.display?.hz ?? null;
   const cmp = gpuComparison(ctx.svc, st.lanes, { displayHz: hz });
   const live = ctx.state.lastFrame?.stats;
@@ -82,16 +82,7 @@ export function gpuTab(el, ctx, refresh) {
         "화면 움직임 다시 비교",
       ),
     ),
-    enoughPicker({
-      name: "cmp-gpu",
-      options: st.lanes.map((l) => ({ value: l, label: gpuLaneLabel(l) })),
-      value: gpuChoiceForComparison(choices.gpu, st.lanes)?.lane ?? null,
-      same: sameGpuLane,
-      onPick: (lane) => {
-        saveGpuChoice(choices, st.lanes, lane);
-        refresh();
-      },
-    }),
+    ...stepCriterionNote("gpu", "GPU"),
   );
   return () => {};
 }

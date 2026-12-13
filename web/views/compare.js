@@ -23,6 +23,8 @@ export function renderServiceCompare(root, ctx, [id]) {
   const exp = EXPERIENCES.includes(id) ? id : (sv(ctx).visited.at(-1) ?? "cpu");
   const page = h("section", { class: "page svc-compare", "data-exp": exp });
   const body = h("div", { class: "svc-cmp-body", "data-tab": exp });
+  // CPU · GPU criteria come from the steps of the experience; this page saves memory and storage choices only.
+  const stepped = exp === "cpu" || exp === "gpu";
   const details = h("div", { class: "compare-details" });
   const sumSlot = h("div");
   let destroy = null;
@@ -39,7 +41,7 @@ export function renderServiceCompare(root, ctx, [id]) {
       h(
         "p",
         { class: "lede" },
-        "조건별 결과를 비교하고, 기억할 조건을 저장합니다.",
+        stepped ? "조건별 결과를 수치로 비교합니다." : "조건별 결과를 비교하고, 기억할 조건을 저장합니다.",
       ),
     ),
     h(
@@ -146,12 +148,12 @@ export function renderServiceCompare(root, ctx, [id]) {
   const layout = h("div", { class: "compare-layout" }),
     selection = h("section", {
       class: "compare-selection",
-      "aria-label": "기록할 성능 조건",
+      "aria-label": stepped ? "기준을 정하는 곳" : "기록할 성능 조건",
     });
   body.before(layout);
   layout.append(body, selection);
   for (const el of [...body.children])
-    if (el.matches(".svc-enough,.actions")) selection.append(el);
+    if (el.matches(".svc-enough,.actions,[data-criterion-note]")) selection.append(el);
   selection.append(
     h("a", { class: "btn text", href: `#/studio/${exp}` }, "작업 조건 바꾸기"),
   );
