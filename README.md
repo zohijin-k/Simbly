@@ -21,27 +21,25 @@ CPU와 GPU의 기준은 직접 겪고 '괜찮음'이라고 답한 마지막 단�
 
 ## 실행 화면
 
-아래 이미지는 단계 방식을 넣기 전의 화면입니다. CPU·GPU의 나란히 비교 장면은 지금 '직접 비교'에서 볼 수 있습니다.
-
 | 메모리 | 저장 공간 |
 | :---: | :---: |
-| ![app 창을 쌓아 메모리 사용량과 남는 용량을 확인하는 화면](docs/screenshots/memory.jpg) | ![앱과 파일을 담아 용량별 남는 공간을 비교하는 화면](docs/screenshots/storage.jpg) |
+| ![app 창을 쌓아 메모리 사용량을 보고, 고른 용량 카드에 '보는 중'과 선택 표시가 함께 보이는 화면](docs/screenshots/memory.jpg) | ![파일을 담아 용량별 남는 공간을 비교하고, 고른 용량 카드에 '보는 중'과 선택 표시가 함께 보이는 화면](docs/screenshots/storage.jpg) |
 
-| CPU 사진 내보내기 | CPU 코어별 타임라인 |
+| CPU 단계로 찾기 | CPU 직접 비교 · 코어별 타임라인 |
 | :---: | :---: |
-| ![같은 사진을 세 처리 조건으로 내보내는 CPU 체험](docs/screenshots/cpu.gif) | ![사진 조각을 코어별 작업 막대로 표시한 타임라인](docs/screenshots/cpu-cores.jpg) |
+| ![사진 32장을 한 단계 내보낸 뒤 그만큼 기다려도 괜찮은지 답하고 다음 단계로 넘어가는 CPU 체험](docs/screenshots/cpu.gif) | ![세 처리 조건의 사진 조각을 코어별 작업 막대로 나란히 표시한 직접 비교 화면](docs/screenshots/cpu-cores.jpg) |
 
-![프레임 조건이 다른 두 게임 장면과 입력 반영 타임라인](docs/screenshots/gpu.gif)
+![GPU 단계로 찾기: 게임 장면 하나를 움직여 본 뒤 괜찮은지 답하고 다음 단계로 넘어가는 화면](docs/screenshots/gpu.gif)
 
-| GPU 풍경 장면 | GPU 다크 모드 |
+| GPU 풍경 장면 · 기준을 찾은 뒤 | GPU 직접 비교 · 다크 모드 |
 | :---: | :---: |
-| ![두 프레임 조건으로 풍경 장면을 비교하는 화면](docs/screenshots/gpu-landscape.jpg) | ![다크 모드의 풍경 비교](docs/screenshots/dark-gpu-landscape.jpg) |
+| ![풍경 장면에서 세 단계에 답한 뒤 내 기준과 지나온 단계의 답이 표시된 화면](docs/screenshots/gpu-landscape.jpg) | ![다크 모드에서 두 프레임 조건의 풍경 장면을 나란히 놓은 직접 비교 화면](docs/screenshots/dark-gpu-landscape.jpg) |
 
-![네 체험에서 고른 기준을 카드로 정리한 작업과 기준 화면](docs/screenshots/records.jpg)
+![네 체험에서 정한 기준을 문장과 '사양표에서 찾는 곳' 안내로 정리한 작업과 기준 화면](docs/screenshots/records.jpg)
 
 | 모바일 CPU | 모바일 GPU | 모바일 메모리 |
 | :---: | :---: | :---: |
-| ![모바일 CPU 체험](docs/screenshots/mobile-cpu.jpg) | ![모바일 GPU 체험](docs/screenshots/mobile-gpu.jpg) | ![모바일 메모리 체험](docs/screenshots/mobile-memory.jpg) |
+| ![모바일 CPU 체험: 1단계를 내보낸 뒤 괜찮음·불편함으로 답하는 화면](docs/screenshots/mobile-cpu.jpg) | ![모바일 GPU 체험: 1단계 장면을 움직여 본 뒤 괜찮음·불편함으로 답하는 화면](docs/screenshots/mobile-gpu.jpg) | ![모바일 메모리 체험](docs/screenshots/mobile-memory.jpg) |
 
 ## 체험 조건과 한계
 
