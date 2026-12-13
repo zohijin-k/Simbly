@@ -15,6 +15,8 @@ import {
   lifecycleAt,
   gpuCondition,
   gpuLaneStats,
+  gpuLaneLabel,
+  gpuSteps,
   gpuComparison,
   createLane,
   createInputLog,
@@ -309,9 +311,96 @@ test("Summary: re-derived from the engine (not stored numbers) and never a purch
     ["cpu", "gpu", "memory", "storage"],
   );
   close(s.items[0].value, 4);
-  assert.match(s.items[2].text, /24GB에서 남은 3GB/);
+  assert.match(s.items[2].text, /24GB면 3GB 남음/);
   assert.match(s.items[3].text, /30\.0초/);
   for (const x of s.items) assert.equal(x.class, "Illustrative");
+});
+
+test("Summary: 기준 문장은 쉬운 말로 쓰고, 숫자 · condition · value는 엔진 값 그대로다", () => {
+  const fps = gpuSteps(cfg, "fps"), latency = gpuSteps(cfg, "latency"), pacing = gpuSteps(cfg, "pacing");
+  const custom = [{ fps: 60, latencyMs: 0, pacing: "steady" }, { fps: 30, latencyMs: 150, pacing: "steady" }];
+  const workspace = { open: ["browser", "messenger", "photo"], data: [], overrides: {} };
+  const choices = {
+    cpu: { complexity: "normal", multiplier: 1.5, compared: [1, 1.5, 2] },
+    gpu: {
+      fps: { lane: fps[1], compared: fps },
+      latency: { lane: latency[1], compared: latency },
+      pacing: { lane: pacing[1], compared: pacing },
+      custom: { lane: custom[1], compared: custom },
+      unknown: { lane: pacing[1] },
+    },
+    memory: { capacityGb: 16, workspace },
+    storage: { capacityGb: 512, lib: ["apps", "photos"], copy: { sizeGb: 45, speedMBps: 1500, compared: [500, 1500, 3000] } },
+  };
+  const before = structuredClone(choices);
+  const { items, note } = experienceSummary(cfg, choices);
+  // 읽기만 한다: 저장 형식은 그대로다.
+  assert.deepEqual(choices, before);
+  const item = (id, criterion) => items.find((x) => x.id === id && (criterion === undefined || x.criterion === criterion));
+
+  // CPU: 기다린 시간으로 말하고, 배율은 작은 글씨(detail)로 뺀다. condition · value는 그대로.
+  const seconds = cpuComparison(cfg, { complexity: "normal" }).rows.find((r) => r.multiplier === 1.5).seconds;
+  assert.deepEqual(item("cpu"), {
+    id: "cpu", class: "Illustrative", condition: "가상 처리량 1.5배", value: seconds,
+    text: `사진 32장 내보내기를 ${seconds.toFixed(2)}초까지 기다릴 수 있음`,
+    detail: "기준 속도보다 1.5배 빠른 가상 조건",
+  });
+  assert.equal(item("cpu").text, "사진 32장 내보내기를 4.00초까지 기다릴 수 있음");
+  const [base] = experienceSummary(cfg, { cpu: { complexity: "normal", multiplier: 1, compared: [1, 1.5, 2] } }).items;
+  assert.equal(base.text, "사진 32장 내보내기를 6.00초까지 기다릴 수 있음");
+  assert.equal(base.detail, "기준 속도의 가상 조건");
+
+  // GPU: 항목이 바꾼 설정 하나만 말한다. 프레임 간격 · 입력→프레임 ms는 문장에 없다.
+  assert.equal(item("gpu", "fps").text, `화면이 1초에 ${fps[1].fps}번 바뀌어도 괜찮음`);
+  assert.equal(item("gpu", "latency").text, `조작하고 ${latency[1].latencyMs / 1000}초 늦게 반응해도 괜찮음`);
+  assert.equal(item("gpu", "latency").text, "조작하고 0.06초 늦게 반응해도 괜찮음");
+  assert.equal(item("gpu", "pacing").text, "간격이 조금 불규칙해도 괜찮음");
+  const first = experienceSummary(cfg, { gpu: {
+    fps: { lane: fps[0], compared: fps }, latency: { lane: latency[0], compared: latency }, pacing: { lane: pacing[0], compared: pacing },
+  } }).items;
+  assert.deepEqual(first.map((x) => x.text), ["화면이 1초에 60번 바뀌어도 괜찮음", "추가 지연 없이 바로 반응해야 편함", "화면이 고른 간격으로 바뀌어야 편함"]);
+  assert.equal(
+    experienceSummary(cfg, { gpu: { latency: { lane: latency[2], compared: latency } } }).items[0].text,
+    "조작하고 0.15초 늦게 반응해도 괜찮음",
+  );
+  for (const criterion of ["fps", "latency", "pacing"]) assert.doesNotMatch(item("gpu", criterion).text, /ms|프레임/);
+  // 예전 기록(직접 설정 · 항목 미상)은 지금 문장 그대로다.
+  for (const criterion of ["custom", "unknown"])
+    assert.match(item("gpu", criterion).text, /^프레임 간격 평균 \d+\.\d ms · 입력→프레임 \d+ ms 정도의 움직임이면 충분$/);
+  // condition · value는 모든 항목에서 그대로다.
+  for (const x of items.filter((x) => x.id === "gpu")) {
+    const lane = choices.gpu[x.criterion].lane;
+    assert.equal(x.condition, gpuLaneLabel(lane));
+    assert.equal(x.value, gpuLaneStats(cfg, lane).intervalMeanMs.value);
+    assert.equal("detail" in x, false);
+  }
+
+  // 메모리: 필요한 양과 남는(모자란) 양.
+  const fit = memoryComparison(cfg, workspace, [16]);
+  assert.deepEqual(item("memory"), {
+    id: "memory", class: "Illustrative", condition: "16GB", value: fit.totalGb,
+    text: `고른 앱을 함께 열면 약 ${fit.totalGb}GB 필요 · 16GB면 ${fit.rows[0].remainingGb.value}GB 남음`,
+  });
+  assert.equal(item("memory").text, "고른 앱을 함께 열면 약 11.8GB 필요 · 16GB면 4.2GB 남음");
+  const heavy = { open: ["browser", "photo", "video", "game"], data: [], overrides: {} };
+  const over = memoryComparison(cfg, heavy, [16]);
+  assert.equal(over.rows[0].fits, false);
+  assert.equal(
+    experienceSummary(cfg, { memory: { capacityGb: 16, workspace: heavy } }).items[0].text,
+    `고른 앱을 함께 열면 약 ${over.totalGb}GB 필요 · 16GB면 ${over.rows[0].overGb.value}GB 모자람`,
+  );
+
+  // 저장 공간: 용량과 옮기기를 " · "로 잇는다.
+  assert.deepEqual(item("storage"), {
+    id: "storage", class: "Illustrative", condition: "512GB · 1500 MB/s", value: 457,
+    text: "512GB에 내 파일을 넣고 457GB 남음 · 45GB 옮기기에 30.0초면 충분",
+  });
+  assert.equal(
+    experienceSummary(cfg, { storage: { capacityGb: 1000, lib: ["apps", "photos"] } }).items[0].text,
+    "1TB에 내 파일을 넣고 945GB 남음",
+  );
+  // 실제 제품의 성능이나 구매 추천이 아니라는 안내는 그대로다.
+  assert.equal(note, "가상 조건에서 내가 충분하다고 느낀 기준입니다. 실제 제품의 성능이나 구매 추천이 아닙니다.");
 });
 
 test("Summary: copy-only criterion reports time independently of storage capacity", () => {
@@ -320,7 +409,7 @@ test("Summary: copy-only criterion reports time independently of storage capacit
   const [copyOnly] = experienceSummary(cfg, { storage: { lib, copy } }).items;
   assert.deepEqual(copyOnly, {
     id: "storage", class: "Illustrative", condition: "1500 MB/s", value: 30,
-    text: "45GB 복사 30.0초(가상 1,500 MB/s)면 충분",
+    text: "45GB 옮기기에 30.0초면 충분",
   });
   const [capacityOnly] = experienceSummary(cfg, { storage: { capacityGb: 512, lib } }).items;
   assert.equal(capacityOnly.condition, "512GB");
