@@ -152,6 +152,7 @@ export function transport({
   extra = [],
   singleAction = false,
   runLabel = "실행",
+  doneLabel = /** @type {string|(()=>string)} */ ("다시 비교하기"),
 }) {
   let currentState = "idle";
   const pauseBtn = h(
@@ -197,7 +198,7 @@ export function transport({
           idle: runLabel,
           running: "멈추기",
           paused: "이어서 보기",
-          done: "다시 비교하기",
+          done: typeof doneLabel === "function" ? doneLabel() : doneLabel,
         }[st] ?? runLabel)
       : st === "done" || st === "paused"
         ? "처음부터 다시 실행"

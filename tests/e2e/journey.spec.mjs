@@ -52,28 +52,33 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
   await memoryStep.locator("[data-action='to-next']").click();
   await waitRoute(page, "#/studio/cpu");
 
-  // CPU: 사진 32장을 끝까지 내보내고, 표의 완료 시간을 엔진 계산과 비교한 뒤 1.5배를 고른다.
+  // CPU: 단계로 찾기 — 빠른 조건부터 한 번에 하나씩 끝까지 내보내고 답한다(2배 괜찮음, 1.5배 괜찮음, 1배 불편함).
+  // 지나온 단계의 완료 시간을 엔진 계산과 비교하고, 마지막 괜찮음 단계(1.5배)가 기준으로 남는다.
   const cpu = cpuComparison(config, CPU);
-  const cpuPick = page.locator('input[name="enough-cpu"]');
-  await expect(cpuPick.first()).toBeDisabled();
-  await page.locator("[data-action='run']").click();
-  await expect(cpuPick.first()).toBeEnabled({timeout:30_000});
-  for (const row of cpu.rows) {
+  const cpuPanel = page.locator('[data-steps="cpu"]');
+  const cpuSteps = [...cpu.rows].sort((a, b) => b.multiplier - a.multiplier);
+  for (const [i, row] of cpuSteps.entries()) {
+    const answer = cpuPanel.locator(`[data-answer="${i < 2 ? "ok" : "bad"}"]`);
+    await expect(answer).toBeDisabled();
+    await page.locator("[data-action='run']").click();
+    await expect(answer).toBeEnabled({ timeout: 30_000 });
     await expect(
       page.locator(`[data-table="cpu"] tr[data-mult="${row.multiplier}"] td[data-seconds]`),
     ).toHaveAttribute("data-seconds", row.seconds.toFixed(2));
-    await expect(
-      page.locator(`label:has(input[name="enough-cpu"][data-value="${row.multiplier}"])`),
-    ).toContainText(`${row.seconds.toFixed(2)}초`);
+    await answer.click();
+    await expect(cpuPanel.locator('[data-step-history] [role="listitem"]').nth(i)).toContainText(
+      `${row.seconds.toFixed(2)}초`,
+    );
   }
-  await expect(cpuPick.first()).toBeEnabled();
-  await pick(page, 'input[name="enough-cpu"][data-value="1.5"]');
+  await expect(cpuPanel.locator("[data-step-result]")).toHaveText(
+    `내 기준: ${cpuSteps[1].seconds.toFixed(2)}초 (1.5배 빠른 처리)`,
+  );
   expect((await stored(page)).service.choices.cpu).toEqual({
     complexity: "normal",
     multiplier: 1.5,
     compared: [1, 1.5, 2],
   });
-  await page.locator("[data-enough='cpu'] [data-action='to-next']").click();
+  await cpuPanel.locator("[data-action='to-next']").click();
   await waitRoute(page, "#/studio/gpu");
 
   // GPU: 단계로 찾기 — 1단계 괜찮음, 2단계 불편함으로 답해 1단계를 기준으로 남긴다.
@@ -183,7 +188,9 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
   await reopen("cpu");
   await expect(page.locator('[name="complexity"][data-value="normal"]')).toHaveClass(/\bon\b/);
   for (const m of CPU.multipliers) await expect(page.locator(`input[data-mult="${m}"]`)).toBeChecked();
-  await expect(page.locator('input[name="enough-cpu"][data-value="1.5"]')).toBeChecked();
+  await expect(page.locator('[data-steps="cpu"] [data-step-result]')).toHaveText(
+    `저장된 기준: ${cpuComparison(config, CPU).rows.find((r) => r.multiplier === 1.5).seconds.toFixed(2)}초 (1.5배 빠른 처리)`,
+  );
   expect(await page.locator('[name="complexity"][aria-checked="true"]').getAttribute("data-value")).toBe(CPU.complexity);
   expect(await page.locator("input[data-mult]:checked").evaluateAll(inputs=>inputs.map(i=>Number(i.dataset.mult)))).toEqual(CPU.multipliers);
 
