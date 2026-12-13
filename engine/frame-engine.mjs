@@ -114,6 +114,13 @@ export function createInputLog() {
 /** Append an input. `t` is the logical time (handling time); `inputTs` the device timestamp for latency metrics. */
 /** @param {import("./frame-types.d.ts").InputLog} log @param {import("./frame-types.d.ts").FrameInput} ev */
 export function logInput(log, ev) {
+  // A non-finite time would never satisfy the integrator's `t + latency <= now` test and would block every later
+  // input of the log; a non-finite movement would turn the camera into NaN for the rest of the run.
+  const finite = (/** @type {unknown} */ x) => typeof x === "number" && Number.isFinite(x);
+  if (!finite(ev?.t)) throw Error("input time must be a finite number");
+  const moves = ev.kind === "look" ? ["dyaw", "dmove"] : ev.kind === "axes" ? ["forward", "strafe", "turn"] : [];
+  for (const key of moves)
+    if (!finite(/** @type {Record<string, unknown>} */ (ev)[key])) throw Error(`${key} must be a finite number`);
   const last = log.events.at(-1);
   const t = last ? Math.max(ev.t, last.t) : ev.t;
   const e = { ...ev, t };

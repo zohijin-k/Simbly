@@ -96,8 +96,9 @@ export function memoryDemand(config, ws) {
   const counts = {};
   for (const id of ws.data) counts[id] = (counts[id] ?? 0) + 1;
   for (const [id, n] of Object.entries(counts)) {
-    // Stored selections are validated against the input catalogue.
-    const d = /** @type {import("./types.d.ts").ServiceConfig["memory"]["data"][number]} */ (config.memory.data.find((x) => x.id === id));
+    // Stored selections are validated against the input catalogue (state-codec); this names the item if one slips through.
+    const d = config.memory.data.find((x) => x.id === id);
+    if (!d) throw Error("unknown data " + id);
     if (!ws.open.includes(d.program)) throw Error(`${id} requires ${d.program} to be open`);
     items.push({ id, label: n > 1 ? `${d.label} ×${n}` : d.label, gb: r2(demandOf(config, id, ws.overrides) * n), kind: "data", program: d.program, count: n });
   }
@@ -113,6 +114,8 @@ export function memoryDemand(config, ws) {
  */
 export function memoryComparison(config, ws, capacities = config.memory.capacities) {
   if (!capacities?.length) throw Error("at least one capacity");
+  for (const cap of capacities)
+    if (!(typeof cap === "number" && Number.isFinite(cap) && cap > 0)) throw Error(`capacity must be a positive number: ${cap}`);
   const { items, total } = memoryDemand(config, ws);
   /** @param {number} v */
   const ev = (v) => evidenced(v, "Illustrative", config.memory.evidence);

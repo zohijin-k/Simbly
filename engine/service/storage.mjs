@@ -5,6 +5,8 @@ import { evidenced } from "../evidence.mjs";
 
 /** @param {number} x */
 const r2 = (x) => Math.round(x * 100) / 100;
+/** @param {unknown} x @returns {x is number} */
+const positive = (x) => typeof x === "number" && Number.isFinite(x) && x > 0;
 export const BYTES_PER_GB = 1e9; // decimal, as printed on the box (1GB = 10^9 bytes)
 export const BYTES_PER_GIB = 2 ** 30;
 
@@ -14,6 +16,7 @@ export const BYTES_PER_GIB = 2 ** 30;
  * @param {number} capacityGb
  */
 export function capacityUnits(config, capacityGb) {
+  if (!positive(capacityGb)) throw Error(`capacity must be a positive number: ${capacityGb}`);
   const bytes = capacityGb * BYTES_PER_GB;
   return {
     labelGb: capacityGb,
@@ -105,8 +108,8 @@ export function storageUsage(config, lib, capacityGb) {
  * @param {{sizeGb:number,speedMBps:number,capacityGb?:number|null,lib?:string[]}} options
  */
 export function copyJob(config, { sizeGb, speedMBps, capacityGb = null, lib = [] }) {
-  if (!(sizeGb > 0)) throw Error("sizeGb must be > 0");
-  if (!(speedMBps > 0)) throw Error("speedMBps must be > 0");
+  if (!positive(sizeGb)) throw Error("sizeGb must be a positive number");
+  if (!positive(speedMBps)) throw Error("speedMBps must be a positive number");
   const seconds = transferSeconds(sizeGb, speedMBps);
   let refusedReason = null;
   if (capacityGb !== null) {
