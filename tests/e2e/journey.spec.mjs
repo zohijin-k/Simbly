@@ -135,13 +135,14 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
   for (const item of summary.items) {
     const entry = page.locator(`li[data-summary="${item.id}"]`);
     await expect(entry).toBeVisible();
-    if (item.id === "memory") {
-      const row = memoryComparison(config, choices.memory.workspace, [24]).rows[0];
-      await expect(entry).toContainText(`${memory.totalGb}GB 사용 · ${row.remainingGb.value}GB 여유`);
-    } else {
-      await expect(entry).toContainText(item.text);
-    }
+    await expect(entry).toContainText(item.text);
+    await expect(entry.locator("[data-spec-hint]")).toHaveCount(1);
   }
+  // 메모리 문장은 필요한 양과 남는 양을 화면과 같은 엔진 계산으로 말한다.
+  const memoryRow = memoryComparison(config, choices.memory.workspace, [24]).rows[0];
+  await expect(page.locator('li[data-summary="memory"]')).toContainText(
+    `고른 앱을 함께 열면 약 ${memory.totalGb}GB 필요 · 24GB면 ${memoryRow.remainingGb.value}GB 남음`,
+  );
   await expect(page.locator('li[data-summary="cpu"]')).toContainText(
     `${cpu.rows.find((r) => r.multiplier === 1.5).seconds.toFixed(2)}초`,
   );
@@ -332,7 +333,7 @@ test("복사 속도만 고른 기록은 용량 없이 저장되며 작업과 기
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   const card = page.locator('li[data-summary="storage"]');
   await expect(card).toContainText("3000 MB/s");
-  await expect(card).toContainText("45GB 복사 15.0초(가상 3,000 MB/s)면 충분");
+  await expect(card).toContainText("45GB 옮기기에 15.0초면 충분");
   await expect(card).not.toContainText(/GB 남음|용량 부족|512GB|2TB/);
   await card.getByRole("link", { name: "체험으로 돌아가기" }).click();
   await waitRoute(page, "#/studio/storage/copy");

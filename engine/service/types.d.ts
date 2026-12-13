@@ -87,7 +87,7 @@ export type GpuComparison = ReturnType<typeof import("./gpu.mjs").gpuComparison>
 export type CopyComparison = ReturnType<typeof import("./storage.mjs").copyComparison>;
 export type StorageUsage = ReturnType<typeof import("./storage.mjs").storageUsage>;
 export type CopyJob = ReturnType<typeof import("./storage.mjs").copyJob>;
-export type SummaryItem = { class: EvidenceClass; condition: string; value: number; text: string } & (
+export type SummaryItem = { class: EvidenceClass; condition: string; value: number; text: string; detail?: string } & (
   { id: Exclude<ExperienceId, "gpu"> } | { id: "gpu"; criterion: GpuCriterion }
 );
 

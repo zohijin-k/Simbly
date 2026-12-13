@@ -6,12 +6,21 @@ import {
 } from "../../engine/experience.mjs";
 import { h, evTag, toast, download } from "../ui.js";
 import { save } from "../store/index.js";
-import { EXP, sv, gb } from "./common.js";
-import { memoryRows } from "./rows.js";
+import { EXP, sv } from "./common.js";
 
 const GPU_LABELS = {
   fps: "부드러움", latency: "반응 속도", pacing: "끊김", custom: "직접 설정", unknown: "항목 미상",
 };
+// Where each criterion meets a product's spec sheet. CPU and GPU have no spec-sheet number to match.
+const SPEC_HINT = {
+  cpu: "이 체험의 시간은 가상입니다. 같은 작업의 시간을 비교한 리뷰에서 제품 간 차이를 보세요.",
+  gpu: "쓰려는 게임이나 앱의 fps를 측정한 리뷰를 보세요. fps는 해상도와 설정에 따라서도 달라집니다.",
+  memory: "사양표의 '메모리' 또는 'RAM' 항목(GB)입니다.",
+  storage: "사양표의 '저장 장치' 또는 'SSD' 항목입니다. 전송 속도는 표기하지 않는 제품도 있습니다.",
+};
+/** @param {import("../../engine/service/types.d.ts").ExperienceId} id */
+const specHint = (id) =>
+  h("small", { class: "muted", "data-spec-hint": id }, h("strong", {}, "사양표에서 찾는 곳"), " ", SPEC_HINT[id]);
 
 // 작업과 기준의 '체험으로 돌아가기': 기준을 고른 그때의 조건과 비교 대상으로 체험을 되돌린다.
 // 저장된 기준(choices)은 바꾸지 않고, 예전 기록에 없는 값은 지금 조건을 그대로 둔다.
@@ -78,6 +87,7 @@ function gpuCriteriaCard(ctx, items) {
         ),
       ),
     ),
+    specHint("gpu"),
   );
 }
 
@@ -107,10 +117,6 @@ export function summaryBlock(
   { compact = false, currentPage = null } = {},
 ) {
   const s = experienceSummary(ctx.svc, sv(ctx).choices);
-  const record = sv(ctx).choices.memory;
-  const memory = s.items.some((item) => item.id === "memory")
-    ? memoryRows(ctx, record.workspace, [record.capacityGb]).cmp
-    : null;
   const missing = EXPERIENCES.filter((id) => !s.items.some((x) => x.id === id));
   const ids = currentPage === "my-specs" ? EXPERIENCES : [...new Set(s.items.map((x) => x.id))];
   if (!s.items.length)
@@ -181,15 +187,13 @@ export function summaryBlock(
                 " ",
                 evTag(x.class),
                 x.id === "cpu"
-                  ? h("small", { class: "saved-condition-detail" }, x.condition)
+                  ? h("small", { class: "saved-condition-detail" }, x.detail ?? x.condition)
                   : null,
               ),
               h(
                 "span",
                 { class: "svc-sum-text" },
-                x.id === "memory"
-                  ? `${gb(memory.totalGb)} 사용 · ${memory.rows[0].fits ? `${gb(memory.rows[0].remainingGb.value)} 여유` : `${gb(memory.rows[0].overGb.value)} 부족`}`
-                  : x.text,
+                x.text,
                 h("br"),
                 h(
                   "a",
@@ -199,6 +203,7 @@ export function summaryBlock(
                   },
                   "체험으로 돌아가기",
                 ),
+                specHint(x.id),
               ),
             );
           }),
