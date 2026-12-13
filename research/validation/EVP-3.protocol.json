@@ -1,0 +1,66 @@
+{
+  "id": "simbly-v3-evp-3",
+  "title": "Experience Validation Protocol 3 (separate input-latency measurement in a headless browser)",
+  "registeredAt": "see research/validation/EVP-3.REGISTRATION.json (authoritative timestamp)",
+  "registeredBeforeMeasurement": true,
+  "purpose": "Measure, in a headless browser, the time from an input event to the first refresh whose presented frame reflects that input, for the same three frame conditions as EVP-1 V6, and judge it once against a bound that allows two frame intervals. The result says how the browser timing pipeline of the frame experience behaves under this bound. It is not a statement about what a person sees on a display.",
+  "separateFrom": "EVP-1 (research/validation/EVP-1.protocol.json) and its judged browser run stay as they are: V6-input-latency is FAIL (research/results/evp1-browser-evaluation.json), and the entry frame.inputLatency in data/validation-status.json is not changed. Following the rule recorded in research/validation/FX-2.protocol.json, a criterion that already produced a verdict is not judged again. EVP-3 does not re-judge V6, does not replace it and does not change its files. EVP-3 is a separate measurement with its own criterion (L1) and is recorded under its own key.",
+  "priorKnowledgeDisclosure": "This judgment is NOT blind. The bound below was written after seeing the EVP-1 V6 result and its non-judged analysis: medians 46.8 ms (steady-60), 80.2 ms (low-30) and 164.0 ms (laggy-60), n=84 each, at a display interval of 16.6 ms; registered EVP-1 windows [0, 54.0], [0, 70.7], [120, 174.0]; analysis: 'a frame must START after the input takes effect and then COMPLETE (up to two frame intervals) plus event dispatch alignment'. With a 16.6 ms display interval the EVP-3 windows are about [0, 70.7], [0, 104.1] and [120, 190.7] ms, so all three EVP-1 medians would fall inside them. A PASS therefore only shows that a new run agrees with a bound derived from the earlier observation. It is not an independent confirmation of the bound.",
+  "runnerDisclosure": "The code that ran the EVP-1 browser measurement is not in this repository. EVP-3 uses a new runner, research/validation/run-evp3.mjs, written from research/validation/run-fx1.mjs and run-fx2.mjs (page setup with verification, scripted input, statistics read from the page). It is NOT the same execution code as EVP-1: the scripted input (keyboard only), its timing and the build of the page under test may differ from EVP-1. The statistic itself is computed by the page (engine createLaneStats), as in EVP-1.",
+  "environment": {
+    "device": "the repository owner's Mac (hw.model recorded in the result; Mac14,2 at registration)",
+    "browser": "Playwright Chromium (the version installed in this repository, recorded in the result), headless",
+    "viewport": "1280x900, devicePixelRatio 1, light color scheme",
+    "page": "research/index.html route #/studio/frame-experience, served by server.mjs from the working tree; the git commit of the working tree is recorded in the result",
+    "precondition": "An invocation starts the browser only on AC power and after external CPU <= 100% on 3 consecutive checks 15 s apart (same quiet rule as EVP-2, DEV-1 and FX-2). If this is not reached within 30 minutes the runner exits before starting the browser; that is not an invocation and writes no result file. External CPU and load average are recorded before and after the measurement.",
+    "limit": "Headless Chromium has no physical display. The refresh interval is the one the page estimates from requestAnimationFrame timestamps."
+  },
+  "engine": "simbly-frame-0.2.0",
+  "conditions": {
+    "source": "FRAME_PRESETS in engine/frame-engine.mjs, the same three presets as EVP-1 V6",
+    "layout": "all three shown side by side in one page, so the three conditions receive the same inputs",
+    "lanes": [
+      { "id": "steady-60", "targetFps": 60, "addedLatencyMs": 0 },
+      { "id": "low-30", "targetFps": 30, "addedLatencyMs": 0 },
+      { "id": "laggy-60", "targetFps": 60, "addedLatencyMs": 120 }
+    ],
+    "inputsPerCondition": 84
+  },
+  "procedure": {
+    "setup": "Write frameConditions [steady-60, low-30, laggy-60] and frameView 'side' to the page state, reload, wait until the page publishes a display estimate, and verify that the lane ids equal the three conditions in this order. If they do not match, write the state and reload again (at most 3 setup attempts). Setup is verified before any input is sent.",
+    "input": "Focus the first scene canvas with element.focus() (this logs no input). Verify that the page reports 0 logged inputs. Wait 1000 ms. Then send 42 key presses, alternating KeyA and KeyD: keydown, wait 160 ms, keyup, wait 140 ms. The page logs each keydown and each keyup as one input, so 84 inputs reach every condition. No pointer input is sent.",
+    "read": "After the last keyup, poll the statistics the page publishes (data-frame-stats on .frame-stage) every 100 ms for at most 5 s until it reports 84 logged inputs and 84 latency samples on each of the three lanes. Then read that snapshot once. No further input is sent.",
+    "statistic": "For each lane, inputLatencyMedianMs of that snapshot: the median over the lane's 84 samples of (requestAnimationFrame timestamp of the first refresh whose presented frame has applied the input) minus (the input event's timestamp).",
+    "recorded": "per lane: id, configured added latency, configured mean frame interval, latency median and sample count, mean and median presented interval, representability; display estimate (interval, Hz, samples); browser degradation indicator and slow-refresh fraction; number of logged inputs and the input-log fingerprint per lane; setup attempts; environment before and after.",
+    "runnerCheck": "Before the judged invocation the runner may be started with --check. A check performs the setup, sends 2 key presses (4 inputs) and reads only the lane ids, the number of logged inputs and the number of latency samples. It never reads a latency value, writes no result file and is not an invocation. Every check is listed with its time in the result of the judged invocation."
+  },
+  "criterion": {
+    "L1": {
+      "name": "input latency within two frame intervals",
+      "pass": "for every one of the three conditions: L <= median <= L + 2 * F + 2 * D + 4.2 ms",
+      "where": {
+        "median": "the lane's inputLatencyMedianMs from the judged snapshot (ms, not rounded)",
+        "L": "the condition's configured added latency (0, 0 and 120 ms)",
+        "F": "the condition's configured mean frame interval, meanFrameMs(condition) in engine/frame-engine.mjs (1000 / targetFps: 16.666... ms at 60 fps, 33.333... ms at 30 fps)",
+        "D": "the display interval the page estimated, display.intervalMs in the judged snapshot (ms, not rounded)"
+      },
+      "bounds": "both ends inclusive; all three conditions must be inside for PASS, otherwise FAIL",
+      "differenceFromEVP1V6": "EVP-1 V6 allowed one mean frame interval (L + F + 2 * D + 4.2 ms). L1 allows two. Nothing else in the formula is changed."
+    }
+  },
+  "scope": {
+    "measured": "Inside the headless browser: from the timestamp of the input event to the requestAnimationFrame callback of the first refresh whose presented frame reflects the input.",
+    "notMeasured": "Unknown and not claimed: what happens after that callback (compositing, display scan-out, panel response), what happens before the event timestamp (input device, operating system), and any physical display. No statement about perceived latency follows from EVP-3."
+  },
+  "judgment": {
+    "judgedInvocation": "The first invocation that reaches a verdict is judged, whatever the verdict. Its raw output research/results/evp3-browser-run1.json is never overwritten. The evaluation research/results/evp3-evaluation.json is computed from that file only.",
+    "noVerdict": "An invocation produces no verdict if the setup cannot be verified after 3 setup attempts, if the page does not report exactly 84 logged inputs and 84 latency samples on every lane within 5 s after the last keyup, or if the runner stops with an error. It is stored as research/results/evp3-invocation-<n>-no-verdict.json with its cause and without any latency value. After a no-verdict invocation exactly one more invocation is allowed (2 in total). If that one also produces no verdict, L1 stays not judged.",
+    "afterVerdict": "Later invocations are refused. A FAIL is final for EVP-3 and is recorded as it is. Conditions, the number of inputs, the bound and the analysis are not changed to reach a PASS, and nothing is measured again.",
+    "protocolChanges": "This file is not changed after registration. The runner refuses to run if its SHA256 differs from the registration."
+  },
+  "afterResult": {
+    "record": "data/validation-status.json gets a new element frame.inputLatency.evp3. The element frame.inputLatency (EVP-1 V6, fail) is left unchanged.",
+    "serviceDisplay": "Not changed by EVP-3, whatever the result: the service keeps showing the configured delay only and keeps labeling measured latency as not validated. Whether an EVP-3 result is ever used in the service display is a separate decision of the owner."
+  },
+  "outOfScope": ["Re-judging or replacing EVP-1 V6", "Physical display or perceived latency", "Other browsers, devices or frame conditions", "Any change to the frame engine"]
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "validation/EVP-3.protocol.json",
+  "sha256": "174d9a2cb069c8dac9a73ed4197518f9f7998600a283fec0be2220e2882da25a",
+  "registeredAt": "2026-12-13T05:21:34Z",
+  "measurementsBeforeRegistration": 0,
+  "note": "Registered before any EVP-3 measurement and before the runner (research/validation/run-evp3.mjs) was run in any form. Not blind: the EVP-1 V6 result and its analysis were seen before this bound was written (disclosed in priorKnowledgeDisclosure). Repository-internal record; the commit that adds this file is pushed before the first measurement."
+}

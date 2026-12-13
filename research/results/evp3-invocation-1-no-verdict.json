@@ -1,0 +1,94 @@
+{
+ "schema": "simbly-v3-evp3-run-1",
+ "protocol": {
+  "id": "simbly-v3-evp-3",
+  "sha256": "174d9a2cb069c8dac9a73ed4197518f9f7998600a283fec0be2220e2882da25a"
+ },
+ "invocation": 1,
+ "runner": "research/validation/run-evp3.mjs — a new runner written from run-fx1.mjs / run-fx2.mjs; NOT the code that ran the EVP-1 browser measurement",
+ "ranAt": "2026-12-13T05:23:58.410Z",
+ "environment": {
+  "hwModel": "Mac14,2",
+  "platform": "darwin 25.6.0",
+  "headless": true,
+  "viewport": "1280x900, devicePixelRatio 1",
+  "acPower": true,
+  "gitCommit": "782742351345e9dcd1c2dbe2460d67942ed27fc3",
+  "quietChecks": [
+   {
+    "at": "2026-12-13T05:23:28.339Z",
+    "externalCpu": 68
+   },
+   {
+    "at": "2026-12-13T05:23:43.377Z",
+    "externalCpu": 72
+   },
+   {
+    "at": "2026-12-13T05:23:58.410Z",
+    "externalCpu": 81
+   }
+  ],
+  "externalCpuBefore": 80.7,
+  "loadAverageBefore": [
+   2.21728515625,
+   10.05615234375,
+   16.0859375
+  ],
+  "chromium": "159.0.8154.6",
+  "loadAverageAfter": [
+   2.08740234375,
+   9.517578125,
+   15.751953125
+  ],
+  "externalCpuAfter": 52.300000000000004
+ },
+ "runnerChecks": [
+  {
+   "at": "2026-12-13T05:23:15.783Z",
+   "ok": true,
+   "laneIds": [
+    "steady-60",
+    "low-30",
+    "laggy-60"
+   ],
+   "setupAttempts": 1,
+   "inputEvents": 4,
+   "latencySamples": [
+    4,
+    4,
+    4
+   ]
+  }
+ ],
+ "earlierInvocationsWithoutVerdict": [],
+ "setupAttempts": [
+  {
+   "attempt": 1,
+   "expected": [
+    "steady-60",
+    "low-30",
+    "laggy-60"
+   ],
+   "got": [
+    "steady-60",
+    "low-30",
+    "laggy-60"
+   ],
+   "ok": true
+  }
+ ],
+ "input": {
+  "keyPresses": 42,
+  "keys": "KeyA, KeyD alternating",
+  "holdMs": 160,
+  "gapMs": 140,
+  "expectedLoggedInputs": 84,
+  "startedAt": "2026-12-13T05:23:59.924Z",
+  "endedAt": "2026-12-13T05:24:12.720Z"
+ },
+ "verdict": "NO-VERDICT",
+ "noVerdict": {
+  "kind": "no-verdict",
+  "cause": "expected 84 logged inputs and 84 latency samples per lane, got {\"inputEvents\":56,\"latencySamples\":[56,56,55]}"
+ }
+}
