@@ -3,7 +3,7 @@ import { createFrameTimeline } from "./frame-timeline.js";
 import { createFrameStatus } from "./frame-status.js";
 import { buildFrameViews } from "./frame-views.js";
 // Synchronized frame comparison: N lanes, one input log, one display clock.
-import { createInputLog, logInput, createLane, createLaneStats, representability, inputFingerprint, CAMERA_START, worldAt } from "../../engine/experience.mjs";
+import { createInputLog, logInput, createLane, createLaneStats, representability, createInputFingerprinter, CAMERA_START, worldAt } from "../../engine/experience.mjs";
 import { h } from "../ui.js";
 import { drawScene, fitCanvas, refreshPalette } from "./scene.js";
 
@@ -65,7 +65,8 @@ export function createFrameLanes(
     browser,
     held,
     drawCosts,
-    selfLoad;
+    selfLoad,
+    inputFingerprintAt;
   const grid = h("div", {
     class: `lanes lanes-${conditions.length}${compact ? " compact" : ""}${big ? " big" : ""}`,
   });
@@ -83,6 +84,8 @@ export function createFrameLanes(
     suspendedAt = null;
     cancelAnimationFrame(raf);
     log = prefilledLog ?? createInputLog();
+    // The status refresh asks for the input fingerprint every 30 refreshes; hash only the new inputs each time.
+    inputFingerprintAt = createInputFingerprinter(log);
     replaying = Boolean(prefilledLog);
     replayEnd = replaying ? (log.events.at(-1)?.t ?? 0) + 1500 : null;
     lanes = conditions.map((c, i) =>
@@ -177,6 +180,7 @@ export function createFrameLanes(
   /** @returns {import("../../engine/service/types.d.ts").FrameStatsSnapshot} */
   function getStats() {
     const now = (suspendedAt ?? performance.now()) - t0;
+    const fingerprint = inputFingerprintAt(now);
     return {
       t: now,
       display,
@@ -186,7 +190,7 @@ export function createFrameLanes(
       replaying,
       inputEvents: log.events.length,
       rafSamples: rafDeltas.length,
-      inputFingerprint: inputFingerprint(log, now),
+      inputFingerprint: fingerprint,
       lanes: lanes.map((lane, i) => ({
         id: lane.id,
         condition: lane.condition,
@@ -194,7 +198,7 @@ export function createFrameLanes(
           ? representability(lane.condition, display.hz)
           : null,
         stats: stats[i].summary(),
-        inputFingerprint: inputFingerprint(log, now),
+        inputFingerprint: fingerprint,
       })),
     };
   }
