@@ -170,17 +170,14 @@ export function createMemoryControls({
       "aria-hidden": "true",
     });
     const status = h("span", { class: "sr", id: `capacity-status-${cap}` });
-    // '보는 중' marks the capacity on show. The saved criterion stays the checked radio.
-    const viewing = h("span", { class: "viewing-mark", id: `capacity-viewing-${cap}`, hidden: true }, "보는 중");
     const label = h(
       "label",
       { class: "memory-capacity-option" },
       input,
       status,
       visual,
-      viewing,
     );
-    capacityButtons.set(cap, { input, visual, label, status, viewing });
+    capacityButtons.set(cap, { input, visual, label, status });
     comparison.append(label);
   }
   inputSide.append(

@@ -175,15 +175,10 @@ export function createMemoryRenderer({
     }
     noCurrentDemands.hidden = currentRows.length > 0;
     otherDemands.hidden = otherRows.length === 0;
-    for (const [cap, { input, visual, label, status, viewing }] of capacityButtons) {
+    for (const [cap, { input, visual, label, status }] of capacityButtons) {
       const on = cap === choice?.capacityGb;
       input.checked = on;
       label.classList.toggle("on", on);
-      // The capacity on show is marked apart from the saved one, and read after the card's status.
-      const shown = cap === capacity;
-      viewing.hidden = !shown;
-      label.dataset.viewing = String(shown);
-      input.setAttribute("aria-describedby", shown ? `${status.id} ${viewing.id}` : status.id);
       label.dataset.status = rows.find(
         (row) => row.capacity === cap,
       ).statusKind;
