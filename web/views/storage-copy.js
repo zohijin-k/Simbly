@@ -253,6 +253,8 @@ export function createStorageCopy({
               },
               h("strong", {}, capacityLabel(c)),
               h("small", {}, fillOutcome(c).text),
+              // '보는 중' marks the capacity on show. The saved criterion stays the checked radio.
+              c === st.capacityGb ? h("span", { class: "viewing-mark", "data-viewing": "true" }, "보는 중") : null,
             ),
           };
         }),

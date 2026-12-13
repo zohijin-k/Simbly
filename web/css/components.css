@@ -263,6 +263,20 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+/* '보는 중': the capacity on show, apart from the saved one (checked). It sits on the card's top edge so the card keeps its size. */
+.viewing-mark {
+  position: absolute;
+  top: -10px;
+  right: var(--space-8);
+  padding: 0 var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: var(--font-12);
+  font-weight: var(--weight-600);
+  line-height: 18px;
+}
 .journey-step {
   font-size: var(--font-12);
   color: var(--muted);
