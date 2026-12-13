@@ -37,7 +37,7 @@ export function evaluate(root = ROOT) {
     .sort()
     .map((f) => {
       const r = JSON.parse(read(`research/results/${f}`).toString("utf8"));
-      return { file: `research/results/${f}`, sha256: sha(`research/results/${f}`), invocation: r.invocation, ranAt: r.ranAt, cause: r.noVerdict.cause };
+      return { file: `research/results/${f}`, sha256: sha(`research/results/${f}`), invocation: r.invocation, ranAt: r.ranAt, gitCommit: r.environment.gitCommit, cause: r.noVerdict.cause };
     });
   const out = {
     schema: "simbly-v3-evp3-evaluation-1",
@@ -53,7 +53,10 @@ export function evaluate(root = ROOT) {
     const run = JSON.parse(read(judgedFile).toString("utf8"));
     if (run.protocol.sha256 !== reg.sha256) throw Error("EVP-3 judged run was recorded with a different protocol hash");
     const L1 = judgeL1(run.lanes, run.display.intervalMs);
-    out.judgedRun = { file: judgedFile, sha256: sha(judgedFile), invocation: run.invocation, ranAt: run.ranAt, rule: "the first invocation that reaches a verdict is judged, whatever the verdict" };
+    out.judgedRun = { file: judgedFile, sha256: sha(judgedFile), invocation: run.invocation, ranAt: run.ranAt, gitCommit: run.environment.gitCommit, rule: "the first invocation that reaches a verdict is judged, whatever the verdict" };
+    // The page is served from the working tree. If an earlier invocation ran on another commit, say so.
+    if (noVerdict.some((i) => i.gitCommit !== run.environment.gitCommit))
+      out.pageChangedBetweenInvocations = "The judged invocation ran on a different commit than an earlier invocation without a verdict. What changed in the page and why is recorded in research/results/evp3-diagnosis.json. The registered procedure, conditions, number of inputs and bound are unchanged.";
     out.environment = {
       browser: `Chromium ${run.environment.chromium} headless`,
       display: `headless requestAnimationFrame at ${run.display.hz.toFixed(2)} Hz — not a physical display`,
@@ -86,6 +89,7 @@ export function statusElement(e) {
     ...base,
     judgedRun: e.judgedRun.file,
     judgedRunSha256: e.judgedRun.sha256,
+    invocation: e.judgedRun.invocation,
     detail: L1.lanes.map((l) => `${l.id} ${l.medianMs.toFixed(1)} ms in [${l.window[0]}, ${l.window[1].toFixed(1)}]: ${l.ok ? "inside" : "outside"}`).join("; "),
     environment: e.environment.browser,
     note,

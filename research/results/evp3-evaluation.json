@@ -15,14 +15,62 @@
    "sha256": "9359e98dbb238ded99e848b74436c4525ce4dcfb515ad26d7f60a4ca5bd22fff",
    "invocation": 1,
    "ranAt": "2026-12-13T05:23:58.410Z",
+   "gitCommit": "782742351345e9dcd1c2dbe2460d67942ed27fc3",
    "cause": "expected 84 logged inputs and 84 latency samples per lane, got {\"inputEvents\":56,\"latencySamples\":[56,56,55]}"
   }
  ],
+ "judgedRun": {
+  "file": "research/results/evp3-browser-run1.json",
+  "sha256": "6c76fd3de9507816b831d404552ecf74bbf4d140efb05c9c1044dc882c618f80",
+  "invocation": 2,
+  "ranAt": "2026-12-13T11:30:29.854Z",
+  "gitCommit": "838aba219dce6b0c36159fcf03e9a9c22e2575e8",
+  "rule": "the first invocation that reaches a verdict is judged, whatever the verdict"
+ },
+ "pageChangedBetweenInvocations": "The judged invocation ran on a different commit than an earlier invocation without a verdict. What changed in the page and why is recorded in research/results/evp3-diagnosis.json. The registered procedure, conditions, number of inputs and bound are unchanged.",
+ "environment": {
+  "browser": "Chromium 159.0.8154.6 headless",
+  "display": "headless requestAnimationFrame at 60.24 Hz — not a physical display",
+  "externalCpuBefore": 76.5,
+  "externalCpuAfter": 30.300000000000008,
+  "browserDegraded": false
+ },
  "L1-input-latency": {
-  "verdict": "NOT-JUDGED",
-  "pass": null,
-  "detail": "No invocation reached a verdict. See research/results/evp3-diagnosis.json for the cause of invocation 1.",
-  "invocationsAllowed": 2,
-  "invocationsUsed": 1
+  "verdict": "PASS",
+  "pass": true,
+  "displayIntervalMs": 16.600000000000364,
+  "lanes": [
+   {
+    "id": "steady-60",
+    "medianMs": 39.8500000001859,
+    "n": 84,
+    "window": [
+     0,
+     70.73333333333407
+    ],
+    "ok": true
+   },
+   {
+    "id": "low-30",
+    "medianMs": 66.80000000093105,
+    "n": 84,
+    "window": [
+     0,
+     104.0666666666674
+    ],
+    "ok": true
+   },
+   {
+    "id": "laggy-60",
+    "medianMs": 158.35000000130412,
+    "n": 84,
+    "window": [
+     120,
+     190.73333333333406
+    ],
+    "ok": true
+   }
+  ],
+  "unit": "median input→refresh ms (n per lane) vs registered window [L, L + 2F + 2D + 4.2]"
  }
 }

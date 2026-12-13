@@ -86,7 +86,7 @@ EVP-3 (입력 지연 별도 측정, 2026-12-13 등록):
 
 - 무엇인가: EVP-1 V6과 같은 세 조건(steady-60 · low-30 · laggy-60)에서 입력 84회의 입력→화면 갱신 시간을 headless 브라우저로 재고, 프레임 간격 두 개를 허용하는 기준(L1: `L ≤ 중앙값 ≤ L + 2×평균 프레임 간격 + 2×화면 갱신 간격 + 4.2ms`)으로 한 번 판정하는 별도 측정입니다. 프로토콜 `validation/EVP-3.protocol.json`, 등록 `validation/EVP-3.REGISTRATION.json`.
 - 무엇이 아닌가: EVP-1 V6을 다시 판정하거나 대체하지 않습니다(V6은 FAIL 그대로, `frame.inputLatency`도 그대로). 눈가림 판정이 아닙니다(EVP-1 V6 결과를 본 뒤 만든 기준). EVP-1을 실행한 코드가 아닌 새 실행기(`validation/run-evp3.mjs`)를 씁니다. 실제 화면 반영 지연과 패널 응답은 재지 않습니다(Unknown). 서비스 화면 표시는 바꾸지 않습니다.
-- 지금 상태: **판정 없음(not-judged).** 1회차 실행이 판정 없이 끝났습니다. 측정 페이지가 장면 시작 약 10초 뒤 통계 게시를 멈추는데 등록한 입력 절차는 12.6초가 걸려, 84회가 모두 담긴 통계를 읽을 수 없었습니다(원인 `results/evp3-diagnosis.json`, 기록 `results/evp3-invocation-1-no-verdict.json`). 같은 절차로는 다시 실행해도 같으므로 남은 1회는 쓰지 않았습니다.
+- 지금 상태: **L1 통과(pass), 2회차 실행으로 판정.** 중앙값은 steady-60 39.9ms(허용 0~70.7), low-30 66.8ms(0~104.1), laggy-60 158.4ms(120~190.7), 조건마다 84회, 화면 갱신 간격 16.6ms입니다(`results/evp3-evaluation.json`, 원시 결과 `results/evp3-browser-run1.json`). 1회차는 판정 없이 끝났습니다. 측정 페이지가 장면 시작 약 10초 뒤 통계 게시를 멈춰, 12.6초가 걸리는 등록 절차의 84회를 읽을 수 없었습니다(`results/evp3-invocation-1-no-verdict.json`). 게시가 멈추는 문제를 페이지에서 고친 뒤(`bf6277d`, 지연 계산은 그대로) 같은 절차로 남은 1회를 실행했습니다. 경위는 `results/evp3-diagnosis.json`에 있습니다. 통과는 headless 브라우저 단계에 대한 것이며, EVP-1 V6의 FAIL과 서비스 화면 표시는 그대로입니다.
 
 ```sh
 node research/validation/run-evp3.mjs --check   # 설정·입력 횟수만 확인 (지연 값은 읽지 않음, 결과 파일 없음)

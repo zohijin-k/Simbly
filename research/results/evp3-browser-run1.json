@@ -1,0 +1,185 @@
+{
+ "schema": "simbly-v3-evp3-run-1",
+ "protocol": {
+  "id": "simbly-v3-evp-3",
+  "sha256": "174d9a2cb069c8dac9a73ed4197518f9f7998600a283fec0be2220e2882da25a"
+ },
+ "invocation": 2,
+ "runner": "research/validation/run-evp3.mjs — a new runner written from run-fx1.mjs / run-fx2.mjs; NOT the code that ran the EVP-1 browser measurement",
+ "ranAt": "2026-12-13T11:30:29.854Z",
+ "environment": {
+  "hwModel": "Mac14,2",
+  "platform": "darwin 25.6.0",
+  "headless": true,
+  "viewport": "1280x900, devicePixelRatio 1",
+  "acPower": true,
+  "gitCommit": "838aba219dce6b0c36159fcf03e9a9c22e2575e8",
+  "quietChecks": [
+   {
+    "at": "2026-12-13T11:27:59.501Z",
+    "externalCpu": 198
+   },
+   {
+    "at": "2026-12-13T11:28:14.534Z",
+    "externalCpu": 126
+   },
+   {
+    "at": "2026-12-13T11:28:29.565Z",
+    "externalCpu": 139
+   },
+   {
+    "at": "2026-12-13T11:28:44.604Z",
+    "externalCpu": 93
+   },
+   {
+    "at": "2026-12-13T11:28:59.636Z",
+    "externalCpu": 113
+   },
+   {
+    "at": "2026-12-13T11:29:14.672Z",
+    "externalCpu": 194
+   },
+   {
+    "at": "2026-12-13T11:29:29.707Z",
+    "externalCpu": 148
+   },
+   {
+    "at": "2026-12-13T11:29:44.745Z",
+    "externalCpu": 131
+   },
+   {
+    "at": "2026-12-13T11:29:59.780Z",
+    "externalCpu": 39
+   },
+   {
+    "at": "2026-12-13T11:30:14.819Z",
+    "externalCpu": 53
+   },
+   {
+    "at": "2026-12-13T11:30:29.854Z",
+    "externalCpu": 75
+   }
+  ],
+  "externalCpuBefore": 76.5,
+  "loadAverageBefore": [
+   2.375,
+   3.04150390625,
+   2.7578125
+  ],
+  "chromium": "159.0.8154.6",
+  "loadAverageAfter": [
+   2.35888671875,
+   3.005859375,
+   2.7490234375
+  ],
+  "externalCpuAfter": 30.300000000000008
+ },
+ "runnerChecks": [
+  {
+   "at": "2026-12-13T05:23:15.783Z",
+   "ok": true,
+   "laneIds": [
+    "steady-60",
+    "low-30",
+    "laggy-60"
+   ],
+   "setupAttempts": 1,
+   "inputEvents": 4,
+   "latencySamples": [
+    4,
+    4,
+    4
+   ]
+  },
+  {
+   "at": "2026-12-13T11:27:51.252Z",
+   "ok": true,
+   "laneIds": [
+    "steady-60",
+    "low-30",
+    "laggy-60"
+   ],
+   "setupAttempts": 1,
+   "inputEvents": 4,
+   "latencySamples": [
+    4,
+    4,
+    4
+   ]
+  }
+ ],
+ "earlierInvocationsWithoutVerdict": [
+  "evp3-invocation-1-no-verdict.json"
+ ],
+ "setupAttempts": [
+  {
+   "attempt": 1,
+   "expected": [
+    "steady-60",
+    "low-30",
+    "laggy-60"
+   ],
+   "got": [
+    "steady-60",
+    "low-30",
+    "laggy-60"
+   ],
+   "ok": true
+  }
+ ],
+ "input": {
+  "keyPresses": 42,
+  "keys": "KeyA, KeyD alternating",
+  "holdMs": 160,
+  "gapMs": 140,
+  "expectedLoggedInputs": 84,
+  "startedAt": "2026-12-13T11:30:31.373Z",
+  "endedAt": "2026-12-13T11:30:44.175Z"
+ },
+ "display": {
+  "intervalMs": 16.600000000000364,
+  "hz": 60.24096385542037,
+  "samples": 600
+ },
+ "browser": {
+  "degraded": false,
+  "slowFraction": 0,
+  "message": null
+ },
+ "inputEvents": 84,
+ "lanes": [
+  {
+   "id": "steady-60",
+   "addedLatencyMs": 0,
+   "meanFrameMs": 16.666666666666668,
+   "latencyMedianMs": 39.8500000001859,
+   "latencySamples": 84,
+   "presentedIntervalMeanMs": 16.666077738515902,
+   "presentedIntervalMedianMs": 16.699999999999818,
+   "representable": true,
+   "inputFingerprint": "35deecd4501b59e8"
+  },
+  {
+   "id": "low-30",
+   "addedLatencyMs": 0,
+   "meanFrameMs": 33.333333333333336,
+   "latencyMedianMs": 66.80000000093105,
+   "latencySamples": 84,
+   "presentedIntervalMeanMs": 33.37139479905437,
+   "presentedIntervalMedianMs": 33.30000000000018,
+   "representable": true,
+   "inputFingerprint": "35deecd4501b59e8"
+  },
+  {
+   "id": "laggy-60",
+   "addedLatencyMs": 120,
+   "meanFrameMs": 16.666666666666668,
+   "latencyMedianMs": 158.35000000130412,
+   "latencySamples": 84,
+   "presentedIntervalMeanMs": 16.84464285714286,
+   "presentedIntervalMedianMs": 16.699999999999818,
+   "representable": true,
+   "inputFingerprint": "35deecd4501b59e8"
+  }
+ ]
+}

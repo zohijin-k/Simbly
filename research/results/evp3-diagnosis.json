@@ -11,5 +11,12 @@
   "whyTheRunnerCheckDidNotShowIt": "The check sends 2 key presses and ends within about 2 s of the scene start, well inside the publishing window.",
   "whyItWasNotSeenBeforeRegistration": "The procedure was written from run-fx1.mjs / run-fx2.mjs, whose scripted input lasts 6.5 s. The 600-sample limit of the page was not noticed when the 84 inputs were spread over 12.6 s. This is an error in the registered procedure, not in the machine or the browser.",
   "consequence": "Repeating the registered procedure would end without a verdict again for the same reason. Reading the statistics in another way, shortening the script or changing the page would each change something that was registered or is outside EVP-3. The one further invocation the protocol allows was therefore NOT used. L1 is not judged.",
-  "process": "Machine state at the invocation: AC power, external CPU 68 / 72 / 81 % on the three quiet checks, 1-minute load average 2.2 before. No other process was stopped or modified."
+  "process": "Machine state at the invocation: AC power, external CPU 68 / 72 / 81 % on the three quiet checks, 1-minute load average 2.2 before. No other process was stopped or modified.",
+  "afterwards": {
+    "recordedAt": "2026-12-13",
+    "decision": "The owner decided to fix the page first and then use the one remaining invocation.",
+    "pageChange": "Commit bf6277d (branch fix/frame-stats-publish, merged here as 838aba2) changes web/components/frame-lanes.js so that statistics keep being published after 600 refreshes: the publish interval is counted from the refreshes since the scene started instead of from the length of the capped rafDeltas array. Publish times before the cap are the same as before. The latency statistic (engine createLaneStats) and the frame engine are not changed.",
+    "invocation2": "Ran on commit 838aba2 with the registered procedure, conditions, number of inputs and bound unchanged, and with the same runner. It reached a verdict and is the judged run (research/results/evp3-browser-run1.json). The 'consequence' above describes the state before this decision.",
+    "notChanged": "The protocol file and its registration; the EVP-1 files and the EVP-1 V6 verdict."
+  }
 }
