@@ -56,6 +56,7 @@ CPU와 GPU의 기준은 직접 겪고 '괜찮음'이라고 답한 마지막 단�
 - GPU 화면 갱신 간격은 headless 브라우저에서만 검증했고, 입력 지연 실측 검증은 실패 상태로 남아 있습니다([`validation-status.json`](data/validation-status.json)). 실제 체감 지연은 기기와 모니터에 따라 다릅니다.
 - 연구용 실측은 기준 기기 한 대(MacBook Air M2)에서만 했고, 네 체험의 조건은 실측값이 아닙니다. 측정 도구와 기록은 [`research/README.md`](research/README.md)에 있습니다.
 - **아직 사용자 검증 전입니다.** 사양표의 숫자만 볼 때보다 차이를 더 잘 이해하게 되는지는 사람을 대상으로 확인하지 않았습니다. 관찰 계획만 [`USER_OBSERVATION_PLAN.md`](docs/service/USER_OBSERVATION_PLAN.md)에 있습니다.
+- 계산 엔진은 시계·난수를 직접 쓰지 않아 같은 조건과 입력이면 같은 결과를 냅니다. 다만 GPU 장면의 카메라 위치는 삼각함수 구현 차이로 브라우저 엔진마다 소수 15번째 자리 정도가 다를 수 있습니다([재현성](docs/service/ENGINE_ALGORITHMS.md#5-재현성)).
 - 화면 반응 자체가 조건마다 달라지는 것은 GPU 체험입니다. CPU·저장 공간은 정한 배율과 속도로 계산한 기다리는 시간을, 메모리는 사용량 계산을 장면으로 보여 줍니다.
 
 ## 기술 구성과 데이터 흐름
@@ -107,7 +108,7 @@ npm run typecheck
 
 로컬 서비스는 `http://127.0.0.1:4317/web/`에서 열립니다.
 
-[개발 및 검증 상세](docs/service/DEVELOPMENT.md)
+[개발 및 검증 상세](docs/service/DEVELOPMENT.md) · [엔진 알고리즘 · 복잡도 · 재현성](docs/service/ENGINE_ALGORITHMS.md) · [화면 수치의 출처 분류](docs/service/NUMBER_PROVENANCE.md) · [프레임 처리 성능 측정](docs/service/FRAME_PERFORMANCE.md)
 
 ## 사진 출처
 

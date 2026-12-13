@@ -1,0 +1,404 @@
+{
+  "at": "2026-12-13T15:01:53.689Z",
+  "conditions": {
+    "mode": "headless",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "device": "데스크톱(에뮬레이션 없음)",
+    "cpuThrottle": "4배 감속(Chromium만 적용)",
+    "repetitions": 3,
+    "dragMs": 60000,
+    "order": "반복마다 before/after 순서를 바꿈",
+    "input": "스크립트가 갱신마다 pointermove 1개를 보냄(실제 손 입력 아님)"
+  },
+  "machine": {
+    "cpu": "Apple M2",
+    "cores": 8,
+    "memoryGb": 16,
+    "os": "darwin 25.6.0",
+    "node": "v26.13.1",
+    "loadAverageAtStart": [
+      4.17,
+      3.99,
+      3.77
+    ],
+    "loadAverageAtEnd": [
+      3.09,
+      3.75,
+      3.79
+    ]
+  },
+  "targets": [
+    {
+      "name": "before",
+      "ref": "482e757"
+    },
+    {
+      "name": "after",
+      "ref": "b883676 + 작업 트리"
+    }
+  ],
+  "browsers": {
+    "chromium": {
+      "version": "159.0.8154.6",
+      "scenarios": {
+        "drag": {
+          "before": [
+            {
+              "inputEvents": 3387,
+              "whole": {
+                "frames": 3387,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 66.7,
+                "maxMs": 83.5,
+                "slowFrames": 87,
+                "slowFraction": 0.0257,
+                "missedRefreshes": 214
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 531,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 83.37,
+                "maxMs": 83.4,
+                "slowFrames": 18,
+                "slowFraction": 0.0339,
+                "missedRefreshes": 66
+              },
+              "longTasks": {
+                "count": 59,
+                "totalMs": 4527,
+                "maxMs": 95,
+                "inLast10s": 17
+              },
+              "errors": [],
+              "loadAverage": 5.93
+            },
+            {
+              "inputEvents": 3413,
+              "whole": {
+                "frames": 3413,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 66.6,
+                "maxMs": 83.4,
+                "slowFrames": 84,
+                "slowFraction": 0.0246,
+                "missedRefreshes": 187
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 533,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 83.3,
+                "maxMs": 83.4,
+                "slowFrames": 18,
+                "slowFraction": 0.0338,
+                "missedRefreshes": 67
+              },
+              "longTasks": {
+                "count": 54,
+                "totalMs": 3833,
+                "maxMs": 91,
+                "inLast10s": 18
+              },
+              "errors": [],
+              "loadAverage": 3.91
+            },
+            {
+              "inputEvents": 3409,
+              "whole": {
+                "frames": 3409,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 50.09,
+                "maxMs": 83.4,
+                "slowFrames": 88,
+                "slowFraction": 0.0258,
+                "missedRefreshes": 191
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 532,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 83.3,
+                "maxMs": 83.4,
+                "slowFrames": 20,
+                "slowFraction": 0.0376,
+                "missedRefreshes": 68
+              },
+              "longTasks": {
+                "count": 57,
+                "totalMs": 4023,
+                "maxMs": 94,
+                "inLast10s": 18
+              },
+              "errors": [],
+              "loadAverage": 2.96
+            }
+          ],
+          "after": [
+            {
+              "inputEvents": 3600,
+              "whole": {
+                "frames": 3600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.71,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": {
+                "count": 0,
+                "totalMs": 0,
+                "maxMs": 0,
+                "inLast10s": 0
+              },
+              "errors": [],
+              "loadAverage": 5.58
+            },
+            {
+              "inputEvents": 3600,
+              "whole": {
+                "frames": 3600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": {
+                "count": 0,
+                "totalMs": 0,
+                "maxMs": 0,
+                "inLast10s": 0
+              },
+              "errors": [],
+              "loadAverage": 3.89
+            },
+            {
+              "inputEvents": 3600,
+              "whole": {
+                "frames": 3600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": {
+                "count": 0,
+                "totalMs": 0,
+                "maxMs": 0,
+                "inLast10s": 0
+              },
+              "errors": [],
+              "loadAverage": 3.09
+            }
+          ]
+        }
+      }
+    }
+  },
+  "summary": [
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "before",
+      "metric": "last10s.slowFraction",
+      "median": 0.0339,
+      "min": 0.0338,
+      "max": 0.0376,
+      "n": 3
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "before",
+      "metric": "last10s.p99Ms",
+      "median": 83.3,
+      "min": 83.3,
+      "max": 83.37,
+      "n": 3
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "before",
+      "metric": "first10s.slowFraction",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "before",
+      "metric": "whole.maxMs",
+      "median": 83.4,
+      "min": 83.4,
+      "max": 83.5,
+      "n": 3
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "before",
+      "metric": "longTasks.count",
+      "median": 57,
+      "min": 54,
+      "max": 59,
+      "n": 3
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "last10s.slowFraction",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "last10s.p99Ms",
+      "median": 16.8,
+      "min": 16.8,
+      "max": 16.8,
+      "n": 3
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "first10s.slowFraction",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "whole.maxMs",
+      "median": 16.8,
+      "min": 16.8,
+      "max": 16.8,
+      "n": 3
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "longTasks.count",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+    }
+  ]
+}

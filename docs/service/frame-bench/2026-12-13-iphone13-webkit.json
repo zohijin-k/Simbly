@@ -1,0 +1,452 @@
+{
+  "at": "2026-12-13T15:08:22.497Z",
+  "conditions": {
+    "mode": "headless",
+    "viewport": {
+      "width": 390,
+      "height": 664
+    },
+    "device": "iPhone 13",
+    "cpuThrottle": "없음",
+    "repetitions": 3,
+    "dragMs": 20000,
+    "order": "작업 트리만",
+    "input": "스크립트가 갱신마다 pointermove 1개를 보냄(실제 손 입력 아님)"
+  },
+  "machine": {
+    "cpu": "Apple M2",
+    "cores": 8,
+    "memoryGb": 16,
+    "os": "darwin 25.6.0",
+    "node": "v26.13.1",
+    "loadAverageAtStart": [
+      3.81,
+      3.87,
+      3.83
+    ],
+    "loadAverageAtEnd": [
+      3.43,
+      3.77,
+      3.8
+    ]
+  },
+  "targets": [
+    {
+      "name": "after",
+      "ref": "b883676 + 작업 트리"
+    }
+  ],
+  "browsers": {
+    "webkit": {
+      "version": "27.2",
+      "scenarios": {
+        "drag": {
+          "after": [
+            {
+              "inputEvents": 1200,
+              "whole": {
+                "frames": 1200,
+                "medianMs": 17,
+                "p95Ms": 18,
+                "p99Ms": 18,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "first10s": {
+                "frames": 599,
+                "medianMs": 17,
+                "p95Ms": 18,
+                "p99Ms": 18.02,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 600,
+                "medianMs": 17,
+                "p95Ms": 18,
+                "p99Ms": 18,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": null,
+              "errors": [],
+              "loadAverage": 4.13
+            },
+            {
+              "inputEvents": 1199,
+              "whole": {
+                "frames": 1199,
+                "medianMs": 17,
+                "p95Ms": 18,
+                "p99Ms": 18,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "first10s": {
+                "frames": 599,
+                "medianMs": 17,
+                "p95Ms": 18,
+                "p99Ms": 19,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 599,
+                "medianMs": 17,
+                "p95Ms": 17.1,
+                "p99Ms": 18,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": null,
+              "errors": [],
+              "loadAverage": 3.75
+            },
+            {
+              "inputEvents": 1200,
+              "whole": {
+                "frames": 1200,
+                "medianMs": 17,
+                "p95Ms": 17,
+                "p99Ms": 18,
+                "maxMs": 21,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "first10s": {
+                "frames": 599,
+                "medianMs": 17,
+                "p95Ms": 17,
+                "p99Ms": 18,
+                "maxMs": 21,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 599,
+                "medianMs": 17,
+                "p95Ms": 17,
+                "p99Ms": 18,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": null,
+              "errors": [],
+              "loadAverage": 3.95
+            }
+          ]
+        },
+        "idle": {
+          "after": [
+            {
+              "whole": {
+                "frames": 599,
+                "medianMs": 17,
+                "p95Ms": 17,
+                "p99Ms": 18,
+                "maxMs": 21,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": null,
+              "errors": [],
+              "loadAverage": 3.81
+            },
+            {
+              "whole": {
+                "frames": 599,
+                "medianMs": 17,
+                "p95Ms": 17,
+                "p99Ms": 18,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": null,
+              "errors": [],
+              "loadAverage": 3.84
+            },
+            {
+              "whole": {
+                "frames": 599,
+                "medianMs": 17,
+                "p95Ms": 17,
+                "p99Ms": 18,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": null,
+              "errors": [],
+              "loadAverage": 3.64
+            }
+          ]
+        },
+        "cpu": {
+          "after": [
+            {
+              "whole": {
+                "frames": 381,
+                "medianMs": 17,
+                "p95Ms": 18,
+                "p99Ms": 19,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": null,
+              "errors": [],
+              "loadAverage": 3.51
+            },
+            {
+              "whole": {
+                "frames": 381,
+                "medianMs": 17,
+                "p95Ms": 18,
+                "p99Ms": 18.2,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": null,
+              "errors": [],
+              "loadAverage": 3.42
+            },
+            {
+              "whole": {
+                "frames": 381,
+                "medianMs": 17,
+                "p95Ms": 18,
+                "p99Ms": 19,
+                "maxMs": 19,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": null,
+              "errors": [],
+              "loadAverage": 3.47
+            }
+          ]
+        },
+        "routes": {
+          "after": [
+            {
+              "first": {
+                "#/studio/cpu": 34,
+                "#/studio/gpu": 35,
+                "#/studio/storage": 34,
+                "#/my-specs": 32,
+                "#/studio/memory": 33
+              },
+              "second": {
+                "#/studio/cpu": 32,
+                "#/studio/gpu": 34,
+                "#/studio/storage": 32,
+                "#/my-specs": 32,
+                "#/studio/memory": 32
+              },
+              "errors": [],
+              "loadAverage": 3.47
+            },
+            {
+              "first": {
+                "#/studio/cpu": 33,
+                "#/studio/gpu": 34,
+                "#/studio/storage": 32,
+                "#/my-specs": 33,
+                "#/studio/memory": 32
+              },
+              "second": {
+                "#/studio/cpu": 33,
+                "#/studio/gpu": 33,
+                "#/studio/storage": 32,
+                "#/my-specs": 33,
+                "#/studio/memory": 32
+              },
+              "errors": [],
+              "loadAverage": 3.47
+            },
+            {
+              "first": {
+                "#/studio/cpu": 33,
+                "#/studio/gpu": 36,
+                "#/studio/storage": 32,
+                "#/my-specs": 32,
+                "#/studio/memory": 33
+              },
+              "second": {
+                "#/studio/cpu": 33,
+                "#/studio/gpu": 32,
+                "#/studio/storage": 32,
+                "#/my-specs": 33,
+                "#/studio/memory": 32
+              },
+              "errors": [],
+              "loadAverage": 3.43
+            }
+          ]
+        }
+      }
+    }
+  },
+  "summary": [
+    {
+      "browser": "webkit",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "last10s.slowFraction",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "last10s.p99Ms",
+      "median": 18,
+      "min": 18,
+      "max": 18,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "first10s.slowFraction",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "whole.maxMs",
+      "median": 19,
+      "min": 19,
+      "max": 21,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "longTasks.count"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "idle",
+      "target": "after",
+      "metric": "whole.slowFraction",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "idle",
+      "target": "after",
+      "metric": "whole.p99Ms",
+      "median": 18,
+      "min": 18,
+      "max": 18,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "cpu",
+      "target": "after",
+      "metric": "whole.slowFraction",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "cpu",
+      "target": "after",
+      "metric": "whole.p99Ms",
+      "median": 19,
+      "min": 18.2,
+      "max": 19,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "routes",
+      "target": "after",
+      "metric": "second #/studio/cpu ms",
+      "median": 33,
+      "min": 32,
+      "max": 33,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "routes",
+      "target": "after",
+      "metric": "second #/studio/gpu ms",
+      "median": 33,
+      "min": 32,
+      "max": 34,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "routes",
+      "target": "after",
+      "metric": "second #/studio/storage ms",
+      "median": 32,
+      "min": 32,
+      "max": 32,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "routes",
+      "target": "after",
+      "metric": "second #/my-specs ms",
+      "median": 33,
+      "min": 32,
+      "max": 33,
+      "n": 3
+    },
+    {
+      "browser": "webkit",
+      "scenario": "routes",
+      "target": "after",
+      "metric": "second #/studio/memory ms",
+      "median": 32,
+      "min": 32,
+      "max": 32,
+      "n": 3
+    }
+  ]
+}
