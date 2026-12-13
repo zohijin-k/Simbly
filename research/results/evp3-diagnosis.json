@@ -1,0 +1,15 @@
+{
+  "schema": "simbly-v3-exploratory-diagnosis-1",
+  "judged": false,
+  "about": "EVP-3 invocation 1 (research/results/evp3-invocation-1-no-verdict.json), which ended without a verdict. Diagnosis from reading the page code after the invocation; no latency value was read or stored, and nothing about EVP-1 is changed.",
+  "observed": "The page reported 56 logged inputs and 56 / 56 / 55 latency samples (steady-60 / low-30 / laggy-60) when the registered procedure expected 84 on every lane. The counts did not change during the 5 s of polling.",
+  "cause": [
+    "web/components/frame-lanes.js publishes its statistics from the refresh loop only when rafDeltas.length % 30 === 10, and the same loop keeps rafDeltas at 600 entries at most. After the 580th sample the length never satisfies the condition again, so the page stops publishing statistics about 9.7 s after a scene starts (580 refreshes at 60 Hz). The scene itself keeps running and keeps accepting input.",
+    "The registered EVP-3 procedure waits 1000 ms and then sends 42 key presses of 300 ms each (12.6 s). It therefore cannot finish inside the 9.7 s in which the page publishes statistics, and the registered way of reading (data-frame-stats on .frame-stage) can never show all 84 inputs.",
+    "The numbers agree with this: about 1.4 s passed between the scene start and the first key press, which leaves about 8.3 s of published time, i.e. 28 key presses = 56 inputs. The 56th input was a key release at about 9.66 s, which the 120 ms lane had not applied yet at the last publish (55 samples)."
+  ],
+  "whyTheRunnerCheckDidNotShowIt": "The check sends 2 key presses and ends within about 2 s of the scene start, well inside the publishing window.",
+  "whyItWasNotSeenBeforeRegistration": "The procedure was written from run-fx1.mjs / run-fx2.mjs, whose scripted input lasts 6.5 s. The 600-sample limit of the page was not noticed when the 84 inputs were spread over 12.6 s. This is an error in the registered procedure, not in the machine or the browser.",
+  "consequence": "Repeating the registered procedure would end without a verdict again for the same reason. Reading the statistics in another way, shortening the script or changing the page would each change something that was registered or is outside EVP-3. The one further invocation the protocol allows was therefore NOT used. L1 is not judged.",
+  "process": "Machine state at the invocation: AC power, external CPU 68 / 72 / 81 % on the three quiet checks, 1-minute load average 2.2 before. No other process was stopped or modified."
+}

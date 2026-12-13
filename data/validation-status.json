@@ -156,6 +156,15 @@
       "environment": "headless Chromium 159.0.8154.6; external CPU 56% before (precondition), 150% after",
       "scope": "headless Chromium timing pipeline only; no physical display",
       "note": "FX-1 F2 stays not-judged on record (frame.multiScreenSelfLoad). Not blind: the FX-1 regression run had been seen (FX-2 priorKnowledgeDisclosure). 700 earlier launches crashed before setup and are not invocations (v3/results/fx2-launch-failures.json)."
+    },
+    "frame.inputLatency.evp3": {
+      "status": "not-judged",
+      "protocol": "simbly-v3-evp-3",
+      "criterion": "L1",
+      "evaluation": "research/results/evp3-evaluation.json",
+      "scope": "headless Chromium timing pipeline only; no physical display",
+      "detail": "1 invocation(s) ended without a verdict: expected 84 logged inputs and 84 latency samples per lane, got {\"inputEvents\":56,\"latencySamples\":[56,56,55]}",
+      "note": "Separate from EVP-1 V6, which stays fail on record (frame.inputLatency). Not blind: the bound was written after seeing the EVP-1 V6 result. The service display is not changed by this element."
     }
   }
 }

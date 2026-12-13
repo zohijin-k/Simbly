@@ -1,0 +1,28 @@
+{
+ "schema": "simbly-v3-evp3-evaluation-1",
+ "protocol": {
+  "id": "simbly-v3-evp-3",
+  "sha256": "174d9a2cb069c8dac9a73ed4197518f9f7998600a283fec0be2220e2882da25a",
+  "registeredAt": "2026-12-13T05:21:34Z"
+ },
+ "separateFromEVP1": "EVP-1 V6-input-latency stays FAIL (research/results/evp1-browser-evaluation.json). EVP-3 does not re-judge or replace it.",
+ "notBlind": "The L1 bound was written after seeing the EVP-1 V6 result (see priorKnowledgeDisclosure in the protocol).",
+ "runner": "research/validation/run-evp3.mjs — a new runner; not the code that ran the EVP-1 browser measurement",
+ "scope": "headless Chromium, input event timestamp → requestAnimationFrame callback of the first refresh that reflects the input; display scan-out, panel response and perceived latency are Unknown",
+ "invocationsWithoutVerdict": [
+  {
+   "file": "research/results/evp3-invocation-1-no-verdict.json",
+   "sha256": "9359e98dbb238ded99e848b74436c4525ce4dcfb515ad26d7f60a4ca5bd22fff",
+   "invocation": 1,
+   "ranAt": "2026-12-13T05:23:58.410Z",
+   "cause": "expected 84 logged inputs and 84 latency samples per lane, got {\"inputEvents\":56,\"latencySamples\":[56,56,55]}"
+  }
+ ],
+ "L1-input-latency": {
+  "verdict": "NOT-JUDGED",
+  "pass": null,
+  "detail": "No invocation reached a verdict. See research/results/evp3-diagnosis.json for the cause of invocation 1.",
+  "invocationsAllowed": 2,
+  "invocationsUsed": 1
+ }
+}

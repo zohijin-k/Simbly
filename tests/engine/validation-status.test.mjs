@@ -67,3 +67,46 @@ test("FX-2 status matches its judged invocation; FX-1 F2 stays not-judged", () =
   assert.equal(e.status, r.criteria.F2.verdict === "PASS" ? "pass" : r.criteria.F2.verdict === "FAIL" ? "fail" : "not-judged");
   assert.equal(st["frame.multiScreenSelfLoad"].status, "not-judged", "FX-1 F2 is never replaced");
 });
+
+test("EVP-3 status matches its evaluation; the EVP-1 V6 entry is left as it was", async () => {
+  const { judgeL1, evaluate, statusElement } = await import("../../research/validation/evaluate-evp3.mjs");
+  const reg = readJson("research/validation/EVP-3.REGISTRATION.json");
+  assert.equal(sha256("research/validation/EVP-3.protocol.json"), reg.sha256, "registered EVP-3 protocol unchanged");
+  assert.equal(reg.measurementsBeforeRegistration, 0);
+  // The stored evaluation and the status element are exactly what the evaluation computes from the result files.
+  const e = evaluate();
+  assert.deepEqual(readJson("research/results/evp3-evaluation.json"), JSON.parse(JSON.stringify(e)));
+  assert.deepEqual(st["frame.inputLatency.evp3"], JSON.parse(JSON.stringify(statusElement(e))));
+  for (const i of e.invocationsWithoutVerdict) {
+    const run = readJson(i.file);
+    assert.equal(run.protocol.sha256, reg.sha256);
+    assert.ok(Date.parse(run.ranAt) > Date.parse(reg.registeredAt), "every invocation ran after registration");
+    // An invocation without a verdict keeps its cause and no latency value.
+    assert.equal(run.verdict, "NO-VERDICT");
+    assert.equal(run.lanes, undefined);
+    assert.doesNotMatch(JSON.stringify(run), /latencyMedianMs/);
+  }
+  assert.ok(e.invocationsWithoutVerdict.length <= 2, "registered limit: two invocations");
+  const L1 = e["L1-input-latency"];
+  if (L1.verdict === "NOT-JUDGED") assert.equal(st["frame.inputLatency.evp3"].status, "not-judged");
+  else {
+    assert.equal(sha256(e.judgedRun.file), e.judgedRun.sha256, "judged EVP-3 run unchanged");
+    assert.equal(st["frame.inputLatency.evp3"].status, verdict(L1.pass));
+  }
+  // EVP-1 V6 is never re-judged or replaced, and the service keeps reading that element.
+  assert.deepEqual(st["frame.inputLatency"], {
+    status: "fail",
+    protocol: "simbly-v3-evp-1",
+    criterion: "V6",
+    action: "configured delay only; measured latency shown as not validated",
+  });
+  assert.equal(b["V6-input-latency"].pass, false);
+
+  // L1 arithmetic on made-up numbers: [L, L + 2F + 2D + 4.2], both ends inclusive.
+  const lane = (latencyMedianMs, addedLatencyMs = 0, meanFrameMs = 20) => ({ id: "x", addedLatencyMs, meanFrameMs, latencyMedianMs, latencySamples: 84 });
+  assert.deepEqual(judgeL1([lane(64.2)], 10).lanes[0].window, [0, 64.2]);
+  assert.equal(judgeL1([lane(64.2), lane(0)], 10).pass, true);
+  assert.equal(judgeL1([lane(64.3)], 10).pass, false);
+  assert.equal(judgeL1([lane(99.9, 100)], 10).pass, false);
+  assert.equal(judgeL1([lane(164.2, 100), lane(64.3)], 10).pass, false, "every condition must be inside");
+});
