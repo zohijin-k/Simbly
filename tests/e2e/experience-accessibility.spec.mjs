@@ -3,17 +3,23 @@ import { cpuComparison } from "../../engine/experience.mjs";
 import { config, open } from "./support.mjs";
 
 for (const [width, height, colorScheme] of [[1494, 948, "light"], [1280, 720, "light"], [390, 844, "dark"]]) {
-  test.describe(`GPU ${width} ${colorScheme}`, () => {
+ // 기본 '단계로 찾기'(장면 하나)와 '직접 비교'(나란히 두 장면) 모두 같은 키 안내를 쓴다.
+ for (const mode of ["단계로 찾기", "직접 비교"]) {
+  test.describe(`GPU ${width} ${colorScheme} ${mode}`, () => {
     test.use({ viewport: { width, height }, colorScheme });
     test("키보드로 포커스하면 안내가 나타나고, 장면을 움직이거나 마우스로 누르면 숨겨진다", async ({ page }) => {
       await open(page, "#/studio/gpu");
-      await page.getByRole("radio", { name: "풍경", exact: true }).click();
+      if (mode === "직접 비교") await page.getByRole("radio", { name: mode, exact: true }).click();
+      const landscape = page.getByRole("radio", { name: "풍경", exact: true });
+      await landscape.click();
       const stage = page.locator('[data-stage="gpu"]');
       const scenes = stage.locator("canvas.scene");
       const scene = scenes.first();
       const hint = stage.locator(".scene-key-hint").first();
       await expect(hint).toBeHidden();
-      await scenes.nth(1).focus();
+      // 장면 바로 뒤의 초점 위치에서 Shift+Tab으로 첫 장면에 키보드 초점을 준다.
+      if (mode === "직접 비교") await scenes.nth(1).focus();
+      else await landscape.focus();
       await page.keyboard.press("Shift+Tab");
       await expect(scene).toBeFocused();
       await expect(hint).toBeVisible();
@@ -46,6 +52,7 @@ for (const [width, height, colorScheme] of [[1494, 948, "light"], [1280, 720, "l
       await expect(hint).toBeHidden();
     });
   });
+ }
 }
 
 test("CPU 내보내기는 완료 시에만 조건별 시간을 라이브 영역에 넣는다", async ({ page }) => {

@@ -2,9 +2,9 @@
 import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 import { validateMacCatalog, makeMacModel, normalizeMacPicks } from "../../engine/configuration/catalog.mjs";
-import { loadMacOptions, cpuComparison } from "../../engine/experience.mjs";
+import { loadMacOptions, cpuComparison, gpuSteps } from "../../engine/experience.mjs";
 import { makeConfigurationRecord } from "../../engine/configuration/records.mjs";
-import { config, collectErrors, open, pick, STORE_KEY } from "./support.mjs";
+import { config, collectErrors, open, STORE_KEY } from "./support.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../../${path}`, import.meta.url), "utf8"));
 const catalog = validateMacCatalog(read("data/service/macbook-catalog.json"));
@@ -87,10 +87,16 @@ test("비교 항목을 알 수 없는 예전 GPU 기준은 표시하고 새 선�
   await expect(item).toContainText("항목 미상");
   await expect(item).toContainText("45 fps · 불규칙");
   await item.getByRole("link", { name: "체험으로 돌아가기" }).click();
-  await pick(page, 'input[name="enough-gpu"]', 1);
+  // 단계로 찾기에서 새 기준(부드러움 1단계)을 남겨도 항목 미상 기록은 그대로다.
+  for (const answer of ["ok", "bad"]) {
+    await page.locator('[data-action="demo"]').click();
+    const button = page.locator(`[data-steps="gpu"] [data-answer="${answer}"]`);
+    await expect(button).toBeEnabled();
+    await button.click();
+  }
   const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STORE_KEY);
-  const fps = config.gpu.pairs.fps.lanes;
-  expect(saved.service.choices.gpu).toEqual({ fps: { lane: fps[1], compared: fps }, unknown: oldGpu });
+  const fps = gpuSteps(config, "fps");
+  expect(saved.service.choices.gpu).toEqual({ fps: { lane: fps[0], compared: fps }, unknown: oldGpu });
   expect(await recoveryCopies(page)).toEqual([]);
 });
 

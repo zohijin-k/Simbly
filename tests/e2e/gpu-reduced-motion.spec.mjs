@@ -7,16 +7,22 @@ const COLORS = {
   dark: { runner: "#d9784a", tree: "#233a33", coin: "#e9b949", drone: "#c9d3dd", sun: "#e8e3c4" },
 };
 
+// 기본 '단계로 찾기'는 장면 하나, '직접 비교'는 나란히 두 장면을 정지 상태로 보여 준다.
+const MODES = [["단계로 찾기", 1], ["직접 비교", 2]];
+
 for (const [width, height, colorScheme] of [[1494, 948, "light"], [1280, 720, "light"], [390, 844, "dark"]]) {
-  test.describe(`${width} ${colorScheme}`, () => {
+ for (const [mode, sceneCount] of MODES) {
+  test.describe(`${width} ${colorScheme} ${mode}`, () => {
     test.use({ viewport: { width, height }, colorScheme, reducedMotion: "reduce" });
     test("GPU 모션 줄이기 · 캐릭터·나무·동전·드론이 있는 정지 장면과 원형 해", async ({ page }, testInfo) => {
       const errors = collectErrors(page);
       await open(page, "#/studio/gpu");
+      await expect(page.getByRole("radio", { name: "단계로 찾기", exact: true })).toHaveAttribute("aria-checked", "true");
+      if (mode === "직접 비교") await page.getByRole("radio", { name: mode, exact: true }).click();
       const stage = page.locator('[data-stage="gpu"]');
       await expect(stage).toHaveAttribute("data-activity", "paused");
       const scenes = stage.locator("canvas.scene");
-      await expect(scenes).toHaveCount(2);
+      await expect(scenes).toHaveCount(sceneCount);
       const snapshot = () => scenes.evaluateAll((canvases, colors) => canvases.map(canvas => {
         const { width, height } = canvas;
         const { data } = canvas.getContext("2d").getImageData(0, 0, width, height);
@@ -50,7 +56,7 @@ for (const [width, height, colorScheme] of [[1494, 948, "light"], [1280, 720, "l
         canvas.clientWidth > 0 && canvas.clientHeight > 0 &&
         canvas.width === Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)) &&
         canvas.height === Math.round(canvas.clientHeight * Math.min(devicePixelRatio, 2))
-      )), {timeout: 5000}).toEqual([true,true]);
+      )), {timeout: 5000}).toEqual(Array(sceneCount).fill(true));
       const first = await snapshot();
       // WebKit에서 Playwright page.screenshot() 자체가 CSP에 막힌 임시 스타일을 삽입한다.
       // 실제 검증 대상인 캔버스 PNG를 그대로 첨부해 페이지 CSP 검사는 유지한다.
@@ -70,4 +76,5 @@ for (const [width, height, colorScheme] of [[1494, 948, "light"], [1280, 720, "l
       expect(errors).toEqual([]);
     });
   });
+ }
 }
