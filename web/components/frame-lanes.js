@@ -57,6 +57,7 @@ export function createFrameLanes(
     t0,
     raf,
     rafDeltas,
+    rafCount,
     lastTs,
     replaying,
     replayEnd,
@@ -95,6 +96,7 @@ export function createFrameLanes(
     );
     stats = lanes.map(() => createLaneStats());
     rafDeltas = [];
+    rafCount = 0;
     drawCosts = [];
     selfLoad = null;
     lastTs = null;
@@ -108,7 +110,10 @@ export function createFrameLanes(
 
   function tick(ts) {
     if (destroyed || paused || suspendedAt !== null) return;
-    if (lastTs !== null) rafDeltas.push(ts - lastTs);
+    if (lastTs !== null) {
+      rafDeltas.push(ts - lastTs);
+      rafCount += 1;
+    }
     if (rafDeltas.length > 600) rafDeltas.shift();
     lastTs = ts;
     const v = ts - t0;
@@ -130,7 +135,9 @@ export function createFrameLanes(
       refreshStatus();
       onReplayEnd?.();
     }
-    if (rafDeltas.length % 30 === 10) refreshStatus();
+    // Every 30 refreshes since the scene started. rafDeltas keeps only the latest 600 entries, so its length
+    // stops changing after about 10 s and cannot pace this.
+    if (rafCount % 30 === 10) refreshStatus();
     raf = requestAnimationFrame(tick);
   }
 
