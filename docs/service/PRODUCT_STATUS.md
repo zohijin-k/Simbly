@@ -5,6 +5,7 @@
 | 영역 | 현재 상태 | 완료 범위 / 경계 |
 |---|---|---|
 | Service Phase 1 · Performance Experience | 시연용 MVP 유지·개선 | CPU·GPU·Memory·Storage, Starter·Explore·Compare. 실제 제품 실행 성능과 연결하지 않음 |
+| 체험 기준을 정하는 방식 (2026-12-13) | 구현·자동 검사 완료, 사용자 검증 전 | CPU·GPU는 '단계로 찾기'에서 직접 겪고 '괜찮음'이라고 답한 마지막 단계를 저장하고, '직접 비교'와 상세 비교의 CPU·GPU 탭은 저장하지 않음. 메모리·저장 공간은 직접 고른 용량을 저장하며 보는 용량에 '보는 중' 표시. 작업과 기준은 기준을 문장으로 보여 주고 카드마다 '사양표에서 찾는 곳'을 안내 |
 | Service Phase 2 · Configuration Experience | 로컬 구현·검수 완료 | 기존 17개 공식 MacBook 구성, 동일 작업 A/B/C, 옵션 차이, 메모리·파일·시스템 공간·여유 목표, 용량만 탐색 |
 | Service Phase 3 · Personal Specification | 기본 기능 로컬 구현·검수 완료 | 목적·다중 작업·체감 기준·이유·스냅샷·차이·복원·보관/복구. 구매용 확정 사양 아님 |
 | Service Phase 4 · Custom PC | 시작하지 않음 | 기존 PC 자산 보존 |
