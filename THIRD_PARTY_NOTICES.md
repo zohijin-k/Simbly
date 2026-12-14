@@ -11,7 +11,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | [`research/web/qa/vendor/axe.min.js`](research/web/qa/vendor/axe.min.js) | axe-core 4.14.1. 연구 화면의 접근성 검사에 씀 | Deque Systems, Inc. | Mozilla Public License 2.0. 파일 머리의 저작권 주석을 지워서는 안 됩니다. 파일 안에 묶인 하위 라이브러리의 고지는 같은 폴더의 `LICENSE-3RD-PARTY.txt`에 있습니다 | 파일 머리 주석, [`LICENSE`](research/web/qa/vendor/LICENSE)(MPL 2.0 전문), [`LICENSE-3RD-PARTY.txt`](research/web/qa/vendor/LICENSE-3RD-PARTY.txt) |
 | [`web/assets/work-scenes/mountain-lake.jpg`](web/assets/work-scenes/mountain-lake.jpg) | CPU 체험의 풍경 사진. Mark Burnett, [Scenic View Of Mountains](https://www.pexels.com/photo/scenic-view-of-mountains-1095817/) | 사진가(Pexels에 게시) | [Pexels License](https://www.pexels.com/license/). Creative Commons 라이선스가 아닙니다. 아래 "Pexels License 요약" 참고 | [`credits.json`](web/assets/work-scenes/credits.json)(확인일 2026-12-07), README의 "사진 출처" |
-| [`docs/screenshots/cpu.gif`](docs/screenshots/cpu.gif), [`docs/screenshots/mobile-cpu.jpg`](docs/screenshots/mobile-cpu.jpg) | 이 앱의 실행 화면. 화면 안에 위 풍경 사진이 들어 있음 | 사진 부분은 위 사진가 | 사진 부분은 Pexels License를 따릅니다 | 화면 내용 확인(2026-12-14). 나머지 스크린샷 9개는 하나씩 확인하지 않았습니다 |
+| [`docs/screenshots/cpu.gif`](docs/screenshots/cpu.gif), [`docs/screenshots/mobile-cpu.jpg`](docs/screenshots/mobile-cpu.jpg) | 이 앱의 실행 화면. 화면 안에 위 풍경 사진이 들어 있음 | 사진 부분은 위 사진가 | 사진 부분은 Pexels License를 따릅니다 | 화면 내용 확인(2026-12-14). `cpu-cores.jpg`에는 사진이 없고, 나머지 스크린샷 8개는 하나씩 확인하지 않았습니다 |
 
 ### Pexels License 요약
 
