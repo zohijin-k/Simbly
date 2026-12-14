@@ -8,6 +8,11 @@ export const EXPERIENCES = Object.freeze(["cpu", "gpu", "memory", "storage"]);
 
 /** @param {unknown} x */
 const pos = (x) => typeof x === "number" && Number.isFinite(x) && x > 0;
+/** @param {unknown} x */
+const nonNegative = (x) => typeof x === "number" && Number.isFinite(x) && x >= 0;
+/** A condition list must have at least one entry; `[].every(...)` alone would pass an empty list. */
+/** @template T @param {T[]|undefined} xs @param {(x:T)=>boolean} ok */
+const list = (xs, ok) => Array.isArray(xs) && xs.length > 0 && xs.every(ok);
 
 /**
  * @param {import("./types.d.ts").ServiceConfig} doc
@@ -28,26 +33,29 @@ export function loadServiceConfig(doc) {
   if (cpu) {
     if (!(Number.isInteger(cpu.baseline?.cores) && cpu.baseline.cores > 0 && pos(cpu.baseline.speedPerCore))) errs.push("cpu.baseline invalid");
     if (!(Number.isInteger(cpu.tiles) && cpu.tiles > 0)) errs.push("cpu.tiles invalid");
-    if (!cpu.multipliers?.every(pos)) errs.push("cpu.multipliers invalid");
-    if (!cpu.complexity?.every((c) => c.id && pos(c.tileWork))) errs.push("cpu.complexity invalid");
+    // Multipliers must also lie inside the range runCpuLane accepts, so a config cannot list a step that fails later.
+    const [lo, hi] = cpu.multiplierRange ?? [0.5, 3];
+    if (!list(cpu.multipliers, (m) => pos(m) && m >= lo && m <= hi)) errs.push("cpu.multipliers invalid");
+    if (!list(cpu.complexity, (c) => Boolean(c.id) && pos(c.tileWork))) errs.push("cpu.complexity invalid");
+    else if (!cpu.complexity.some((c) => c.id === cpu.defaultComplexity)) errs.push("cpu.defaultComplexity invalid");
   }
   if (gpu) {
-    if (!gpu.fps?.every(pos)) errs.push("gpu.fps invalid");
-    if (!gpu.latencyMs?.every((x) => typeof x === "number" && x >= 0)) errs.push("gpu.latencyMs invalid");
+    if (!list(gpu.fps, pos)) errs.push("gpu.fps invalid");
+    if (!list(gpu.latencyMs, nonNegative)) errs.push("gpu.latencyMs invalid");
     if (!gpu.pacing?.steady || !gpu.pacing?.irregular) errs.push("gpu.pacing needs steady and irregular");
   }
   if (memory) {
-    if (!memory.capacities?.every(pos)) errs.push("memory.capacities invalid");
-    if (!(memory.systemGb >= 0)) errs.push("memory.systemGb invalid");
+    if (!list(memory.capacities, pos)) errs.push("memory.capacities invalid");
+    if (!nonNegative(memory.systemGb)) errs.push("memory.systemGb invalid");
     const ids = new Set(memory.programs?.map((p) => p.id));
-    if (!memory.programs?.every((p) => p.id && p.gb >= 0)) errs.push("memory.programs invalid");
-    if (!memory.data?.every((d) => d.id && d.gb >= 0 && ids.has(d.program))) errs.push("memory.data must reference programs");
+    if (!list(memory.programs, (p) => Boolean(p.id) && nonNegative(p.gb))) errs.push("memory.programs invalid");
+    if (!memory.data?.every((d) => d.id && nonNegative(d.gb) && ids.has(d.program))) errs.push("memory.data must reference programs");
   }
   if (storage) {
-    if (!storage.capacitiesGb?.every(pos)) errs.push("storage.capacitiesGb invalid");
-    if (!storage.speedsMBps?.every(pos)) errs.push("storage.speedsMBps invalid");
-    if (!(storage.systemReserveGb >= 0)) errs.push("storage.systemReserveGb invalid");
-    if (!storage.files?.every((f) => f.id && pos(f.gb))) errs.push("storage.files invalid");
+    if (!list(storage.capacitiesGb, pos)) errs.push("storage.capacitiesGb invalid");
+    if (!list(storage.speedsMBps, pos)) errs.push("storage.speedsMBps invalid");
+    if (!nonNegative(storage.systemReserveGb)) errs.push("storage.systemReserveGb invalid");
+    if (!list(storage.files, (f) => Boolean(f.id) && pos(f.gb))) errs.push("storage.files invalid");
     if (!pos(storage.playbackSpeed)) errs.push("storage.playbackSpeed invalid");
   }
   if (errs.length) throw Error("Invalid Demo 1 config:\n" + errs.join("\n"));

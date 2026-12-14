@@ -1,0 +1,670 @@
+{
+  "at": "2026-12-14T04:36:16.164Z",
+  "conditions": {
+    "mode": "headless",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "device": "데스크톱(에뮬레이션 없음)",
+    "cpuThrottle": "4배 감속(Chromium만 적용)",
+    "repetitions": 5,
+    "dragMs": 60000,
+    "order": "반복마다 before/after 순서를 바꿈",
+    "maxLoad": "1분 부하 평균 4 초과 시 최대 180초 대기",
+    "input": "스크립트가 갱신마다 pointermove 1개를 보냄(실제 손 입력 아님)"
+  },
+  "machine": {
+    "cpu": "Apple M2",
+    "cores": 8,
+    "memoryGb": 16,
+    "os": "darwin 25.6.0",
+    "node": "v26.13.1",
+    "playwright": "1.65.2",
+    "loadAverageAtStart": [
+      2.94,
+      2.78,
+      2.79
+    ],
+    "loadAverageAtEnd": [
+      2.31,
+      3.49,
+      3.61
+    ]
+  },
+  "targets": [
+    {
+      "name": "before",
+      "ref": "482e757 (worktree)"
+    },
+    {
+      "name": "after",
+      "ref": "839eebf + 작업 트리"
+    }
+  ],
+  "browsers": {
+    "chromium": {
+      "version": "159.0.8154.6",
+      "scenarios": {
+        "drag": {
+          "before": [
+            {
+              "inputEvents": 3394,
+              "whole": {
+                "frames": 3394,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 66.61,
+                "maxMs": 100.1,
+                "slowFrames": 87,
+                "slowFraction": 0.0256,
+                "missedRefreshes": 206
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 528,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 83.4,
+                "maxMs": 100.1,
+                "slowFrames": 18,
+                "slowFraction": 0.0341,
+                "missedRefreshes": 72
+              },
+              "longTasks": {
+                "count": 59,
+                "totalMs": 4369,
+                "maxMs": 112,
+                "inLast10s": 17
+              },
+              "errors": [],
+              "loadAverage": 7.02,
+              "startedAt": "2026-12-14T04:36:16.435Z",
+              "loadBefore": {
+                "waitedS": 0,
+                "loadAverage3": [
+                  2.94,
+                  2.78,
+                  2.79
+                ],
+                "aboveLimit": false
+              }
+            },
+            {
+              "inputEvents": 3412,
+              "whole": {
+                "frames": 3412,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 50.1,
+                "maxMs": 83.4,
+                "slowFrames": 83,
+                "slowFraction": 0.0243,
+                "missedRefreshes": 188
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 533,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 83.37,
+                "maxMs": 83.4,
+                "slowFrames": 19,
+                "slowFraction": 0.0356,
+                "missedRefreshes": 67
+              },
+              "longTasks": {
+                "count": 57,
+                "totalMs": 4061,
+                "maxMs": 94,
+                "inLast10s": 18
+              },
+              "errors": [],
+              "loadAverage": 3.69,
+              "startedAt": "2026-12-14T04:43:48.590Z",
+              "loadBefore": {
+                "waitedS": 180,
+                "loadAverage3": [
+                  5.59,
+                  4.91,
+                  3.88
+                ],
+                "aboveLimit": true
+              }
+            },
+            {
+              "inputEvents": 3408,
+              "whole": {
+                "frames": 3408,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 66.6,
+                "maxMs": 83.4,
+                "slowFrames": 85,
+                "slowFraction": 0.0249,
+                "missedRefreshes": 192
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 535,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 83.3,
+                "maxMs": 83.4,
+                "slowFrames": 19,
+                "slowFraction": 0.0355,
+                "missedRefreshes": 65
+              },
+              "longTasks": {
+                "count": 59,
+                "totalMs": 4148,
+                "maxMs": 96,
+                "inLast10s": 18
+              },
+              "errors": [],
+              "loadAverage": 3.45,
+              "startedAt": "2026-12-14T04:44:49.084Z",
+              "loadBefore": {
+                "waitedS": 0,
+                "loadAverage3": [
+                  3.69,
+                  4.49,
+                  3.79
+                ],
+                "aboveLimit": false
+              }
+            },
+            {
+              "inputEvents": 3379,
+              "whole": {
+                "frames": 3379,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 66.7,
+                "maxMs": 83.4,
+                "slowFrames": 93,
+                "slowFraction": 0.0275,
+                "missedRefreshes": 221
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 526,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 83.3,
+                "maxMs": 83.4,
+                "slowFrames": 20,
+                "slowFraction": 0.038,
+                "missedRefreshes": 74
+              },
+              "longTasks": {
+                "count": 63,
+                "totalMs": 4707,
+                "maxMs": 99,
+                "inLast10s": 18
+              },
+              "errors": [],
+              "loadAverage": 3.99,
+              "startedAt": "2026-12-14T04:49:05.619Z",
+              "loadBefore": {
+                "waitedS": 75,
+                "loadAverage3": [
+                  4,
+                  4.23,
+                  3.83
+                ],
+                "aboveLimit": false
+              }
+            },
+            {
+              "inputEvents": 3414,
+              "whole": {
+                "frames": 3414,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 50,
+                "maxMs": 83.4,
+                "slowFrames": 87,
+                "slowFraction": 0.0255,
+                "missedRefreshes": 186
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 536,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 83.36,
+                "maxMs": 83.4,
+                "slowFrames": 18,
+                "slowFraction": 0.0336,
+                "missedRefreshes": 64
+              },
+              "longTasks": {
+                "count": 56,
+                "totalMs": 3918,
+                "maxMs": 92,
+                "inLast10s": 18
+              },
+              "errors": [],
+              "loadAverage": 2.72,
+              "startedAt": "2026-12-14T04:50:06.103Z",
+              "loadBefore": {
+                "waitedS": 0,
+                "loadAverage3": [
+                  3.99,
+                  4.23,
+                  3.86
+                ],
+                "aboveLimit": false
+              }
+            }
+          ],
+          "after": [
+            {
+              "inputEvents": 3600,
+              "whole": {
+                "frames": 3600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": {
+                "count": 0,
+                "totalMs": 0,
+                "maxMs": 0,
+                "inLast10s": 0
+              },
+              "errors": [],
+              "loadAverage": 4.38,
+              "startedAt": "2026-12-14T04:38:32.545Z",
+              "loadBefore": {
+                "waitedS": 75,
+                "loadAverage3": [
+                  3.74,
+                  3.58,
+                  3.13
+                ],
+                "aboveLimit": false
+              }
+            },
+            {
+              "inputEvents": 3600,
+              "whole": {
+                "frames": 3600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": {
+                "count": 0,
+                "totalMs": 0,
+                "maxMs": 0,
+                "inLast10s": 0
+              },
+              "errors": [],
+              "loadAverage": 6.5,
+              "startedAt": "2026-12-14T04:39:48.053Z",
+              "loadBefore": {
+                "waitedS": 15,
+                "loadAverage3": [
+                  3.7,
+                  3.65,
+                  3.2
+                ],
+                "aboveLimit": false
+              }
+            },
+            {
+              "inputEvents": 3600,
+              "whole": {
+                "frames": 3600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": {
+                "count": 0,
+                "totalMs": 0,
+                "maxMs": 0,
+                "inLast10s": 0
+              },
+              "errors": [],
+              "loadAverage": 3.13,
+              "startedAt": "2026-12-14T04:45:49.568Z",
+              "loadBefore": {
+                "waitedS": 0,
+                "loadAverage3": [
+                  3.45,
+                  4.23,
+                  3.73
+                ],
+                "aboveLimit": false
+              }
+            },
+            {
+              "inputEvents": 3600,
+              "whole": {
+                "frames": 3600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.8,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": {
+                "count": 0,
+                "totalMs": 0,
+                "maxMs": 0,
+                "inLast10s": 0
+              },
+              "errors": [],
+              "loadAverage": 5.8,
+              "startedAt": "2026-12-14T04:46:50.148Z",
+              "loadBefore": {
+                "waitedS": 0,
+                "loadAverage3": [
+                  3.13,
+                  4.01,
+                  3.69
+                ],
+                "aboveLimit": false
+              }
+            },
+            {
+              "inputEvents": 3596,
+              "whole": {
+                "frames": 3596,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 83.4,
+                "slowFrames": 1,
+                "slowFraction": 0.0003,
+                "missedRefreshes": 4
+              },
+              "first10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "last10s": {
+                "frames": 600,
+                "medianMs": 16.7,
+                "p95Ms": 16.7,
+                "p99Ms": 16.8,
+                "maxMs": 16.8,
+                "slowFrames": 0,
+                "slowFraction": 0,
+                "missedRefreshes": 0
+              },
+              "longTasks": {
+                "count": 0,
+                "totalMs": 0,
+                "maxMs": 0,
+                "inLast10s": 0
+              },
+              "errors": [],
+              "loadAverage": 2.31,
+              "startedAt": "2026-12-14T04:51:06.575Z",
+              "loadBefore": {
+                "waitedS": 0,
+                "loadAverage3": [
+                  2.72,
+                  3.81,
+                  3.73
+                ],
+                "aboveLimit": false
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "summary": [
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "before",
+      "metric": "last10s.slowFraction",
+      "median": 0.0355,
+      "min": 0.0336,
+      "max": 0.038,
+      "n": 5
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "before",
+      "metric": "last10s.p99Ms",
+      "median": 83.36,
+      "min": 83.3,
+      "max": 83.4,
+      "n": 5
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "before",
+      "metric": "first10s.slowFraction",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 5
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "before",
+      "metric": "whole.maxMs",
+      "median": 83.4,
+      "min": 83.4,
+      "max": 100.1,
+      "n": 5
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "before",
+      "metric": "longTasks.count",
+      "median": 59,
+      "min": 56,
+      "max": 63,
+      "n": 5
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "last10s.slowFraction",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 5
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "last10s.p99Ms",
+      "median": 16.8,
+      "min": 16.8,
+      "max": 16.8,
+      "n": 5
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "first10s.slowFraction",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 5
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "whole.maxMs",
+      "median": 16.8,
+      "min": 16.8,
+      "max": 83.4,
+      "n": 5
+    },
+    {
+      "browser": "chromium",
+      "scenario": "drag",
+      "target": "after",
+      "metric": "longTasks.count",
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "n": 5
+    }
+  ]
+}

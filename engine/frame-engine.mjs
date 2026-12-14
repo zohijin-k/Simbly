@@ -114,6 +114,13 @@ export function createInputLog() {
 /** Append an input. `t` is the logical time (handling time); `inputTs` the device timestamp for latency metrics. */
 /** @param {import("./frame-types.d.ts").InputLog} log @param {import("./frame-types.d.ts").FrameInput} ev */
 export function logInput(log, ev) {
+  // A non-finite time would never satisfy the integrator's `t + latency <= now` test and would block every later
+  // input of the log; a non-finite movement would turn the camera into NaN for the rest of the run.
+  const finite = (/** @type {unknown} */ x) => typeof x === "number" && Number.isFinite(x);
+  if (!finite(ev?.t)) throw Error("input time must be a finite number");
+  const moves = ev.kind === "look" ? ["dyaw", "dmove"] : ev.kind === "axes" ? ["forward", "strafe", "turn"] : [];
+  for (const key of moves)
+    if (!finite(/** @type {Record<string, unknown>} */ (ev)[key])) throw Error(`${key} must be a finite number`);
   const last = log.events.at(-1);
   const t = last ? Math.max(ev.t, last.t) : ev.t;
   const e = { ...ev, t };
@@ -124,6 +131,37 @@ export function logInput(log, ev) {
 /** @param {import("./frame-types.d.ts").InputLog} log @param {number} [until] */
 export function inputFingerprint(log, until = Infinity) {
   return fingerprint(log.events.filter((e) => e.t <= until).map(({ inputTs: _ignored, ...e }) => e));
+}
+
+// FNV-1a 64 over UTF-16 code units, the same steps as fingerprint() in shared/des.mjs (that file is hash-pinned).
+const FNV_OFFSET = 0xcbf29ce484222325n;
+const FNV_PRIME = 0x100000001b3n;
+const FNV_MASK = 0xffffffffffffffffn;
+/** @param {bigint} h @param {string} s */
+function fnv(h, s) {
+  for (let i = 0; i < s.length; i++) h = ((h ^ BigInt(s.charCodeAt(i))) * FNV_PRIME) & FNV_MASK;
+  return h;
+}
+
+/**
+ * Incremental inputFingerprint for one append-only log: returns exactly inputFingerprint(log, until), but each call
+ * hashes only the events added since the previous call (the full version re-hashes the whole log every time, which
+ * grows with the length of a drag). Event times are non-decreasing (logInput), so `t <= until` selects a prefix.
+ * Falls back to the full computation when asked about an earlier time than already hashed or when the log shrank.
+ * @param {import("./frame-types.d.ts").InputLog} log
+ */
+export function createInputFingerprinter(log) {
+  let h = fnv(FNV_OFFSET, "[");
+  let n = 0;
+  return (until = Infinity) => {
+    const events = log.events;
+    if (events.length < n || (n > 0 && events[n - 1].t > until)) return inputFingerprint(log, until);
+    for (; n < events.length && events[n].t <= until; n++) {
+      const { inputTs: _ignored, ...e } = events[n];
+      h = fnv(n ? fnv(h, ",") : h, canonical(e));
+    }
+    return fnv(h, "]").toString(16).padStart(16, "0");
+  };
 }
 
 /** Gentle scripted look-around used until the first manual input. Pure function of time.

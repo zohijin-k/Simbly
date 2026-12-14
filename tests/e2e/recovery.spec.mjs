@@ -4,7 +4,7 @@ import { test, expect } from "@playwright/test";
 import { validateMacCatalog, makeMacModel, normalizeMacPicks } from "../../engine/configuration/catalog.mjs";
 import { loadMacOptions, cpuComparison, gpuSteps } from "../../engine/experience.mjs";
 import { makeConfigurationRecord } from "../../engine/configuration/records.mjs";
-import { config, collectErrors, open, STORE_KEY } from "./support.mjs";
+import { config, collectErrors, open, waitRoute, STORE_KEY } from "./support.mjs";
 
 const read = (path) => JSON.parse(readFileSync(new URL(`../../${path}`, import.meta.url), "utf8"));
 const catalog = validateMacCatalog(read("data/service/macbook-catalog.json"));
@@ -130,4 +130,28 @@ test("일부만 잘못된 기록: 읽을 수 있는 기준은 남기고, 원본�
   const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STORE_KEY);
   expect(saved.service.choices.cpu).toEqual(legacy.service.choices.cpu);
   expect(saved.service.configuration.records.map((r) => r.id)).toEqual(["legacy-a"]);
+});
+
+test("비정상 숫자가 저장된 기록: 네 체험과 작업과 기준을 오류 없이 열고, 원본은 사본으로 남긴다", async ({ page }) => {
+  const errors = collectErrors(page);
+  const legacy = legacyRecord();
+  legacy.service.storage.capacityGb = "__INF__"; // JSON의 1e309는 Infinity로 읽힌다
+  legacy.service.storage.extraCap = -1;
+  legacy.service.memory.focusCap = 0;
+  legacy.service.choices.memory.capacityGb = "16";
+  legacy.service.choices.storage.copy.sizeGb = "__INF__";
+  const raw = JSON.stringify(legacy).replaceAll('"__INF__"', "1e309");
+  await seed(page, raw);
+  await open(page, "#/my-specs");
+  await expect(page.locator(".storage-notice")).toBeVisible();
+  await expect(page.locator('li[data-summary="cpu"]')).not.toHaveAttribute("data-pending", "true");
+  for (const hash of ["#/studio/memory", "#/studio/storage", "#/studio/cpu", "#/studio/gpu", "#/my-specs"]) {
+    await page.evaluate((h) => (location.hash = h), hash);
+    await waitRoute(page, hash);
+  }
+  expect(await recoveryCopies(page)).toContain(raw);
+  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STORE_KEY);
+  expect(saved.service.storage.capacityGb).toBe(512);
+  expect(saved.service.choices.cpu).toEqual(legacy.service.choices.cpu);
+  expect(errors).toEqual([]);
 });

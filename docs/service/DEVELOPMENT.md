@@ -32,6 +32,19 @@
 
 서비스 첫 화면의 정적 모듈은 `modulepreload`로 요청하며, 검사에서 버전 쿼리를 포함한 실제 import URL과 대조합니다. 연구와 예전 구성용 동적 모듈은 해당 기능에서 불러옵니다. 첫 적용 기록은 [2026-12-10의 `72478f2`](https://github.com/zohijin-k/Simbly/commit/72478f2)에서 확인할 수 있습니다.
 
+## 엔진 경계 · 순수성 · 재현성 검사
+
+`npm test`(CI 포함)에 다음 검사가 들어 있습니다. 결과와 근거는 [엔진 알고리즘 · 복잡도 · 재현성](ENGINE_ALGORITHMS.md)에 정리했습니다.
+
+- `tests/engine/engine-boundaries.test.mjs` · 0 · 음수 · NaN · Infinity · 매우 큰 값 · 빈 구성 · 모르는 키 · 타입 불일치를 엔진에 넣어, 숫자처럼 보이는 잘못된 값 대신 거부하거나 Unknown을 돌려주는지 봅니다.
+- `tests/engine/engine-purity.test.mjs` · `engine/`이 DOM · 시계 · 타이머 · `Math.random` · 네트워크 · Node 전역을 쓰지 않고 `engine/` 밖 모듈을 가져오지 않는지 TypeScript 파서로 확인합니다.
+- `tests/engine/engine-reproducibility.test.mjs` · 반복 · 계산 순서 · 설정 키 순서 · 별도 프로세스에서 결과가 바이트 단위로 같은지 확인하고 요약 지문을 고정합니다. 같은 요약을 `tests/e2e/engine-reproducibility.spec.mjs`가 세 브라우저에서 비교합니다.
+- `tests/engine/input-fingerprint.test.mjs` · 증분 입력 지문이 전체 계산과 언제나 같은 값을 내는지 확인합니다.
+
+## 프레임 처리 측정
+
+`node tools/frame-bench.mjs --ref <커밋>`은 기준 커밋과 작업 트리를 각각 로컬 서버로 띄우고, headless 브라우저에서 반복마다 순서를 바꿔 가며 화면 갱신 간격 · 긴 작업 · 화면 전환 시간을 잽니다. `--device "iPhone 13"`은 Playwright 기기 에뮬레이션, `--cpu-throttle 4`는 Chromium CPU 감속입니다. 둘 다 실제 기기 측정이 아닙니다. `--before-root <폴더>`는 `--ref` 대신 미리 풀어 둔 기준 코드(예: `git worktree add <폴더> 482e757`)를 띄우고, `--max-load 4`는 실행마다 부하 평균이 4를 넘으면 잠시 기다린 뒤 그 값을 기록합니다. `node tools/input-fingerprint-bench.mjs`는 입력 지문 함수의 호출 시간을 Node에서 잽니다(`--browser chromium`이면 headless 브라우저 안에서 같은 측정을 합니다). 화면 갱신 전체의 시간이 아닙니다. `node tools/fingerprint-per-update-bench.mjs --before-root <폴더>`는 개선 전 코드와 지금 코드의 엔진을 각각 불러 같은 합성 드래그 세션에서 상태 갱신 1회의 지문 비용을 번갈아 잽니다(Node는 실행마다 새 프로세스, `--browser chromium`이면 브라우저 안). 조건과 결과는 [프레임 처리 성능](FRAME_PERFORMANCE.md)에 있습니다. 포트는 `SIMBLY_BENCH_PORT`(기준 커밋)와 그 다음 번호(작업 트리)를 씁니다.
+
 ## 고정 자료와 실물 검증
 
 `npm test`는 서비스 엔진·기록 호환·저장소 회귀와 타입 검사를 실행합니다. `npm run test:research`는 연구 엔진과 근거, 보존 기능과 예전 lab의 고정 자료를 검사합니다. [테스트 그룹 스크립트](../../tools/test-groups.mjs)는 서비스·연구·외부 그룹의 누락과 중복도 검사합니다. `npm run test:v3`는 기본 검사와 연구 검사를 함께 실행하는 호환 명령입니다.
