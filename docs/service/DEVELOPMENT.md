@@ -43,7 +43,7 @@
 
 ## 프레임 처리 측정
 
-`node tools/frame-bench.mjs --ref <커밋>`은 기준 커밋과 작업 트리를 각각 로컬 서버로 띄우고, headless 브라우저에서 반복마다 순서를 바꿔 가며 화면 갱신 간격 · 긴 작업 · 화면 전환 시간을 잽니다. `--device "iPhone 13"`은 Playwright 기기 에뮬레이션, `--cpu-throttle 4`는 Chromium CPU 감속입니다. 둘 다 실제 기기 측정이 아닙니다. `node tools/input-fingerprint-bench.mjs`는 입력 지문 계산 비용을 Node에서 잽니다. 조건과 결과는 [프레임 처리 성능](FRAME_PERFORMANCE.md)에 있습니다. 포트는 `SIMBLY_BENCH_PORT`(기준 커밋)와 그 다음 번호(작업 트리)를 씁니다.
+`node tools/frame-bench.mjs --ref <커밋>`은 기준 커밋과 작업 트리를 각각 로컬 서버로 띄우고, headless 브라우저에서 반복마다 순서를 바꿔 가며 화면 갱신 간격 · 긴 작업 · 화면 전환 시간을 잽니다. `--device "iPhone 13"`은 Playwright 기기 에뮬레이션, `--cpu-throttle 4`는 Chromium CPU 감속입니다. 둘 다 실제 기기 측정이 아닙니다. `--before-root <폴더>`는 `--ref` 대신 미리 풀어 둔 기준 코드(예: `git worktree add <폴더> 482e757`)를 띄우고, `--max-load 4`는 실행마다 부하 평균이 4를 넘으면 잠시 기다린 뒤 그 값을 기록합니다. `node tools/input-fingerprint-bench.mjs`는 입력 지문 함수의 호출 시간을 Node에서 잽니다(`--browser chromium`이면 headless 브라우저 안에서 같은 측정을 합니다). 화면 갱신 전체의 시간이 아닙니다. 조건과 결과는 [프레임 처리 성능](FRAME_PERFORMANCE.md)에 있습니다. 포트는 `SIMBLY_BENCH_PORT`(기준 커밋)와 그 다음 번호(작업 트리)를 씁니다.
 
 ## 고정 자료와 실물 검증
 

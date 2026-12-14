@@ -45,8 +45,8 @@
 | `latestCompleted` | 완료 시각 이진 탐색 | O(log F) | O(1) | 21.6만 개에서 0.001 ms |
 | `planUntil` | 배열 필터 | O(F) | O(F) | `gpuLaneStats`, 재생에서만 |
 | `logInput` (frame-engine.mjs:116) | 값 검사 후 시각을 직전 입력 이상으로 맞춰 추가 | O(1) | 기록 O(N), N = 입력 수 | 드래그 중 60 Hz면 1분에 약 3,600개 |
-| `inputFingerprint` (frame-engine.mjs:132) | 시각 ≤ until인 입력을 걸러 `fingerprint` | O(N × 입력당 문자 수) | O(N) | 3,600개에서 약 10 ms |
-| `createInputFingerprinter` (frame-engine.mjs:153) | 위와 같은 값을 증분으로: FNV 상태를 기억하고 새 입력만 해시한다. 시각이 줄거나 기록이 짧아지면 전체 계산으로 돌아간다 | 호출당 O(새 입력 수) | O(1) + 기록 | 새 입력 30개에서 약 0.1 ms. 2026-12-13 추가 |
+| `inputFingerprint` (frame-engine.mjs:132) | 시각 ≤ until인 입력을 걸러 `fingerprint` | O(N × 입력당 문자 수) | O(N) | 3,600개에서 Node 약 9~17 ms(부하에 따라), headless Chromium 약 6 ms |
+| `createInputFingerprinter` (frame-engine.mjs:153) | 위와 같은 값을 증분으로: FNV 상태를 기억하고 새 입력만 해시한다. 시각이 줄거나 기록이 짧아지면 전체 계산으로 돌아간다 | 호출당 O(새 입력 수) | O(1) + 기록 | 새 입력 30개에서 약 0.07~0.12 ms(Node). 2026-12-13 추가 |
 | `createIntegrator().advanceTo` (frame-engine.mjs:190) | 240 Hz 고정 간격 적분. 적용 시각이 된 입력을 차례로 반영 | O(Δt / 4.17 ms + 새 입력 수) | O(1) | 시간은 되돌릴 수 없다(오류) |
 | `createLane().present` (frame-engine.mjs:240) | `latestCompleted` + 바뀐 프레임이면 적분 | O(log F + 적분) | O(1) | 화면 갱신마다 레인별 1회 |
 | `replayLane` (frame-engine.mjs:269) | 프레임 완료 시각마다 `present` | O(F + 전체 틱 + N) | O(F) | |
@@ -75,7 +75,7 @@
 
 | 자료 | 커지는 속도 | 영향 | 상태 |
 | :--- | :--- | :--- | :--- |
-| 입력 기록 지문(상태 갱신마다) | 드래그 1분에 입력 약 3,600개 | 개선 전: 갱신(0.5초)마다 (레인 수 + 1)번 전체 해시 → 1분 드래그에서 갱신당 약 30 ms, 화면 갱신을 놓침 | **개선함.** 증분 지문. 전후 측정은 [FRAME_PERFORMANCE](FRAME_PERFORMANCE.md) |
+| 입력 기록 지문(상태 갱신마다) | 드래그 1분에 입력 약 3,600개 | 개선 전: 갱신(0.5초)마다 (레인 수 + 1)번 전체 해시 → 1분 드래그(입력 3,600개)에서 갱신당 Node 25~53 ms · headless Chromium 17 ms(지문 함수 3회 연속 호출 시간, 2026-12-14 측정), 화면 갱신을 놓침 | **개선함.** 증분 지문. 전후 측정은 [FRAME_PERFORMANCE](FRAME_PERFORMANCE.md) |
 | 레인 통계의 표시 간격 배열 | 60 Hz에서 1분에 3,600개 | `summary`가 매번 정렬: 10분에 레인당 약 7.7 ms | 측정만 함. 10초 · 60초 측정에서 병목이 아니어서 고치지 않음. 단계로 찾기는 단계마다 새로 시작 |
 | 프레임 계획 배열 | 60 fps에서 1시간에 21.6만 개 | 탐색은 이진 탐색이라 느려지지 않음. 메모리만 늘어남 | 그대로 둠 |
 
