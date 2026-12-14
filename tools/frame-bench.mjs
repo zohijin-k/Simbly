@@ -2,17 +2,21 @@
 //   node tools/frame-bench.mjs [--ref <git 커밋>] [--out 결과.json] [--browsers chromium,firefox,webkit]
 //                              [--reps 5] [--drag-ms 60000] [--scenarios drag,idle,cpu,routes]
 //                              [--device "iPhone 13"] [--cpu-throttle 4]
+//                              [--before-root <폴더>] [--max-load 4] [--load-wait-s 180]
 // --cpu-throttle: Chromium만. DevTools의 CPU 감속(Emulation.setCPUThrottlingRate)으로 느린 기기를 흉내 낸다.
 //                 실제 저사양 기기의 측정이 아니다. 다른 브라우저에서는 무시하고 결과에 적용 여부를 남긴다.
 // --ref를 주면 그 커밋을 임시 폴더에 풀어 따로 서버를 띄우고, 반복마다 순서를 바꿔 가며 작업 트리와 번갈아 잰다
 // (tools/home-load.mjs와 같은 방식). 서버는 운영체제가 고른 빈 포트(또는 SIMBLY_BENCH_PORT, +1)를 쓴다.
+// --before-root: 개선 전 코드를 이미 풀어 둔 폴더(예: `git worktree add <폴더> 482e757`)를 그대로 띄운다. --ref 대신 쓴다.
+// --max-load: 실행마다 시작 직전 1분 부하 평균이 이 값을 넘으면 15초씩 기다린다(최대 --load-wait-s초).
+//             그래도 높으면 그대로 재고, 실행 기록에 기다린 시간과 부하 평균(1·5·15분)을 남긴다. 측정 방식은 바꾸지 않는다.
 //
 // 조건: headless 브라우저, 1280×720(--device를 주면 Playwright 기기 에뮬레이션의 화면 크기·배율·터치·UA),
 // 이 스크립트가 만든 입력(갱신마다 pointermove 1개). 실제 모니터·실제 손 입력·실제 기기의 값이 아니다.
 // 에뮬레이션은 이 컴퓨터의 CPU·GPU로 실행되므로 그 기기의 성능을 대신하지 않는다. 같은 기계에서 두 버전을 비교하는 용도다.
 import { chromium, firefox, webkit, devices } from "playwright";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { cpus, tmpdir, loadavg, release, totalmem } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -23,6 +27,9 @@ const arg = (name, fallback) => {
   return i > 0 ? process.argv[i + 1] : fallback;
 };
 const REF = arg("ref", null);
+const BEFORE_ROOT = arg("before-root", null);
+const MAX_LOAD = Number(arg("max-load", Infinity));
+const LOAD_WAIT_S = Number(arg("load-wait-s", 180));
 const OUT = arg("out", null);
 const REPS = Number(arg("reps", 5));
 const DRAG_MS = Number(arg("drag-ms", 60000));
@@ -259,20 +266,33 @@ export function summarize(report) {
 
 const RUNNERS = { drag: scenarioDrag, idle: scenarioIdle, cpu: scenarioCpu, routes: scenarioRoutes };
 
+/** 부하 평균이 높으면 잠시 기다린다. 기다린 시간과 시작 직전 부하 평균(1·5·15분)을 돌려준다. */
+async function waitForLoad() {
+  let waitedS = 0;
+  while (loadavg()[0] > MAX_LOAD && waitedS < LOAD_WAIT_S) {
+    await new Promise((r) => setTimeout(r, 15000));
+    waitedS += 15;
+  }
+  return { waitedS, loadAverage3: loadavg().map((x) => round(x)), aboveLimit: loadavg()[0] > MAX_LOAD };
+}
+
 // ---------------------------------------------------------------- 실행
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const root = REF ? mkdtempSync(join(tmpdir(), "simbly-frame-bench-")) : null;
+  const root = REF && !BEFORE_ROOT ? mkdtempSync(join(tmpdir(), "simbly-frame-bench-")) : null;
   const servers = [];
   try {
     const targets = [];
-    if (REF) {
-      execFileSync("tar", ["-xf", "-", "-C", root], {
-        input: execFileSync("git", ["archive", REF], { maxBuffer: 200 * 1024 * 1024 }),
-      });
-      const baseline = await import(pathToFileURL(join(root, "server.mjs")).href);
+    if (REF || BEFORE_ROOT) {
+      if (root)
+        execFileSync("tar", ["-xf", "-", "-C", root], {
+          input: execFileSync("git", ["archive", REF], { maxBuffer: 200 * 1024 * 1024 }),
+        });
+      const dir = BEFORE_ROOT ?? root;
+      const baseline = await import(pathToFileURL(join(dir, "server.mjs")).href);
       const server = await baseline.startServer(PORT);
       servers.push(server);
-      targets.push({ name: "before", ref: REF, base: `http://127.0.0.1:${server.address().port}` });
+      const ref = BEFORE_ROOT ? execFileSync("git", ["-C", BEFORE_ROOT, "rev-parse", "--short", "HEAD"]).toString().trim() + " (worktree)" : REF;
+      targets.push({ name: "before", ref, base: `http://127.0.0.1:${server.address().port}` });
     }
     const current = await startServer(PORT ? PORT + 1 : 0);
     servers.push(current);
@@ -290,7 +310,8 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
         cpuThrottle: CPU_THROTTLE > 1 ? `${CPU_THROTTLE}배 감속(Chromium만 적용)` : "없음",
         repetitions: REPS,
         dragMs: DRAG_MS,
-        order: REF ? "반복마다 before/after 순서를 바꿈" : "작업 트리만",
+        order: REF || BEFORE_ROOT ? "반복마다 before/after 순서를 바꿈" : "작업 트리만",
+        maxLoad: Number.isFinite(MAX_LOAD) ? `1분 부하 평균 ${MAX_LOAD} 초과 시 최대 ${LOAD_WAIT_S}초 대기` : "대기 없음",
         input: "스크립트가 갱신마다 pointermove 1개를 보냄(실제 손 입력 아님)",
       },
       machine: {
@@ -299,6 +320,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
         memoryGb: round(totalmem() / 2 ** 30, 1),
         os: `${process.platform} ${release()}`,
         node: process.version,
+        playwright: JSON.parse(readFileSync(new URL("../node_modules/playwright/package.json", import.meta.url), "utf8")).version,
         loadAverageAtStart: loadavg().map((x) => round(x)),
       },
       targets: targets.map(({ name, ref }) => ({ name, ref })),
@@ -313,8 +335,10 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
           for (let i = 0; i < REPS; i++) {
             const order = i % 2 ? [...targets].reverse() : targets;
             for (const t of order) {
+              const load = await waitForLoad();
+              const startedAt = new Date().toISOString();
               const result = await RUNNERS[scenario](browser, t.base);
-              runs[t.name].push({ ...result, loadAverage: round(loadavg()[0]) });
+              runs[t.name].push({ ...result, loadAverage: round(loadavg()[0]), startedAt, loadBefore: load });
               console.log(name, scenario, t.name, `#${i + 1}`, JSON.stringify(result.last10s ?? result.whole ?? result.second));
             }
           }
