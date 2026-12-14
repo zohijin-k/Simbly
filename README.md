@@ -57,7 +57,10 @@ CPU와 GPU의 기준은 직접 겪고 '괜찮음'이라고 답한 마지막 단�
 - 연구용 실측은 기준 기기 한 대(MacBook Air M2)에서만 했고, 네 체험의 조건은 실측값이 아닙니다. 측정 도구와 기록은 [`research/README.md`](research/README.md)에 있습니다.
 - **아직 사용자 검증 전입니다.** 사양표의 숫자만 볼 때보다 차이를 더 잘 이해하게 되는지는 사람을 대상으로 확인하지 않았습니다. 관찰 계획만 [`USER_OBSERVATION_PLAN.md`](docs/service/USER_OBSERVATION_PLAN.md)에 있습니다.
 - 계산 엔진은 시계·난수를 직접 쓰지 않아 같은 조건과 입력이면 같은 결과를 냅니다. 다만 GPU 장면의 카메라 위치는 삼각함수 구현 차이로 브라우저 엔진마다 소수 15번째 자리 정도가 다를 수 있습니다([재현성](docs/service/ENGINE_ALGORITHMS.md#5-재현성)).
-- 체험 화면의 fps · 지연 · 끊김은 엔진이 계산한 가상 조건이고, 이 웹앱이 화면을 제때 그리는지는 따로 측정합니다. GPU 직접 비교를 스크립트 입력으로 60초 동안 끄는 조건에서, CPU를 4배 감속한 headless Chromium의 50 ms 이상 긴 작업(Long Tasks API)이 개선 전 57개(3회 중앙값, 재검증 5회 중앙값 59개)에서 0개가 되었습니다. 이 컴퓨터(Apple M2)에서 잰 값이며 실물 저사양 기기에서는 확인하지 않았습니다([측정 조건과 한계](docs/service/FRAME_PERFORMANCE.md)).
+- 체험 화면의 fps · 지연 · 끊김은 엔진이 계산한 가상 조건(시뮬레이션)입니다. 이 웹앱 코드가 화면을 제때 그리는지는 따로 실측했고, 성능 개선 수치로는 아래 두 가지만 씁니다. 둘 다 개선 전(`482e757`)과 개선 후 코드를 같은 컴퓨터(Apple M2 · 16GB)에서 같은 스크립트로 번갈아 실행한 값입니다([측정 조건과 한계](docs/service/FRAME_PERFORMANCE.md)).
+  - **긴 작업 57개 → 0개** · GPU 직접 비교를 스크립트 입력으로 60초 동안 끄는 동안, CPU를 4배 감속(CDP `Emulation.setCPUThrottlingRate`)한 headless Chromium 159에서 Long Tasks API가 보고한 50 ms를 넘는 작업의 수입니다. 개선 전은 3회 중앙값, 개선 후는 모든 반복에서 0개입니다.
+  - **입력 지문 계산 약 23~27 ms → 약 0.07 ms** · 상태 갱신 1회(약 0.5초마다)에 하는 입력 지문 계산만을 Node.js 26에서 잰 마이크로벤치마크입니다. 합성 드래그 입력 약 3,600개(60 Hz × 60초 분량)와 비교 장면 2개에 각 버전의 호출 방식을 그대로 적용했고, 3번 실행(각 10회 반복)의 실행별 중앙값입니다. 화면 그리기를 포함한 프레임 시간이 아닙니다.
+  - headless 브라우저 · CPU 감속 · 스크립트 입력은 인위적인 조건입니다. 실물 저사양 기기와 실제 손 입력에서는 확인하지 않았습니다.
 - 화면 반응 자체가 조건마다 달라지는 것은 GPU 체험입니다. CPU·저장 공간은 정한 배율과 속도로 계산한 기다리는 시간을, 메모리는 사용량 계산을 장면으로 보여 줍니다.
 
 ## 기술 구성과 데이터 흐름
@@ -81,6 +84,17 @@ flowchart LR
 - **연구 화면** · 바닥글의 연구 자료에서 실측 근거와 검증 절차를 보여 주는 별도 화면을 엽니다. [연구 안내](research/README.md)
 - **이전 구현** · 초기 PC 구성 플랫폼과 단계별 기록을 보관했습니다. [archive/pc-platform](https://github.com/zohijin-k/Simbly/tree/archive/pc-platform)
 - **CSS 구성** · 공통 토큰·기본 요소·배치·컴포넌트와 화면별 스타일을 나눕니다. 화면 폭 분기는 900px 미만이며 연구 스타일은 필요할 때 불러옵니다.
+
+## 기술적으로 집중한 부분
+
+| 주제 | 내용 | 코드 |
+| :--- | :--- | :--- |
+| 시뮬레이션 알고리즘 | CPU 체험은 사건 구동 시뮬레이션으로, 단계마다 정책에 따라 스레드별 처리 속도를 정하고 다음 사건(조각 완료 · 도착)까지 시간을 한 번에 건너뜁니다. GPU 체험은 시드 난수로 프레임 계획을 만들고, 입력을 240 Hz 고정 간격으로 적분해 카메라를 움직입니다. | [`engine/shared/des.mjs`](engine/shared/des.mjs) `simulate` · [`engine/frame-engine.mjs`](engine/frame-engine.mjs) `createFramePlanner` · `createIntegrator` |
+| 독립적인 계산 엔진 | `engine/`은 DOM · 시계 · 타이머 · `Math.random` · 네트워크를 쓰지 않고 `engine/` 밖 모듈을 가져오지 않습니다. 그래서 화면과 Node 테스트가 같은 코드를 쓰고, 반복 · 계산 순서 · 별도 프로세스 · 세 브라우저에서 같은 입력이 같은 결과를 내는지 테스트합니다. | [`engine/`](engine) · [`engine-purity.test.mjs`](tests/engine/engine-purity.test.mjs) · [`engine-reproducibility.test.mjs`](tests/engine/engine-reproducibility.test.mjs) · [`engine-reproducibility.spec.mjs`](tests/e2e/engine-reproducibility.spec.mjs) |
+| 렌더링 병목 분석과 성능 최적화 | 긴 드래그에서 화면 갱신을 놓치는 원인을 측정으로 좁혀, 상태 갱신마다 입력 기록 전체를 다시 해시하던 지문 계산을 새 입력만 해시하는 증분 계산으로 바꿨습니다. 증분 값이 전체 계산과 같은지는 테스트로 고정했습니다. 수치는 위 "체험 조건과 한계"에 있습니다. | [`engine/frame-engine.mjs`](engine/frame-engine.mjs) `createInputFingerprinter` · [`web/components/frame-lanes.js`](web/components/frame-lanes.js) · [`input-fingerprint.test.mjs`](tests/engine/input-fingerprint.test.mjs) · 측정 도구 [`frame-bench.mjs`](tools/frame-bench.mjs) · [`fingerprint-per-update-bench.mjs`](tools/fingerprint-per-update-bench.mjs) |
+| 입력값 검증과 경계 조건 | 설정은 빈 목록 · 범위 밖 배율 · 음수 · NaN을 거부하고, 장면 입력은 유한하지 않은 값을 기록 전에 막습니다. 저장된 기록은 복원 단계에서 먼저 걸러, 비정상 값이 있어도 화면 계산이 멈추지 않습니다. | [`engine/service/config.mjs`](engine/service/config.mjs) `loadServiceConfig` · [`engine/frame-engine.mjs`](engine/frame-engine.mjs) `logInput` · [`engine/configuration/state-codec.mjs`](engine/configuration/state-codec.mjs) `decodeState` · [`engine-boundaries.test.mjs`](tests/engine/engine-boundaries.test.mjs) · [`stored-state-guards.test.mjs`](tests/engine/stored-state-guards.test.mjs) |
+
+2026년 12월의 엔진 경계 검사 보강, 렌더링 병목 수정, 테스트 · 측정 도구 · 문서 보강은 AI 에이전트가 작성하고 작성자가 지시 · 검토했습니다.
 
 ## 저장소 구성
 
