@@ -114,3 +114,7 @@ npm run typecheck
 ## 사진 출처
 
 CPU 체험의 풍경 사진은 Mark Burnett의 [Scenic View Of Mountains](https://www.pexels.com/photo/scenic-view-of-mountains-1095817/)(Pexels, [Pexels 라이선스](https://www.pexels.com/license/))입니다. 체험 화면의 `완료 시간과 근거`에도 같은 출처를 표시합니다. 기록은 [`credits.json`](web/assets/work-scenes/credits.json)에 있습니다. 이 사진을 포함한 제3자 자산의 이용 조건은 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)에 정리했습니다.
+
+## 라이선스
+
+이 저장소 자체에는 별도의 라이선스를 적용하지 않습니다(`LICENSE` 파일 없음). 저장소에 포함된 제3자 코드 · 사진과 개발 의존성, 사양 데이터의 출처와 상표는 각자의 라이선스와 이용 조건을 따르며 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)에 정리했습니다.
