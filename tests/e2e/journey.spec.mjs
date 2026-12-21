@@ -1,3 +1,4 @@
+import { display } from "./display.mjs";
 // 네 체험을 끝까지 진행하고 기준을 고른 뒤, 작업과 기준에서 다시 열어 같은 조건으로 돌아오는지 확인한다.
 // 화면에 보이는 핵심 숫자는 화면이 쓰는 엔진 함수로 다시 계산해 비교한다.
 import { test, expect } from "@playwright/test";
@@ -32,6 +33,7 @@ const STORAGE = { lib: ["apps", "photos"], capacityGb: 512, copyGb: 45 };
 test.use({ viewport: { width: 1494, height: 948 }, colorScheme: "light" });
 
 test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 다시 열기", async ({ page }) => {
+  await display(page, 60);
   test.setTimeout(120_000);
   const errors = collectErrors(page);
   await open(page, "#/studio/memory");
@@ -214,6 +216,7 @@ test("네 체험 → 기준 선택 → 작업과 기준 → 같은 조건으로 
 });
 
 test("GPU 체험에서 항목별로 기준을 저장하고 각각 다시 연다. 상세 비교는 기준을 바꾸지 않는다", async ({ page }) => {
+  await display(page, 60);
   const errors = collectErrors(page);
   const pacingSteps = gpuSteps(config, "pacing");
   const axis = (name) => page.getByRole("radio", { name, exact: true });

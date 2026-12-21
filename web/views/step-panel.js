@@ -28,7 +28,7 @@ export function createStepPanel({ ctx, exp, question, hint, onAnswer }) {
       ok ? "괜찮음" : "불편함",
     );
   const answers = h("div", { class: "step-answers" }, answer(true), answer(false));
-  const wait = h("p", { class: "small muted", "data-step-hint": "" }, hint);
+  const wait = h("p", { class: "small muted", "data-step-hint": "", "aria-live": "polite" }, hint);
   const result = h("p", { "data-step-result": "", hidden: true });
   const history = h("div", { class: "small muted", role: "list", "data-step-history": "", hidden: true });
   const journey = journeyStep(ctx, exp);
@@ -41,15 +41,16 @@ export function createStepPanel({ ctx, exp, question, hint, onAnswer }) {
   );
 
   /**
-   * @param {{asking:boolean,countText?:string,ready?:boolean,resultText?:string|null,lines?:string[],
+   * @param {{asking:boolean,countText?:string,ready?:boolean,hintText?:string,resultText?:string|null,lines?:string[],
    * saved?:boolean,focusFallback?:HTMLElement|null}} view
    */
-  function update({ asking, countText = "", ready = false, resultText = null, lines = [], saved = false, focusFallback = null }) {
+  function update({ asking, countText = "", ready = false, hintText = hint, resultText = null, lines = [], saved = false, focusFallback = null }) {
     const hadFocus = answers.contains(document.activeElement);
     el.dataset.phase = asking ? "asking" : "done";
     ask.hidden = answers.hidden = !asking;
     count.textContent = countText;
     for (const button of answers.children) button.setAttribute("aria-disabled", String(!ready));
+    if (wait.textContent !== hintText) wait.textContent = hintText;
     wait.hidden = !asking || ready;
     result.hidden = !resultText;
     result.textContent = resultText ?? "";

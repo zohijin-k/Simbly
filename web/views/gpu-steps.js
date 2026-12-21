@@ -1,3 +1,4 @@
+import { sampleDisplay } from "./display-sampler.js";
 // GPU "단계로 찾기": the step ladder of one comparison item, one scene at a time, best condition first.
 // The criterion is the last step answered 괜찮음. A stored criterion stays until a new run produces one.
 import {
@@ -9,10 +10,6 @@ import { sv } from "./common.js";
 import { createStepPanel } from "./step-panel.js";
 
 const ANSWER = { ok: "괜찮음", bad: "불편함", skipped: "이 화면에서 볼 수 없어 건너뜀" };
-// A scene refreshes its estimate at 10, 40, 70… frames. The first one covers the busy frames right after the
-// scene is drawn and can read far too low, so skipping waits for the second.
-const SETTLED_SAMPLES = 40;
-
 /**
  * @param {{ctx:import("../../engine/service/types.d.ts").ServiceContext,
  * describe:(lane:import("../../engine/service/types.d.ts").GpuLane,axis:string)=>{title:string,detail:string},
@@ -27,6 +24,9 @@ export function createGpuSteps({ ctx, describe, remount, restartButton }) {
   let run = null;
   let moved = false;
   let hz = null;
+  let timedOut = false;
+  let stopSampling = () => {};
+  const ready = () => moved && (axis !== "fps" || (hz !== null && !document.hidden));
   const panel = createStepPanel({
     ctx,
     exp: "gpu",
@@ -62,14 +62,33 @@ export function createGpuSteps({ ctx, describe, remount, restartButton }) {
     asking() ? `${stepIndex(run) + 1}단계입니다. 전체 ${steps.length}단계.` : resultText();
 
   function onAnswer(ok) {
-    if (!asking() || !moved) return;
+    if (!asking() || !ready()) return;
     run = skipUndisplayable(stepAnswer(run, ok ? "ok" : "bad"));
     moved = false;
+    measure();
     remount();
     panel.announce(stateText());
   }
 
-  return {
+  function measure() {
+    stopSampling();
+    timedOut = false;
+    hz = null;
+    if (axis !== "fps" || !asking()) return;
+    stopSampling = sampleDisplay((value) => api.setHz(value), (failed) => {
+      timedOut = failed;
+      hz = null;
+      moved = false;
+      if (document.hidden) remount();
+      api.render();
+    });
+  }
+
+  const api = {
+    leave() {
+      stopSampling();
+      axis = null;
+    },
     el: panel.el,
     get axis() {
       return axis;
@@ -79,12 +98,14 @@ export function createGpuSteps({ ctx, describe, remount, restartButton }) {
     enter(nextAxis) {
       axis = nextAxis;
       steps = gpuSteps(ctx.svc, axis);
-      run = saved() ? null : skipUndisplayable(stepRun(steps.length));
+      run = saved() ? null : stepRun(steps.length);
+      measure();
       moved = false;
       panel.announce("");
     },
     restart() {
-      run = skipUndisplayable(stepRun(steps.length));
+      run = stepRun(steps.length);
+      measure();
       moved = false;
       panel.announce(stateText());
     },
@@ -94,22 +115,22 @@ export function createGpuSteps({ ctx, describe, remount, restartButton }) {
       moved = true;
       this.render();
     },
-    /**
-     * The measured refresh rate: a step this screen cannot show is skipped and announced.
-     * A busy page makes the estimate read low, never high, so the highest settled estimate of this visit counts.
-     * Until the user's first answer the skipped steps follow it back; after that steps are only skipped forward.
-     */
-    setHz(value, samples) {
-      if (!value || samples < SETTLED_SAMPLES || (hz && value <= hz)) return;
+    setHz(value) {
+      if (!asking() || axis !== "fps") return;
+      const waiting = hz === null;
       hz = value;
-      if (!run) return;
       const untouched = run.answers.every((a) => a === "skipped");
-      if (!untouched && !asking()) return;
-      const from = run.answers.length;
-      const next = skipUndisplayable(untouched ? stepRun(steps.length) : run);
+      // Never save an earlier OK from a faster screen after moving to a slower one.
+      const invalid = run.answers.some((a, i) => a === "ok" && !displayable(steps[i]));
+      const from = invalid ? 0 : run.answers.length;
+      const next = skipUndisplayable(untouched || invalid ? stepRun(steps.length) : run);
       const to = next.answers.length;
-      if (to === from) return;
+      if (!invalid && to === from) {
+        if (waiting) this.render();
+        return;
+      }
       run = next;
+      if (!asking()) stopSampling();
       moved = false;
       remount();
       const skipped = steps.slice(from, to).map((_, i) => `${from + i + 1}단계`).join("·");
@@ -164,7 +185,10 @@ export function createGpuSteps({ ctx, describe, remount, restartButton }) {
         panel.update({
           asking: true,
           countText: `${stepIndex(run) + 1}단계 / 전체 ${steps.length}단계`,
-          ready: moved,
+          ready: ready(),
+          hintText: axis !== "fps" || hz !== null ? undefined : timedOut
+            ? "화면 갱신 빈도를 확인하지 못했습니다. 이전 기록은 유지됩니다. ‘다시 시작’을 눌러 주세요."
+            : "화면 갱신 빈도를 확인하고 있습니다. 확인이 끝나면 답할 수 있습니다.",
           lines,
         });
       else
@@ -177,4 +201,5 @@ export function createGpuSteps({ ctx, describe, remount, restartButton }) {
         });
     },
   };
+  return api;
 }
