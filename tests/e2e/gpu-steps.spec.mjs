@@ -1,5 +1,6 @@
 // GPU '단계로 찾기': 한 번에 장면 하나를 겪고 괜찮음/불편함으로 답해, 마지막 괜찮음 단계를 기준으로 저장한다.
 // 단계 목록은 화면과 같은 엔진 함수(gpuSteps)와 같은 설정 파일에서 계산한다.
+import { display } from "./display.mjs";
 import { test, expect } from "@playwright/test";
 import { gpuSteps } from "../../engine/experience.mjs";
 import { config, collectErrors, open, waitRoute, stored, horizontalOverflow, STORE_KEY } from "./support.mjs";
@@ -47,6 +48,7 @@ const seed = (page, service) =>
 
 for (const [width, height, colorScheme] of [[1280, 720, "light"], [390, 844, "dark"]]) {
   test.describe(`${width}×${height} ${colorScheme}`, () => {
+    test.beforeEach(async ({ page }) => display(page, 60));
     test.use({ viewport: { width, height }, colorScheme });
 
     for (const [axis, name] of AXES) {
@@ -282,35 +284,6 @@ for (const [width, height, colorScheme] of [[1280, 720, "light"], [390, 844, "da
   });
 }
 
-/**
- * 화면 갱신 빈도를 정한다: requestAnimationFrame이 넘기는 시각을 정확히 일정한 간격으로 만든다.
- * 실행 환경이 느려 콜백이 늦게 불려도 시각의 간격은 그대로이므로, 화면 갱신 추정이 부하에 흔들리지 않는다.
- * frames를 주면 처음 그만큼의 프레임만 hz로 그리고, 그 뒤에는 thenHz로 그린다(페이지가 바쁜 동안 낮게 읽히는 추정).
- */
-const display = (page, hz, frames = null, thenHz = hz) =>
-  page.addInitScript(
-    ([hz, frames, thenHz]) => {
-      let count = 0;
-      const interval = () => 1000 / (frames === null || count < frames ? hz : thenHz);
-      let next = 0;
-      let last = -Infinity;
-      window.requestAnimationFrame = (callback) => {
-        const real = performance.now();
-        // 한동안 그리지 않았다면 지금 시각에서 다시 시작한다. 이어서 그리는 동안에는 간격만큼만 나아간다.
-        if (real - last > 250) next = real + interval();
-        const at = next;
-        next += interval();
-        return setTimeout(() => {
-          last = performance.now();
-          count += 1;
-          callback(at);
-        }, Math.max(0, at - real));
-      };
-      window.cancelAnimationFrame = (id) => clearTimeout(id);
-    },
-    [hz, frames, thenHz],
-  );
-
 test("화면 갱신 빈도보다 높은 fps 단계는 건너뛰고 알린다", async ({ page }) => {
   // 초당 30번만 새로 그리는 화면.
   await display(page, 30);
@@ -358,10 +331,77 @@ test("바쁜 동안 낮게 읽힌 추정으로 건너뛴 단계는, 답하기 �
   await expect(panel(page).locator('[data-step-history] [role="listitem"]')).toHaveCount(0);
   await expect(ok(page)).toBeDisabled();
 
-  // 그 뒤로는 낮은 추정이 다시 나와도 건너뛰지 않는다: 모든 단계를 겪고 답한다.
+  // 회복된 60Hz를 다음 단계에서도 확인한 뒤 답한다.
   await answer(page, true);
   await expect(count).toHaveText("2단계 / 전체 3단계");
   await answer(page, false);
   await expect(panel(page).locator("[data-step-result]")).toHaveText("내 기준: 초당 60장");
   expect(await gpuChoices(page)).toEqual({ fps: { lane: steps[0], compared: steps } });
+});
+
+test("30Hz에서 첫 측정 전 빠른 응답은 저장하지 않는다", async ({ page }) => {
+  await display(page, 30);
+  await open(page, "#/studio/gpu");
+  await page.locator('[data-action="demo"]').click();
+  await expect(panel(page).locator("[data-step-hint]")).toContainText("확인하고 있습니다");
+  await expect(ok(page)).toBeDisabled();
+  await ok(page).evaluate((button) => button.click());
+  await expect(panel(page).locator("[data-step-count]")).toHaveText("1단계 / 전체 3단계");
+  expect(await gpuChoices(page)).toBeUndefined();
+  await expect(panel(page).locator("[data-step-count]")).toHaveText("3단계 / 전체 3단계");
+});
+
+test("60Hz 응답 후 30Hz로 내려가면 이전 60fps 응답을 저장하지 않는다", async ({ page }) => {
+  await display(page, 60, 65, 30);
+  await open(page, "#/studio/gpu");
+  await answer(page, true);
+  await expect(panel(page).locator("[data-step-count]")).toHaveText("3단계 / 전체 3단계", { timeout: 12000 });
+  await answer(page, true);
+  expect((await gpuChoices(page)).fps.lane.fps).toBe(30);
+});
+
+test("120Hz 탭 복귀 시 정지 화면에서도 갱신을 다시 확인한다", async ({ page }) => {
+  await display(page, 120);
+  await open(page, "#/studio/gpu");
+  await page.locator('[data-action="demo"]').click();
+  await expect(ok(page)).toBeEnabled();
+  await page.evaluate(() => {
+    for (const hidden of [true, false]) {
+      Object.defineProperty(document, "hidden", { configurable: true, value: hidden });
+      document.dispatchEvent(new Event("visibilitychange"));
+    }
+  });
+  await expect(ok(page)).toBeDisabled();
+  await expect(panel(page).locator("[data-step-hint]")).toContainText("장면을 움직여");
+  await answer(page, true);
+  await answer(page, false);
+  expect((await gpuChoices(page)).fps.lane.fps).toBe(60);
+});
+
+test("실제 브라우저 시계에서 모션 줄이기 상태로도 측정이 끝난다", async ({ page }) => {
+  await open(page, "#/studio/gpu");
+  const hint = panel(page).locator("[data-step-hint]");
+  await expect(hint).not.toContainText("화면 갱신 빈도", { timeout: 7500 });
+  await expect(ok(page)).toBeDisabled();
+  expect(await gpuChoices(page)).toBeUndefined();
+});
+
+test("측정 시간 초과 시 기존 기준을 보존하고 다시 시작할 수 있다", async ({ page }) => {
+  const pair = config.gpu.pairs.fps.lanes;
+  const old = { fps: { lane: pair[1], compared: pair } };
+  await seed(page, { choices: { gpu: old } });
+  await open(page, "#/studio/gpu");
+  const reset = page.locator('.gpu-choice-row [data-action="reset"]');
+  await page.evaluate(() => {
+    window.realRaf = window.requestAnimationFrame;
+    window.requestAnimationFrame = () => 0;
+    document.querySelector('.gpu-choice-row [data-action="reset"]').click();
+  });
+  await expect(panel(page).locator("[data-step-hint]")).toContainText("다시 시작", { timeout: 9000 });
+  await expect(ok(page)).toBeDisabled();
+  expect(await gpuChoices(page)).toEqual(old);
+  await page.evaluate(() => { window.requestAnimationFrame = window.realRaf; });
+  await reset.click();
+  await expect(panel(page).locator("[data-step-hint]")).toContainText("장면을 움직여");
+  expect(await gpuChoices(page)).toEqual(old);
 });

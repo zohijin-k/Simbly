@@ -1,3 +1,4 @@
+import { display } from "./display.mjs";
 // 예전 형식 · 깨진 저장 기록을 넣고 열었을 때, 읽을 수 있는 기록은 그대로 열고 원본은 복구용 사본으로 남기는지 확인한다.
 import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
@@ -80,6 +81,7 @@ test("예전 형식 기록: 경고 없이 열고 기준과 보관 데이터를 �
 });
 
 test("비교 항목을 알 수 없는 예전 GPU 기준은 표시하고 새 선택 이후에도 원본을 보존한다", async ({ page }) => {
+  await display(page, 60);
   const legacy = legacyRecord();
   const oldGpu = { lane: config.gpu.pairs.pacing.lanes[1] };
   legacy.service.choices.gpu = oldGpu;

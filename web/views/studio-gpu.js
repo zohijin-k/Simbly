@@ -135,8 +135,6 @@ export function gpuStudio(page, ctx) {
     limits.hidden = warnings.length === 0;
     limits.textContent = warnings.join(" ");
     if (performance.now() - lastNumbersAt > 900) renderNumbers();
-    // After this refresh has finished: a step the screen cannot show is skipped (the scene is remounted).
-    if (stepping() && hz) queueMicrotask(() => stepping() && steps.setHz(hz, s.display.samples));
   }
 
   const { renderNumbers, laneDescription, renderEnough } = createGpuResults({
@@ -155,6 +153,7 @@ export function gpuStudio(page, ctx) {
     if (!initialLog) demoRunning = false;
     lanes?.destroy();
     stage.replaceChildren();
+    if (!stepping()) steps.leave();
     if (stepping() && steps.axis !== stepAxis()) steps.enter(stepAxis());
     stage.dataset.mode = mode;
     lastStats = null;
@@ -357,6 +356,7 @@ export function gpuStudio(page, ctx) {
   renderEditors();
   mount();
   return () => {
+    steps.leave();
     lanes?.destroy();
   };
 }
